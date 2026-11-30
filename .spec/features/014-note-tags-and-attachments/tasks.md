@@ -55,3 +55,14 @@ Robolectric e testes de widgets não comprovam comportamento em aparelho.
 Jatobá sem `/dev/kvm`; seleção pelo provedor de documentos, abertura no aplicativo
 externo e atualização instalada continuam pendentes de teste físico.
 Não houve alteração ou implantação da API/web nem publicação em loja.
+
+## Documentation showcase — 2026-11-30
+
+README principal atualizado para Flutter 0.6.0+12, com cinco prévias fictícias
+(início, remédios, eventos, resumo e notas) e comandos conferidos nos scripts
+remote.sh/container.sh. Guia legado preservado em README.legacy.md.
+Documentados comandos Docker genéricos, sem nomes ou caminhos de máquinas
+pessoais, assinatura persistente debug, artefatos e backend sintético dos testes HTTP.
+Guia mobile alinhado com notas e lembretes locais já implementados.
+Validação somente documental: imagens inspecionadas, links locais e diff
+conferidos. Nenhum build ou teste executado para esta alteração documental.
