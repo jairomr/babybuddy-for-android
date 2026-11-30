@@ -1,0 +1,12 @@
+.dart_tool/
+.flutter-plugins*
+build/
+coverage/
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+assets/legacy_icons/
+test/previews/
+lib/l10n/app_localizations*.dart

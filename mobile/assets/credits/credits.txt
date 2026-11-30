@@ -1,0 +1,34 @@
+Baby Buddy · Original care icons
+
+The familiar care icons are reused from Baby Buddy for Android.
+
+Breastfeeding, left breast and right breast
+Baby Buddy for Android project · MIT License
+See LEGACY_LICENSE.md for the original license.
+
+Diaper, sleep and poop
+Good Ware · Flaticon
+https://www.flaticon.com/free-icons/diaper
+https://www.flaticon.com/free-icons/sleep
+https://www.flaticon.com/free-icons/poop
+
+Wet
+bqlqn · Flaticon
+https://www.flaticon.com/free-icons/humidity
+
+Notes, crawling and solid food
+Freepik · Flaticon
+https://www.flaticon.com/free-icons/note
+https://www.flaticon.com/free-icons/crawl
+https://www.flaticon.com/free-icons/baby-food
+
+Baby bottle
+juicy_fish · Flaticon
+https://www.flaticon.com/free-icons/baby-bottle
+
+Breast pump
+srip · Flaticon
+https://www.flaticon.com/free-icons/breast-pump
+
+Navigation and medication symbols
+Material Icons · Google · Apache License 2.0

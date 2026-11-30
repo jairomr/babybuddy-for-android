@@ -1,0 +1,306 @@
+{
+  "@@locale": "en",
+  "appTitle": "Maria Morgana",
+  "today": "Today",
+  "medications": "Medicines",
+  "history": "Journal",
+  "greeting": "A little care. A lot of love.",
+  "dayTogether": "One day at a time.",
+  "demo": "DEMO",
+  "demoDescription": "Explore with sample data. Nothing is sent to your server; entries reset when the app closes.",
+  "sampleChild": "Sample child",
+  "quickCare": "Care, within reach",
+  "quickCareHint": "The familiar gestures. A fresh look.",
+  "feeding": "Feeding",
+  "breastfeeding": "Breastfeeding",
+  "sleep": "Sleep",
+  "tummyTime": "Tummy time",
+  "pumping": "Pumping",
+  "diaper": "Diaper change",
+  "note": "Note",
+  "wet": "Wet",
+  "solid": "Dirty",
+  "start": "Start",
+  "finish": "Finish",
+  "running": "In progress",
+  "ready": "Ready when you are",
+  "save": "Save entry",
+  "cancel": "Cancel",
+  "notes": "Notes (optional)",
+  "feedingType": "Food",
+  "breastMilk": "Breast milk",
+  "formula": "Formula",
+  "fortifiedMilk": "Fortified milk",
+  "solidFood": "Solid food",
+  "feedingMethod": "How was the feeding?",
+  "leftBreast": "Left",
+  "rightBreast": "Right",
+  "bothBreasts": "Both",
+  "bottle": "Bottle",
+  "parentFed": "Parent fed",
+  "selfFed": "Self fed",
+  "amount": "Amount (optional)",
+  "amountHint": "Leave blank if not recorded",
+  "invalidAmount": "Enter a non-negative amount or leave blank.",
+  "noAmount": "Not recorded",
+  "decreaseAmount": "Decrease amount",
+  "increaseAmount": "Increase amount",
+  "saveDemo": "Sample entry saved",
+  "medicationsToday": "Today's medicines",
+  "viewAll": "View all",
+  "givenNow": "Given now",
+  "givenEarlier": "Given earlier",
+  "confirmDose": "Confirm administration",
+  "confirmHint": "Record this sample dose as given now.",
+  "earlyHint": "This dose is scheduled for later. Confirm only if it has already been given.",
+  "chooseTime": "Choose actual time",
+  "givenAt": "Given at {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Scheduled for {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Actual time",
+  "pending": "Not recorded",
+  "doseSaved": "Sample dose recorded",
+  "doseConflict": "This dose has already been recorded.",
+  "futureTime": "The administration time cannot be in the future.",
+  "sampleMedicine": "Sample medicine",
+  "sampleDose": "Amount and unit from the treatment",
+  "medicationHint": "A clear view of what comes next.",
+  "todayFilter": "Today",
+  "nextDays": "Next 3 days",
+  "journalHint": "The small moments, all in one place.",
+  "noEntries": "Your day starts here",
+  "noEntriesHint": "Saved records appear here.",
+  "settings": "Appearance & about",
+  "appearance": "Appearance",
+  "system": "System",
+  "light": "Light",
+  "dark": "Dark",
+  "language": "Language",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Original icons & credits",
+  "creditsHint": "The familiar icons from Baby Buddy, with their original credits.",
+  "close": "Close",
+  "recentCare": "Recent care",
+  "selectChild": "Choose a child",
+  "demoOnly": "Interactive preview · sample data",
+  "timerHint": "Start now. Add details when you finish.",
+  "elapsed": "Elapsed time",
+  "emptyNotes": "Write a note before saving.",
+  "childChanged": "Child selected",
+  "noneScheduled": "Nothing scheduled in this period.",
+  "serverAddress": "Server address",
+  "username": "Username",
+  "password": "Password",
+  "loginHint": "Connect to your Baby Buddy server.",
+  "signIn": "Sign in",
+  "signOut": "Sign out / change server",
+  "connecting": "Connecting…",
+  "showPassword": "Show or hide password",
+  "requiredField": "Required field",
+  "invalidAddress": "Enter a valid HTTP or HTTPS server address.",
+  "connectionError": "Could not connect. Check the address and your connection, then try again.",
+  "sessionExpired": "Sign in again. Check your username and password.",
+  "permissionError": "The server denied access. Check your account permissions and sign in again.",
+  "apiUnavailable": "This server does not offer the required API v2. Check its address and version.",
+  "serverConflict": "This record changed on the server. Refresh before continuing.",
+  "invalidRecord": "The server rejected the fields. Review the record before saving.",
+  "tlsError": "Could not validate the server certificate. Check its HTTPS configuration.",
+  "uncertainSave": "No confirmation received. Refresh and check the history before sending again.",
+  "savedOnServer": "Record saved on the server",
+  "refresh": "Refresh",
+  "loadMore": "Load more",
+  "noChildren": "No children available for this account.",
+  "diaperColor": "Color (optional)",
+  "colorNone": "Not recorded",
+  "colorBlack": "Black",
+  "colorBrown": "Brown",
+  "colorGray": "Gray",
+  "colorGreen": "Green",
+  "colorOrange": "Orange",
+  "colorRed": "Red",
+  "colorWhite": "White",
+  "colorYellow": "Yellow",
+  "realConfirmHint": "Confirm only if this dose was given.",
+  "realDoseSaved": "Dose recorded on the server",
+  "cannotConfirm": "Your account cannot confirm this dose.",
+  "openPlatform": "Open platform",
+  "openRecordPlatform": "Open on platform",
+  "browserError": "Could not open the browser. Check that a browser is installed.",
+  "countdowns": "Countdowns",
+  "countdownHint": "Choose a saved reason, such as burping, and start the countdown.",
+  "newCountdownPreset": "New saved countdown",
+  "editCountdownPreset": "Edit preset",
+  "countdownReason": "Reason",
+  "countdownExample": "For example, burping",
+  "countdownMinutes": "Duration in minutes",
+  "countdownDurationError": "Enter a whole number from 1 to 1440.",
+  "activeCountdownPreset": "Active preset",
+  "countdownCompleted": "Completed",
+  "countdownCancelled": "Cancelled",
+  "countdownEnds": "Ends at {time}",
+  "countdownWaiting": "Time ended — waiting for server confirmation.",
+  "cancelCountdown": "Cancel countdown",
+  "countdownNotes": "Add or edit notes",
+  "countdownSyncHint": "The countdown continues on the server. Refresh to reconcile.",
+  "countdownFinished": "Countdown finished. Its record is available in history.",
+  "savedCountdowns": "Saved countdowns",
+  "noCountdownPresets": "Save a reason and duration to reuse next time.",
+  "countdownDuration": "{minutes} minutes",
+  "countdownArchived": "Archived",
+  "noRunningCountdowns": "No countdowns running.",
+  "noCountdownHistory": "No countdown records yet.",
+  "previousPage": "Previous",
+  "countdownHistory": "Countdown history",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Events",
+  "newEvent": "New event",
+  "eventDetails": "Event details",
+  "eventTitleLabel": "Title",
+  "eventStart": "Starts",
+  "eventEnd": "Ends",
+  "optionalEnd": "No end time",
+  "removeEnd": "Remove end time",
+  "eventLocation": "Location",
+  "cancelEvent": "Cancelled event",
+  "saveEvent": "Save event",
+  "eventUncertain": "The server may have saved this event. Close and refresh the agenda before trying again.",
+  "careReminders": "Care reminders",
+  "reminderTiming": "Medications at the scheduled time. Events 15 minutes before. Countdowns when their time runs out.",
+  "reminderSyncHint": "Includes all children. Open or refresh the app daily to renew the next three days and receive changes from the platform. Scheduled reminders work with the app closed.",
+  "reminderCoverage": "Reminders synced through at least {time}",
+  "notificationsBlocked": "Notifications are blocked in Android settings.",
+  "exactAlarmHint": "Allow precise alarms for reminders at the scheduled time. Otherwise Android may delay them.",
+  "allowExactAlarms": "Allow precise alarms",
+  "notificationSettings": "Android notification settings",
+  "reminderSyncFailed": "Reminders could not be refreshed. The previous schedule is still saved; refresh again when connected.",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "noCalendarItems": "Nothing scheduled for this month.",
+  "doseRecorded": "Administration recorded",
+  "refreshAgenda": "Refresh agenda and reminders",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Enable care reminders?",
+  "enableNotifications": "Enable notifications",
+  "notNow": "Not now",
+  "countdownNotificationReady": "A notification is scheduled when a countdown ends, including with the app closed.",
+  "countdownNotificationOff": "Enable notifications to be alerted when the countdown ends.",
+  "summaryTitle": "Summary",
+  "summaryFeedings": "Feedings",
+  "summaryDiapers": "Diaper changes",
+  "summaryNotes": "Notes",
+  "summaryDayHint": "Counts use each record’s start in this device’s time zone. Active timers appear separately.",
+  "summaryNoAccess": "No care categories are available for this account.",
+  "summaryRecords": "records in this day",
+  "summarySinceFeeding": "Since the end of the last feeding",
+  "summarySinceLast": "Since the last record",
+  "summaryNoRecord": "No record yet",
+  "summaryJustNow": "Less than a minute",
+  "summaryRecordedTime": "Recorded time in this day: {time}",
+  "summaryInProgress": "Timer in progress · not yet included in saved records",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} h {minutes} min",
+  "summaryDays": "{days} d {hours} h",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Care interval alerts",
+  "gapHint": "Choose a separate interval for each alert. Settings apply only to this child on this device.",
+  "gapMinutes": "Minutes",
+  "gapInvalid": "Enter an interval greater than zero, up to 365 days.",
+  "gapFeedingHint": "Starts at the end of the last saved feeding, including breast, bottle and solids.",
+  "gapDiaperHint": "Starts at the last saved diaper change.",
+  "gapSyncHint": "One notification per interval. A new saved record resets the alert. Without a previous record, no alert is scheduled. Records from other devices update when this app synchronizes. If already overdue, enabling the alert notifies shortly afterwards.",
+  "gapSaved": "Settings saved and reminders synchronized.",
+  "gapFailed": "Could not finish saving or synchronizing. Check the connection and notification permission, then save again.",
+  "gapSaving": "Saving…",
+  "gapReady": "Android notifications are allowed. Enabled alerts will use your configured intervals.",
+  "gapOff": "Enable Android notifications to receive interval alerts.",
+  "gapSave": "Save settings",
+  "gapHours": "Hours",
+  "gapInvalidHours": "Use 0 to 8760 hours.",
+  "gapInvalidMinutes": "Use 0 to 59 minutes.",
+  "noteTags": "Tags",
+  "noteTagName": "Tag name",
+  "noteAddTag": "Add tag",
+  "noteGeneralTags": "General tags",
+  "noteAttachments": "Attachments",
+  "noteAddFiles": "Add files or photos",
+  "noteFileLimits": "Up to 20 files per upload, 10 MB each and 90 MB total.",
+  "noteFileError": "Could not access the file. Select nonempty files up to 10 MB each, at most 20 and 90 MB total. A compatible app is required to open attachments.",
+  "noteUploadsDisabled": "Uploads are disabled on this server.",
+  "noteRemoveOnSave": "Will be removed when saved",
+  "noteUndoRemove": "Undo removal",
+  "noteRemoveFile": "Remove attachment",
+  "notePendingFile": "Pending save",
+  "noteRequired": "Write a note.",
+  "noteUncertain": "The server did not confirm this upload. Check the journal or platform before trying again to avoid a duplicate note or attachment. Your draft has been kept.",
+  "noteRetryTitle": "Check before retrying",
+  "noteRetryConfirmed": "I checked; allow retry",
+  "noteUploading": "Saving note and files…",
+  "noteOpen": "Open note and attachments",
+  "noteLegacyImage": "Open existing photo"
+}

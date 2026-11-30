@@ -1,0 +1,19 @@
+import '../../l10n/app_localizations.dart';
+import 'babybuddy_api.dart';
+
+String apiErrorMessage(Object error, AppLocalizations l) {
+  if (error is ApiException) {
+    if (error.uncertain) return l.uncertainSave;
+    return switch (error.status) {
+      401 => l.sessionExpired,
+      403 => l.permissionError,
+      404 || 405 => l.apiUnavailable,
+      409 => l.serverConflict,
+      422 => l.invalidRecord,
+      495 => l.tlsError,
+      _ => l.connectionError,
+    };
+  }
+  if (error is FormatException) return l.invalidAddress;
+  return l.connectionError;
+}

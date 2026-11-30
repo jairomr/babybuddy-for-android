@@ -1,0 +1,19 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: backend
+          env:
+            - name: ALLOWED_HOSTS
+              $patch: delete
+            - name: DJANGO_SETTINGS_MODULE
+              value: babybuddy.settings.mobile_access
+          volumeMounts:
+            - name: mobile-settings
+              mountPath: /app/babybuddy/settings/mobile_access.py
+              subPath: mobile_access.py
+              readOnly: true
+      volumes:
+        - name: mobile-settings
+          configMap:
+            name: babybuddy-mobile-settings

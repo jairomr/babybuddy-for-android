@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Keep the original photograph's 4:3 aspect ratio in the 108dp icon canvas. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="144dp" android:height="108dp" android:gravity="left|top">
+        <bitmap android:src="@drawable/maria_morgana" android:gravity="fill" android:filter="true" />
+    </item>
+</layer-list>
