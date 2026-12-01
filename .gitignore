@@ -39,3 +39,6 @@ pkg_breast.png
 pkg_breast_left.png
 pkg_breast_right.png
 pkg_pumping.png
+
+# Local conversation attachments are not application sources.
+.codex-attachments/

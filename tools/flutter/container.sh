@@ -6,6 +6,7 @@ bash -n tools/flutter/remote.sh tools/flutter/container.sh tools/flutter/fetch-i
 bash tools/flutter/fetch-icons.sh
 cd mobile
 flutter pub get
+flutter gen-l10n
 case "${1:-check}" in
   check)
     dart format --output=none --set-exit-if-changed lib test

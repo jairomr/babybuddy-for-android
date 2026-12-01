@@ -1,8 +1,8 @@
 name: Flutter Releases
 on:
   push:
-    tags: ['v0.*']
-    branches: ['feature/multiplatform-releases']
+    tags: ['v*']
+    branches: ['main', 'master', 'feature/multiplatform-releases']
   pull_request:
     paths: ['mobile/**', 'tools/flutter/**', 'tools/releases/**', '.github/workflows/flutter-release.yml']
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: flutter-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 jobs:
   validate:
     runs-on: ubuntu-24.04
@@ -24,7 +24,7 @@ jobs:
           cache: true
       - id: version
         run: bash tools/releases/check-version.sh
-      - run: bash tools/flutter/fetch-icons.sh
+      - run: python tools/releases/fetch-icons.py
       - working-directory: mobile
         run: |
           flutter pub get --enforce-lockfile
@@ -46,8 +46,7 @@ jobs:
         with:
           flutter-version: '3.38.3'
           cache: true
-      - shell: bash
-        run: bash tools/flutter/fetch-icons.sh
+      - run: python tools/releases/fetch-icons.py
       - working-directory: mobile
         run: |
           flutter pub get --enforce-lockfile
@@ -56,6 +55,10 @@ jobs:
         env:
           APP_VERSION: ${{ needs.validate.outputs.version }}
         run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          $crt = Get-Item "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC143.CRT" | Sort-Object FullName -Descending | Select-Object -First 1
+          if (!$crt) { throw "Visual C++ redistributable runtime missing" }
+          Copy-Item "$($crt.FullName)\*.dll" mobile/build/windows/x64/runner/Release/
           New-Item -ItemType Directory -Force dist
           Compress-Archive -Path mobile/build/windows/x64/runner/Release/* -DestinationPath "dist/Maria-Morgana-$env:APP_VERSION-Windows-x64.zip"
           $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
@@ -76,7 +79,7 @@ jobs:
         with:
           flutter-version: '3.38.3'
           cache: true
-      - run: bash tools/flutter/fetch-icons.sh
+      - run: python tools/releases/fetch-icons.py
       - working-directory: mobile
         run: |
           flutter pub get --enforce-lockfile
@@ -119,7 +122,7 @@ jobs:
           mkdir -p "$HOME/.android"
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$HOME/.android/debug.keystore"
           keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | grep -F '6C:51:EF:95:BF:B5:98:E2:8C:EE:C1:EA:B2:F1:B7:EE:1E:45:41:DD:40:6C:EA:A7:72:1A:67:13:01:66:A1:72'
-      - run: bash tools/flutter/fetch-icons.sh
+      - run: python tools/releases/fetch-icons.py
       - working-directory: mobile
         run: |
           flutter pub get --enforce-lockfile
@@ -162,6 +165,10 @@ jobs:
           cd dist
           sha256sum ./* > SHA256SUMS.txt
           cd ..
-          gh release create "$RELEASE_TAG" --verify-tag --draft --title "Maria Morgana $RELEASE_TAG" --notes-file tools/releases/NOTES.md
-          gh release upload "$RELEASE_TAG" dist/*
-          gh release edit "$RELEASE_TAG" --draft=false
+          if gh release view "$RELEASE_TAG" --json isDraft >/tmp/release-state.json 2>/dev/null; then
+            jq -e '.isDraft == true' /tmp/release-state.json >/dev/null || { echo 'Published releases are immutable; use a new version.' >&2; exit 1; }
+          else
+            gh release create "$RELEASE_TAG" --verify-tag --draft --title "Maria Morgana $RELEASE_TAG" --notes-file tools/releases/NOTES.md
+          fi
+          gh release upload "$RELEASE_TAG" dist/* --clobber
+          gh release edit "$RELEASE_TAG" --draft=false --latest
