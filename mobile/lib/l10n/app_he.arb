@@ -1,0 +1,486 @@
+{
+  "@@locale": "he",
+  "appTitle": "Maria Morgana",
+  "today": "היום",
+  "medications": "תרופות",
+  "history": "יומן",
+  "greeting": "קצת אכפתיות. הרבה אהבה.",
+  "dayTogether": "יום אחד בכל פעם.",
+  "demo": "הדגמה",
+  "demoDescription": "חקור עם נתונים לדוגמה. שום דבר לא נשלח לשרת שלך; ערכים מתאפסים כאשר האפליקציה נסגרת.",
+  "sampleChild": "ילד לדוגמא",
+  "quickCare": "טיפול, בהישג יד",
+  "quickCareHint": "המחוות המוכרות. מראה רענן.",
+  "feeding": "האכלה",
+  "breastfeeding": "הנקה",
+  "sleep": "שינה",
+  "tummyTime": "זמן בטן",
+  "pumping": "שאיבה",
+  "diaper": "החלפת חיתול",
+  "note": "הערה",
+  "wet": "רטוב",
+  "solid": "מלוכלך",
+  "start": "התחלה",
+  "finish": "סיים",
+  "running": "בתהליך",
+  "ready": "מוכן כשאתה",
+  "save": "שמור ערך",
+  "cancel": "בטל",
+  "notes": "הערות (אופציונלי)",
+  "feedingType": "אוכל",
+  "breastMilk": "חלב אם",
+  "formula": "תמ\"ל",
+  "fortifiedMilk": "חלב מועשר",
+  "solidFood": "אוכל",
+  "feedingMethod": "איך הייתה ההאכלה?",
+  "leftBreast": "שמאל",
+  "rightBreast": "נכון",
+  "bothBreasts": "שניהם",
+  "bottle": "בקבוק",
+  "parentFed": "הורה האכיל",
+  "selfFed": "אכל בעצמו",
+  "amount": "כמות (אופציונלי)",
+  "amountHint": "השאר ריק אם לא נרשם",
+  "invalidAmount": "הזן סכום לא שלילי או השאר ריק.",
+  "noAmount": "לא מוקלט",
+  "decreaseAmount": "הקטנת כמות",
+  "increaseAmount": "הגדל כמות",
+  "saveDemo": "ערך לדוגמה נשמר",
+  "medicationsToday": "התרופות של היום",
+  "viewAll": "הצג הכל",
+  "givenNow": "ניתן עכשיו",
+  "givenEarlier": "ניתן קודם לכן",
+  "confirmDose": "אישור מתן המנה",
+  "confirmHint": "רשום את מינון הדגימה כפי שניתן כעת.",
+  "earlyHint": "מנה זו מתוכננת לאחר מכן. אשר רק אם זה כבר ניתן.",
+  "chooseTime": "בחר זמן בפועל",
+  "givenAt": "ניתן בשעה {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "מתוכנן ל- {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "זמן בפועל",
+  "pending": "לא מוקלט",
+  "doseSaved": "מינון הדגימה נרשם",
+  "doseConflict": "מינון זה כבר תועד.",
+  "futureTime": "זמן הניהול לא יכול להיות בעתיד.",
+  "sampleMedicine": "תרופה לדוגמא",
+  "sampleDose": "כמות ויחידה מהטיפול",
+  "medicationHint": "מבט ברור על מה שיבוא אחר כך.",
+  "todayFilter": "היום",
+  "nextDays": "3 ימים הבאים",
+  "journalHint": "הרגעים הקטנים, כולם במקום אחד.",
+  "noEntries": "היום שלך מתחיל כאן",
+  "noEntriesHint": "רשומות שמורות מופיעות כאן.",
+  "settings": "מראה ומידע",
+  "appearance": "מראה",
+  "system": "מערכת",
+  "light": "בהיר",
+  "dark": "כהה",
+  "language": "שפה",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "סמלים וקרדיטים מקוריים",
+  "creditsHint": "הסמלים המוכרים מבייבי באדי, עם הקרדיטים המקוריים שלהם.",
+  "close": "סגור",
+  "recentCare": "טיפול אחרון",
+  "selectChild": "בחר ילד",
+  "demoOnly": "תצוגה מקדימה אינטראקטיבית · נתונים לדוגמה",
+  "timerHint": "התחל עכשיו. הוסף פרטים כשתסיים.",
+  "elapsed": "זמן שחלף",
+  "emptyNotes": "כתוב הערה לפני השמירה.",
+  "childChanged": "ילד נבחר",
+  "noneScheduled": "שום דבר לא מתוכנן בתקופה הזו.",
+  "serverAddress": "כתובת שרת",
+  "username": "שם משתמש",
+  "password": "סיסמא",
+  "loginHint": "התחבר לשרת Baby Buddy שלך.",
+  "signIn": "היכנס",
+  "signOut": "צא/שנה שרת",
+  "connecting": "מתחבר...",
+  "showPassword": "הצג או הסתר סיסמה",
+  "requiredField": "שדה חובה",
+  "invalidAddress": "הזן כתובת שרת HTTP או HTTPS חוקית.",
+  "connectionError": "לא ניתן להתחבר. בדוק את הכתובת והחיבור שלך ולאחר מכן נסה שוב.",
+  "sessionExpired": "היכנס שוב. בדוק את שם המשתמש והסיסמה שלך.",
+  "permissionError": "השרת נדחה גישה. בדוק את הרשאות החשבון שלך והיכנס שוב.",
+  "apiUnavailable": "שרת זה אינו מציע את ה-API הנדרש v2. בדוק את הכתובת והגרסה שלו.",
+  "serverConflict": "רשומה זו השתנתה בשרת. רענן לפני שתמשיך.",
+  "invalidRecord": "השרת דחה את השדות. עיין ברשומה לפני השמירה.",
+  "tlsError": "לא ניתן היה לאמת את אישור השרת. בדוק את תצורת ה-HTTPS שלו.",
+  "uncertainSave": "לא התקבל אישור. רענן ובדוק את ההיסטוריה לפני השליחה שוב.",
+  "savedOnServer": "הרשומה נשמרה בשרת",
+  "refresh": "רענן",
+  "loadMore": "טען עוד",
+  "noChildren": "אין ילדים זמינים לחשבון זה.",
+  "diaperColor": "צבע (אופציונלי)",
+  "colorNone": "לא מוקלט",
+  "colorBlack": "שחור",
+  "colorBrown": "חום",
+  "colorGray": "אפור",
+  "colorGreen": "ירוק",
+  "colorOrange": "כתום",
+  "colorRed": "אדום",
+  "colorWhite": "לבן",
+  "colorYellow": "צהוב",
+  "realConfirmHint": "אשר רק אם מנה זו ניתנה.",
+  "realDoseSaved": "המינון נרשם בשרת",
+  "cannotConfirm": "החשבון שלך לא יכול לאשר מינון זה.",
+  "openPlatform": "פלטפורמה פתוחה",
+  "openRecordPlatform": "פתוח בפלטפורמה",
+  "browserError": "לא ניתן היה לפתוח את הדפדפן. בדוק אם מותקן דפדפן.",
+  "countdowns": "ספירות לאחור",
+  "countdownHint": "בחר סיבה שנשמרה, כגון גיהוקים, והתחל את הספירה לאחור.",
+  "newCountdownPreset": "ספירה לאחור שמורה חדשה",
+  "editCountdownPreset": "ערוך הגדרה מראש",
+  "countdownReason": "סיבה",
+  "countdownExample": "למשל, גיהוקים",
+  "countdownMinutes": "משך דקות",
+  "countdownDurationError": "הזן מספר שלם מ-1 עד 1440.",
+  "activeCountdownPreset": "הגדרה פעילה מראש",
+  "countdownCompleted": "הושלם",
+  "countdownCancelled": "בוטלה",
+  "countdownEnds": "מסתיים ב- {time}",
+  "countdownWaiting": "הזמן הסתיים - ממתין לאישור השרת.",
+  "cancelCountdown": "בטל את הספירה לאחור",
+  "countdownNotes": "הוסף או ערוך הערות",
+  "countdownSyncHint": "הספירה לאחור ממשיכה בשרת. רענן כדי ליישב.",
+  "countdownFinished": "הספירה לאחור הסתיימה. התיעוד שלו זמין בהיסטוריה.",
+  "savedCountdowns": "ספירה לאחור נשמרת",
+  "noCountdownPresets": "שמור סיבה ומשך זמן לשימוש חוזר בפעם הבאה.",
+  "countdownDuration": "{minutes} דקות",
+  "countdownArchived": "בארכיון",
+  "noRunningCountdowns": "אין ספירה לאחור.",
+  "noCountdownHistory": "עדיין אין רישומי ספירה לאחור.",
+  "previousPage": "הקודם",
+  "countdownHistory": "היסטוריית ספירה לאחור",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "אירועים",
+  "newEvent": "אירוע חדש",
+  "eventDetails": "פרטי האירוע",
+  "eventTitleLabel": "כותרת",
+  "eventStart": "מתחיל",
+  "eventEnd": "מסתיים",
+  "optionalEnd": "אין שעת סיום",
+  "removeEnd": "הסר את שעת הסיום",
+  "eventLocation": "מיקום",
+  "cancelEvent": "אירוע בוטל",
+  "saveEvent": "שמור את האירוע",
+  "eventUncertain": "ייתכן שהשרת שמר את האירוע הזה. סגור ורענן את סדר היום לפני שתנסה שוב.",
+  "careReminders": "תזכורות לטיפול",
+  "reminderTiming": "תרופות בזמן שנקבע. אירועים 15 דקות לפני. ספירה לאחור כשהזמן שלהם אוזל.",
+  "reminderSyncHint": "כולל את כל הילדים. פתח או רענן את האפליקציה מדי יום כדי לחדש את שלושת הימים הבאים ולקבל שינויים מהפלטפורמה. תזכורות מתוזמנות פועלות כשהאפליקציה סגורה.",
+  "reminderCoverage": "תזכורות מסונכרנות דרך לפחות {time}",
+  "notificationsBlocked": "הודעות חסומות בהגדרות אנדרואיד.",
+  "exactAlarmHint": "אפשר אזעקות מדויקות לתזכורות בזמן שנקבע. אחרת אנדרואיד עשויה לעכב אותם.",
+  "allowExactAlarms": "אפשר אזעקות מדויקות",
+  "notificationSettings": "הגדרות הודעות אנדרואיד",
+  "reminderSyncFailed": "לא ניתן היה לרענן את התזכורות. לוח הזמנים הקודם עדיין שמור; רענן שוב כאשר אתה מחובר.",
+  "previousMonth": "החודש הקודם",
+  "nextMonth": "בחודש הבא",
+  "noCalendarItems": "שום דבר לא מתוכנן לחודש הזה.",
+  "doseRecorded": "מתן המנה נרשם",
+  "refreshAgenda": "רענון סדר יום ותזכורות",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "להפעיל תזכורות טיפול?",
+  "enableNotifications": "אפשר התראות",
+  "notNow": "לא עכשיו",
+  "countdownNotificationReady": "הודעה מתוכננת כאשר ספירה לאחור מסתיימת, כולל כשהאפליקציה סגורה.",
+  "countdownNotificationOff": "אפשר להתריע עם סיום הספירה לאחור.",
+  "summaryTitle": "סיכום",
+  "summaryFeedings": "האכלות",
+  "summaryDiapers": "החלפות חיתולים",
+  "summaryNotes": "הערות",
+  "summaryDayHint": "הספירות משתמשות בהתחלת כל רשומה באזור הזמן של המכשיר הזה. טיימרים פעילים מופיעים בנפרד.",
+  "summaryNoAccess": "אין קטגוריות טיפול זמינות עבור חשבון זה.",
+  "summaryRecords": "שיאים בימינו",
+  "summarySinceFeeding": "מאז סוף ההאכלה האחרונה",
+  "summarySinceLast": "מאז השיא האחרון",
+  "summaryNoRecord": "עדיין אין תיעוד",
+  "summaryJustNow": "פחות מדקה",
+  "summaryRecordedTime": "זמן מוקלט ביום זה: {time}",
+  "summaryInProgress": "טיימר בתהליך · עדיין לא כלול ברשומות השמורות",
+  "summaryMinutes": "{minutes} דקות",
+  "summaryHours": "{hours} שעות {minutes} דקות",
+  "summaryDays": "{days} ימים {hours} שעות",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "התראות מרווחי טיפול",
+  "gapHint": "מרווחים מגיעים מפרופיל הילד בפלטפורמה. ערוך אותם שם; הרשאת התראות אנדרואיד מנוהלת במכשיר זה.",
+  "gapMinutes": "דקות",
+  "gapInvalid": "הזן מרווח גדול מאפס, עד 365 ימים.",
+  "gapFeedingHint": "מתחיל בסוף ההאכלה האחרונה שנשמרה, כולל שד, בקבוק ומוצקים.",
+  "gapDiaperHint": "מתחיל בהחלפת החיתול האחרונה שנשמרה.",
+  "gapSyncHint": "התראה אחת לכל מרווח. רשומה שמורה מאפסת את ההתראה. ללא תיעוד קודם, לא מתוכננת התראה. שינויים בפרופיל ורשומות ממכשירים אחרים נכנסים לתוקף כאשר האפליקציה מסתנכרנת. התראה באיחור מודיעה זמן קצר לאחר הסנכרון.",
+  "gapSaved": "הגדרות נשמרו ותזכורות מסונכרנות.",
+  "gapFailed": "לא ניתן היה לעדכן את מרווחי הפרופיל או ההתראות. בדוק את החיבור וההרשאה ולאחר מכן רענן.",
+  "gapSaving": "שומר...",
+  "gapReady": "מותרות הודעות אנדרואיד. התראות מופעלות ישתמשו במרווחי הזמן המוגדרים שלך.",
+  "gapOff": "אפשר התראות אנדרואיד כדי לקבל התראות מרווחים.",
+  "gapSave": "שמור הגדרות",
+  "gapHours": "שעות",
+  "gapInvalidHours": "השתמש ב-0 עד 8760 שעות.",
+  "gapInvalidMinutes": "השתמש ב-0 עד 59 דקות.",
+  "noteTags": "תגיות",
+  "noteTagName": "שם התג",
+  "noteAddTag": "הוסף תג",
+  "noteGeneralTags": "תגים כלליים",
+  "noteAttachments": "קבצים מצורפים",
+  "noteAddFiles": "הוסף קבצים או תמונות",
+  "noteFileLimits": "עד 20 קבצים להעלאה, 10 MB כל אחד ו-90 MB בסך הכל.",
+  "noteFileError": "לא ניתן לגשת לקובץ. בחר קבצים לא ריקים של עד 10 MB כל אחד, לכל היותר 20 ו-90 MB בסך הכל. נדרשת אפליקציה תואמת כדי לפתוח קבצים מצורפים.",
+  "noteUploadsDisabled": "העלאות מושבתות בשרת זה.",
+  "noteRemoveOnSave": "יוסר לאחר השמירה",
+  "noteUndoRemove": "בטל את ההסרה",
+  "noteRemoveFile": "הסר את הקובץ המצורף",
+  "notePendingFile": "בהמתנה לשמירה",
+  "noteRequired": "כתוב הערה.",
+  "noteUncertain": "השרת לא אישר העלאה זו. בדוק את היומן או הפלטפורמה לפני שתנסה שוב כדי למנוע הערה או קובץ מצורף כפולים. הטיוטה שלך נשמרה.",
+  "noteRetryTitle": "בדוק לפני ניסיון חוזר",
+  "noteRetryConfirmed": "בדקתי; אפשר ניסיון חוזר",
+  "noteUploading": "שומר הערה וקבצים...",
+  "noteOpen": "פתח פתק וקבצים מצורפים",
+  "noteLegacyImage": "פתח תמונה קיימת",
+  "customActivities": "פעילויות מותאמות אישית",
+  "incidents": "אירועים חריגים",
+  "additionalCare": "יותר טיפול",
+  "activityCatalog": "קטלוג",
+  "activityHistory": "היסטוריה",
+  "activityEmpty": "אין עדיין רשומות.",
+  "featureUnavailable": "עדכן את השרת שלך כדי להשתמש בתכונה זו. כלי הטיפול הרגילים שלך עדיין זמינים.",
+  "activityName": "שם הפעילות",
+  "activityCategory": "קטגוריה",
+  "activityAreas": "אזורי פיתוח",
+  "newActivity": "פעילות חדשה",
+  "newCategory": "קטגוריה חדשה",
+  "newArea": "אזור פיתוח חדש",
+  "manageActivities": "ניהול שדות והדרכה בפלטפורמה",
+  "activityFinishHint": "שעת הסיום נקלטת כאשר אתה פותח מסך זה.",
+  "activityRetryHint": "אישור לא התקבל. נסה שוב שולח את אותה שעת סיום ועונה מבלי לשכפל את הרשומה.",
+  "activitySaved": "הפעילות נשמרה",
+  "activityYes": "כן",
+  "activityNo": "לא",
+  "activityClear": "ברור",
+  "activitySearch": "פעילויות חיפוש",
+  "activityDetails": "הוראות וחומרים",
+  "incidentSituation": "מצב",
+  "incidentIntensity": "עוצמה (אופציונלי)",
+  "incidentTime": "התרחש ב",
+  "newSituation": "מצב חדש",
+  "incidentUncertain": "התוצאה אינה ודאית. בדוק את ההיסטוריה לפני שתנסה שוב כדי למנוע כפילות.",
+  "careReports": "דוחות",
+  "incidentReport": "אירועים לפי יום ומצב",
+  "activityCountReport": "פעילויות שהושלמו לפי יום",
+  "activityDurationReport": "זמן פעילות יומי",
+  "careAll": "הכל",
+  "summaryServerZone": "יום נבחר באזור הזמן של השרת",
+  "summaryNewCompleted": "הפעילויות שהושלמו החלו היום",
+  "summaryNewDuration": "סיים את שעת הפעילות היום",
+  "summaryNewRunning": "פועל כרגע",
+  "summaryNewIncidents": "תקריות היום",
+  "careCollapse": "התמוטט",
+  "careExpand": "הרחב",
+  "carePrevious": "הקודם",
+  "careNext": "הבא",
+  "careRetry": "נסה שוב",
+  "careNumberInvalid": "הזן מספר חוקי.",
+  "incidentSaved": "האירוע נשמר",
+  "rashCream": "השתמשת בקרם תפרחת חיתולים?",
+  "bath": "אמבטיה",
+  "bathHistory": "היסטוריית אמבטיה",
+  "lastBath": "אמבטיה אחרונה",
+  "bathEmpty": "לא נרשמו אמבטיות.",
+  "bathTime": "התרחש ב",
+  "bathNotes": "הערות (אופציונלי)",
+  "bathUncertain": "התגובה נקטעה. בדוק את ההיסטוריה לפני ההקלטה שוב.",
+  "bathChecked": "בדקתי: האמבטיה הזו לא נשמרה",
+  "bathRecorded": "אמבטיה מוקלטת",
+  "bathPrevious": "הקודם",
+  "bathNext": "הבא",
+  "bathSince": "זמן מאז האמבטיה האחרונה",
+  "developmentalMilestones": "אבני דרך התפתחותיות",
+  "refreshMilestones": "רענן אבני דרך",
+  "currentMilestonesHint": "מוצגות רק אבני דרך שטרם הושגו ותוך התקופה הצפויה שלהן.",
+  "noCurrentMilestones": "אין אבני דרך ממתינות בתקופה הנוכחית הצפויה.",
+  "milestoneExpectedUntil": "צפוי ב- {date}",
+  "markMilestoneAchieved": "סמן כמושג",
+  "milestoneSeenBefore": "נראה קודם",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "הצג אבני דרך",
+  "foodCatalog": "מזונות",
+  "foodCatalogHint": "כמויות ודירוגים אופציונליים. מזונות חדשים נשמרים עם הארוחה.",
+  "searchFoods": "חפש או הוסף אוכל",
+  "addFood": "הוסף אוכל",
+  "removeFood": "הסר מזון",
+  "foodRating": "דירוג (אופציונלי; הקש שוב כדי לנקות)",
+  "feedingUnit": "יחידה",
+  "chooseFeedingUnit": "בחר יחידת מדידה",
+  "foodQuantity": "כמות",
+  "lastBreast": "שד אחרון (אופציונלי)",
+  "milestonesTab": "אבני דרך",
+  "milestonesConnect": "התחבר לשרת שלך כדי להציג אבני דרך.",
+  "milestonesPrevious": "החודש הקודם",
+  "milestonesNext": "בחודש הבא",
+  "milestonesAll": "הכל",
+  "milestonesPending": "בהמתנה",
+  "milestonesAchieved": "הושג",
+  "milestonesOverdue": "תקופה צפויה שעברה",
+  "milestonesEmptyPeriod": "אין אבני דרך בבחירה זו.",
+  "milestonesPeriodHint": "הישגים מ- {start} עד {end}. בהמתנה כולל אבני דרך מוקדמות יותר שלא הושגו עד סוף תקופה זו.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "תקופת התייחסות: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "נרשם בתאריך {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "הישג זה נרשם לאחר התקופה שנבחרה.",
+  "milestoneMarkOnDate": "סימון בתאריך {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "מושבת בפרופיל הילד",
+  "gapProfileMinutes": "כל {minutes} דקות",
+  "gapProfileTarget": "יעד יומי: {target} החלפות חיתולים",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "התראות",
+  "notificationUnreadCount": "התראות: {count} שלא נקראו",
+  "notificationInboxHint": "100 ההודעות האחרונות שהונפקו במכשיר זה, החל מגרסה זו. סימון כקריאה אינו מעיד על טיפול.",
+  "notificationInboxEmpty": "עדיין אין התראות.",
+  "notificationInboxFailed": "לא ניתן היה לעדכן את ההתראות. נסה שוב.",
+  "notificationRead": "קרא",
+  "notificationMarkRead": "סמן כנקרא",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "התראות",
+  "todayAlertsEmpty": "אין התראות כרגע.",
+  "todayFeedingOverdue": "חלף מרווח הזמן להאכלה",
+  "todayDiaperOverdue": "חלף מרווח הזמן להחלפת חיתול",
+  "todayLastCare": "הרישום האחרון: {time}",
+  "todayDoseSoon": "מנה ב־15 הדקות הקרובות",
+  "todayDoseOverdue": "מנה ממתינה — הגיע הזמן",
+  "skipDose": "דלג",
+  "doseNotGiven": "לא ניתנה",
+  "skipDoseHint": "לסמן מנה זו כלא ניתנה?",
+  "confirmSkipDose": "אישור שלא ניתנה",
+  "activitiesTab": "פעילויות",
+  "calendarTitle": "לוח שנה",
+  "previousWeek": "השבוע הקודם",
+  "nextWeek": "השבוע הבא",
+  "noDayEvents": "אין אירועים מתוכננים ליום זה.",
+  "childAgeYears": "{count, plural, zero{{count} שנים} one{{count} שנה} other{{count} שנים}}",
+  "childAgeMonths": "{count, plural, zero{{count} חודשים} one{{count} חודש} other{{count} חודשים}}",
+  "childAgeDays": "{count, plural, zero{{count} ימים} one{{count} יום} other{{count} ימים}}"
+}

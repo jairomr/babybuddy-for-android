@@ -1,11 +1,11 @@
 /// Visual progress against a caregiver-configured interval, not a clinical rating.
 enum SummaryIntervalState { normal, warning, overdue }
 
-SummaryIntervalState summaryIntervalState(Duration? elapsed, int? minutes) {
+SummaryIntervalState summaryIntervalState(Duration? elapsed, num? minutes) {
   if (elapsed == null || minutes == null || minutes <= 0) {
     return SummaryIntervalState.normal;
   }
-  final limit = Duration(minutes: minutes).inMicroseconds;
+  final limit = minutes * Duration.microsecondsPerMinute;
   if (elapsed.inMicroseconds > limit) {
     return SummaryIntervalState.overdue;
   }

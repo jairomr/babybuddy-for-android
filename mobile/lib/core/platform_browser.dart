@@ -1,4 +1,6 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'network/babybuddy_api.dart';
 
 /// Web navigation shares the configured server, never app cookies or passwords.
@@ -16,10 +18,29 @@ class PlatformBrowser {
     return base.replace(fragment: '/entries/${match[1]}/${match[2]}');
   }
 
-  static Future<void> open(String address, {String? recordId}) async {
-    await channel.invokeMethod<void>(
-      'open',
-      url(address, recordId: recordId).toString(),
+  static Future<void> launch(String address) async {
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      await channel.invokeMethod<void>('open', address);
+    } else if (!await launchUrl(
+      Uri.parse(address),
+      mode: LaunchMode.externalApplication,
+    )) {
+      throw StateError('Could not open browser');
+    }
+  }
+
+  static Future<void> openSection(String address, String section) async {
+    if (!['custom-activities', 'resources/baths'].contains(section)) {
+      throw const FormatException('Invalid section');
+    }
+    await launch(
+      BabyBuddyApi.normalizeAddress(
+        address,
+      ).replace(fragment: '/$section').toString(),
     );
+  }
+
+  static Future<void> open(String address, {String? recordId}) async {
+    await launch(url(address, recordId: recordId).toString());
   }
 }

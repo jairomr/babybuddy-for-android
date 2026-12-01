@@ -28,6 +28,7 @@ class EventsFakeApi extends BabyBuddyApi {
       if (loseWrite) throw const ApiException(0, uncertain: true);
       return {'id': 12, 'kind': 'events'};
     }
+    if (path == 'dashboard/') return {'children': []};
     if (path == 'workspace/') {
       return {
         'resources': [

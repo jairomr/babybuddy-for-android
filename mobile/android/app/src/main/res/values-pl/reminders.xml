@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Przypomnienia o pielęgnacji</string>
+  <string name="reminder_medication">Przypomnienie o lekach</string>
+  <string name="reminder_event">Nadchodzące wydarzenie</string>
+  <string name="reminder_countdown">Upłynął czas odliczania</string>
+  <string name="reminder_feeding_gap">Osiągnięto przerwę w karmieniu</string>
+  <string name="reminder_diaper_gap">Osiągnięto okres wymiany pieluszki</string>
+</resources>

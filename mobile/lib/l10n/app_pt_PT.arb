@@ -1,0 +1,486 @@
+{
+  "@@locale": "pt_PT",
+  "appTitle": "Maria Morgana",
+  "today": "Hoje",
+  "medications": "Medicamentos",
+  "history": "Diário",
+  "greeting": "Um pouco de cuidado. Muito amor.",
+  "dayTogether": "Um dia de cada vez.",
+  "demo": "DEMONSTRAÇÃO",
+  "demoDescription": "Explore com dados de exemplo. Nada é enviado para o seu servidor; as entradas são repostas quando a aplicação é fechada.",
+  "sampleChild": "Exemplo de filho",
+  "quickCare": "Cuidado, ao seu alcance",
+  "quickCareHint": "Os gestos familiares. Um novo visual.",
+  "feeding": "Alimentação",
+  "breastfeeding": "Amamentação",
+  "sleep": "Sono",
+  "tummyTime": "Hora da barriga",
+  "pumping": "Extração com Bomba",
+  "diaper": "Troca de fralda",
+  "note": "Nota",
+  "wet": "Molhado",
+  "solid": "Sujo",
+  "start": "Início",
+  "finish": "Concluir",
+  "running": "Em curso",
+  "ready": "Pronto quando estiver",
+  "save": "Guardar entrada",
+  "cancel": "Cancelar",
+  "notes": "Notas (opcional)",
+  "feedingType": "Comida",
+  "breastMilk": "Leite materno",
+  "formula": "Fórmula",
+  "fortifiedMilk": "Leite fortificado",
+  "solidFood": "Comida",
+  "feedingMethod": "Como foi a alimentação?",
+  "leftBreast": "Esquerda",
+  "rightBreast": "Certo",
+  "bothBreasts": "Ambos",
+  "bottle": "Biberão",
+  "parentFed": "Alimentado pelos pais",
+  "selfFed": "Auto-alimentado(a)",
+  "amount": "Quantidade (opcional)",
+  "amountHint": "Deixe em branco se não for gravado",
+  "invalidAmount": "Introduza um valor não negativo ou deixe em branco.",
+  "noAmount": "Não registado",
+  "decreaseAmount": "Diminuir quantidade",
+  "increaseAmount": "Aumentar quantidade",
+  "saveDemo": "Exemplo de entrada guardada",
+  "medicationsToday": "Os medicamentos de hoje",
+  "viewAll": "Ver tudo",
+  "givenNow": "Dado agora",
+  "givenEarlier": "Dado anteriormente",
+  "confirmDose": "Confirmar administração",
+  "confirmHint": "Registe esta dose de amostra conforme fornecida agora.",
+  "earlyHint": "Esta dose está agendada para mais tarde. Confirme apenas se já tiver sido dado.",
+  "chooseTime": "Escolha a hora real",
+  "givenAt": "Dada às {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Agendado para {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Hora real",
+  "pending": "Não registado",
+  "doseSaved": "Dose de amostra registada",
+  "doseConflict": "Esta dose já foi registada.",
+  "futureTime": "O tempo de administração não pode ser no futuro.",
+  "sampleMedicine": "Amostra de medicamento",
+  "sampleDose": "Quantidade e unidade do tratamento",
+  "medicationHint": "Uma visão clara do que vem a seguir.",
+  "todayFilter": "Hoje",
+  "nextDays": "Próximos 3 dias",
+  "journalHint": "Os pequenos momentos, tudo num só lugar.",
+  "noEntries": "O seu dia começa aqui",
+  "noEntriesHint": "Os registos guardados aparecem aqui.",
+  "settings": "Aparência e informações",
+  "appearance": "Aparência",
+  "system": "Sistema",
+  "light": "Claro",
+  "dark": "Escuro",
+  "language": "Língua",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Ícones e créditos originais",
+  "creditsHint": "Os ícones familiares de Baby Buddy, com os seus créditos originais.",
+  "close": "Fechar",
+  "recentCare": "Cuidados recentes",
+  "selectChild": "Escolha uma criança",
+  "demoOnly": "Visualização interativa · dados de exemplo",
+  "timerHint": "Comece já. Adicione detalhes quando terminar.",
+  "elapsed": "Tempo decorrido",
+  "emptyNotes": "Escreva uma nota antes de guardar.",
+  "childChanged": "Criança selecionada",
+  "noneScheduled": "Nada programado neste período.",
+  "serverAddress": "Endereço do servidor",
+  "username": "Nome de utilizador",
+  "password": "Senha",
+  "loginHint": "Ligue-se ao seu servidor Baby Buddy.",
+  "signIn": "Faça login",
+  "signOut": "Sair/mudar de servidor",
+  "connecting": "Conectando…",
+  "showPassword": "Mostrar ou ocultar palavra-passe",
+  "requiredField": "Campo obrigatório",
+  "invalidAddress": "Introduza um endereço de servidor HTTP ou HTTPS válido.",
+  "connectionError": "Não foi possível ligar. Verifique o endereço e a sua ligação e tente novamente.",
+  "sessionExpired": "Faça login novamente. Verifique o seu nome de utilizador e palavra-passe.",
+  "permissionError": "O servidor negou o acesso. Verifique as permissões da sua conta e inicie sessão novamente.",
+  "apiUnavailable": "Este servidor não oferece a API v2 necessária. Verifique o seu endereço e versão.",
+  "serverConflict": "Este registo foi alterado no servidor. Atualize antes de continuar.",
+  "invalidRecord": "O servidor rejeitou os campos. Reveja o registo antes de guardar.",
+  "tlsError": "Não foi possível validar o certificado do servidor. Verifique a sua configuração HTTPS.",
+  "uncertainSave": "Nenhuma confirmação recebida. Atualize e verifique o histórico antes de enviar novamente.",
+  "savedOnServer": "Registo guardado no servidor",
+  "refresh": "Atualizar",
+  "loadMore": "Carregar mais",
+  "noChildren": "Nenhuma criança disponível para esta conta.",
+  "diaperColor": "Cor (opcional)",
+  "colorNone": "Não registado",
+  "colorBlack": "Preto",
+  "colorBrown": "Castanho",
+  "colorGray": "Cinza",
+  "colorGreen": "Verde",
+  "colorOrange": "Laranja",
+  "colorRed": "Vermelho",
+  "colorWhite": "Branco",
+  "colorYellow": "Amarelo",
+  "realConfirmHint": "Confirme apenas se esta dose foi administrada.",
+  "realDoseSaved": "Dose registada no servidor",
+  "cannotConfirm": "A sua conta não pode confirmar esta dose.",
+  "openPlatform": "Plataforma aberta",
+  "openRecordPlatform": "Aberto na plataforma",
+  "browserError": "Não foi possível abrir o browser. Verifique se está instalado um navegador.",
+  "countdowns": "Contagens regressivas",
+  "countdownHint": "Escolha um motivo guardado, como arrotar, e inicie a contagem decrescente.",
+  "newCountdownPreset": "Nova contagem decrescente salva",
+  "editCountdownPreset": "Editar predefinição",
+  "countdownReason": "Razão",
+  "countdownExample": "Por exemplo, arrotar",
+  "countdownMinutes": "Duração em minutos",
+  "countdownDurationError": "Introduza um número inteiro de 1 a 1440.",
+  "activeCountdownPreset": "Predefinição ativa",
+  "countdownCompleted": "Concluído",
+  "countdownCancelled": "Cancelado",
+  "countdownEnds": "Termina em {time}",
+  "countdownWaiting": "Tempo encerrado — a aguardar confirmação do servidor.",
+  "cancelCountdown": "Cancelar contagem decrescente",
+  "countdownNotes": "Adicionar ou editar notas",
+  "countdownSyncHint": "A contagem decrescente continua no servidor. Atualize para reconciliar.",
+  "countdownFinished": "A contagem decrescente terminou. O seu registo está disponível na história.",
+  "savedCountdowns": "Contagens regressivas guardadas",
+  "noCountdownPresets": "Guarde um motivo e uma duração para reutilizar da próxima vez.",
+  "countdownDuration": "{minutes} minutos",
+  "countdownArchived": "Arquivado",
+  "noRunningCountdowns": "Nenhuma contagem regressiva está a acontecer.",
+  "noCountdownHistory": "Ainda não há registos de contagem decrescente.",
+  "previousPage": "Anterior",
+  "countdownHistory": "Histórico de contagem regressiva",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Eventos",
+  "newEvent": "Novo evento",
+  "eventDetails": "Detalhes do evento",
+  "eventTitleLabel": "Título",
+  "eventStart": "Começa",
+  "eventEnd": "Termina",
+  "optionalEnd": "Sem hora de fim",
+  "removeEnd": "Remover horário de fim",
+  "eventLocation": "Localização",
+  "cancelEvent": "Evento cancelado",
+  "saveEvent": "Guardar evento",
+  "eventUncertain": "O servidor pode ter guardado este evento. Feche e atualize a agenda antes de tentar novamente.",
+  "careReminders": "Lembretes de cuidados",
+  "reminderTiming": "Medicamentos no horário agendado. Eventos 15 minutos antes. Contagens decrescentes quando o tempo terminar.",
+  "reminderSyncHint": "Inclui todas as crianças. Abra ou atualize a aplicação diariamente para renovar nos próximos três dias e receber as alterações da plataforma. Os lembretes programados funcionam com a aplicação fechada.",
+  "reminderCoverage": "Lembretes sincronizados através de, pelo menos, {time}",
+  "notificationsBlocked": "As notificações estão bloqueadas nas definições do Android.",
+  "exactAlarmHint": "Permita alarmes precisos para lembretes no horário programado. Caso contrário, o Android poderá atrasá-los.",
+  "allowExactAlarms": "Permitir alarmes precisos",
+  "notificationSettings": "Definições de notificação do Android",
+  "reminderSyncFailed": "Não foi possível atualizar os lembretes. A programação anterior ainda está guardada; atualize novamente quando ligado.",
+  "previousMonth": "Mês anterior",
+  "nextMonth": "No próximo mês",
+  "noCalendarItems": "Nada programado para este mês.",
+  "doseRecorded": "Administração registada",
+  "refreshAgenda": "Atualizar agenda e lembretes",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Ativar lembretes de cuidados?",
+  "enableNotifications": "Ativar notificações",
+  "notNow": "Agora não",
+  "countdownNotificationReady": "Uma notificação é agendada quando uma contagem decrescente termina, incluindo com a aplicação fechada.",
+  "countdownNotificationOff": "Ative as notificações para ser alertado quando a contagem decrescente terminar.",
+  "summaryTitle": "Resumo",
+  "summaryFeedings": "Alimentação",
+  "summaryDiapers": "Trocas de fraldas",
+  "summaryNotes": "Notas",
+  "summaryDayHint": "As contagens utilizam o início de cada registo no fuso horário deste dispositivo. Os temporizadores ativos aparecem separadamente.",
+  "summaryNoAccess": "Nenhuma categoria de cuidados está disponível para esta conta.",
+  "summaryRecords": "registos neste dia",
+  "summarySinceFeeding": "Desde o final da última mamada",
+  "summarySinceLast": "Desde o último disco",
+  "summaryNoRecord": "Ainda não há registo",
+  "summaryJustNow": "Menos de um minuto",
+  "summaryRecordedTime": "Hora registada neste dia: {time}",
+  "summaryInProgress": "Temporizador em curso · ainda não incluído nos registos guardados",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} h {minutes} min",
+  "summaryDays": "{days} d {hours} h",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Alertas de intervalo de cuidados",
+  "gapHint": "Os intervalos provêm do perfil da criança na plataforma. Edite-os aí; A permissão de notificação do Android é gerida neste dispositivo.",
+  "gapMinutes": "Minutos",
+  "gapInvalid": "Introduza um intervalo superior a zero, até 365 dias.",
+  "gapFeedingHint": "Começa no final da última mamada salva, incluindo o peito, o biberão e os alimentos sólidos.",
+  "gapDiaperHint": "Inicia-se na última muda de fralda salva.",
+  "gapSyncHint": "Uma notificação por intervalo. Um registo guardado redefine o alerta. Sem registo prévio, nenhum alerta é agendado. As alterações de perfil e registos de outros dispositivos entram em vigor quando a aplicação é sincronizada. Um alerta de atraso é notificado logo após a sincronização.",
+  "gapSaved": "Definições guardadas e lembretes sincronizados.",
+  "gapFailed": "Não foi possível atualizar os intervalos ou as notificações do perfil. Verifique a ligação e a permissão e atualize.",
+  "gapSaving": "Salvando…",
+  "gapReady": "As notificações do Android são permitidas. Os alertas ativados utilizarão os intervalos configurados.",
+  "gapOff": "Ative as notificações do Android para receber alertas de intervalo.",
+  "gapSave": "Guardar configurações",
+  "gapHours": "Horas",
+  "gapInvalidHours": "Utilize de 0 a 8.760 horas.",
+  "gapInvalidMinutes": "Utilize de 0 a 59 minutos.",
+  "noteTags": "Etiquetas",
+  "noteTagName": "nome da etiqueta",
+  "noteAddTag": "Adicionar etiqueta",
+  "noteGeneralTags": "Tags gerais",
+  "noteAttachments": "Anexos",
+  "noteAddFiles": "Adicione ficheiros ou fotos",
+  "noteFileLimits": "Até 20 ficheiros por upload, 10 MB cada e 90 MB no total.",
+  "noteFileError": "Não foi possível aceder ao ficheiro. Selecione ficheiros não vazios até 10 MB cada, no máximo 20 e 90 MB no total. É necessário uma aplicação compatível para abrir anexos.",
+  "noteUploadsDisabled": "Os uploads estão desativados neste servidor.",
+  "noteRemoveOnSave": "Será removido quando guardado",
+  "noteUndoRemove": "Desfazer remoção",
+  "noteRemoveFile": "Remover anexo",
+  "notePendingFile": "Salvamento pendente",
+  "noteRequired": "Escreva uma nota.",
+  "noteUncertain": "O servidor não confirmou este upload. Verifique o diário ou a plataforma antes de tentar novamente para evitar notas ou anexos duplicados. O seu rascunho foi mantido.",
+  "noteRetryTitle": "Verifique antes de tentar novamente",
+  "noteRetryConfirmed": "Eu verifiquei; permitir nova tentativa",
+  "noteUploading": "Guardar notas e ficheiros…",
+  "noteOpen": "Abrir nota e anexos",
+  "noteLegacyImage": "Abrir foto existente",
+  "customActivities": "Atividades personalizadas",
+  "incidents": "Intercorrências",
+  "additionalCare": "Mais cuidado",
+  "activityCatalog": "Catálogo",
+  "activityHistory": "História",
+  "activityEmpty": "Ainda não há registos.",
+  "featureUnavailable": "Atualize o seu servidor para utilizar este recurso. As suas ferramentas habituais de cuidado ainda estão disponíveis.",
+  "activityName": "Nome da atividade",
+  "activityCategory": "Categoria",
+  "activityAreas": "Áreas de desenvolvimento",
+  "newActivity": "Nova atividade",
+  "newCategory": "Nova categoria",
+  "newArea": "Nova área de desenvolvimento",
+  "manageActivities": "Gerir campos e orientações na plataforma",
+  "activityFinishHint": "A hora de fim é capturada quando abre este ecrã.",
+  "activityRetryHint": "A confirmação não foi recebida. Tentar novamente envia a mesma hora de fim e respostas sem duplicar o registo.",
+  "activitySaved": "Atividade guardada",
+  "activityYes": "Sim",
+  "activityNo": "Não",
+  "activityClear": "Limpar",
+  "activitySearch": "Atividades de pesquisa",
+  "activityDetails": "Instruções e materiais",
+  "incidentSituation": "Situação",
+  "incidentIntensity": "Intensidade (opcional)",
+  "incidentTime": "Ocorreu em",
+  "newSituation": "Nova situação",
+  "incidentUncertain": "O resultado é incerto. Verifique o histórico antes de tentar novamente para evitar duplicados.",
+  "careReports": "Relatórios",
+  "incidentReport": "Incidentes por dia e situação",
+  "activityCountReport": "Atividades concluídas por dia",
+  "activityDurationReport": "Tempo de atividade diária",
+  "careAll": "Todos",
+  "summaryServerZone": "Dia selecionado no fuso horário do servidor",
+  "summaryNewCompleted": "Atividades concluídas começaram hoje",
+  "summaryNewDuration": "Tempo de atividade concluído hoje",
+  "summaryNewRunning": "Atualmente em execução",
+  "summaryNewIncidents": "Incidentes hoje",
+  "careCollapse": "Recolher",
+  "careExpand": "Expandir",
+  "carePrevious": "Anterior",
+  "careNext": "Seguinte",
+  "careRetry": "Tentar novamente",
+  "careNumberInvalid": "Introduza um número válido.",
+  "incidentSaved": "Incidente salvo",
+  "rashCream": "Creme para as assaduras usado?",
+  "bath": "Banho",
+  "bathHistory": "História do banho",
+  "lastBath": "Último banho",
+  "bathEmpty": "Nenhum banho registrado.",
+  "bathTime": "Ocorreu em",
+  "bathNotes": "Notas (opcional)",
+  "bathUncertain": "A resposta foi interrompida. Verifique o histórico antes de gravar novamente.",
+  "bathChecked": "Eu verifiquei: este banho não foi salvo",
+  "bathRecorded": "Banho gravado",
+  "bathPrevious": "Anterior",
+  "bathNext": "Seguinte",
+  "bathSince": "Tempo desde o último banho",
+  "developmentalMilestones": "Marcos de desenvolvimento",
+  "refreshMilestones": "Atualizar marcos",
+  "currentMilestonesHint": "Apenas são mostrados os marcos ainda não atingidos e dentro do período esperado.",
+  "noCurrentMilestones": "Sem marco pendente no período esperado atual.",
+  "milestoneExpectedUntil": "Esperado por {date}",
+  "markMilestoneAchieved": "Marcar como alcançado",
+  "milestoneSeenBefore": "Visto antes",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Ver marcos",
+  "foodCatalog": "Alimentos",
+  "foodCatalogHint": "Quantidades e classificações opcionais. Os novos alimentos são guardados com a refeição.",
+  "searchFoods": "Pesquise ou adicione alimentos",
+  "addFood": "Adicione comida",
+  "removeFood": "Remover comida",
+  "foodRating": "Classificação (opcional; toque novamente para limpar)",
+  "feedingUnit": "Unidade",
+  "chooseFeedingUnit": "Escolha uma unidade de medida",
+  "foodQuantity": "Quantidade",
+  "lastBreast": "Último peito (opcional)",
+  "milestonesTab": "Marcos",
+  "milestonesConnect": "Ligue-se ao seu servidor para visualizar os marcos.",
+  "milestonesPrevious": "Mês anterior",
+  "milestonesNext": "No próximo mês",
+  "milestonesAll": "Todos",
+  "milestonesPending": "Pendente",
+  "milestonesAchieved": "Alcançado",
+  "milestonesOverdue": "Período esperado anterior",
+  "milestonesEmptyPeriod": "Não há marcos nesta seleção.",
+  "milestonesPeriodHint": "Conquistas de {start} a {end}. Os pendentes incluem marcos anteriores não atingidos até ao final deste período.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Período de referência: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Gravado em {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Esta conquista foi registada após o período selecionado.",
+  "milestoneMarkOnDate": "Marque em {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Desativado no perfil infantil",
+  "gapProfileMinutes": "A cada {minutes} minutos",
+  "gapProfileTarget": "Objectivo diário: {target} mudas de fraldas",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Notificações",
+  "notificationUnreadCount": "Notificações: {count} não lidas",
+  "notificationInboxHint": "As últimas 100 notificações emitidas neste dispositivo, a partir desta versão. Marcar como lido não regista cuidado.",
+  "notificationInboxEmpty": "Nenhuma notificação ainda.",
+  "notificationInboxFailed": "Não foi possível atualizar as notificações. Tente novamente.",
+  "notificationRead": "Leia",
+  "notificationMarkRead": "Marcar como lido",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Alertas",
+  "todayAlertsEmpty": "Nenhum alerta no momento.",
+  "todayFeedingOverdue": "Passou do intervalo de alimentação",
+  "todayDiaperOverdue": "Passou do intervalo de fralda",
+  "todayLastCare": "Último registro: {time}",
+  "todayDoseSoon": "Dose nos próximos 15 minutos",
+  "todayDoseOverdue": "Dose pendente — horário atingido",
+  "skipDose": "Pular",
+  "doseNotGiven": "Não dada",
+  "skipDoseHint": "Marcar esta dose como não dada?",
+  "confirmSkipDose": "Confirmar que não foi dada",
+  "activitiesTab": "Atividades",
+  "calendarTitle": "Calendário",
+  "previousWeek": "Semana anterior",
+  "nextWeek": "Próxima semana",
+  "noDayEvents": "Nada agendado para este dia.",
+  "childAgeYears": "{count, plural, zero{{count} anos} one{{count} ano} other{{count} anos}}",
+  "childAgeMonths": "{count, plural, zero{{count} meses} one{{count} mês} other{{count} meses}}",
+  "childAgeDays": "{count, plural, zero{{count} dias} one{{count} dia} other{{count} dias}}"
+}

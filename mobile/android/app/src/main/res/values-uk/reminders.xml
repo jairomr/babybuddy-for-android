@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Нагадування про догляд</string>
+  <string name="reminder_medication">Нагадування про ліки</string>
+  <string name="reminder_event">Майбутня подія</string>
+  <string name="reminder_countdown">Час зворотного відліку минув</string>
+  <string name="reminder_feeding_gap">Інтервал годування досягнуто</string>
+  <string name="reminder_diaper_gap">Досягнуто інтервалу зміни підгузників</string>
+</resources>

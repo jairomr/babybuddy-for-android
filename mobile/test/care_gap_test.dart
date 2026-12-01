@@ -26,6 +26,65 @@ class SaveApi extends SummaryFakeApi {
 }
 
 void main() {
+  test(
+    'profile overrides local values, removes revoked children and retains anchors',
+    () async {
+      final api = SummaryFakeApi();
+      addTearDown(api.close);
+      final service = ReminderService(api, storage: CountdownMemoryStorage());
+      await service.gaps.update(
+        (data) => data.addAll({
+          '7': {
+            'feedingMinutes': 99,
+            'feedingEnabled': true,
+            'feedingLast': '2026-11-30T10:00:00Z',
+          },
+          '8': {'diaperEnabled': true, 'diaperMinutes': 30},
+        }),
+      );
+      await service.updateProfiles([
+        {
+          'id': 7,
+          'name': 'Child',
+          'feeding_interval_minutes': 180,
+          'diaper_daily_target': 7,
+        },
+      ]);
+      final values = await service.gaps.read();
+      expect(values.keys, ['7']);
+      expect(values['7']['feedingMinutes'], 180);
+      expect(values['7']['diaperMinutes'], 1440 / 7);
+      expect(values['7']['feedingLast'], '2026-11-30T10:00:00Z');
+      await service.updateProfiles([
+        {'id': 7, 'name': 'Child'},
+      ]);
+      expect((await service.gaps.read())['7']['feedingEnabled'], false);
+      expect((await service.gaps.read())['7']['diaperMinutes'], isNull);
+    },
+  );
+  test('daily target retains fractional interval in alarm deadline', () {
+    final now = DateTime.utc(2026, 11, 30);
+    final plan = careGapPlan(
+      {
+        '7': {
+          ...childGapSettings({'diaper_daily_target': 7}),
+          'diaperLast': now.toIso8601String(),
+        },
+      },
+      scope: 's',
+      serverNow: now,
+      deviceNow: now,
+    );
+    expect(
+      plan.single['at'],
+      now
+          .add(
+            Duration(microseconds: (Duration.microsecondsPerDay / 7).round()),
+          )
+          .millisecondsSinceEpoch,
+    );
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
     'only an acknowledged save resets the alert, even when the following read fails',
@@ -209,7 +268,7 @@ void main() {
       await refresh;
       expect(calls.where((c) => c.method == 'replace'), isEmpty);
       final items =
-          (calls.singleWhere((c) => c.method == 'replaceCareGaps').arguments
+          (calls.lastWhere((c) => c.method == 'replaceCareGaps').arguments
                   as Map)['items']
               as List;
       expect(items.length, 2);

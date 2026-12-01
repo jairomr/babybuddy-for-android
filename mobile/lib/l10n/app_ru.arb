@@ -1,0 +1,486 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Maria Morgana",
+  "today": "Сегодня",
+  "medications": "Лекарства",
+  "history": "Журнал",
+  "greeting": "Немного заботы. Много любви.",
+  "dayTogether": "Один день за раз.",
+  "demo": "ДЕМО",
+  "demoDescription": "Исследуйте примеры данных. На ваш сервер ничего не отправляется; записи сбрасываются при закрытии приложения.",
+  "sampleChild": "Образец ребенка",
+  "quickCare": "Уход в пределах досягаемости",
+  "quickCareHint": "Знакомые жесты. Свежий взгляд.",
+  "feeding": "Кормление",
+  "breastfeeding": "Грудное вскармливание",
+  "sleep": "Сон",
+  "tummyTime": "Время животика",
+  "pumping": "Сцеживание",
+  "diaper": "Смена подгузника",
+  "note": "Заметка",
+  "wet": "Мокрый",
+  "solid": "Грязный",
+  "start": "Начало",
+  "finish": "Готово",
+  "running": "В процессе",
+  "ready": "Готов, когда вы будете",
+  "save": "Сохранить запись",
+  "cancel": "Отмена",
+  "notes": "Примечания (необязательно)",
+  "feedingType": "Еда",
+  "breastMilk": "Грудное молоко",
+  "formula": "Детская смесь",
+  "fortifiedMilk": "Обогащенное молоко",
+  "solidFood": "Еда",
+  "feedingMethod": "Как проходило кормление?",
+  "leftBreast": "Левый",
+  "rightBreast": "Правильно",
+  "bothBreasts": "оба",
+  "bottle": "Бутылочка",
+  "parentFed": "Кормит родитель",
+  "selfFed": "Ест самостоятельно",
+  "amount": "Сумма (необязательно)",
+  "amountHint": "Оставьте пустым, если не записано",
+  "invalidAmount": "Введите неотрицательную сумму или оставьте поле пустым.",
+  "noAmount": "Не записано",
+  "decreaseAmount": "Уменьшить сумму",
+  "increaseAmount": "Увеличить сумму",
+  "saveDemo": "Пример записи сохранен.",
+  "medicationsToday": "Современные лекарства",
+  "viewAll": "Посмотреть все",
+  "givenNow": "Дано сейчас",
+  "givenEarlier": "Дано ранее",
+  "confirmDose": "Подтвердить приём лекарства",
+  "confirmHint": "Запишите эту дозу образца, как указано сейчас.",
+  "earlyHint": "Эта доза запланирована на более позднее время. Подтверждайте, только если оно уже было предоставлено.",
+  "chooseTime": "Выберите фактическое время",
+  "givenAt": "Дано в {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Запланировано на {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Фактическое время",
+  "pending": "Не записано",
+  "doseSaved": "Записанная доза образца",
+  "doseConflict": "Эта доза уже зафиксирована.",
+  "futureTime": "Время администрирования не может быть в будущем.",
+  "sampleMedicine": "Образец лекарства",
+  "sampleDose": "Сумма и единица лечения",
+  "medicationHint": "Четкое представление о том, что будет дальше.",
+  "todayFilter": "Сегодня",
+  "nextDays": "Следующие 3 дня",
+  "journalHint": "Мелкие моменты, все в одном месте.",
+  "noEntries": "Ваш день начинается здесь",
+  "noEntriesHint": "Здесь отображаются сохраненные записи.",
+  "settings": "Оформление и информация",
+  "appearance": "Внешний вид",
+  "system": "Система",
+  "light": "Светлая",
+  "dark": "Тёмная",
+  "language": "Язык",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Оригинальные иконки и титры",
+  "creditsHint": "Знакомые иконки из Baby Buddy с оригинальными титрами.",
+  "close": "Закрыть",
+  "recentCare": "Недавний уход",
+  "selectChild": "Выберите ребенка",
+  "demoOnly": "Интерактивный предварительный просмотр · примеры данных",
+  "timerHint": "Начните прямо сейчас. Добавьте детали, когда закончите.",
+  "elapsed": "Прошедшее время",
+  "emptyNotes": "Напишите заметку перед сохранением.",
+  "childChanged": "Ребенок выбран",
+  "noneScheduled": "На этот период ничего не запланировано.",
+  "serverAddress": "Адрес сервера",
+  "username": "Имя пользователя",
+  "password": "Пароль",
+  "loginHint": "Подключитесь к серверу Baby Buddy.",
+  "signIn": "Войти",
+  "signOut": "Выйти/сменить сервер",
+  "connecting": "Подключение…",
+  "showPassword": "Показать или скрыть пароль",
+  "requiredField": "Обязательное поле",
+  "invalidAddress": "Введите действительный адрес сервера HTTP или HTTPS.",
+  "connectionError": "Не удалось подключиться. Проверьте адрес и подключение, затем повторите попытку.",
+  "sessionExpired": "Войдите снова. Проверьте свое имя пользователя и пароль.",
+  "permissionError": "Сервер запретил доступ. Проверьте разрешения своей учетной записи и войдите снова.",
+  "apiUnavailable": "Этот сервер не предлагает необходимый API v2. Проверьте его адрес и версию.",
+  "serverConflict": "Эта запись изменилась на сервере. Обновите страницу, прежде чем продолжить.",
+  "invalidRecord": "Сервер отклонил поля. Просмотрите запись перед сохранением.",
+  "tlsError": "Не удалось проверить сертификат сервера. Проверьте его конфигурацию HTTPS.",
+  "uncertainSave": "Подтверждения не получено. Обновите и проверьте историю перед повторной отправкой.",
+  "savedOnServer": "Запись сохранена на сервере",
+  "refresh": "Обновить",
+  "loadMore": "Загрузить больше",
+  "noChildren": "Для этого аккаунта нет доступных детей.",
+  "diaperColor": "Цвет (необязательно)",
+  "colorNone": "Не записано",
+  "colorBlack": "Чёрный",
+  "colorBrown": "Коричневый",
+  "colorGray": "Серый",
+  "colorGreen": "Зелёный",
+  "colorOrange": "Оранжевый",
+  "colorRed": "Красный",
+  "colorWhite": "Белый",
+  "colorYellow": "Жёлтый",
+  "realConfirmHint": "Подтвердите, только если была дана эта доза.",
+  "realDoseSaved": "Доза записана на сервере",
+  "cannotConfirm": "Ваш аккаунт не может подтвердить эту дозу.",
+  "openPlatform": "Открытая платформа",
+  "openRecordPlatform": "Открыть на платформе",
+  "browserError": "Не удалось открыть браузер. Проверьте, установлен ли браузер.",
+  "countdowns": "Обратный отсчет",
+  "countdownHint": "Выберите сохраненную причину, например отрыжку, и начните обратный отсчет.",
+  "newCountdownPreset": "Новый сохраненный обратный отсчет",
+  "editCountdownPreset": "Редактировать пресет",
+  "countdownReason": "Причина",
+  "countdownExample": "Например, отрыжка",
+  "countdownMinutes": "Продолжительность в минутах",
+  "countdownDurationError": "Введите целое число от 1 до 1440.",
+  "activeCountdownPreset": "Активный пресет",
+  "countdownCompleted": "Завершено",
+  "countdownCancelled": "Отменено",
+  "countdownEnds": "Заканчивается на {time}",
+  "countdownWaiting": "Время закончилось — ждем подтверждения от сервера.",
+  "cancelCountdown": "Отменить обратный отсчет",
+  "countdownNotes": "Добавить или изменить заметки",
+  "countdownSyncHint": "Обратный отсчет на сервере продолжается. Обновите, чтобы примириться.",
+  "countdownFinished": "Обратный отсчет закончен. Его запись доступна в истории.",
+  "savedCountdowns": "Сохраненный обратный отсчет",
+  "noCountdownPresets": "Сохраните причину и продолжительность, чтобы использовать их в следующий раз.",
+  "countdownDuration": "{minutes} минут",
+  "countdownArchived": "В архиве",
+  "noRunningCountdowns": "Обратный отсчет не ведется.",
+  "noCountdownHistory": "Записей обратного отсчета пока нет.",
+  "previousPage": "Предыдущая",
+  "countdownHistory": "История обратного отсчета",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "События",
+  "newEvent": "Новое событие",
+  "eventDetails": "Подробности мероприятия",
+  "eventTitleLabel": "Название",
+  "eventStart": "Начинается",
+  "eventEnd": "Заканчивается",
+  "optionalEnd": "Нет времени окончания",
+  "removeEnd": "Удалить время окончания",
+  "eventLocation": "Расположение",
+  "cancelEvent": "Отмененное мероприятие",
+  "saveEvent": "Сохранить событие",
+  "eventUncertain": "Возможно, сервер сохранил это событие. Закройте и обновите повестку дня, прежде чем повторить попытку.",
+  "careReminders": "Напоминания об уходе",
+  "reminderTiming": "Лекарства в назначенное время. События за 15 минут до этого. Обратный отсчет, когда их время истекает.",
+  "reminderSyncHint": "Включает всех детей. Открывайте или обновляйте приложение ежедневно, чтобы продлить его в течение следующих трех дней и получать изменения с платформы. Запланированные напоминания работают, когда приложение закрыто.",
+  "reminderCoverage": "Напоминания синхронизированы как минимум с номером {time}.",
+  "notificationsBlocked": "Уведомления заблокированы в настройках Android.",
+  "exactAlarmHint": "Разрешить точные сигналы тревоги для напоминаний в запланированное время. В противном случае Android может их задержать.",
+  "allowExactAlarms": "Разрешить точные сигналы тревоги",
+  "notificationSettings": "Настройки уведомлений Android",
+  "reminderSyncFailed": "Напоминания не удалось обновить. Предыдущее расписание все еще сохраняется; обновите снова при подключении.",
+  "previousMonth": "Предыдущий месяц",
+  "nextMonth": "В следующем месяце",
+  "noCalendarItems": "В этом месяце ничего не запланировано.",
+  "doseRecorded": "Приём лекарства записан",
+  "refreshAgenda": "Обновить повестку дня и напоминания",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Включить напоминания об уходе?",
+  "enableNotifications": "Включить уведомления",
+  "notNow": "Не сейчас",
+  "countdownNotificationReady": "Уведомление запланировано по окончании обратного отсчета, в том числе при закрытии приложения.",
+  "countdownNotificationOff": "Включите уведомления, чтобы получать оповещения по окончании обратного отсчета.",
+  "summaryTitle": "Резюме",
+  "summaryFeedings": "Кормления",
+  "summaryDiapers": "Смена подгузников",
+  "summaryNotes": "Заметки",
+  "summaryDayHint": "При подсчете используется начало каждой записи в часовом поясе этого устройства. Активные таймеры отображаются отдельно.",
+  "summaryNoAccess": "Для этого аккаунта не доступны категории ухода.",
+  "summaryRecords": "рекорды в этот день",
+  "summarySinceFeeding": "С момента окончания последнего кормления",
+  "summarySinceLast": "С момента последней записи",
+  "summaryNoRecord": "Пока нет записей",
+  "summaryJustNow": "Меньше минуты",
+  "summaryRecordedTime": "Записанное время за эти сутки: {time}",
+  "summaryInProgress": "Таймер в работе · еще не включен в сохраненные записи",
+  "summaryMinutes": "{minutes} мин",
+  "summaryHours": "{hours} ч {minutes} мин",
+  "summaryDays": "{days} д {hours} ч",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Оповещения об интервалах ухода",
+  "gapHint": "Интервалы берутся из дочернего профиля на платформе. Отредактируйте их там; Разрешение на уведомления Android управляется на этом устройстве.",
+  "gapMinutes": "Минуты",
+  "gapInvalid": "Введите интервал больше нуля, но не более 365 дней.",
+  "gapFeedingHint": "Начинается после окончания последнего сохраненного кормления, включая грудное, бутылочное и прикорм.",
+  "gapDiaperHint": "Начинается с момента последней сохраненной смены подгузника.",
+  "gapSyncHint": "Одно уведомление за интервал. Сохраненная запись сбрасывает предупреждение. Без предыдущей записи оповещение не запланировано. Изменения профиля и записи с других устройств вступают в силу при синхронизации приложения. Оповещение о просрочке уведомляет вскоре после синхронизации.",
+  "gapSaved": "Настройки сохранены, напоминания синхронизированы.",
+  "gapFailed": "Не удалось обновить интервалы профиля или уведомления. Проверьте соединение и разрешение, затем обновите.",
+  "gapSaving": "Сохранение…",
+  "gapReady": "Уведомления Android разрешены. Включенные оповещения будут использовать настроенные вами интервалы.",
+  "gapOff": "Включите уведомления Android, чтобы получать интервальные оповещения.",
+  "gapSave": "Сохранить настройки",
+  "gapHours": "Часы",
+  "gapInvalidHours": "Используйте от 0 до 8760 часов.",
+  "gapInvalidMinutes": "Используйте от 0 до 59 минут.",
+  "noteTags": "Теги",
+  "noteTagName": "Название тега",
+  "noteAddTag": "Добавить тег",
+  "noteGeneralTags": "Общие теги",
+  "noteAttachments": "Вложения",
+  "noteAddFiles": "Добавьте файлы или фотографии",
+  "noteFileLimits": "До 20 файлов на загрузку, по 10 МБ каждый, общий размер 90 МБ.",
+  "noteFileError": "Не удалось получить доступ к файлу. Выберите непустые файлы размером до 10 МБ каждый, общий размер не более 20 и 90 МБ. Для открытия вложений требуется совместимое приложение.",
+  "noteUploadsDisabled": "Загрузка отключена на этом сервере.",
+  "noteRemoveOnSave": "Будет удалено при сохранении",
+  "noteUndoRemove": "Отменить удаление",
+  "noteRemoveFile": "Удалить вложение",
+  "notePendingFile": "Ожидание сохранения",
+  "noteRequired": "Напишите заметку.",
+  "noteUncertain": "Сервер не подтвердил эту загрузку. Прежде чем повторить попытку, проверьте журнал или платформу, чтобы избежать дублирования заметок или вложений. Ваш черновик сохранен.",
+  "noteRetryTitle": "Проверьте, прежде чем повторять попытку",
+  "noteRetryConfirmed": "Я проверил; разрешить повторную попытку",
+  "noteUploading": "Сохранение заметки и файлов…",
+  "noteOpen": "Открыть заметку и вложения",
+  "noteLegacyImage": "Открыть существующую фотографию",
+  "customActivities": "Пользовательские действия",
+  "incidents": "Особые события",
+  "additionalCare": "Больше заботы",
+  "activityCatalog": "Каталог",
+  "activityHistory": "История",
+  "activityEmpty": "Записей пока нет.",
+  "featureUnavailable": "Обновите свой сервер, чтобы использовать эту функцию. Ваши обычные средства ухода по-прежнему доступны.",
+  "activityName": "Название действия",
+  "activityCategory": "Категория",
+  "activityAreas": "Направления развития",
+  "newActivity": "Новая деятельность",
+  "newCategory": "Новая категория",
+  "newArea": "Новая территория застройки",
+  "manageActivities": "Управляйте полями и указаниями на платформе",
+  "activityFinishHint": "Время окончания фиксируется, когда вы открываете этот экран.",
+  "activityRetryHint": "Подтверждение не получено. Повторная попытка отправляет то же время окончания и ответы без дублирования записи.",
+  "activitySaved": "Действия сохранены",
+  "activityYes": "Да",
+  "activityNo": "Нет",
+  "activityClear": "Очистить",
+  "activitySearch": "Поисковая деятельность",
+  "activityDetails": "Инструкции и материалы",
+  "incidentSituation": "Ситуация",
+  "incidentIntensity": "Интенсивность (необязательно)",
+  "incidentTime": "Произошло в",
+  "newSituation": "Новая ситуация",
+  "incidentUncertain": "Результат неопределенный. Прежде чем повторить попытку, проверьте историю, чтобы избежать дублирования.",
+  "careReports": "Отчёты",
+  "incidentReport": "Инциденты по дням и ситуациям",
+  "activityCountReport": "Завершенные мероприятия по дням",
+  "activityDurationReport": "Ежедневное время активности",
+  "careAll": "Все",
+  "summaryServerZone": "Выбранный день в часовом поясе сервера",
+  "summaryNewCompleted": "Завершенные мероприятия начались сегодня",
+  "summaryNewDuration": "Завершенное время активности сегодня",
+  "summaryNewRunning": "В настоящее время работает",
+  "summaryNewIncidents": "Инциденты сегодня",
+  "careCollapse": "Свернуть",
+  "careExpand": "Развернуть",
+  "carePrevious": "Предыдущая",
+  "careNext": "Следующая",
+  "careRetry": "Повторить попытку",
+  "careNumberInvalid": "Введите действительный номер.",
+  "incidentSaved": "Инцидент сохранен.",
+  "rashCream": "Использовали крем от опрелостей?",
+  "bath": "Ванна",
+  "bathHistory": "История бани",
+  "lastBath": "Последняя ванна",
+  "bathEmpty": "Никаких ванн не зафиксировано.",
+  "bathTime": "Произошло в",
+  "bathNotes": "Примечания (необязательно)",
+  "bathUncertain": "Ответ был прерван. Проверьте историю перед повторной записью.",
+  "bathChecked": "Я проверил: эта ванна не сохранилась",
+  "bathRecorded": "Ванна записана",
+  "bathPrevious": "Предыдущая",
+  "bathNext": "Следующая",
+  "bathSince": "Время с момента последнего купания",
+  "developmentalMilestones": "Вехи развития",
+  "refreshMilestones": "Обновить этапы",
+  "currentMilestonesHint": "Показаны только этапы, которые еще не достигнуты и находятся в пределах ожидаемого периода.",
+  "noCurrentMilestones": "Нет незавершенных этапов в текущем ожидаемом периоде.",
+  "milestoneExpectedUntil": "Ожидается {date}",
+  "markMilestoneAchieved": "Отметить как достигнутое",
+  "milestoneSeenBefore": "Видел раньше",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Просмотр этапов",
+  "foodCatalog": "Продукты питания",
+  "foodCatalogHint": "Дополнительные количества и рейтинги. Новые продукты сохраняются вместе с едой.",
+  "searchFoods": "Найдите или добавьте еду",
+  "addFood": "Добавить еду",
+  "removeFood": "Убрать еду",
+  "foodRating": "Рейтинг (необязательно; нажмите еще раз, чтобы очистить)",
+  "feedingUnit": "Единица",
+  "chooseFeedingUnit": "Выберите единицу измерения",
+  "foodQuantity": "Количество",
+  "lastBreast": "Последняя грудь (по желанию)",
+  "milestonesTab": "Вехи",
+  "milestonesConnect": "Подключитесь к своему серверу, чтобы просмотреть этапы.",
+  "milestonesPrevious": "Предыдущий месяц",
+  "milestonesNext": "В следующем месяце",
+  "milestonesAll": "Все",
+  "milestonesPending": "Ожидается",
+  "milestonesAchieved": "Достигнуто",
+  "milestonesOverdue": "Прошлый ожидаемый период",
+  "milestonesEmptyPeriod": "В этом выборе нет вех.",
+  "milestonesPeriodHint": "Достижения с {start} по {end}. Ожидаемые включают в себя более ранние этапы, не достигнутые к концу этого периода.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Учетный период: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Записано: {date}.",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Это достижение было зафиксировано после выбранного периода.",
+  "milestoneMarkOnDate": "Марк на {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Отключено в профиле ребенка",
+  "gapProfileMinutes": "Каждые {minutes} мин.",
+  "gapProfileTarget": "Ежедневная цель: {target} смен подгузников.",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Уведомления",
+  "notificationUnreadCount": "Уведомления: {count} непрочитанные",
+  "notificationInboxHint": "Последние 100 уведомлений, отправленных на этом устройстве, начиная с этой версии. Отметка как прочитанная не означает внимательности.",
+  "notificationInboxEmpty": "Уведомлений пока нет.",
+  "notificationInboxFailed": "Не удалось обновить уведомления. Попробуйте еще раз.",
+  "notificationRead": "Читать",
+  "notificationMarkRead": "Отметить как прочитанное",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Предупреждения",
+  "todayAlertsEmpty": "Сейчас предупреждений нет.",
+  "todayFeedingOverdue": "Превышен интервал между кормлениями",
+  "todayDiaperOverdue": "Превышен интервал между сменами подгузника",
+  "todayLastCare": "Последняя запись: {time}",
+  "todayDoseSoon": "Доза в ближайшие 15 минут",
+  "todayDoseOverdue": "Доза не дана — время наступило",
+  "skipDose": "Пропустить",
+  "doseNotGiven": "Не дана",
+  "skipDoseHint": "Отметить эту дозу как не данную?",
+  "confirmSkipDose": "Подтвердить пропуск",
+  "activitiesTab": "Занятия",
+  "calendarTitle": "Календарь",
+  "previousWeek": "Предыдущая неделя",
+  "nextWeek": "Следующая неделя",
+  "noDayEvents": "На этот день ничего не запланировано.",
+  "childAgeYears": "{count, plural, zero{{count} лет} one{{count} год} other{{count} лет}}",
+  "childAgeMonths": "{count, plural, zero{{count} месяцев} one{{count} месяц} other{{count} месяцев}}",
+  "childAgeDays": "{count, plural, zero{{count} дней} one{{count} день} other{{count} дней}}"
+}

@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Hoitomuistutuksia</string>
+  <string name="reminder_medication">Lääkitysmuistutus</string>
+  <string name="reminder_event">Tuleva tapahtuma</string>
+  <string name="reminder_countdown">Lähtölaskenta-aika on kulunut</string>
+  <string name="reminder_feeding_gap">Ruokintaväli saavutettu</string>
+  <string name="reminder_diaper_gap">Vaipan vaihtoväli saavutettu</string>
+</resources>

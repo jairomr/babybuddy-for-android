@@ -1,0 +1,486 @@
+{
+  "@@locale": "sr",
+  "appTitle": "Maria Morgana",
+  "today": "Данас",
+  "medications": "Лекови",
+  "history": "Јоурнал",
+  "greeting": "Мало бриге. Пуно љубави.",
+  "dayTogether": "Дан по дан.",
+  "demo": "ДЕМО",
+  "demoDescription": "Истражите помоћу узорка података. Ништа се не шаље на ваш сервер; уноси се ресетују када се апликација затвори.",
+  "sampleChild": "Дете узорка",
+  "quickCare": "Брига, на дохват руке",
+  "quickCareHint": "Познати гестови. Свеж изглед.",
+  "feeding": "Храњење",
+  "breastfeeding": "Дојење",
+  "sleep": "Спавање",
+  "tummyTime": "Време за стомак",
+  "pumping": "Измлазавање",
+  "diaper": "Промена пелена",
+  "note": "Белешка",
+  "wet": "Вет",
+  "solid": "Прљаво",
+  "start": "Почни",
+  "finish": "Заврши",
+  "running": "У току",
+  "ready": "Спремни кад сте",
+  "save": "Сачувај унос",
+  "cancel": "Откажи",
+  "notes": "Белешке (опционо)",
+  "feedingType": "Храна",
+  "breastMilk": "Мајчино млеко",
+  "formula": "Млечна формула",
+  "fortifiedMilk": "Обогаћено млеко",
+  "solidFood": "Храна",
+  "feedingMethod": "Како је било храњење?",
+  "leftBreast": "Лево",
+  "rightBreast": "Тачно",
+  "bothBreasts": "И једно и друго",
+  "bottle": "Флашица",
+  "parentFed": "Храњење од стране родитеља",
+  "selfFed": "Самостално храњење",
+  "amount": "Износ (опционо)",
+  "amountHint": "Оставите празно ако није забележено",
+  "invalidAmount": "Унесите износ који није негативан или оставите празно.",
+  "noAmount": "Није забележено",
+  "decreaseAmount": "Смањи износ",
+  "increaseAmount": "Повећајте количину",
+  "saveDemo": "Пример уноса је сачуван",
+  "medicationsToday": "Данашњи лекови",
+  "viewAll": "Погледај све",
+  "givenNow": "Дато сада",
+  "givenEarlier": "Дато раније",
+  "confirmDose": "Потврди давање дозе",
+  "confirmHint": "Забележите ову дозу узорка како је сада дата.",
+  "earlyHint": "Ова доза је заказана за касније. Потврдите само ако је већ дато.",
+  "chooseTime": "Изаберите стварно време",
+  "givenAt": "Дато у {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Заказано за {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Стварно време",
+  "pending": "Није забележено",
+  "doseSaved": "Забележена доза узорка",
+  "doseConflict": "Ова доза је већ забележена.",
+  "futureTime": "Време администрације не може бити у будућности.",
+  "sampleMedicine": "Узорак лека",
+  "sampleDose": "Количина и јединица из третмана",
+  "medicationHint": "Јасан поглед на оно што следи.",
+  "todayFilter": "Данас",
+  "nextDays": "Следећа 3 дана",
+  "journalHint": "Мали тренуци, све на једном месту.",
+  "noEntries": "Ваш дан почиње овде",
+  "noEntriesHint": "Овде се појављују сачувани записи.",
+  "settings": "Изглед и информације",
+  "appearance": "Изглед",
+  "system": "Систем",
+  "light": "Светла",
+  "dark": "Тамна",
+  "language": "Језик",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Оригиналне иконе и заслуге",
+  "creditsHint": "Познате иконе из Баби Буддија, са њиховим оригиналним заслугама.",
+  "close": "Затвори",
+  "recentCare": "Недавна брига",
+  "selectChild": "Изаберите дете",
+  "demoOnly": "Интерактивни преглед · пример података",
+  "timerHint": "Почните сада. Додајте детаље када завршите.",
+  "elapsed": "Протекло време",
+  "emptyNotes": "Напишите белешку пре чувања.",
+  "childChanged": "Дете је изабрано",
+  "noneScheduled": "Ништа није заказано у овом периоду.",
+  "serverAddress": "Адреса сервера",
+  "username": "Корисничко име",
+  "password": "Шифра",
+  "loginHint": "Повежите се на свој Баби Будди сервер.",
+  "signIn": "Пријавите се",
+  "signOut": "Одјавите се / промените сервер",
+  "connecting": "Повезивање…",
+  "showPassword": "Прикажи или сакриј лозинку",
+  "requiredField": "Обавезно поље",
+  "invalidAddress": "Унесите важећу адресу ХТТП или ХТТПС сервера.",
+  "connectionError": "Повезивање није успело. Проверите адресу и своју везу, а затим покушајте поново.",
+  "sessionExpired": "Пријавите се поново. Проверите своје корисничко име и лозинку.",
+  "permissionError": "Сервер је одбио приступ. Проверите дозволе свог налога и поново се пријавите.",
+  "apiUnavailable": "Овај сервер не нуди потребан АПИ в2. Проверите његову адресу и верзију.",
+  "serverConflict": "Овај запис је промењен на серверу. Освежите пре него што наставите.",
+  "invalidRecord": "Сервер је одбио поља. Прегледајте запис пре него што га сачувате.",
+  "tlsError": "Није могуће потврдити сертификат сервера. Проверите његову ХТТПС конфигурацију.",
+  "uncertainSave": "Није примљена потврда. Освежите и проверите историју пре поновног слања.",
+  "savedOnServer": "Запис сачуван на серверу",
+  "refresh": "Освежи",
+  "loadMore": "Учитај више",
+  "noChildren": "Нема деце доступне за овај налог.",
+  "diaperColor": "Боја (опционо)",
+  "colorNone": "Није забележено",
+  "colorBlack": "Црн",
+  "colorBrown": "Смеђ/браон",
+  "colorGray": "Греи",
+  "colorGreen": "Зелен",
+  "colorOrange": "Оранге",
+  "colorRed": "Црвени",
+  "colorWhite": "Бела",
+  "colorYellow": "Жут",
+  "realConfirmHint": "Потврдите само ако је дата ова доза.",
+  "realDoseSaved": "Доза снимљена на серверу",
+  "cannotConfirm": "Ваш налог не може да потврди ову дозу.",
+  "openPlatform": "Отворена платформа",
+  "openRecordPlatform": "Отвори на платформи",
+  "browserError": "Није могуће отворити претраживач. Проверите да ли је претраживач инсталиран.",
+  "countdowns": "Цоунтдовнс",
+  "countdownHint": "Изаберите сачувани разлог, као што је подригивање, и покрените одбројавање.",
+  "newCountdownPreset": "Ново сачувано одбројавање",
+  "editCountdownPreset": "Едит пресет",
+  "countdownReason": "Разлог",
+  "countdownExample": "На пример, подригивање",
+  "countdownMinutes": "Трајање у минутама",
+  "countdownDurationError": "Унесите цео број од 1 до 1440.",
+  "activeCountdownPreset": "Активно унапред подешено",
+  "countdownCompleted": "Завршено",
+  "countdownCancelled": "Отказано",
+  "countdownEnds": "Завршава се на {time}",
+  "countdownWaiting": "Време је завршено — чека се потврда сервера.",
+  "cancelCountdown": "Откажите одбројавање",
+  "countdownNotes": "Додајте или измените белешке",
+  "countdownSyncHint": "Одбројавање се наставља на серверу. Освежите да бисте ускладили.",
+  "countdownFinished": "Одбројавање је завршено. Његов запис је доступан у историји.",
+  "savedCountdowns": "Сачувана одбројавања",
+  "noCountdownPresets": "Сачувајте разлог и трајање за поновну употребу следећи пут.",
+  "countdownDuration": "{minutes} минута",
+  "countdownArchived": "Архивирано",
+  "noRunningCountdowns": "Нема одбројавања.",
+  "noCountdownHistory": "Још нема записа о одбројавању.",
+  "previousPage": "Претходни",
+  "countdownHistory": "Историја одбројавања",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Догађаји",
+  "newEvent": "Нови догађај",
+  "eventDetails": "Детаљи догађаја",
+  "eventTitleLabel": "Наслов",
+  "eventStart": "Почиње",
+  "eventEnd": "Завршава",
+  "optionalEnd": "Нема времена завршетка",
+  "removeEnd": "Уклоните време завршетка",
+  "eventLocation": "Локација",
+  "cancelEvent": "Догађај је отказан",
+  "saveEvent": "Сачувај догађај",
+  "eventUncertain": "Сервер је можда сачувао овај догађај. Затворите и освежите дневни ред пре него што покушате поново.",
+  "careReminders": "Подсетници за негу",
+  "reminderTiming": "Лекови у заказано време. Догађаји 15 минута пре. Одбројавање када им истекне време.",
+  "reminderSyncHint": "Укључује сву децу. Отворите или освежите апликацију свакодневно да бисте је обновили наредна три дана и примили промене са платформе. Планирани подсетници раде са затвореном апликацијом.",
+  "reminderCoverage": "Подсетници синхронизовани преко најмање {time}",
+  "notificationsBlocked": "Обавештења су блокирана у подешавањима Андроид-а.",
+  "exactAlarmHint": "Дозволите прецизне аларме за подсетнике у заказано време. У супротном их Андроид може одложити.",
+  "allowExactAlarms": "Дозволите прецизне аларме",
+  "notificationSettings": "Подешавања Андроид обавештења",
+  "reminderSyncFailed": "Подсетници нису могли да се освеже. Претходни распоред је и даље сачуван; поново освежите када се повежете.",
+  "previousMonth": "Претходни месец",
+  "nextMonth": "Следећег месеца",
+  "noCalendarItems": "Ништа није заказано за овај месец.",
+  "doseRecorded": "Давање дозе забележено",
+  "refreshAgenda": "Освежите дневни ред и подсетнике",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Омогућити подсетнике за негу?",
+  "enableNotifications": "Омогући обавештења",
+  "notNow": "Не сада",
+  "countdownNotificationReady": "Обавештење се заказује када се одбројавање заврши, укључујући и када је апликација затворена.",
+  "countdownNotificationOff": "Омогућите да обавештења буду обавештена када се одбројавање заврши.",
+  "summaryTitle": "Резиме",
+  "summaryFeedings": "Храњења",
+  "summaryDiapers": "Промена пелена",
+  "summaryNotes": "Белешке",
+  "summaryDayHint": "Бројачи користе почетак сваког записа у временској зони овог уређаја. Активни тајмери ​​се појављују засебно.",
+  "summaryNoAccess": "За овај налог нису доступне категорије неге.",
+  "summaryRecords": "записи у овом дану",
+  "summarySinceFeeding": "Од краја последњег храњења",
+  "summarySinceLast": "Од последњег записа",
+  "summaryNoRecord": "Још нема записа",
+  "summaryJustNow": "Мање од минута",
+  "summaryRecordedTime": "Снимљено време овог дана: {time}",
+  "summaryInProgress": "Тајмер у току · још увек није укључено у сачуване записе",
+  "summaryMinutes": "{minutes} мин",
+  "summaryHours": "{hours} ч {minutes} мин",
+  "summaryDays": "{days} д {hours} ч",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Упозорења о интервалима неге",
+  "gapHint": "Интервали долазе из профила детета на платформи. Уредите их тамо; Дозволом за Андроид обавештења се управља на овом уређају.",
+  "gapMinutes": "Минуте",
+  "gapInvalid": "Унесите интервал већи од нуле, до 365 дана.",
+  "gapFeedingHint": "Почиње на крају последњег сачуваног храњења, укључујући дојку, флашицу и чврсту храну.",
+  "gapDiaperHint": "Почиње од последње сачуване промене пелена.",
+  "gapSyncHint": "Једно обавештење по интервалу. Сачувани запис ресетује упозорење. Без претходног записа, није заказано упозорење. Промене профила и записи са других уређаја ступају на снагу када се апликација синхронизује. Упозорење о кашњењу обавештава се убрзо након синхронизације.",
+  "gapSaved": "Подешавања су сачувана и подсетници синхронизовани.",
+  "gapFailed": "Није могуће ажурирати интервале профила или обавештења. Проверите везу и дозволу, а затим освежите.",
+  "gapSaving": "Чување…",
+  "gapReady": "Андроид обавештења су дозвољена. Омогућена упозорења ће користити ваше конфигурисане интервале.",
+  "gapOff": "Омогућите Андроид обавештења да бисте примали интервална упозорења.",
+  "gapSave": "Сачувај подешавања",
+  "gapHours": "Сати",
+  "gapInvalidHours": "Use 0 to 8760 hours.",
+  "gapInvalidMinutes": "Use 0 to 59 minutes.",
+  "noteTags": "Тагови",
+  "noteTagName": "Име тага",
+  "noteAddTag": "Додај ознаку",
+  "noteGeneralTags": "General tags",
+  "noteAttachments": "Прилози",
+  "noteAddFiles": "Додајте датотеке или фотографије",
+  "noteFileLimits": "До 20 датотека по отпремању, по 10 МБ и укупно 90 МБ.",
+  "noteFileError": "Није могуће приступити датотеци. Изаберите непразне датотеке до 10 МБ свака, највише 20 и 90 МБ укупно. За отварање прилога потребна је компатибилна апликација.",
+  "noteUploadsDisabled": "Отпремање је онемогућено на овом серверу.",
+  "noteRemoveOnSave": "Биће уклоњено када се сачува",
+  "noteUndoRemove": "Опозови уклањање",
+  "noteRemoveFile": "Remove attachment",
+  "notePendingFile": "Чека на чување",
+  "noteRequired": "Напишите белешку.",
+  "noteUncertain": "Сервер није потврдио ово отпремање. Проверите дневник или платформу пре него што покушате поново да бисте избегли дуплирање белешке или прилога. Ваш нацрт је сачуван.",
+  "noteRetryTitle": "Check before retrying",
+  "noteRetryConfirmed": "Проверио сам; allow retry",
+  "noteUploading": "Saving note and files…",
+  "noteOpen": "Отворите белешку и прилоге",
+  "noteLegacyImage": "Отворите постојећу фотографију",
+  "customActivities": "Прилагођене активности",
+  "incidents": "Инциденти",
+  "additionalCare": "Више пажње",
+  "activityCatalog": "Каталог",
+  "activityHistory": "Историја",
+  "activityEmpty": "Још нема записа.",
+  "featureUnavailable": "Ажурирајте свој сервер да бисте користили ову функцију. Ваши уобичајени алати за негу су и даље доступни.",
+  "activityName": "Activity name",
+  "activityCategory": "Категорија",
+  "activityAreas": "Развојне области",
+  "newActivity": "Нова активност",
+  "newCategory": "Нова категорија",
+  "newArea": "New development area",
+  "manageActivities": "Управљајте пољима и упутствима на платформи",
+  "activityFinishHint": "Време завршетка се снима када отворите овај екран.",
+  "activityRetryHint": "Потврда није примљена. Ретри шаље исто време завршетка и одговара без дуплирања записа.",
+  "activitySaved": "Activity saved",
+  "activityYes": "Да",
+  "activityNo": "бр",
+  "activityClear": "Јасно",
+  "activitySearch": "Search activities",
+  "activityDetails": "Упутства и материјали",
+  "incidentSituation": "Ситуација",
+  "incidentIntensity": "Intensity (optional)",
+  "incidentTime": "Десило се у",
+  "newSituation": "Нова ситуација",
+  "incidentUncertain": "The result is uncertain. Проверите историју пре поновног покушаја да бисте избегли дуплирање.",
+  "careReports": "Извештаји",
+  "incidentReport": "Инциденти по дану и ситуацији",
+  "activityCountReport": "Завршене активности по дану",
+  "activityDurationReport": "Дневно време активности",
+  "careAll": "Све",
+  "summaryServerZone": "Изабрани дан у временској зони сервера",
+  "summaryNewCompleted": "Завршене активности почеле су данас",
+  "summaryNewDuration": "Завршено време активности данас",
+  "summaryNewRunning": "Тренутно ради",
+  "summaryNewIncidents": "Incidents today",
+  "careCollapse": "Колапс",
+  "careExpand": "Expand",
+  "carePrevious": "Претходни",
+  "careNext": "Следећи",
+  "careRetry": "Покушајте поново",
+  "careNumberInvalid": "Унесите важећи број.",
+  "incidentSaved": "Incident saved",
+  "rashCream": "Користили сте крему од пеленског осипа?",
+  "bath": "Bath",
+  "bathHistory": "Bath history",
+  "lastBath": "Последње купање",
+  "bathEmpty": "Није забележено купање.",
+  "bathTime": "Десило се у",
+  "bathNotes": "Белешке (опционо)",
+  "bathUncertain": "Одговор је прекинут. Проверите историју пре поновног снимања.",
+  "bathChecked": "Проверио сам: ово купатило није спасено",
+  "bathRecorded": "Батх снимљен",
+  "bathPrevious": "Претходни",
+  "bathNext": "Следећи",
+  "bathSince": "Time since last bath",
+  "developmentalMilestones": "Развојне прекретнице",
+  "refreshMilestones": "Освежите прекретнице",
+  "currentMilestonesHint": "Приказане су само прекретнице које још нису постигнуте иу очекиваном периоду.",
+  "noCurrentMilestones": "Нема прекретница на чекању у тренутном очекиваном периоду.",
+  "milestoneExpectedUntil": "Очекује се до {date}",
+  "markMilestoneAchieved": "Означите као постигнуто",
+  "milestoneSeenBefore": "Већ виђено",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Погледајте прекретнице",
+  "foodCatalog": "Храна",
+  "foodCatalogHint": "Опционе количине и оцене. Нова храна се чува уз оброк.",
+  "searchFoods": "Претражите или додајте храну",
+  "addFood": "Додајте храну",
+  "removeFood": "Уклоните храну",
+  "foodRating": "Оцена (опционално; додирните поново да бисте обрисали)",
+  "feedingUnit": "Јединица",
+  "chooseFeedingUnit": "Изаберите мерну јединицу",
+  "foodQuantity": "Количина",
+  "lastBreast": "Последња дојка (опционо)",
+  "milestonesTab": "Прекретнице",
+  "milestonesConnect": "Повежите се са сервером да бисте видели прекретнице.",
+  "milestonesPrevious": "Претходни месец",
+  "milestonesNext": "Следећег месеца",
+  "milestonesAll": "Све",
+  "milestonesPending": "На чекању",
+  "milestonesAchieved": "Остварено",
+  "milestonesOverdue": "Претходни очекивани период",
+  "milestonesEmptyPeriod": "Нема прекретница у овом избору.",
+  "milestonesPeriodHint": "Достигнућа од {start} до {end}. На чекању обухватају раније прекретнице које нису постигнуте до краја овог периода.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Референтни период: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Снимљено на {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Ово достигнуће је забележено након изабраног периода.",
+  "milestoneMarkOnDate": "Означите на {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Онемогућено у профилу детета",
+  "gapProfileMinutes": "Сваких {minutes} мин",
+  "gapProfileTarget": "Дневни циљ: {target} промена пелена",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Обавештења",
+  "notificationUnreadCount": "Обавештења: {count} непрочитано",
+  "notificationInboxHint": "Последњих 100 обавештења издатих на овом уређају, почевши од ове верзије. Означавање као прочитано не бележи бригу.",
+  "notificationInboxEmpty": "Још нема обавештења.",
+  "notificationInboxFailed": "Није могуће ажурирати обавештења. Покушајте поново.",
+  "notificationRead": "Читај",
+  "notificationMarkRead": "Означи као прочитано",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Упозорења",
+  "todayAlertsEmpty": "Тренутно нема упозорења.",
+  "todayFeedingOverdue": "Прекорачен је размак између храњења",
+  "todayDiaperOverdue": "Прекорачен је размак између мењања пелена",
+  "todayLastCare": "Последњи запис: {time}",
+  "todayDoseSoon": "Доза у наредних 15 минута",
+  "todayDoseOverdue": "Доза на чекању — време је за давање",
+  "skipDose": "Прескочи",
+  "doseNotGiven": "Није дата",
+  "skipDoseHint": "Означити ову дозу као недату?",
+  "confirmSkipDose": "Потврди да није дата",
+  "activitiesTab": "Активности",
+  "calendarTitle": "Календар",
+  "previousWeek": "Претходна недеља",
+  "nextWeek": "Следећа недеља",
+  "noDayEvents": "Ништа није заказано за овај дан.",
+  "childAgeYears": "{count, plural, zero{{count} година} one{{count} година} other{{count} година}}",
+  "childAgeMonths": "{count, plural, zero{{count} месеци} one{{count} месец} other{{count} месеци}}",
+  "childAgeDays": "{count, plural, zero{{count} дана} one{{count} дан} other{{count} дана}}"
+}

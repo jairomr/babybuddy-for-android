@@ -10,3 +10,9 @@ android/key.properties
 assets/legacy_icons/
 test/previews/
 lib/l10n/app_localizations*.dart
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+windows/flutter/ephemeral/
+*.p12
+*.mobileprovision

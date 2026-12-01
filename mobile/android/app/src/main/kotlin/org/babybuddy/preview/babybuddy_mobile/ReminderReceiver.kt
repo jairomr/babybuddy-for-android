@@ -15,9 +15,15 @@ object Reminders {
     private fun prefs(c: Context) = c.getSharedPreferences("care_reminders", Context.MODE_PRIVATE)
     private fun manager(c: Context) = c.getSystemService(NotificationManager::class.java)
     private fun alarms(c: Context) = c.getSystemService(AlarmManager::class.java)
+    private fun localized(c: Context): Context {
+        val tag = c.getSharedPreferences("app_language", Context.MODE_PRIVATE).getString("tag", null) ?: return c
+        val config = android.content.res.Configuration(c.resources.configuration)
+        config.setLocale(java.util.Locale.forLanguageTag(tag))
+        return c.createConfigurationContext(config)
+    }
     fun channel(c: Context) {
         manager(c).createNotificationChannel(NotificationChannel(CHANNEL,
-            c.getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_HIGH))
+            localized(c).getString(R.string.reminder_channel), NotificationManager.IMPORTANCE_HIGH))
     }
     fun allowed(c: Context): Boolean {
         channel(c)
@@ -32,7 +38,7 @@ object Reminders {
         "syncedAt" to prefs(c).getLong("syncedAt", 0),
         "count" to items(c).length())
     fun enable(c: Context, value: Boolean) {
-        if (!value) clear(c) else prefs(c).edit().putBoolean("enabled", true).apply()
+        if (!value) clear(c, clearHistory = false) else prefs(c).edit().putBoolean("enabled", true).apply()
     }
     private fun items(c: Context) = JSONArray(prefs(c).getString("items", "[]"))
     private fun pending(c: Context, key: String): PendingIntent = PendingIntent.getBroadcast(c, 0,
@@ -64,6 +70,16 @@ object Reminders {
                 item.keys().asSequence().associateWith { item.get(it) as Any? }
             }.toMutableList()
         if (row["cancelled"] != true) next.add(row.entries.associate { it.key.toString() to it.value })
+        replace(c, mapOf("items" to next, "until" to prefs(c).getLong("until", 0),
+            "syncedAt" to prefs(c).getLong("syncedAt", 0)))
+    }
+    fun removeDose(c: Context, data: Map<*, *>) {
+        val prefix = data["prefix"] as String
+        require(prefix.isNotEmpty())
+        val previous = items(c)
+        val next = (0 until previous.length()).map { previous.getJSONObject(it) }
+            .filterNot { it.getString("kind") == "doses" && it.getString("key").startsWith(prefix) }
+            .map { item -> item.keys().asSequence().associateWith { item.get(it) as Any? } }
         replace(c, mapOf("items" to next, "until" to prefs(c).getLong("until", 0),
             "syncedAt" to prefs(c).getLong("syncedAt", 0)))
     }
@@ -106,7 +122,7 @@ object Reminders {
         val intent = Intent(c, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         val open = PendingIntent.getActivity(c, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-        val label = c.getString(when (row.getString("kind")) {
+        val label = localized(c).getString(when (row.getString("kind")) {
             "feeding_gap" -> R.string.reminder_feeding_gap
             "diaper_gap" -> R.string.reminder_diaper_gap
             "doses" -> R.string.reminder_medication
@@ -120,11 +136,13 @@ object Reminders {
             .setVisibility(Notification.VISIBILITY_PRIVATE).setCategory(Notification.CATEGORY_REMINDER).build()
         try {
             manager(c).notify(key, 0, notification)
+            NotificationHistory.record(c, key, "$label: ${row.getString("title")}", row.getString("body"))
             delivered.add(key)
             prefs(c).edit().putStringSet("delivered", delivered).apply()
         } catch (_: SecurityException) { /* Permission can be revoked between checks. */ }
     }
-    fun clear(c: Context) {
+    fun clear(c: Context, clearHistory: Boolean = true) {
+        if (clearHistory) NotificationHistory.clear(c)
         val rows = items(c)
         for (i in 0 until rows.length()) {
             val key = rows.getJSONObject(i).getString("key")

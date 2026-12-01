@@ -1,0 +1,486 @@
+{
+  "@@locale": "ja",
+  "appTitle": "Maria Morgana",
+  "today": "今日",
+  "medications": "薬",
+  "history": "日記",
+  "greeting": "ちょっとした気遣い。たくさんの愛を。",
+  "dayTogether": "一日ずつ。",
+  "demo": "デモ",
+  "demoDescription": "サンプルデータを使って調べてみましょう。サーバーには何も送信されません。アプリを閉じるとエントリがリセットされます。",
+  "sampleChild": "サンプルの子",
+  "quickCare": "ケアを手の届くところに",
+  "quickCareHint": "おなじみのジェスチャー。新鮮な見た目。",
+  "feeding": "授乳",
+  "breastfeeding": "母乳",
+  "sleep": "睡眠",
+  "tummyTime": "おなかの時間",
+  "pumping": "搾乳",
+  "diaper": "おむつ交換",
+  "note": "育児ノート",
+  "wet": "おしっこ",
+  "solid": "汚い",
+  "start": "開始",
+  "finish": "終了",
+  "running": "進行中",
+  "ready": "いつでも準備完了",
+  "save": "エントリを保存する",
+  "cancel": "キャンセル",
+  "notes": "注記 (オプション)",
+  "feedingType": "食べ物",
+  "breastMilk": "母乳",
+  "formula": "粉ミルク",
+  "fortifiedMilk": "強化ミルク",
+  "solidFood": "食べ物",
+  "feedingMethod": "餌付けはどうでしたか？",
+  "leftBreast": "左",
+  "rightBreast": "右",
+  "bothBreasts": "両方",
+  "bottle": "哺乳瓶",
+  "parentFed": "親が食べさせた",
+  "selfFed": "自分で食べた",
+  "amount": "金額（オプション）",
+  "amountHint": "記録しない場合は空白のままにしてください",
+  "invalidAmount": "負ではない金額を入力するか、空白のままにしてください。",
+  "noAmount": "記録されていない",
+  "decreaseAmount": "減少量",
+  "increaseAmount": "増加量",
+  "saveDemo": "サンプルエントリが保存されました",
+  "medicationsToday": "今日のお薬",
+  "viewAll": "すべて見る",
+  "givenNow": "今、投薬した",
+  "givenEarlier": "以前に投薬した",
+  "confirmDose": "投薬を確認",
+  "confirmHint": "このサンプル投与量を今与えられたとおりに記録します。",
+  "earlyHint": "この投与は後で予定されています。すでに付与されている場合のみ確認してください。",
+  "chooseTime": "実際の時間を選択してください",
+  "givenAt": "{time}に投薬済み",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "{time}予定",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "実際の時間",
+  "pending": "記録されていない",
+  "doseSaved": "記録されたサンプル線量",
+  "doseConflict": "この線量はすでに記録されています。",
+  "futureTime": "管理時刻を未来にすることはできません。",
+  "sampleMedicine": "サンプル薬",
+  "sampleDose": "治療の金額と単位",
+  "medicationHint": "次に何が起こるのかが明確にわかります。",
+  "todayFilter": "今日",
+  "nextDays": "次の 3 日間",
+  "journalHint": "小さな瞬間がすべて 1 か所に。",
+  "noEntries": "あなたの一日はここから始まります",
+  "noEntriesHint": "保存されたレコードがここに表示されます。",
+  "settings": "外観とアプリ情報",
+  "appearance": "外観",
+  "system": "システム",
+  "light": "ライト",
+  "dark": "ダーク",
+  "language": "言語",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "オリジナルアイコンとクレジット",
+  "creditsHint": "Baby Buddy のおなじみのアイコンと、オリジナルのクレジット。",
+  "close": "閉じる",
+  "recentCare": "最近のケア",
+  "selectChild": "子供を選択してください",
+  "demoOnly": "インタラクティブプレビュー・サンプルデータ",
+  "timerHint": "今すぐ始めましょう。完了したら詳細を追加します。",
+  "elapsed": "経過時間",
+  "emptyNotes": "保存する前にメモを書きます。",
+  "childChanged": "子が選択されました",
+  "noneScheduled": "この期間は何も予定がありません。",
+  "serverAddress": "サーバーアドレス",
+  "username": "ユーザー名",
+  "password": "パスワード",
+  "loginHint": "Baby Buddy サーバーに接続します。",
+  "signIn": "サインイン",
+  "signOut": "サインアウト/サーバー変更",
+  "connecting": "接続中…",
+  "showPassword": "パスワードを表示または非表示にする",
+  "requiredField": "必須フィールド",
+  "invalidAddress": "有効な HTTP または HTTPS サーバー アドレスを入力します。",
+  "connectionError": "接続できませんでした。アドレスと接続を確認して、もう一度試してください。",
+  "sessionExpired": "再度サインインします。ユーザー名とパスワードを確認してください。",
+  "permissionError": "サーバーがアクセスを拒否しました。アカウントの権限を確認し、再度サインインしてください。",
+  "apiUnavailable": "このサーバーは必要な API v2 を提供していません。アドレスとバージョンを確認してください。",
+  "serverConflict": "このレコードはサーバー上で変更されました。続行する前に更新してください。",
+  "invalidRecord": "サーバーはフィールドを拒否しました。保存する前にレコードを確認してください。",
+  "tlsError": "サーバー証明書を検証できませんでした。 HTTPS 設定を確認してください。",
+  "uncertainSave": "確認を受け取りませんでした。再送信する前に履歴を更新して確認してください。",
+  "savedOnServer": "サーバーに保存された記録",
+  "refresh": "リフレッシュ",
+  "loadMore": "さらにロードする",
+  "noChildren": "このアカウントには子供がいません。",
+  "diaperColor": "色 (オプション)",
+  "colorNone": "記録されていない",
+  "colorBlack": "黒",
+  "colorBrown": "茶色",
+  "colorGray": "グレー",
+  "colorGreen": "緑",
+  "colorOrange": "オレンジ",
+  "colorRed": "赤",
+  "colorWhite": "ホワイト",
+  "colorYellow": "黄色",
+  "realConfirmHint": "この用量が投与されたかどうかのみ確認してください。",
+  "realDoseSaved": "サーバーに記録された線量",
+  "cannotConfirm": "あなたのアカウントではこの投与量を確認できません。",
+  "openPlatform": "オープンプラットフォーム",
+  "openRecordPlatform": "プラットフォーム上で開く",
+  "browserError": "ブラウザを開けませんでした。ブラウザがインストールされていることを確認してください。",
+  "countdowns": "カウントダウン",
+  "countdownHint": "げっぷなどの保存された理由を選択し、カウントダウンを開始します。",
+  "newCountdownPreset": "新しく保存されたカウントダウン",
+  "editCountdownPreset": "プリセットの編集",
+  "countdownReason": "理由",
+  "countdownExample": "たとえば、げっぷをする",
+  "countdownMinutes": "期間（分）",
+  "countdownDurationError": "1 ～ 1440 の整数を入力します。",
+  "activeCountdownPreset": "アクティブなプリセット",
+  "countdownCompleted": "完了しました",
+  "countdownCancelled": "キャンセルされました",
+  "countdownEnds": "{time}で終了",
+  "countdownWaiting": "時間が終了しました — サーバーの確認を待っています。",
+  "cancelCountdown": "カウントダウンをキャンセルする",
+  "countdownNotes": "メモを追加または編集する",
+  "countdownSyncHint": "サーバー上ではカウントダウンが続きます。リフレッシュして調和します。",
+  "countdownFinished": "カウントダウンが終了しました。その記録は歴史に残されています。",
+  "savedCountdowns": "保存されたカウントダウン",
+  "noCountdownPresets": "次回再利用するために理由と期間を保存します。",
+  "countdownDuration": "{minutes}分",
+  "countdownArchived": "アーカイブ済み",
+  "noRunningCountdowns": "カウントダウンは実行されていません。",
+  "noCountdownHistory": "カウントダウン記録はまだありません。",
+  "previousPage": "前",
+  "countdownHistory": "カウントダウン履歴",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "イベント",
+  "newEvent": "新しいイベント",
+  "eventDetails": "イベント詳細",
+  "eventTitleLabel": "タイトル",
+  "eventStart": "始まります",
+  "eventEnd": "終わり",
+  "optionalEnd": "終了時間なし",
+  "removeEnd": "終了時間を削除",
+  "eventLocation": "場所",
+  "cancelEvent": "中止されたイベント",
+  "saveEvent": "イベントの保存",
+  "eventUncertain": "サーバーがこのイベントを保存した可能性があります。再試行する前に、アジェンダを閉じて更新してください。",
+  "careReminders": "ケアリマインダー",
+  "reminderTiming": "予定通りの時間にお薬を。 15分前のイベント。時間がなくなるとカウントダウン。",
+  "reminderSyncHint": "すべての子供が含まれます。アプリを毎日開くか更新すると、次の 3 日間が更新され、プラットフォームから変更が受信されます。スケジュールされたリマインダーは、アプリを閉じた状態でも機能します。",
+  "reminderCoverage": "リマインダーは少なくとも {time} を通じて同期されています",
+  "notificationsBlocked": "Androidの設定で通知がブロックされています。",
+  "exactAlarmHint": "スケジュールされた時間に正確なアラームでリマインダーを設定できます。そうしないと、Android が遅延する可能性があります。",
+  "allowExactAlarms": "正確なアラームを許可する",
+  "notificationSettings": "Androidの通知設定",
+  "reminderSyncFailed": "リマインダーを更新できませんでした。以前のスケジュールはまだ保存されています。接続したら再度更新します。",
+  "previousMonth": "前月",
+  "nextMonth": "来月",
+  "noCalendarItems": "今月は何も予定がありません。",
+  "doseRecorded": "投薬を記録しました",
+  "refreshAgenda": "予定とリマインダーを更新する",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "ケアリマインダーを有効にしますか?",
+  "enableNotifications": "通知を有効にする",
+  "notNow": "今ではありません",
+  "countdownNotificationReady": "通知は、アプリを閉じたときなど、カウントダウンが終了したときにスケジュールされます。",
+  "countdownNotificationOff": "カウントダウンが終了したときに通知を受け取ることができるようにします。",
+  "summaryTitle": "概要",
+  "summaryFeedings": "授乳",
+  "summaryDiapers": "おむつ交換",
+  "summaryNotes": "成長記録",
+  "summaryDayHint": "カウントには、このデバイスのタイムゾーンでの各レコードの開始時間が使用されます。アクティブなタイマーは個別に表示されます。",
+  "summaryNoAccess": "このアカウントでは使用できるケア カテゴリがありません。",
+  "summaryRecords": "この日の記録",
+  "summarySinceFeeding": "前回の授乳が終わってから",
+  "summarySinceLast": "前回の記録以来",
+  "summaryNoRecord": "まだ記録がありません",
+  "summaryJustNow": "1分未満",
+  "summaryRecordedTime": "この日の記録時間：{time}",
+  "summaryInProgress": "タイマーは進行中ですが、保存されたレコードにはまだ含まれていません",
+  "summaryMinutes": "{minutes} 分",
+  "summaryHours": "{hours} 時間 {minutes} 分",
+  "summaryDays": "{days} 日 {hours} 時間",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "ケア間隔のアラート",
+  "gapHint": "間隔はプラットフォーム上の子供のプロファイルから取得されます。そこで編集してください。 Android の通知許可はこのデバイスで管理されます。",
+  "gapMinutes": "分",
+  "gapInvalid": "ゼロより大きい、最大 365 日の間隔を入力します。",
+  "gapFeedingHint": "母乳、哺乳瓶、固形物を含む、最後に保存された授乳の終了時に開始されます。",
+  "gapDiaperHint": "最後に保存されたおむつ交換から開始します。",
+  "gapSyncHint": "間隔ごとに 1 つの通知。保存されたレコードによりアラートがリセットされます。以前のレコードがなければ、アラートはスケジュールされません。プロファイルの変更と他のデバイスからの記録は、アプリが同期すると有効になります。期限超過のアラートは、同期の直後に通知されます。",
+  "gapSaved": "設定が保存され、リマインダーが同期されました。",
+  "gapFailed": "プロファイルの間隔または通知を更新できませんでした。接続と権限を確認して更新してください。",
+  "gapSaving": "保存中…",
+  "gapReady": "Android の通知は許可されます。有効なアラートでは、設定された間隔が使用されます。",
+  "gapOff": "Android 通知を有効にして間隔アラートを受信します。",
+  "gapSave": "設定を保存する",
+  "gapHours": "営業時間",
+  "gapInvalidHours": "0 ～ 8760 時間を使用します。",
+  "gapInvalidMinutes": "0～59分を使用します。",
+  "noteTags": "タグ",
+  "noteTagName": "タグ名",
+  "noteAddTag": "タグを追加",
+  "noteGeneralTags": "一般的なタグ",
+  "noteAttachments": "添付ファイル",
+  "noteAddFiles": "ファイルまたは写真を追加する",
+  "noteFileLimits": "アップロードごとに最大 20 ファイル、それぞれ 10 MB、合計 90 MB まで。",
+  "noteFileError": "ファイルにアクセスできませんでした。それぞれ最大 10 MB、合計で最大 20 MB および 90 MB の空でないファイルを選択します。添付ファイルを開くには、互換性のあるアプリが必要です。",
+  "noteUploadsDisabled": "このサーバーではアップロードが無効になっています。",
+  "noteRemoveOnSave": "保存すると削除されます",
+  "noteUndoRemove": "削除を元に戻す",
+  "noteRemoveFile": "添付ファイルを削除する",
+  "notePendingFile": "保存保留中",
+  "noteRequired": "メモを書きます。",
+  "noteUncertain": "サーバーはこのアップロードを確認しませんでした。重複したメモや添付ファイルを避けるために、再試行する前にジャーナルまたはプラットフォームを確認してください。あなたのドラフトは保存されました。",
+  "noteRetryTitle": "再試行する前に確認してください",
+  "noteRetryConfirmed": "確認しました。再試行を許可する",
+  "noteUploading": "メモとファイルを保存中…",
+  "noteOpen": "メモと添付ファイルを開く",
+  "noteLegacyImage": "既存の写真を開く",
+  "customActivities": "カスタムアクティビティ",
+  "incidents": "気になる出来事",
+  "additionalCare": "さらなるケア",
+  "activityCatalog": "カタログ",
+  "activityHistory": "歴史",
+  "activityEmpty": "まだ記録がありません。",
+  "featureUnavailable": "この機能を使用するにはサーバーを更新してください。いつものケアツールもそのままご利用いただけます。",
+  "activityName": "アクティビティ名",
+  "activityCategory": "カテゴリ",
+  "activityAreas": "開発エリア",
+  "newActivity": "新しいアクティビティ",
+  "newCategory": "新しいカテゴリ",
+  "newArea": "新規開発エリア",
+  "manageActivities": "プラットフォーム上のフィールドとガイダンスを管理する",
+  "activityFinishHint": "この画面を開いたときに終了時間がキャプチャされます。",
+  "activityRetryHint": "確認を受信できませんでした。再試行では、レコードを複製せずに同じ終了時刻と応答を送信します。",
+  "activitySaved": "アクティビティが保存されました",
+  "activityYes": "はい",
+  "activityNo": "いいえ",
+  "activityClear": "クリア",
+  "activitySearch": "検索アクティビティ",
+  "activityDetails": "説明書と材料",
+  "incidentSituation": "状況",
+  "incidentIntensity": "強度 (オプション)",
+  "incidentTime": "発生時刻",
+  "newSituation": "新しい状況",
+  "incidentUncertain": "結果は不確実です。重複を避けるために、再試行する前に履歴を確認してください。",
+  "careReports": "レポート",
+  "incidentReport": "日別・状況別のインシデント",
+  "activityCountReport": "日ごとに完了したアクティビティ",
+  "activityDurationReport": "毎日の活動時間",
+  "careAll": "すべて",
+  "summaryServerZone": "サーバーのタイムゾーンで選択された日",
+  "summaryNewCompleted": "完了したアクティビティが今日から始まりました",
+  "summaryNewDuration": "今日の活動時間が完了しました",
+  "summaryNewRunning": "現在実行中",
+  "summaryNewIncidents": "今日の出来事",
+  "careCollapse": "崩壊する",
+  "careExpand": "拡大する",
+  "carePrevious": "前",
+  "careNext": "次",
+  "careRetry": "再試行",
+  "careNumberInvalid": "有効な番号を入力してください。",
+  "incidentSaved": "インシデントが保存されました",
+  "rashCream": "おむつかぶれクリームを使いましたか？",
+  "bath": "お風呂",
+  "bathHistory": "入浴履歴",
+  "lastBath": "最後の入浴",
+  "bathEmpty": "入浴の記録はありません。",
+  "bathTime": "発生時刻",
+  "bathNotes": "注記 (オプション)",
+  "bathUncertain": "応答が中断されました。再度録音する前に履歴を確認してください。",
+  "bathChecked": "確認しました: このバスは保存されていませんでした",
+  "bathRecorded": "お風呂の記録",
+  "bathPrevious": "前",
+  "bathNext": "次",
+  "bathSince": "前回の入浴からの経過時間",
+  "developmentalMilestones": "発達のマイルストーン",
+  "refreshMilestones": "マイルストーンを更新する",
+  "currentMilestonesHint": "まだ達成されておらず、予想期間内にあるマイルストーンのみが表示されます。",
+  "noCurrentMilestones": "現在予想される期間内に保留中のマイルストーンはありません。",
+  "milestoneExpectedUntil": "{date}までに予想される",
+  "markMilestoneAchieved": "達成済みとしてマークする",
+  "milestoneSeenBefore": "前に見た",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "マイルストーンを表示する",
+  "foodCatalog": "食品",
+  "foodCatalogHint": "オプションの数量と評価。新しい食べ物は食事と一緒に保存されます。",
+  "searchFoods": "食べ物を検索または追加する",
+  "addFood": "食べ物を追加する",
+  "removeFood": "食べ物を取り除く",
+  "foodRating": "評価 (オプション。クリアするにはもう一度タップします)",
+  "feedingUnit": "単位",
+  "chooseFeedingUnit": "測定単位を選択してください",
+  "foodQuantity": "数量",
+  "lastBreast": "最後の胸（オプション）",
+  "milestonesTab": "マイルストーン",
+  "milestonesConnect": "サーバーに接続してマイルストーンを表示します。",
+  "milestonesPrevious": "前月",
+  "milestonesNext": "来月",
+  "milestonesAll": "すべて",
+  "milestonesPending": "保留中",
+  "milestonesAchieved": "達成しました",
+  "milestonesOverdue": "過去の予想期間",
+  "milestonesEmptyPeriod": "この選択にはマイルストーンはありません。",
+  "milestonesPeriodHint": "{start} から {end} までの実績。保留中には、この期間の終わりまでに達成されなかった以前のマイルストーンが含まれます。",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "基準期間：{start}～{end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "{date}に記録されています",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "この実績は、選択した期間後に記録されました。",
+  "milestoneMarkOnDate": "{date}のマーク",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "お子様のプロファイルで無効になっています",
+  "gapProfileMinutes": "{minutes}分ごと",
+  "gapProfileTarget": "1 日の目標: {target} 回のおむつ交換",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "通知",
+  "notificationUnreadCount": "通知: {count} 未読",
+  "notificationInboxHint": "このバージョン以降、このデバイスで発行された最後の 100 件の通知。既読としてマークしてもケアは記録されません。",
+  "notificationInboxEmpty": "まだ通知はありません。",
+  "notificationInboxFailed": "通知を更新できませんでした。もう一度やり直してください。",
+  "notificationRead": "読む",
+  "notificationMarkRead": "既読としてマークする",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "アラート",
+  "todayAlertsEmpty": "現在アラートはありません。",
+  "todayFeedingOverdue": "授乳・食事の間隔を過ぎています",
+  "todayDiaperOverdue": "おむつ交換の間隔を過ぎています",
+  "todayLastCare": "最終記録: {time}",
+  "todayDoseSoon": "15分以内に投薬予定",
+  "todayDoseOverdue": "未投薬 — 予定時刻になりました",
+  "skipDose": "スキップ",
+  "doseNotGiven": "未投与",
+  "skipDoseHint": "この投与分を未投与として記録しますか？",
+  "confirmSkipDose": "未投与を確定",
+  "activitiesTab": "アクティビティ",
+  "calendarTitle": "カレンダー",
+  "previousWeek": "前の週",
+  "nextWeek": "次の週",
+  "noDayEvents": "この日の予定はありません。",
+  "childAgeYears": "{count, plural, zero{{count} 年} one{{count} 年} other{{count} 年}}",
+  "childAgeMonths": "{count, plural, zero{{count} か月} one{{count} か月} other{{count} か月}}",
+  "childAgeDays": "{count, plural, zero{{count} 日} one{{count} 日} other{{count} 日}}"
+}

@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Pflegeerinnerungen</string>
+  <string name="reminder_medication">Erinnerung an Medikamente</string>
+  <string name="reminder_event">Kommende Veranstaltung</string>
+  <string name="reminder_countdown">Countdown-Zeit abgelaufen</string>
+  <string name="reminder_feeding_gap">Fütterungsintervall erreicht</string>
+  <string name="reminder_diaper_gap">Windelwechselintervall erreicht</string>
+</resources>

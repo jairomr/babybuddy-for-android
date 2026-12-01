@@ -1,0 +1,486 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Maria Morgana",
+  "today": "bugün",
+  "medications": "İlaçlar",
+  "history": "Günlük",
+  "greeting": "Biraz bakım. Çok fazla sevgi.",
+  "dayTogether": "Her seferinde bir gün.",
+  "demo": "DEMO",
+  "demoDescription": "Örnek verilerle keşfedin. Sunucunuza hiçbir şey gönderilmez; uygulama kapatıldığında girişler sıfırlanır.",
+  "sampleChild": "Örnek çocuk",
+  "quickCare": "Bakım, ulaşılabilir",
+  "quickCareHint": "Tanıdık jestler. Taze bir görünüm.",
+  "feeding": "Beslenme",
+  "breastfeeding": "emzirme",
+  "sleep": "Uyku",
+  "tummyTime": "Karın zamanı",
+  "pumping": "Pompalama",
+  "diaper": "Bebek bezi değişimi",
+  "note": "Not",
+  "wet": "Islak",
+  "solid": "Kirli",
+  "start": "Başla",
+  "finish": "Bitiş",
+  "running": "Devam ediyor",
+  "ready": "Hazır olduğunuzda hazır",
+  "save": "Girişi kaydet",
+  "cancel": "İptal",
+  "notes": "Notlar (isteğe bağlı)",
+  "feedingType": "Gıda",
+  "breastMilk": "Anne sütü",
+  "formula": "Formül",
+  "fortifiedMilk": "Güçlendirilmiş süt",
+  "solidFood": "Gıda",
+  "feedingMethod": "Beslenme nasıldı?",
+  "leftBreast": "Sol",
+  "rightBreast": "Sağ",
+  "bothBreasts": "Her ikisi de",
+  "bottle": "Şişe",
+  "parentFed": "Ebeveyn beslenme",
+  "selfFed": "Kendi beslenme",
+  "amount": "Tutar (isteğe bağlı)",
+  "amountHint": "Kaydedilmemişse boş bırakın",
+  "invalidAmount": "Negatif olmayan bir tutar girin veya boş bırakın.",
+  "noAmount": "Kaydedilmedi",
+  "decreaseAmount": "Tutarı azalt",
+  "increaseAmount": "Tutarı artır",
+  "saveDemo": "Örnek giriş kaydedildi",
+  "medicationsToday": "Günümüzün ilaçları",
+  "viewAll": "Tümünü görüntüle",
+  "givenNow": "Şimdi verildi",
+  "givenEarlier": "Daha önce verilmiş",
+  "confirmDose": "Dozun verildiğini onayla",
+  "confirmHint": "Bu numune dozunu şimdi verildiği şekilde kaydedin.",
+  "earlyHint": "Bu dozun daha sonra alınması planlanıyor. Yalnızca daha önce verilmişse onaylayın.",
+  "chooseTime": "Gerçek zamanı seçin",
+  "givenAt": "{time} saatinde verildi",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "{time} için planlandı",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Gerçek zaman",
+  "pending": "Kaydedilmedi",
+  "doseSaved": "Kaydedilen örnek doz",
+  "doseConflict": "Bu doz zaten kaydedilmiştir.",
+  "futureTime": "Yönetim zamanı gelecekte olamaz.",
+  "sampleMedicine": "Örnek ilaç",
+  "sampleDose": "Tedaviden elde edilen miktar ve birim",
+  "medicationHint": "Bundan sonra ne olacağına dair net bir görüş.",
+  "todayFilter": "bugün",
+  "nextDays": "Sonraki 3 gün",
+  "journalHint": "Küçük anların hepsi tek bir yerde.",
+  "noEntries": "Günün burada başlıyor",
+  "noEntriesHint": "Kaydedilen kayıtlar burada görünür.",
+  "settings": "Görünüm ve hakkında",
+  "appearance": "Görünüm",
+  "system": "Sistem",
+  "light": "Açık",
+  "dark": "Koyu",
+  "language": "Dil",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Orijinal simgeler ve jenerikler",
+  "creditsHint": "Orijinal jenerikleriyle Baby Buddy'nin tanıdık simgeleri.",
+  "close": "Kapat",
+  "recentCare": "Son bakım",
+  "selectChild": "Bir çocuk seç",
+  "demoOnly": "Etkileşimli önizleme · örnek veriler",
+  "timerHint": "Şimdi başla. Bitirdiğinizde ayrıntıları ekleyin.",
+  "elapsed": "Geçen süre",
+  "emptyNotes": "Kaydetmeden önce bir not yazın.",
+  "childChanged": "Çocuk seçildi",
+  "noneScheduled": "Bu dönemde planlanmış bir şey yok.",
+  "serverAddress": "Sunucu adresi",
+  "username": "Kullanıcı adı",
+  "password": "Şifre",
+  "loginHint": "Baby Buddy sunucunuza bağlanın.",
+  "signIn": "Oturum aç",
+  "signOut": "Oturumu kapat / sunucuyu değiştir",
+  "connecting": "Bağlanıyor…",
+  "showPassword": "Şifreyi göster veya gizle",
+  "requiredField": "Gerekli alan",
+  "invalidAddress": "Geçerli bir HTTP veya HTTPS sunucu adresi girin.",
+  "connectionError": "Bağlantı kurulamadı. Adresi ve bağlantınızı kontrol edip tekrar deneyin.",
+  "sessionExpired": "Tekrar oturum açın. Kullanıcı adınızı ve şifrenizi kontrol edin.",
+  "permissionError": "Sunucu erişimi reddetti. Hesap izinlerinizi kontrol edin ve tekrar oturum açın.",
+  "apiUnavailable": "Bu sunucu gerekli API v2'yi sunmuyor. Adresini ve sürümünü kontrol edin.",
+  "serverConflict": "Bu kayıt sunucuda değişti. Devam etmeden önce yenileyin.",
+  "invalidRecord": "Sunucu alanları reddetti. Kaydetmeden önce kaydı inceleyin.",
+  "tlsError": "Sunucu sertifikası doğrulanamadı. HTTPS yapılandırmasını kontrol edin.",
+  "uncertainSave": "Onay alınmadı. Tekrar göndermeden önce geçmişi yenileyin ve kontrol edin.",
+  "savedOnServer": "Sunucuya kaydedilen kayıt",
+  "refresh": "Yenile",
+  "loadMore": "Daha fazlasını yükle",
+  "noChildren": "Bu hesap için uygun çocuk yok.",
+  "diaperColor": "Renk (isteğe bağlı)",
+  "colorNone": "Kaydedilmedi",
+  "colorBlack": "Siyah",
+  "colorBrown": "Kahverengi",
+  "colorGray": "Gri",
+  "colorGreen": "Yeşil",
+  "colorOrange": "Turuncu",
+  "colorRed": "Kırmızı",
+  "colorWhite": "Beyaz",
+  "colorYellow": "Sarı",
+  "realConfirmHint": "Yalnızca bu dozun verilmiş olup olmadığını doğrulayın.",
+  "realDoseSaved": "Sunucuya kaydedilen doz",
+  "cannotConfirm": "Hesabınız bu dozu onaylayamıyor.",
+  "openPlatform": "Açık platform",
+  "openRecordPlatform": "Platformda aç",
+  "browserError": "Tarayıcı açılamadı. Bir tarayıcının yüklü olup olmadığını kontrol edin.",
+  "countdowns": "Geri sayımlar",
+  "countdownHint": "Geğirme gibi kayıtlı bir neden seçin ve geri sayımı başlatın.",
+  "newCountdownPreset": "Yeni kaydedilen geri sayım",
+  "editCountdownPreset": "Ön ayarı düzenle",
+  "countdownReason": "Sebep",
+  "countdownExample": "Örneğin geğirme",
+  "countdownMinutes": "Dakika cinsinden süre",
+  "countdownDurationError": "1'den 1440'a kadar bir tam sayı girin.",
+  "activeCountdownPreset": "Etkin ön ayar",
+  "countdownCompleted": "Tamamlandı",
+  "countdownCancelled": "İptal edildi",
+  "countdownEnds": "{time}'de bitiyor",
+  "countdownWaiting": "Süre sona erdi — sunucu onayı bekleniyor.",
+  "cancelCountdown": "Geri sayımı iptal et",
+  "countdownNotes": "Not ekleme veya düzenleme",
+  "countdownSyncHint": "Sunucuda geri sayım devam ediyor. Uzlaştırmak için yenileyin.",
+  "countdownFinished": "Geri sayım bitti. Tarihte kaydı mevcuttur.",
+  "savedCountdowns": "Kaydedilen geri sayımlar",
+  "noCountdownPresets": "Bir dahaki sefere yeniden kullanmak için bir neden ve süre kaydedin.",
+  "countdownDuration": "{minutes} dakika",
+  "countdownArchived": "Arşivlendi",
+  "noRunningCountdowns": "Çalışan geri sayım yok.",
+  "noCountdownHistory": "Henüz geri sayım kaydı yok.",
+  "previousPage": "Önceki",
+  "countdownHistory": "Geri sayım geçmişi",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Etkinlikler",
+  "newEvent": "Yeni etkinlik",
+  "eventDetails": "Etkinlik ayrıntıları",
+  "eventTitleLabel": "Başlık",
+  "eventStart": "Başlangıçlar",
+  "eventEnd": "biter",
+  "optionalEnd": "Bitiş zamanı yok",
+  "removeEnd": "Bitiş zamanını kaldır",
+  "eventLocation": "Konum",
+  "cancelEvent": "İptal edilen etkinlik",
+  "saveEvent": "Etkinliği kaydet",
+  "eventUncertain": "Sunucu bu olayı kaydetmiş olabilir. Tekrar denemeden önce gündemi kapatıp yenileyin.",
+  "careReminders": "Bakım hatırlatıcıları",
+  "reminderTiming": "Planlanan zamanda ilaçlar. Olaylar 15 dakika önce. Süreleri dolduğunda geri sayımlar.",
+  "reminderSyncHint": "Tüm çocukları kapsar. Sonraki üç günü yenilemek ve platformdan değişiklikleri almak için uygulamayı her gün açın veya yenileyin. Planlanmış hatırlatıcılar uygulama kapalıyken çalışır.",
+  "reminderCoverage": "Hatırlatıcılar en az {time} aracılığıyla senkronize edildi",
+  "notificationsBlocked": "Bildirimler Android ayarlarında engellendi.",
+  "exactAlarmHint": "Planlanan zamanda hatırlatıcılar için kesin alarmlara izin verin. Aksi takdirde Android onları geciktirebilir.",
+  "allowExactAlarms": "Hassas alarmlara izin ver",
+  "notificationSettings": "Android bildirim ayarları",
+  "reminderSyncFailed": "Hatırlatıcılar yenilenemedi. Önceki program hâlâ kayıtlıdır; Bağlandığınızda tekrar yenileyin.",
+  "previousMonth": "Önceki ay",
+  "nextMonth": "Gelecek ay",
+  "noCalendarItems": "Bu ay için planlanmış bir şey yok.",
+  "doseRecorded": "Dozun verildiği kaydedildi",
+  "refreshAgenda": "Gündemi ve hatırlatıcıları yenile",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Bakım hatırlatıcıları etkinleştirilsin mi?",
+  "enableNotifications": "Bildirimleri etkinleştir",
+  "notNow": "Şimdi değil",
+  "countdownNotificationReady": "Uygulamanın kapalı olması da dahil olmak üzere geri sayım sona erdiğinde bir bildirim planlanır.",
+  "countdownNotificationOff": "Geri sayım bittiğinde uyarılacak bildirimleri etkinleştirin.",
+  "summaryTitle": "Özet",
+  "summaryFeedings": "Beslenmeler",
+  "summaryDiapers": "Bebek bezi değişiklikleri",
+  "summaryNotes": "Notlar",
+  "summaryDayHint": "Sayımlar, her kaydın bu cihazın saat dilimindeki başlangıcını kullanır. Aktif zamanlayıcılar ayrı ayrı görünür.",
+  "summaryNoAccess": "Bu hesap için bakım kategorisi mevcut değil.",
+  "summaryRecords": "bu günkü rekorlar",
+  "summarySinceFeeding": "Son beslemenin bitiminden bu yana",
+  "summarySinceLast": "Son kayıttan bu yana",
+  "summaryNoRecord": "Henüz kayıt yok",
+  "summaryJustNow": "Bir dakikadan az",
+  "summaryRecordedTime": "Bu gün kaydedilen saat: {time}",
+  "summaryInProgress": "Zamanlayıcı devam ediyor · henüz kaydedilen kayıtlara dahil edilmedi",
+  "summaryMinutes": "{minutes} dk",
+  "summaryHours": "{hours} sa {minutes} dk",
+  "summaryDays": "{days} g {hours} sa",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Bakım aralığı uyarıları",
+  "gapHint": "Aralıklar platformdaki çocuk profilinden gelir. Onları orada düzenleyin; Android bildirim izni bu cihazda yönetiliyor.",
+  "gapMinutes": "dakika",
+  "gapInvalid": "Sıfırdan büyük, 365 güne kadar bir aralık girin.",
+  "gapFeedingHint": "Anne sütü, biberon ve katı gıdalar da dahil olmak üzere, kaydedilen son beslemenin sonunda başlar.",
+  "gapDiaperHint": "Kaydedilen son bebek bezi değişiminde başlar.",
+  "gapSyncHint": "Aralık başına bir bildirim. Kaydedilen bir kayıt uyarıyı sıfırlar. Önceki bir kayıt olmadan hiçbir uyarı planlanmaz. Diğer cihazlardaki profil değişiklikleri ve kayıtlar, uygulama senkronize edildiğinde etkili olur. Senkronizasyondan kısa süre sonra bir gecikme uyarısı bildirilir.",
+  "gapSaved": "Ayarlar kaydedildi ve hatırlatıcılar senkronize edildi.",
+  "gapFailed": "Profil aralıkları veya bildirimler güncellenemedi. Bağlantıyı ve izni kontrol edin, ardından yenileyin.",
+  "gapSaving": "Kaydediliyor…",
+  "gapReady": "Android bildirimlerine izin verilir. Etkinleştirilen uyarılar yapılandırılmış aralıklarınızı kullanır.",
+  "gapOff": "Aralıklı uyarılar almak için Android bildirimlerini etkinleştirin.",
+  "gapSave": "Ayarları kaydet",
+  "gapHours": "Saatler",
+  "gapInvalidHours": "0 ile 8760 saat arasında kullanın.",
+  "gapInvalidMinutes": "0 ile 59 dakika arasında kullanın.",
+  "noteTags": "Etiketler",
+  "noteTagName": "Etiket adı",
+  "noteAddTag": "Etiket ekle",
+  "noteGeneralTags": "Genel etiketler",
+  "noteAttachments": "Ekler",
+  "noteAddFiles": "Dosya veya fotoğraf ekleyin",
+  "noteFileLimits": "Yükleme başına en fazla 20 dosya, her biri 10 MB ve toplam 90 MB.",
+  "noteFileError": "Dosyaya erişilemedi. Her biri 10 MB'a kadar, toplamda en fazla 20 ve 90 MB boş olmayan dosyaları seçin. Ekleri açmak için uyumlu bir uygulama gereklidir.",
+  "noteUploadsDisabled": "Bu sunucuda yüklemeler devre dışı bırakıldı.",
+  "noteRemoveOnSave": "Kaydedildiğinde kaldırılacak",
+  "noteUndoRemove": "Kaldırma işlemini geri al",
+  "noteRemoveFile": "Eki kaldır",
+  "notePendingFile": "Kaydetme bekleniyor",
+  "noteRequired": "Bir not yazın.",
+  "noteUncertain": "Sunucu bu yüklemeyi onaylamadı. Tekrar denemeden önce notun veya ekin kopyalanmasını önlemek için günlüğü veya platformu kontrol edin. Taslağınız saklandı.",
+  "noteRetryTitle": "Tekrar denemeden önce kontrol edin",
+  "noteRetryConfirmed": "Kontrol ettim; yeniden denemeye izin ver",
+  "noteUploading": "Not ve dosyalar kaydediliyor…",
+  "noteOpen": "Notu ve ekleri aç",
+  "noteLegacyImage": "Mevcut fotoğrafı aç",
+  "customActivities": "Özel aktiviteler",
+  "incidents": "Olağan dışı olaylar",
+  "additionalCare": "Daha fazla bakım",
+  "activityCatalog": "Katalog",
+  "activityHistory": "Tarih",
+  "activityEmpty": "Henüz kayıt yok.",
+  "featureUnavailable": "Bu özelliği kullanmak için sunucunuzu güncelleyin. Her zamanki bakım aletleriniz hâlâ mevcuttur.",
+  "activityName": "Etkinlik adı",
+  "activityCategory": "Kategori",
+  "activityAreas": "Gelişim alanları",
+  "newActivity": "Yeni aktivite",
+  "newCategory": "Yeni kategori",
+  "newArea": "Yeni geliştirme alanı",
+  "manageActivities": "Platformdaki alanları ve rehberliği yönetin",
+  "activityFinishHint": "Bu ekranı açtığınızda bitiş zamanı yakalanır.",
+  "activityRetryHint": "Onay alınmadı. Yeniden dene, kaydı çoğaltmadan aynı bitiş saatini ve yanıtları gönderir.",
+  "activitySaved": "Etkinlik kaydedildi",
+  "activityYes": "Evet",
+  "activityNo": "Hayır",
+  "activityClear": "Temizle",
+  "activitySearch": "Etkinlikleri arayın",
+  "activityDetails": "Talimatlar ve materyaller",
+  "incidentSituation": "Durum",
+  "incidentIntensity": "Yoğunluk (isteğe bağlı)",
+  "incidentTime": "Şu saatte meydana geldi:",
+  "newSituation": "Yeni durum",
+  "incidentUncertain": "Sonuç belirsizdir. Yinelemeyi önlemek için yeniden denemeden önce geçmişi kontrol edin.",
+  "careReports": "Raporlar",
+  "incidentReport": "Güne ve duruma göre olaylar",
+  "activityCountReport": "Gün bazında tamamlanan faaliyetler",
+  "activityDurationReport": "Günlük aktivite süresi",
+  "careAll": "Hepsi",
+  "summaryServerZone": "Sunucu saat diliminde seçilen gün",
+  "summaryNewCompleted": "Tamamlanan faaliyetler bugün başladı",
+  "summaryNewDuration": "Etkinlik süresi bugün tamamlandı",
+  "summaryNewRunning": "Şu anda çalışıyor",
+  "summaryNewIncidents": "Bugünkü olaylar",
+  "careCollapse": "Daralt",
+  "careExpand": "Genişlet",
+  "carePrevious": "Önceki",
+  "careNext": "Sonraki",
+  "careRetry": "Yeniden dene",
+  "careNumberInvalid": "Geçerli bir numara girin.",
+  "incidentSaved": "Olay kaydedildi",
+  "rashCream": "Pişik kremi kullandınız mı?",
+  "bath": "Banyo",
+  "bathHistory": "Banyo geçmişi",
+  "lastBath": "Son banyo",
+  "bathEmpty": "Hiçbir banyo kaydedilmedi.",
+  "bathTime": "Şu saatte meydana geldi:",
+  "bathNotes": "Notlar (isteğe bağlı)",
+  "bathUncertain": "Yanıt kesildi. Tekrar kaydetmeden önce geçmişi kontrol edin.",
+  "bathChecked": "Kontrol ettim: bu banyo kaydedilmedi",
+  "bathRecorded": "Banyo kaydedildi",
+  "bathPrevious": "Önceki",
+  "bathNext": "Sonraki",
+  "bathSince": "Son banyodan bu yana geçen süre",
+  "developmentalMilestones": "Gelişimsel kilometre taşları",
+  "refreshMilestones": "Kilometre taşlarını yenile",
+  "currentMilestonesHint": "Yalnızca henüz ulaşılmayan ve beklenen süre içinde olan kilometre taşları gösterilir.",
+  "noCurrentMilestones": "Mevcut beklenen dönemde bekleyen dönüm noktası yok.",
+  "milestoneExpectedUntil": "{date} bekleniyor",
+  "markMilestoneAchieved": "Başarıldı olarak işaretle",
+  "milestoneSeenBefore": "Daha önce görüldü",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Kilometre taşlarını görüntüle",
+  "foodCatalog": "Gıdalar",
+  "foodCatalogHint": "İsteğe bağlı miktarlar ve derecelendirmeler. Yeni yiyecekler yemekle birlikte saklanır.",
+  "searchFoods": "Yiyecek arayın veya ekleyin",
+  "addFood": "Yiyecek ekle",
+  "removeFood": "Yiyecekleri çıkarın",
+  "foodRating": "Derecelendirme (isteğe bağlı; temizlemek için tekrar dokunun)",
+  "feedingUnit": "Birim",
+  "chooseFeedingUnit": "Bir ölçü birimi seçin",
+  "foodQuantity": "miktar",
+  "lastBreast": "Son meme (isteğe bağlı)",
+  "milestonesTab": "Kilometre Taşları",
+  "milestonesConnect": "Kilometre taşlarını görüntülemek için sunucunuza bağlanın.",
+  "milestonesPrevious": "Önceki ay",
+  "milestonesNext": "Gelecek ay",
+  "milestonesAll": "Hepsi",
+  "milestonesPending": "Beklemede",
+  "milestonesAchieved": "Başarıldı",
+  "milestonesOverdue": "Geçmiş beklenen dönem",
+  "milestonesEmptyPeriod": "Bu seçimde dönüm noktası yok.",
+  "milestonesPeriodHint": "{start}'den {end}'e kadar olan başarılar. Beklemede olan, bu dönemin sonuna kadar ulaşılamayan önceki kilometre taşlarını içerir.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Referans dönemi: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "{date}'de kaydedildi",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Bu başarı seçilen dönemden sonra kaydedildi.",
+  "milestoneMarkOnDate": "{date}'i işaretleyin",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Çocuk profilinde devre dışı bırakıldı",
+  "gapProfileMinutes": "Her {minutes} dakikada bir",
+  "gapProfileTarget": "Günlük hedef: {target} bebek bezi değişikliği",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Bildirimler",
+  "notificationUnreadCount": "Bildirimler: {count} okunmamış",
+  "notificationInboxHint": "Bu sürümden başlayarak, bu cihazda yayınlanan son 100 bildirim. Okundu olarak işaretlemek bakımı kaydetmez.",
+  "notificationInboxEmpty": "Henüz bildirim yok.",
+  "notificationInboxFailed": "Bildirimler güncellenemedi. Tekrar deneyin.",
+  "notificationRead": "Oku",
+  "notificationMarkRead": "Okundu olarak işaretle",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Uyarılar",
+  "todayAlertsEmpty": "Şu anda uyarı yok.",
+  "todayFeedingOverdue": "Beslenme aralığı aşıldı",
+  "todayDiaperOverdue": "Bez değiştirme aralığı aşıldı",
+  "todayLastCare": "Son kayıt: {time}",
+  "todayDoseSoon": "Önümüzdeki 15 dakika içinde doz",
+  "todayDoseOverdue": "Doz bekliyor — zamanı geldi",
+  "skipDose": "Atla",
+  "doseNotGiven": "Verilmedi",
+  "skipDoseHint": "Bu doz verilmedi olarak işaretlensin mi?",
+  "confirmSkipDose": "Verilmediğini onayla",
+  "activitiesTab": "Etkinlikler",
+  "calendarTitle": "Takvim",
+  "previousWeek": "Önceki hafta",
+  "nextWeek": "Sonraki hafta",
+  "noDayEvents": "Bu gün için planlanmış etkinlik yok.",
+  "childAgeYears": "{count, plural, zero{{count} yıl} one{{count} yıl} other{{count} yıl}}",
+  "childAgeMonths": "{count, plural, zero{{count} ay} one{{count} ay} other{{count} ay}}",
+  "childAgeDays": "{count, plural, zero{{count} gün} one{{count} gün} other{{count} gün}}"
+}

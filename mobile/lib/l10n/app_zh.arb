@@ -1,0 +1,486 @@
+{
+  "@@locale": "zh",
+  "appTitle": "Maria Morgana",
+  "today": "今天",
+  "medications": "药品",
+  "history": "期刊",
+  "greeting": "一点点关心。很多的爱。",
+  "dayTogether": "一次一天。",
+  "demo": "演示版",
+  "demoDescription": "使用示例数据进行探索。没有任何内容发送到您的服务器；应用程序关闭时条目会重置。",
+  "sampleChild": "样本儿童",
+  "quickCare": "关爱，触手可及",
+  "quickCareHint": "熟悉的手势。焕然一新。",
+  "feeding": "喂食",
+  "breastfeeding": "母乳喂养",
+  "sleep": "睡眠",
+  "tummyTime": "趴着时间",
+  "pumping": "吸奶",
+  "diaper": "换尿布",
+  "note": "记录",
+  "wet": "小便",
+  "solid": "脏",
+  "start": "开始",
+  "finish": "完成",
+  "running": "进行中",
+  "ready": "当你准备好时",
+  "save": "保存条目",
+  "cancel": "取消",
+  "notes": "注释（可选）",
+  "feedingType": "食品",
+  "breastMilk": "母乳",
+  "formula": "配方奶",
+  "fortifiedMilk": "强化奶",
+  "solidFood": "食品",
+  "feedingMethod": "喂食情况如何？",
+  "leftBreast": "左",
+  "rightBreast": "右",
+  "bothBreasts": "两者都",
+  "bottle": "奶瓶",
+  "parentFed": "父母喂养",
+  "selfFed": "自己吃",
+  "amount": "金额（可选）",
+  "amountHint": "如果没有记录则留空",
+  "invalidAmount": "输入非负金额或留空。",
+  "noAmount": "未记录",
+  "decreaseAmount": "减少金额",
+  "increaseAmount": "增加金额",
+  "saveDemo": "样本条目已保存",
+  "medicationsToday": "今日用药",
+  "viewAll": "查看全部",
+  "givenNow": "刚刚已给药",
+  "givenEarlier": "之前已给药",
+  "confirmDose": "确认给药",
+  "confirmHint": "记录现在给出的样品剂量。",
+  "earlyHint": "该剂量安排在稍后进行。仅在已给出的情况下进行确认。",
+  "chooseTime": "选择实际时间",
+  "givenAt": "已于 {time} 给药",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "预定{time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "实际时间",
+  "pending": "未记录",
+  "doseSaved": "记录样本剂量",
+  "doseConflict": "该剂量已被记录。",
+  "futureTime": "管理时间不能是将来的时间。",
+  "sampleMedicine": "样品药",
+  "sampleDose": "治疗的金额和单位",
+  "medicationHint": "对接下来发生的事情有清晰的认识。",
+  "todayFilter": "今天",
+  "nextDays": "未来 3 天",
+  "journalHint": "微小的时刻，都集中在一处。",
+  "noEntries": "你的一天从这里开始",
+  "noEntriesHint": "保存的记录出现在此处。",
+  "settings": "外观与关于",
+  "appearance": "外观",
+  "system": "系统",
+  "light": "浅色",
+  "dark": "深色",
+  "language": "语言",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "原创图标和制作人员名单",
+  "creditsHint": "Baby Buddy 中熟悉的图标及其原创作品。",
+  "close": "关闭",
+  "recentCare": "最近的护理",
+  "selectChild": "选择一个孩子",
+  "demoOnly": "交互式预览·样本数据",
+  "timerHint": "现在就开始吧。完成后添加详细信息。",
+  "elapsed": "经过时间",
+  "emptyNotes": "保存前写下注释。",
+  "childChanged": "选定的孩子",
+  "noneScheduled": "这段时间没有任何安排。",
+  "serverAddress": "服务器地址",
+  "username": "用户名",
+  "password": "密码",
+  "loginHint": "连接到您的 Baby Buddy 服务器。",
+  "signIn": "登录",
+  "signOut": "退出/更改服务器",
+  "connecting": "正在连接…",
+  "showPassword": "显示或隐藏密码",
+  "requiredField": "必填字段",
+  "invalidAddress": "输入有效的 HTTP 或 HTTPS 服务器地址。",
+  "connectionError": "无法连接。检查地址和您的连接，然后重试。",
+  "sessionExpired": "再次登录。检查您的用户名和密码。",
+  "permissionError": "服务器拒绝访问。检查您的帐户权限并重新登录。",
+  "apiUnavailable": "该服务器不提供所需的 API v2。检查其地址和版本。",
+  "serverConflict": "该记录在服务器上发生了更改。继续之前先刷新一下。",
+  "invalidRecord": "服务器拒绝了这些字段。保存前查看记录。",
+  "tlsError": "无法验证服务器证书。检查其 HTTPS 配置。",
+  "uncertainSave": "未收到确认。再次发送之前刷新并检查历史记录。",
+  "savedOnServer": "记录保存在服务器上",
+  "refresh": "刷新",
+  "loadMore": "加载更多",
+  "noChildren": "此帐户没有可用的儿童。",
+  "diaperColor": "颜色（可选）",
+  "colorNone": "未记录",
+  "colorBlack": "黑色",
+  "colorBrown": "棕色",
+  "colorGray": "灰色",
+  "colorGreen": "绿色",
+  "colorOrange": "橙色",
+  "colorRed": "红色",
+  "colorWhite": "白色",
+  "colorYellow": "黄色",
+  "realConfirmHint": "仅确认是否给予了该剂量。",
+  "realDoseSaved": "服务器上记录的剂量",
+  "cannotConfirm": "您的帐户无法确认该剂量。",
+  "openPlatform": "开放平台",
+  "openRecordPlatform": "平台开放",
+  "browserError": "无法打开浏览器。检查是否安装了浏览器。",
+  "countdowns": "倒计时",
+  "countdownHint": "选择一个已保存的原因，例如打嗝，然后开始倒计时。",
+  "newCountdownPreset": "新保存的倒计时",
+  "editCountdownPreset": "编辑预设",
+  "countdownReason": "原因",
+  "countdownExample": "例如打嗝",
+  "countdownMinutes": "持续时间（分钟）",
+  "countdownDurationError": "输入 1 到 1440 之间的整数。",
+  "activeCountdownPreset": "活动预设",
+  "countdownCompleted": "已完成",
+  "countdownCancelled": "取消",
+  "countdownEnds": "结束于 {time}",
+  "countdownWaiting": "时间结束——等待服务器确认。",
+  "cancelCountdown": "取消倒计时",
+  "countdownNotes": "添加或编辑注释",
+  "countdownSyncHint": "服务器上继续倒计时。刷新即可协调。",
+  "countdownFinished": "倒计时结束。其记载是有史可查的。",
+  "savedCountdowns": "已保存倒计时",
+  "noCountdownPresets": "保存原因和持续时间以便下次重复使用。",
+  "countdownDuration": "{minutes} 分钟",
+  "countdownArchived": "已存档",
+  "noRunningCountdowns": "没有倒计时。",
+  "noCountdownHistory": "还没有倒计时记录。",
+  "previousPage": "上一页",
+  "countdownHistory": "倒计时历史",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "活动",
+  "newEvent": "新活动",
+  "eventDetails": "活动详情",
+  "eventTitleLabel": "标题",
+  "eventStart": "开始",
+  "eventEnd": "结束",
+  "optionalEnd": "没有结束时间",
+  "removeEnd": "删除结束时间",
+  "eventLocation": "地点",
+  "cancelEvent": "活动取消",
+  "saveEvent": "保存事件",
+  "eventUncertain": "服务器可能已保存此事件。关闭并刷新议程，然后重试。",
+  "careReminders": "护理提醒",
+  "reminderTiming": "按规定时间服药。事件发生前 15 分钟。当时间用完时进行倒计时。",
+  "reminderSyncHint": "包括所有儿童。每天打开或刷新应用程序以在接下来的三天内更新并接收来自平台的更改。预定提醒在应用程序关闭时起作用。",
+  "reminderCoverage": "提醒已同步至少 {time}",
+  "notificationsBlocked": "Android 设置中的通知被阻止。",
+  "exactAlarmHint": "允许在预定时间发出精确的警报提醒。否则 Android 可能会延迟它们。",
+  "allowExactAlarms": "允许精确的警报",
+  "notificationSettings": "安卓通知设置",
+  "reminderSyncFailed": "无法刷新提醒。之前的日程仍然保存；连接后再次刷新。",
+  "previousMonth": "上个月",
+  "nextMonth": "下个月",
+  "noCalendarItems": "这个月没有任何安排。",
+  "doseRecorded": "已记录给药",
+  "refreshAgenda": "刷新议程和提醒",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "启用护理提醒？",
+  "enableNotifications": "启用通知",
+  "notNow": "现在不行",
+  "countdownNotificationReady": "计划在倒计时结束时发送通知，包括应用程序关闭时。",
+  "countdownNotificationOff": "启用在倒计时结束时发出提醒的通知。",
+  "summaryTitle": "总结",
+  "summaryFeedings": "喂食",
+  "summaryDiapers": "换尿布",
+  "summaryNotes": "成长记录",
+  "summaryDayHint": "计数使用该设备时区中每条记录的开始时间。活动计时器单独出现。",
+  "summaryNoAccess": "此帐户没有可用的护理类别。",
+  "summaryRecords": "这一天的记录",
+  "summarySinceFeeding": "自上次喂食结束以来",
+  "summarySinceLast": "自上次记录以来",
+  "summaryNoRecord": "还没有记录",
+  "summaryJustNow": "不到一分钟",
+  "summaryRecordedTime": "这一天的记录时间：{time}",
+  "summaryInProgress": "计时器正在进行中 · 尚未包含在保存的记录中",
+  "summaryMinutes": "{minutes} 分钟",
+  "summaryHours": "{hours} 小时 {minutes} 分钟",
+  "summaryDays": "{days} 天 {hours} 小时",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "护理间隔警报",
+  "gapHint": "间隔来自平台上的儿童个人资料。在那里编辑它们； Android 通知权限在此设备上进行管理。",
+  "gapMinutes": "分钟",
+  "gapInvalid": "输入大于零的间隔，最多 365 天。",
+  "gapFeedingHint": "从上次保存的喂养结束时开始，包括母乳、奶瓶和固体食物。",
+  "gapDiaperHint": "从上次保存的尿布更换开始。",
+  "gapSyncHint": "每个时间间隔一个通知。保存的记录会重置警报。如果没有以前的记录，则不会安排警报。当应用程序同步时，来自其他设备的配置文件更改和记录就会生效。同步后不久就会发出逾期警报通知。",
+  "gapSaved": "已保存设置并同步提醒。",
+  "gapFailed": "无法更新配置文件间隔或通知。检查连接和权限，然后刷新。",
+  "gapSaving": "正在保存...",
+  "gapReady": "允许 Android 通知。启用的警报将使用您配置的时间间隔。",
+  "gapOff": "启用 Android 通知以接收间隔警报。",
+  "gapSave": "保存设置",
+  "gapHours": "时间",
+  "gapInvalidHours": "使用 0 到 8760 小时。",
+  "gapInvalidMinutes": "使用 0 到 59 分钟。",
+  "noteTags": "标签",
+  "noteTagName": "标签名",
+  "noteAddTag": "添加标签",
+  "noteGeneralTags": "一般标签",
+  "noteAttachments": "附件",
+  "noteAddFiles": "添加文件或照片",
+  "noteFileLimits": "每次上传最多 20 个文件，每个文件 10 MB，总计 90 MB。",
+  "noteFileError": "无法访问该文件。选择每个最大 10 MB 的非空文件，总计最多 20 到 90 MB。需要兼容的应用程序才能打开附件。",
+  "noteUploadsDisabled": "此服务器上禁止上传。",
+  "noteRemoveOnSave": "保存后将被删除",
+  "noteUndoRemove": "撤消删除操作",
+  "noteRemoveFile": "删除附件",
+  "notePendingFile": "待保存",
+  "noteRequired": "写个便条。",
+  "noteUncertain": "服务器未确认此上传。在再次尝试之前检查日记或平台，以避免重复的注释或附件。您的草稿已保留。",
+  "noteRetryTitle": "重试前检查",
+  "noteRetryConfirmed": "我查了一下；允许重试",
+  "noteUploading": "保存笔记和文件...",
+  "noteOpen": "打开注释和附件",
+  "noteLegacyImage": "打开现有照片",
+  "customActivities": "定制活动",
+  "incidents": "异常情况",
+  "additionalCare": "更多关爱",
+  "activityCatalog": "目录",
+  "activityHistory": "历史",
+  "activityEmpty": "暂无记录。",
+  "featureUnavailable": "更新您的服务器以使用此功能。您常用的护理工具仍然可用。",
+  "activityName": "活动名称",
+  "activityCategory": "类别",
+  "activityAreas": "开发领域",
+  "newActivity": "新活动",
+  "newCategory": "新类别",
+  "newArea": "新开发区",
+  "manageActivities": "平台上的管理字段和指导",
+  "activityFinishHint": "当您打开此屏幕时，将捕获结束时间。",
+  "activityRetryHint": "未收到确认。重试发送相同的结束时间和应答，而不重复记录。",
+  "activitySaved": "活动已保存",
+  "activityYes": "是的",
+  "activityNo": "否",
+  "activityClear": "清除",
+  "activitySearch": "搜索活动",
+  "activityDetails": "说明和材料",
+  "incidentSituation": "情况",
+  "incidentIntensity": "强度（可选）",
+  "incidentTime": "发生于",
+  "newSituation": "新形势",
+  "incidentUncertain": "结果是不确定的。在重试之前检查历史记录以避免重复。",
+  "careReports": "报告",
+  "incidentReport": "按日期和情况划分的事件",
+  "activityCountReport": "当天完成的活动",
+  "activityDurationReport": "每日活动时间",
+  "careAll": "全部",
+  "summaryServerZone": "服务器时区中的选定日期",
+  "summaryNewCompleted": "今天开始的活动已完成",
+  "summaryNewDuration": "今天完成活动时间",
+  "summaryNewRunning": "目前正在运行",
+  "summaryNewIncidents": "今天的事件",
+  "careCollapse": "崩溃",
+  "careExpand": "展开",
+  "carePrevious": "上一页",
+  "careNext": "下一页",
+  "careRetry": "重试",
+  "careNumberInvalid": "输入有效号码。",
+  "incidentSaved": "事件已保存",
+  "rashCream": "用过尿布疹膏吗？",
+  "bath": "巴斯",
+  "bathHistory": "巴斯历史",
+  "lastBath": "最后一次洗澡",
+  "bathEmpty": "没有洗澡记录。",
+  "bathTime": "发生于",
+  "bathNotes": "注释（可选）",
+  "bathUncertain": "回应被打断。再次录制前请检查历史记录。",
+  "bathChecked": "我查了一下：这个浴池没有保存",
+  "bathRecorded": "沐浴记录",
+  "bathPrevious": "上一页",
+  "bathNext": "下一页",
+  "bathSince": "距离上次洗澡的时间",
+  "developmentalMilestones": "发展里程碑",
+  "refreshMilestones": "刷新里程碑",
+  "currentMilestonesHint": "仅显示尚未实现且在预期期限内的里程碑。",
+  "noCurrentMilestones": "当前预期期间没有待完成的里程碑。",
+  "milestoneExpectedUntil": "预计{date}",
+  "markMilestoneAchieved": "标记为已实现",
+  "milestoneSeenBefore": "以前见过",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "查看里程碑",
+  "foodCatalog": "食品",
+  "foodCatalogHint": "可选数量和额定值。新食物会随餐一起保存。",
+  "searchFoods": "搜索或添加食物",
+  "addFood": "添加食物",
+  "removeFood": "取出食物",
+  "foodRating": "评级（可选；再次点击可清除）",
+  "feedingUnit": "单位",
+  "chooseFeedingUnit": "选择测量单位",
+  "foodQuantity": "数量",
+  "lastBreast": "最后一个乳房（可选）",
+  "milestonesTab": "里程碑",
+  "milestonesConnect": "连接到您的服务器以查看里程碑。",
+  "milestonesPrevious": "上个月",
+  "milestonesNext": "下个月",
+  "milestonesAll": "全部",
+  "milestonesPending": "待定",
+  "milestonesAchieved": "已达成",
+  "milestonesOverdue": "过去的预期期间",
+  "milestonesEmptyPeriod": "此选择中没有里程碑。",
+  "milestonesPeriodHint": "成就从 {start} 到 {end}。待定包括在此期间结束时尚未实现的早期里程碑。",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "参考期：{start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "记录于{date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "该成就是在选定的时间段之后记录的。",
+  "milestoneMarkOnDate": "标记{date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "在儿童个人资料中禁用",
+  "gapProfileMinutes": "每 {minutes} 分钟",
+  "gapProfileTarget": "每日目标：{target} 次换尿布",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "通知",
+  "notificationUnreadCount": "通知：{count} 条未读",
+  "notificationInboxHint": "从该版本开始，该设备上最近发出的 100 条通知。标记为已读并不记录护理。",
+  "notificationInboxEmpty": "还没有通知。",
+  "notificationInboxFailed": "无法更新通知。再试一次。",
+  "notificationRead": "阅读",
+  "notificationMarkRead": "标记为已读",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "提醒",
+  "todayAlertsEmpty": "目前没有提醒。",
+  "todayFeedingOverdue": "已超过喂养间隔",
+  "todayDiaperOverdue": "已超过换尿布间隔",
+  "todayLastCare": "最后记录：{time}",
+  "todayDoseSoon": "未来15分钟内需要给药",
+  "todayDoseOverdue": "尚未给药 — 已到时间",
+  "skipDose": "跳过",
+  "doseNotGiven": "未服药",
+  "skipDoseHint": "将本次剂量标记为未服药？",
+  "confirmSkipDose": "确认未服药",
+  "activitiesTab": "活动",
+  "calendarTitle": "日历",
+  "previousWeek": "上一周",
+  "nextWeek": "下一周",
+  "noDayEvents": "这一天没有安排。",
+  "childAgeYears": "{count, plural, zero{{count} 年} one{{count} 年} other{{count} 年}}",
+  "childAgeMonths": "{count, plural, zero{{count} 个月} one{{count} 个月} other{{count} 个月}}",
+  "childAgeDays": "{count, plural, zero{{count} 天} one{{count} 天} other{{count} 天}}"
+}

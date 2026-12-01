@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../feeding/feeding_options.dart';
 import 'package:flutter/foundation.dart';
 
 enum CareKind { feeding, sleep, tummyTime, pumping, diaper, note, medication }
@@ -10,11 +11,15 @@ enum FeedingMethod { left, right, both, bottle, parentFed, selfFed }
 class CareDraft {
   String notes = '';
   String amount = '';
+  String? amountUnit;
+  final List<FoodPortion> portions = [];
   Food? food;
   FeedingMethod? method;
+  String? lastBreast;
   String color = '';
   bool wet = false;
   bool solid = false;
+  bool rashCream = false;
 }
 
 class CareEntry {
@@ -27,6 +32,7 @@ class CareEntry {
     this.amount,
     this.food,
     this.method,
+    this.lastBreast,
     this.color = '',
     this.details = const [],
     this.tags = const [],
@@ -35,6 +41,8 @@ class CareEntry {
     this.webRecordId,
     this.wet = false,
     this.solid = false,
+    this.rashCream,
+    this.resource,
   });
   final String childId;
   final CareKind kind;
@@ -44,6 +52,7 @@ class CareEntry {
   final double? amount;
   final Food? food;
   final FeedingMethod? method;
+  final String? lastBreast;
   final String color;
   final List<String> details;
   final List<String> tags;
@@ -52,6 +61,8 @@ class CareEntry {
   final String? webRecordId;
   final bool wet;
   final bool solid;
+  final bool? rashCream;
+  final String? resource;
 }
 
 class ScheduledDose {
@@ -65,11 +76,16 @@ class ScheduledDose {
     this.signature = '',
     this.canConfirm = true,
     this.takenAt,
+    this.skippedAt,
+    this.canSkip = false,
   });
   final String id;
   final String childId;
   final DateTime scheduledAt;
   DateTime? takenAt;
+  DateTime? skippedAt;
+  final bool canSkip;
+  bool get resolved => takenAt != null || skippedAt != null;
   final String? title;
   final String? detail;
   final int? treatmentId;
@@ -101,10 +117,16 @@ class CareStore extends ChangeNotifier {
   static const children = {'bia': 'Bia', 'leo': 'Léo'};
   Map<String, String> get childNames => children;
   Future<Uint8List?>? childPhoto(String id) => null;
+  DateTime? childBirthDate(String id) => null;
   bool get isDemo => true;
   bool get busy => false;
   String get serverAddress => '';
   Future<void> reload() async {}
+  Future<FeedingOptions> feedingOptions() async => const FeedingOptions(
+    supported: true,
+    units: {'ml': 'mL', 'l': 'L', 'g': 'g', 'kg': 'kg'},
+    defaultUnit: 'ml',
+  );
   Future<void> persistDrafts() async {}
   void clearDraft(CareKind kind) => _drafts.remove(_key(kind));
   String childId = 'bia';
@@ -138,6 +160,11 @@ class CareStore extends ChangeNotifier {
 
   CareDraft draft(CareKind kind) =>
       _drafts.putIfAbsent(_key(kind), CareDraft.new);
+  CareDraft foodDraft() => _drafts.putIfAbsent(
+    '$childId-quick-food',
+    () => CareDraft()..food = Food.solidFood,
+  );
+  void clearFoodDraft() => _drafts.remove('$childId-quick-food');
   DateTime? startedAt(CareKind kind) => _timers[_key(kind)];
   FutureOr<void> start(CareKind kind) {
     if (![
@@ -152,10 +179,11 @@ class CareStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  void setDiaper({bool? wet, bool? solid}) {
+  void setDiaper({bool? wet, bool? solid, bool? rashCream}) {
     final value = draft(CareKind.diaper);
     if (wet != null) value.wet = wet;
     if (solid != null) value.solid = solid;
+    if (rashCream != null) value.rashCream = rashCream;
     notifyListeners();
   }
 
@@ -168,8 +196,18 @@ class CareStore extends ChangeNotifier {
     return amount;
   }
 
-  FutureOr<void> save(CareKind kind) {
-    final value = draft(kind);
+  FutureOr<void> save(CareKind kind) => _save(kind);
+  FutureOr<void> saveFood() => _save(CareKind.feeding, quickFood: true);
+  FutureOr<void> _save(CareKind kind, {bool quickFood = false}) {
+    final value = quickFood ? foodDraft() : draft(kind);
+    if (quickFood &&
+        (value.food != Food.solidFood ||
+            ![
+              FeedingMethod.parentFed,
+              FeedingMethod.selfFed,
+            ].contains(value.method))) {
+      throw StateError('Choose a food feeding method');
+    }
     if (kind == CareKind.feeding &&
         (value.food == null ||
             !methodsFor(value.food!).contains(value.method))) {
@@ -184,7 +222,8 @@ class CareStore extends ChangeNotifier {
     if (kind == CareKind.diaper && !value.wet && !value.solid) {
       throw const FormatException('Empty diaper');
     }
-    if ([
+    if (!quickFood &&
+        [
           CareKind.feeding,
           CareKind.sleep,
           CareKind.tummyTime,
@@ -198,18 +237,27 @@ class CareStore extends ChangeNotifier {
         childId: childId,
         kind: kind,
         time: clock(),
-        startedAt: startedAt(kind),
+        startedAt: quickFood ? null : startedAt(kind),
         notes: value.notes.trim(),
         amount: amount,
         food: kind == CareKind.feeding ? value.food : null,
         method: kind == CareKind.feeding ? value.method : null,
+        lastBreast:
+            kind == CareKind.feeding && value.method == FeedingMethod.both
+            ? value.lastBreast
+            : null,
         color: value.color,
         wet: value.wet,
         solid: value.solid,
+        rashCream: kind == CareKind.diaper ? value.rashCream : null,
       ),
     );
-    _timers.remove(_key(kind));
-    _drafts.remove(_key(kind));
+    if (quickFood) {
+      clearFoodDraft();
+    } else {
+      _timers.remove(_key(kind));
+      clearDraft(kind);
+    }
     notifyListeners();
   }
 
@@ -221,7 +269,7 @@ class CareStore extends ChangeNotifier {
     if (!doses.contains(dose) || dose.childId != childId) {
       throw StateError('Wrong dose');
     }
-    if (dose.takenAt != null) throw StateError('Already recorded');
+    if (dose.resolved) throw StateError('Already recorded');
     final now = clock();
     final actual = actualTime ?? now;
     if (actual.isAfter(now)) throw const FormatException('Future time');
@@ -232,6 +280,17 @@ class CareStore extends ChangeNotifier {
     _entries.add(
       CareEntry(childId: dose.childId, kind: CareKind.medication, time: actual),
     );
+    notifyListeners();
+  }
+
+  FutureOr<void> skipDose(ScheduledDose dose) {
+    if (!doses.contains(dose) ||
+        dose.childId != childId ||
+        !dose.canSkip ||
+        dose.resolved) {
+      throw StateError('Dose cannot be skipped');
+    }
+    dose.skippedAt = clock();
     notifyListeners();
   }
 

@@ -2,6 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/features/summary/summary_interval.dart';
 
 void main() {
+  test('daily target colors retain fractional minutes', () {
+    expect(
+      summaryIntervalState(const Duration(minutes: 205, seconds: 40), 1440 / 7),
+      SummaryIntervalState.warning,
+    );
+    expect(
+      summaryIntervalState(const Duration(minutes: 205, seconds: 45), 1440 / 7),
+      SummaryIntervalState.overdue,
+    );
+  });
+
   test(
     'uses precise 80 and 100 percent boundaries without rounding elapsed minutes',
     () {

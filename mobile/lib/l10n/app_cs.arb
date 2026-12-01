@@ -1,0 +1,486 @@
+{
+  "@@locale": "cs",
+  "appTitle": "Maria Morgana",
+  "today": "Dnes",
+  "medications": "Léky",
+  "history": "Deník",
+  "greeting": "Trochu péče. Hodně lásky.",
+  "dayTogether": "Jeden den po druhém.",
+  "demo": "DEMO",
+  "demoDescription": "Prozkoumejte pomocí ukázkových dat. Na váš server se nic neodesílá; záznamy se resetují, když se aplikace zavře.",
+  "sampleChild": "Ukázkové dítě",
+  "quickCare": "Péče, na dosah",
+  "quickCareHint": "Známá gesta. Svěží vzhled.",
+  "feeding": "Krmení",
+  "breastfeeding": "Kojení",
+  "sleep": "Spánek",
+  "tummyTime": "Čas na bříško",
+  "pumping": "Odsávání mléka",
+  "diaper": "Výměna plenky",
+  "note": "Poznámka",
+  "wet": "Mokré",
+  "solid": "Špinavý",
+  "start": "Začátek",
+  "finish": "Dokončit",
+  "running": "Probíhá",
+  "ready": "Připraveni, až budete",
+  "save": "Uložit záznam",
+  "cancel": "Storno",
+  "notes": "Poznámky (volitelné)",
+  "feedingType": "Jídlo",
+  "breastMilk": "Mateřské mléko",
+  "formula": "Umělé mléko",
+  "fortifiedMilk": "Fortifikované mléko",
+  "solidFood": "Jídlo",
+  "feedingMethod": "Jaké bylo krmení?",
+  "leftBreast": "Vlevo",
+  "rightBreast": "Správně",
+  "bothBreasts": "Obojí",
+  "bottle": "Láhev",
+  "parentFed": "Krmený rodičem",
+  "selfFed": "Najezený sám",
+  "amount": "Částka (volitelné)",
+  "amountHint": "Pokud není zaznamenáno, ponechte prázdné",
+  "invalidAmount": "Zadejte nezápornou částku nebo nechte pole prázdné.",
+  "noAmount": "Nezaznamenáno",
+  "decreaseAmount": "Snížit částku",
+  "increaseAmount": "Zvyšte množství",
+  "saveDemo": "Vzorový záznam byl uložen",
+  "medicationsToday": "Dnešní léky",
+  "viewAll": "Zobrazit vše",
+  "givenNow": "Nyní dáno",
+  "givenEarlier": "Dáno dříve",
+  "confirmDose": "Potvrdit podání dávky",
+  "confirmHint": "Zaznamenejte tuto vzorovou dávku, jak je nyní uvedena.",
+  "earlyHint": "Tato dávka je naplánována na později. Potvrďte pouze v případě, že již byla zadána.",
+  "chooseTime": "Vyberte skutečný čas",
+  "givenAt": "Podáno v {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Naplánováno na {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Skutečný čas",
+  "pending": "Nezaznamenáno",
+  "doseSaved": "Zaznamenána dávka vzorku",
+  "doseConflict": "Tato dávka již byla zaznamenána.",
+  "futureTime": "Čas administrace nemůže být v budoucnosti.",
+  "sampleMedicine": "Ukázka léku",
+  "sampleDose": "Částka a jednotka z ošetření",
+  "medicationHint": "Jasný pohled na to, co bude následovat.",
+  "todayFilter": "Dnes",
+  "nextDays": "Další 3 dny",
+  "journalHint": "Malé okamžiky, vše na jednom místě.",
+  "noEntries": "Váš den začíná zde",
+  "noEntriesHint": "Zde se zobrazí uložené záznamy.",
+  "settings": "Vzhled a informace",
+  "appearance": "Vzhled",
+  "system": "Systém",
+  "light": "Světlý",
+  "dark": "Tmavý",
+  "language": "Jazyk",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Originální ikony a kredity",
+  "creditsHint": "Známé ikony z Baby Buddy s jejich původními titulky.",
+  "close": "Zavřít",
+  "recentCare": "Nedávná péče",
+  "selectChild": "Vyberte si dítě",
+  "demoOnly": "Interaktivní náhled · ukázková data",
+  "timerHint": "Začněte hned. Po dokončení přidejte podrobnosti.",
+  "elapsed": "Uplynulý čas",
+  "emptyNotes": "Před uložením napište poznámku.",
+  "childChanged": "Dítě vybráno",
+  "noneScheduled": "V tomto období není nic naplánováno.",
+  "serverAddress": "Adresa serveru",
+  "username": "Uživatelské jméno",
+  "password": "Heslo",
+  "loginHint": "Připojte se k serveru Baby Buddy.",
+  "signIn": "Přihlaste se",
+  "signOut": "Odhlaste se / změňte server",
+  "connecting": "Připojování…",
+  "showPassword": "Zobrazit nebo skrýt heslo",
+  "requiredField": "Povinné pole",
+  "invalidAddress": "Zadejte platnou adresu serveru HTTP nebo HTTPS.",
+  "connectionError": "Připojení se nezdařilo. Zkontrolujte adresu a připojení a zkuste to znovu.",
+  "sessionExpired": "Znovu se přihlaste. Zkontrolujte své uživatelské jméno a heslo.",
+  "permissionError": "Server odepřel přístup. Zkontrolujte oprávnění účtu a znovu se přihlaste.",
+  "apiUnavailable": "Tento server nenabízí požadované API v2. Zkontrolujte jeho adresu a verzi.",
+  "serverConflict": "Tento záznam se na serveru změnil. Před pokračováním obnovte.",
+  "invalidRecord": "Server odmítl pole. Před uložením záznam zkontrolujte.",
+  "tlsError": "Certifikát serveru nelze ověřit. Zkontrolujte jeho konfiguraci HTTPS.",
+  "uncertainSave": "Nebylo přijato žádné potvrzení. Před dalším odesláním aktualizujte a zkontrolujte historii.",
+  "savedOnServer": "Záznam uložen na serveru",
+  "refresh": "Obnovit",
+  "loadMore": "Načíst více",
+  "noChildren": "Pro tento účet nejsou k dispozici žádné děti.",
+  "diaperColor": "Barva (volitelné)",
+  "colorNone": "Nezaznamenáno",
+  "colorBlack": "Černá",
+  "colorBrown": "Hnědá",
+  "colorGray": "Šedá",
+  "colorGreen": "Zelená",
+  "colorOrange": "Oranžová",
+  "colorRed": "Červená",
+  "colorWhite": "Bílá",
+  "colorYellow": "Žlutá",
+  "realConfirmHint": "Potvrďte pouze v případě, že byla podána tato dávka.",
+  "realDoseSaved": "Dávka zaznamenaná na serveru",
+  "cannotConfirm": "Váš účet nemůže potvrdit tuto dávku.",
+  "openPlatform": "Otevřená platforma",
+  "openRecordPlatform": "Otevřete na platformě",
+  "browserError": "Prohlížeč nelze otevřít. Zkontrolujte, zda je nainstalován prohlížeč.",
+  "countdowns": "Odpočítávání",
+  "countdownHint": "Vyberte uložený důvod, například říhání, a spusťte odpočítávání.",
+  "newCountdownPreset": "Nové uložené odpočítávání",
+  "editCountdownPreset": "Upravit předvolbu",
+  "countdownReason": "Důvod",
+  "countdownExample": "Například říhání",
+  "countdownMinutes": "Doba trvání v minutách",
+  "countdownDurationError": "Zadejte celé číslo od 1 do 1440.",
+  "activeCountdownPreset": "Aktivní předvolba",
+  "countdownCompleted": "Dokončeno",
+  "countdownCancelled": "Zrušeno",
+  "countdownEnds": "Končí na {time}",
+  "countdownWaiting": "Čas skončil — čekání na potvrzení serveru.",
+  "cancelCountdown": "Zrušit odpočítávání",
+  "countdownNotes": "Přidejte nebo upravte poznámky",
+  "countdownSyncHint": "Odpočítávání pokračuje na serveru. Obnovte pro usmíření.",
+  "countdownFinished": "Odpočítávání skončilo. Jeho záznam je k dispozici v historii.",
+  "savedCountdowns": "Uložená odpočítávání",
+  "noCountdownPresets": "Uložte si důvod a dobu trvání pro další použití.",
+  "countdownDuration": "{minutes} minut",
+  "countdownArchived": "Archivováno",
+  "noRunningCountdowns": "Neběží žádné odpočítávání.",
+  "noCountdownHistory": "Zatím žádné záznamy odpočítávání.",
+  "previousPage": "Předchozí",
+  "countdownHistory": "Historie odpočítávání",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Události",
+  "newEvent": "Nová událost",
+  "eventDetails": "Podrobnosti o události",
+  "eventTitleLabel": "Název",
+  "eventStart": "Začíná",
+  "eventEnd": "Končí",
+  "optionalEnd": "Žádný čas konce",
+  "removeEnd": "Odstraňte čas ukončení",
+  "eventLocation": "Umístění",
+  "cancelEvent": "Zrušená akce",
+  "saveEvent": "Uložit událost",
+  "eventUncertain": "Je možné, že server tuto událost uložil. Před dalším pokusem zavřete a obnovte agendu.",
+  "careReminders": "Připomenutí péče",
+  "reminderTiming": "Léky v plánovaném čase. Akce 15 minut předem. Odpočítávají, když jejich čas vyprší.",
+  "reminderSyncHint": "Zahrnuje všechny děti. Denně otevřete nebo aktualizujte aplikaci, abyste obnovili další tři dny a obdrželi změny z platformy. Naplánovaná připomenutí fungují se zavřenou aplikací.",
+  "reminderCoverage": "Připomenutí synchronizována prostřednictvím alespoň {time}",
+  "notificationsBlocked": "Oznámení jsou blokována v nastavení Androidu.",
+  "exactAlarmHint": "Povolit přesné budíky pro připomenutí v naplánovaný čas. Jinak je může Android zdržet.",
+  "allowExactAlarms": "Povolit přesné alarmy",
+  "notificationSettings": "Nastavení upozornění pro Android",
+  "reminderSyncFailed": "Připomenutí se nepodařilo obnovit. Předchozí plán je stále uložen; po připojení znovu obnovte.",
+  "previousMonth": "Předchozí měsíc",
+  "nextMonth": "Příští měsíc",
+  "noCalendarItems": "Na tento měsíc není nic naplánováno.",
+  "doseRecorded": "Podání dávky zaznamenáno",
+  "refreshAgenda": "Aktualizujte agendu a připomenutí",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Povolit připomenutí péče?",
+  "enableNotifications": "Povolit upozornění",
+  "notNow": "Teď ne",
+  "countdownNotificationReady": "Oznámení je naplánováno, když odpočítávání skončí, včetně zavřené aplikace.",
+  "countdownNotificationOff": "Povolte upozornění, abyste byli upozorněni, když odpočítávání skončí.",
+  "summaryTitle": "Shrnutí",
+  "summaryFeedings": "Krmení",
+  "summaryDiapers": "Výměny plen",
+  "summaryNotes": "Poznámky",
+  "summaryDayHint": "Počty používají začátek každého záznamu v časovém pásmu tohoto zařízení. Aktivní časovače se zobrazují samostatně.",
+  "summaryNoAccess": "Pro tento účet nejsou k dispozici žádné kategorie péče.",
+  "summaryRecords": "rekordy v tento den",
+  "summarySinceFeeding": "Od konce posledního krmení",
+  "summarySinceLast": "Od posledního záznamu",
+  "summaryNoRecord": "Zatím žádný záznam",
+  "summaryJustNow": "Méně než minutu",
+  "summaryRecordedTime": "Zaznamenaný čas v tento den: {time}",
+  "summaryInProgress": "Probíhá časovač · ještě není zahrnut v uložených záznamech",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} h {minutes} min",
+  "summaryDays": "{days} d {hours} h",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Upozornění na interval péče",
+  "gapHint": "Intervaly vycházejí z podřízeného profilu na platformě. Upravte je tam; Na tomto zařízení je spravováno oprávnění k oznámení Android.",
+  "gapMinutes": "minut",
+  "gapInvalid": "Zadejte interval větší než nula, až 365 dní.",
+  "gapFeedingHint": "Začíná na konci posledního uloženého krmení, včetně prsu, láhve a pevných příkrmů.",
+  "gapDiaperHint": "Spustí se od poslední uložené výměny plenky.",
+  "gapSyncHint": "Jedno oznámení za interval. Uložený záznam resetuje výstrahu. Bez předchozího záznamu není naplánováno žádné upozornění. Změny profilu a záznamy z jiných zařízení se projeví při synchronizaci aplikace. Krátce po synchronizaci se zobrazí upozornění na zpoždění.",
+  "gapSaved": "Nastavení uložena a připomenutí synchronizována.",
+  "gapFailed": "Nelze aktualizovat intervaly profilu nebo oznámení. Zkontrolujte připojení a oprávnění a poté obnovte stránku.",
+  "gapSaving": "Ukládání…",
+  "gapReady": "Oznámení systému Android jsou povolena. Povolená upozornění budou používat vámi nakonfigurované intervaly.",
+  "gapOff": "Chcete-li dostávat intervalová upozornění, povolte oznámení systému Android.",
+  "gapSave": "Uložte nastavení",
+  "gapHours": "hodiny",
+  "gapInvalidHours": "Použijte 0 až 8760 hodin.",
+  "gapInvalidMinutes": "Použijte 0 až 59 minut.",
+  "noteTags": "Značky",
+  "noteTagName": "Název značky",
+  "noteAddTag": "Přidat značku",
+  "noteGeneralTags": "Obecné značky",
+  "noteAttachments": "Přílohy",
+  "noteAddFiles": "Přidejte soubory nebo fotografie",
+  "noteFileLimits": "Až 20 souborů na nahrání, každý 10 MB a celkem 90 MB.",
+  "noteFileError": "Nelze získat přístup k souboru. Vyberte neprázdné soubory o velikosti až 10 MB, maximálně 20 a 90 MB celkem. K otevírání příloh je vyžadována kompatibilní aplikace.",
+  "noteUploadsDisabled": "Nahrávání je na tomto serveru zakázáno.",
+  "noteRemoveOnSave": "Po uložení bude odstraněn",
+  "noteUndoRemove": "Vrátit zpět odstranění",
+  "noteRemoveFile": "Odstraňte přílohu",
+  "notePendingFile": "Čeká na uložení",
+  "noteRequired": "Napište poznámku.",
+  "noteUncertain": "Server toto nahrání nepotvrdil. Než to zkusíte znovu, zkontrolujte deník nebo platformu, abyste se vyhnuli duplicitní poznámce nebo příloze. Váš koncept byl zachován.",
+  "noteRetryTitle": "Před dalším pokusem zkontrolujte",
+  "noteRetryConfirmed": "Zkontroloval jsem; povolit opakování",
+  "noteUploading": "Ukládání poznámky a souborů…",
+  "noteOpen": "Otevřete poznámku a přílohy",
+  "noteLegacyImage": "Otevřít existující fotografii",
+  "customActivities": "Zakázkové činnosti",
+  "incidents": "Události",
+  "additionalCare": "Více péče",
+  "activityCatalog": "Katalog",
+  "activityHistory": "Historie",
+  "activityEmpty": "Zatím žádné záznamy.",
+  "featureUnavailable": "Chcete-li tuto funkci používat, aktualizujte svůj server. Vaše obvyklé nástroje pro péči jsou stále k dispozici.",
+  "activityName": "Název aktivity",
+  "activityCategory": "Kategorie",
+  "activityAreas": "Rozvojové oblasti",
+  "newActivity": "Nová aktivita",
+  "newCategory": "Nová kategorie",
+  "newArea": "Nová rozvojová oblast",
+  "manageActivities": "Spravujte pole a pokyny na platformě",
+  "activityFinishHint": "Při otevření této obrazovky se zaznamená čas ukončení.",
+  "activityRetryHint": "Potvrzení nebylo přijato. Opakovat odešle stejný čas ukončení a odpovědi bez duplikace záznamu.",
+  "activitySaved": "Aktivita uložena",
+  "activityYes": "Ano",
+  "activityNo": "ne",
+  "activityClear": "Jasný",
+  "activitySearch": "Vyhledávací aktivity",
+  "activityDetails": "Pokyny a materiály",
+  "incidentSituation": "Situace",
+  "incidentIntensity": "Intenzita (volitelné)",
+  "incidentTime": "Vyskytlo se v",
+  "newSituation": "Nová situace",
+  "incidentUncertain": "Výsledek je nejistý. Než to zkusíte znovu, zkontrolujte historii, abyste předešli duplikaci.",
+  "careReports": "Výkazy",
+  "incidentReport": "Incidenty podle dne a situace",
+  "activityCountReport": "Dokončené aktivity za den",
+  "activityDurationReport": "Denní doba aktivity",
+  "careAll": "všechny",
+  "summaryServerZone": "Vybraný den v časovém pásmu serveru",
+  "summaryNewCompleted": "Dnes byly zahájeny dokončené aktivity",
+  "summaryNewDuration": "Dnes dokončena doba aktivity",
+  "summaryNewRunning": "V současné době běží",
+  "summaryNewIncidents": "Incidenty dnes",
+  "careCollapse": "kolaps",
+  "careExpand": "Rozbalit",
+  "carePrevious": "Předchozí",
+  "careNext": "Další",
+  "careRetry": "Zkuste to znovu",
+  "careNumberInvalid": "Zadejte platné číslo.",
+  "incidentSaved": "Incident uložen",
+  "rashCream": "Použitý krém na plenkovou vyrážku?",
+  "bath": "Vana",
+  "bathHistory": "Historie lázní",
+  "lastBath": "Poslední koupel",
+  "bathEmpty": "Nebyly zaznamenány žádné koupele.",
+  "bathTime": "Vyskytlo se v",
+  "bathNotes": "Poznámky (volitelné)",
+  "bathUncertain": "Odezva byla přerušena. Před dalším nahráváním zkontrolujte historii.",
+  "bathChecked": "Zkontroloval jsem: tato koupel nebyla uložena",
+  "bathRecorded": "Bath zaznamenán",
+  "bathPrevious": "Předchozí",
+  "bathNext": "Další",
+  "bathSince": "Čas od poslední koupele",
+  "developmentalMilestones": "Vývojové milníky",
+  "refreshMilestones": "Obnovit milníky",
+  "currentMilestonesHint": "Zobrazeny jsou pouze milníky, které ještě nebyly dosaženy a v jejich očekávaném období.",
+  "noCurrentMilestones": "Žádné nevyřízené milníky v aktuálním očekávaném období.",
+  "milestoneExpectedUntil": "Očekáváno {date}",
+  "markMilestoneAchieved": "Označit jako dosažené",
+  "milestoneSeenBefore": "Viděno dříve",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Zobrazit milníky",
+  "foodCatalog": "Potraviny",
+  "foodCatalogHint": "Volitelná množství a hodnocení. S jídlem se ukládají nové potraviny.",
+  "searchFoods": "Vyhledejte nebo přidejte jídlo",
+  "addFood": "Přidejte jídlo",
+  "removeFood": "Odstraňte jídlo",
+  "foodRating": "Hodnocení (volitelné; dalším klepnutím vymažete)",
+  "feedingUnit": "Jednotka",
+  "chooseFeedingUnit": "Vyberte měrnou jednotku",
+  "foodQuantity": "množství",
+  "lastBreast": "Poslední prso (volitelné)",
+  "milestonesTab": "Milníky",
+  "milestonesConnect": "Chcete-li zobrazit milníky, připojte se k serveru.",
+  "milestonesPrevious": "Předchozí měsíc",
+  "milestonesNext": "Příští měsíc",
+  "milestonesAll": "všechny",
+  "milestonesPending": "Čeká na vyřízení",
+  "milestonesAchieved": "Dosaženo",
+  "milestonesOverdue": "Minulé očekávané období",
+  "milestonesEmptyPeriod": "V tomto výběru nejsou žádné milníky.",
+  "milestonesPeriodHint": "Úspěchy od {start} do {end}. Nevyřízené zahrnuje dřívější milníky, kterých nebylo dosaženo do konce tohoto období.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Referenční období: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Zaznamenáno na {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Tento úspěch byl zaznamenán po zvoleném období.",
+  "milestoneMarkOnDate": "Označte na {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Zakázáno v dětském profilu",
+  "gapProfileMinutes": "Každých {minutes} min",
+  "gapProfileTarget": "Denní cíl: {target} výměn plenek",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Oznámení",
+  "notificationUnreadCount": "Oznámení: {count} nepřečteno",
+  "notificationInboxHint": "Posledních 100 oznámení vydaných na tomto zařízení, počínaje touto verzí. Označení jako přečtené nezaznamenává péči.",
+  "notificationInboxEmpty": "Zatím žádná upozornění.",
+  "notificationInboxFailed": "Oznámení se nepodařilo aktualizovat. Zkuste to znovu.",
+  "notificationRead": "Přečtěte si",
+  "notificationMarkRead": "Označit jako přečtené",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Upozornění",
+  "todayAlertsEmpty": "Nyní nejsou žádná upozornění.",
+  "todayFeedingOverdue": "Interval krmení byl překročen",
+  "todayDiaperOverdue": "Interval přebalení byl překročen",
+  "todayLastCare": "Poslední záznam: {time}",
+  "todayDoseSoon": "Dávka během příštích 15 minut",
+  "todayDoseOverdue": "Dávka čeká — nastal čas podání",
+  "skipDose": "Přeskočit",
+  "doseNotGiven": "Nepodána",
+  "skipDoseHint": "Označit tuto dávku jako nepodanou?",
+  "confirmSkipDose": "Potvrdit nepodání",
+  "activitiesTab": "Aktivity",
+  "calendarTitle": "Kalendář",
+  "previousWeek": "Předchozí týden",
+  "nextWeek": "Příští týden",
+  "noDayEvents": "Na tento den není nic naplánováno.",
+  "childAgeYears": "{count, plural, zero{{count} let} one{{count} rok} other{{count} let}}",
+  "childAgeMonths": "{count, plural, zero{{count} měsíců} one{{count} měsíc} other{{count} měsíců}}",
+  "childAgeDays": "{count, plural, zero{{count} dní} one{{count} den} other{{count} dní}}"
+}

@@ -65,7 +65,7 @@ void main() {
         BabyBuddyApp(store: store, initialLocale: const Locale('pt')),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Diário').last);
+      await tester.tap(find.text('Resumo').last);
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.byKey(const Key('open-platform')));
       await tester.pumpAndSettle();

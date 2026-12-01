@@ -1,0 +1,486 @@
+{
+  "@@locale": "nb",
+  "appTitle": "Maria Morgana",
+  "today": "I dag",
+  "medications": "Medisiner",
+  "history": "Journal",
+  "greeting": "Litt omsorg. Mye kjærlighet.",
+  "dayTogether": "En dag av gangen.",
+  "demo": "DEMO",
+  "demoDescription": "Utforsk med eksempeldata. Ingenting sendes til serveren din; oppføringer tilbakestilles når appen lukkes.",
+  "sampleChild": "Prøvebarn",
+  "quickCare": "Omsorg, innen rekkevidde",
+  "quickCareHint": "De kjente gestene. Et friskt utseende.",
+  "feeding": "Mating",
+  "breastfeeding": "Amming",
+  "sleep": "Søvn",
+  "tummyTime": "Magetid",
+  "pumping": "Pumping",
+  "diaper": "Bleieskift",
+  "note": "Notat",
+  "wet": "Våt",
+  "solid": "Skittent",
+  "start": "Start",
+  "finish": "Fullfør",
+  "running": "Pågår",
+  "ready": "Klar når du er",
+  "save": "Lagre oppføringen",
+  "cancel": "Avbryt",
+  "notes": "Merknader (valgfritt)",
+  "feedingType": "Mat",
+  "breastMilk": "Brystmelk",
+  "formula": "Morsmelkerstatning",
+  "fortifiedMilk": "Forsterket melk",
+  "solidFood": "Mat",
+  "feedingMethod": "Hvordan var matingen?",
+  "leftBreast": "venstre",
+  "rightBreast": "Høyre",
+  "bothBreasts": "Begge deler",
+  "bottle": "Flaske",
+  "parentFed": "Foreldrestyrt mating",
+  "selfFed": "Selvstyrt mating",
+  "amount": "Beløp (valgfritt)",
+  "amountHint": "La stå tomt hvis det ikke er registrert",
+  "invalidAmount": "Angi et ikke-negativt beløp eller la stå tomt.",
+  "noAmount": "Ikke registrert",
+  "decreaseAmount": "Reduser beløpet",
+  "increaseAmount": "Øk beløpet",
+  "saveDemo": "Eksempeloppføring lagret",
+  "medicationsToday": "Dagens medisiner",
+  "viewAll": "Se alle",
+  "givenNow": "Gitt nå",
+  "givenEarlier": "Gitt tidligere",
+  "confirmDose": "Bekreft gitt dose",
+  "confirmHint": "Registrer denne prøvedosen som gitt nå.",
+  "earlyHint": "Denne dosen er planlagt til senere. Bekreft bare hvis den allerede er gitt.",
+  "chooseTime": "Velg faktisk tid",
+  "givenAt": "Gitt kl. {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Planlagt til {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Faktisk tid",
+  "pending": "Ikke registrert",
+  "doseSaved": "Prøvedose registrert",
+  "doseConflict": "Denne dosen er allerede registrert.",
+  "futureTime": "Administrasjonstiden kan ikke ligge i fremtiden.",
+  "sampleMedicine": "Prøvemedisin",
+  "sampleDose": "Mengde og enhet fra behandlingen",
+  "medicationHint": "Et klart syn på hva som kommer videre.",
+  "todayFilter": "I dag",
+  "nextDays": "Neste 3 dager",
+  "journalHint": "De små øyeblikkene, alt på ett sted.",
+  "noEntries": "Dagen din starter her",
+  "noEntriesHint": "Lagrede poster vises her.",
+  "settings": "Utseende og informasjon",
+  "appearance": "Utseende",
+  "system": "System",
+  "light": "Lys",
+  "dark": "Mørk",
+  "language": "Språk",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Originale ikoner og kreditter",
+  "creditsHint": "De kjente ikonene fra Baby Buddy, med sine originale kreditter.",
+  "close": "Lukk",
+  "recentCare": "Nylig omsorg",
+  "selectChild": "Velg et barn",
+  "demoOnly": "Interaktiv forhåndsvisning · eksempeldata",
+  "timerHint": "Start nå. Legg til detaljer når du er ferdig.",
+  "elapsed": "Forløpt tid",
+  "emptyNotes": "Skriv et notat før du lagrer.",
+  "childChanged": "Barn valgt",
+  "noneScheduled": "Ingenting planlagt i denne perioden.",
+  "serverAddress": "Serveradresse",
+  "username": "Brukernavn",
+  "password": "Passord",
+  "loginHint": "Koble til din Baby Buddy-server.",
+  "signIn": "Logg på",
+  "signOut": "Logg ut / bytt server",
+  "connecting": "Kobler til …",
+  "showPassword": "Vis eller skjul passord",
+  "requiredField": "Obligatorisk felt",
+  "invalidAddress": "Skriv inn en gyldig HTTP- eller HTTPS-serveradresse.",
+  "connectionError": "Kunne ikke koble til. Sjekk adressen og tilkoblingen din, og prøv på nytt.",
+  "sessionExpired": "Logg på igjen. Sjekk brukernavnet og passordet ditt.",
+  "permissionError": "Serveren nektet tilgang. Sjekk kontotillatelsene dine og logg på igjen.",
+  "apiUnavailable": "Denne serveren tilbyr ikke den nødvendige API v2. Sjekk adressen og versjonen.",
+  "serverConflict": "Denne posten ble endret på serveren. Oppdater før du fortsetter.",
+  "invalidRecord": "Serveren avviste feltene. Se gjennom posten før du lagrer.",
+  "tlsError": "Kunne ikke validere serversertifikatet. Sjekk HTTPS-konfigurasjonen.",
+  "uncertainSave": "Ingen bekreftelse mottatt. Oppdater og sjekk loggen før du sender på nytt.",
+  "savedOnServer": "Oppføringen er lagret på serveren",
+  "refresh": "Oppdater",
+  "loadMore": "Last inn mer",
+  "noChildren": "Ingen barn tilgjengelig for denne kontoen.",
+  "diaperColor": "Farge (valgfritt)",
+  "colorNone": "Ikke registrert",
+  "colorBlack": "Svart",
+  "colorBrown": "Brun",
+  "colorGray": "Grå",
+  "colorGreen": "Grønn",
+  "colorOrange": "Oransje",
+  "colorRed": "Rødt",
+  "colorWhite": "Hvit",
+  "colorYellow": "Gul",
+  "realConfirmHint": "Bekreft kun hvis denne dosen ble gitt.",
+  "realDoseSaved": "Dose registrert på serveren",
+  "cannotConfirm": "Kontoen din kan ikke bekrefte denne dosen.",
+  "openPlatform": "Åpen plattform",
+  "openRecordPlatform": "Åpne på plattform",
+  "browserError": "Kunne ikke åpne nettleseren. Sjekk at en nettleser er installert.",
+  "countdowns": "Nedtellinger",
+  "countdownHint": "Velg en lagret grunn, for eksempel raping, og start nedtellingen.",
+  "newCountdownPreset": "Ny lagret nedtelling",
+  "editCountdownPreset": "Rediger forhåndsinnstilling",
+  "countdownReason": "Grunn",
+  "countdownExample": "For eksempel raping",
+  "countdownMinutes": "Varighet i minutter",
+  "countdownDurationError": "Skriv inn et helt tall fra 1 til 1440.",
+  "activeCountdownPreset": "Aktiv forhåndsinnstilling",
+  "countdownCompleted": "Fullført",
+  "countdownCancelled": "Kansellert",
+  "countdownEnds": "Ender på {time}",
+  "countdownWaiting": "Tiden er over – venter på serverbekreftelse.",
+  "cancelCountdown": "Avbryt nedtellingen",
+  "countdownNotes": "Legg til eller rediger notater",
+  "countdownSyncHint": "Nedtellingen fortsetter på serveren. Oppdater for å forene.",
+  "countdownFinished": "Nedtellingen er ferdig. Rekorden er tilgjengelig i historien.",
+  "savedCountdowns": "Lagrede nedtellinger",
+  "noCountdownPresets": "Lagre en årsak og varighet for gjenbruk neste gang.",
+  "countdownDuration": "{minutes} minutter",
+  "countdownArchived": "Arkivert",
+  "noRunningCountdowns": "Ingen nedtellinger i gang.",
+  "noCountdownHistory": "Ingen nedtellingsrekord ennå.",
+  "previousPage": "Tidligere",
+  "countdownHistory": "Nedtellingshistorikk",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Hendelser",
+  "newEvent": "Ny begivenhet",
+  "eventDetails": "Begivenhetsdetaljer",
+  "eventTitleLabel": "Tittel",
+  "eventStart": "Starter",
+  "eventEnd": "Slutter",
+  "optionalEnd": "Ingen sluttid",
+  "removeEnd": "Fjern sluttid",
+  "eventLocation": "Beliggenhet",
+  "cancelEvent": "Avlyste arrangement",
+  "saveEvent": "Lagre hendelsen",
+  "eventUncertain": "Serveren kan ha lagret denne hendelsen. Lukk og oppdater agendaen før du prøver igjen.",
+  "careReminders": "Omsorgspåminnelser",
+  "reminderTiming": "Medisiner til avtalt tid. Arrangementer 15 minutter før. Nedtellinger når tiden deres renner ut.",
+  "reminderSyncHint": "Inkluderer alle barn. Åpne eller oppdater appen daglig for å fornye de neste tre dagene og motta endringer fra plattformen. Planlagte påminnelser fungerer med appen lukket.",
+  "reminderCoverage": "Påminnelser synkronisert gjennom minst {time}",
+  "notificationsBlocked": "Varsler er blokkert i Android-innstillingene.",
+  "exactAlarmHint": "Tillat presise alarmer for påminnelser til det planlagte tidspunktet. Ellers kan Android forsinke dem.",
+  "allowExactAlarms": "Tillat presise alarmer",
+  "notificationSettings": "Android-varslingsinnstillinger",
+  "reminderSyncFailed": "Påminnelser kunne ikke oppdateres. Den forrige planen er fortsatt lagret; oppdater igjen når du er tilkoblet.",
+  "previousMonth": "Forrige måned",
+  "nextMonth": "Neste måned",
+  "noCalendarItems": "Ingenting planlagt denne måneden.",
+  "doseRecorded": "Gitt dose registrert",
+  "refreshAgenda": "Oppdater agenda og påminnelser",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Vil du aktivere omsorgspåminnelser?",
+  "enableNotifications": "Aktiver varsler",
+  "notNow": "Ikke nå",
+  "countdownNotificationReady": "Et varsel er planlagt når en nedtelling avsluttes, inkludert når appen er lukket.",
+  "countdownNotificationOff": "Aktiver varsler for å bli varslet når nedtellingen er over.",
+  "summaryTitle": "Sammendrag",
+  "summaryFeedings": "Matinger",
+  "summaryDiapers": "Bleieskift",
+  "summaryNotes": "Notater",
+  "summaryDayHint": "Teller bruker hver posts start i denne enhetens tidssone. Aktive tidtakere vises separat.",
+  "summaryNoAccess": "Ingen omsorgskategorier er tilgjengelige for denne kontoen.",
+  "summaryRecords": "rekorder i dag",
+  "summarySinceFeeding": "Siden slutten av siste fôring",
+  "summarySinceLast": "Siden siste rekord",
+  "summaryNoRecord": "Ingen rekord ennå",
+  "summaryJustNow": "Mindre enn et minutt",
+  "summaryRecordedTime": "Registrert tid denne dagen: {time}",
+  "summaryInProgress": "Timer pågår · ennå ikke inkludert i lagrede poster",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} t {minutes} min",
+  "summaryDays": "{days} d {hours} t",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Pleieintervallvarsler",
+  "gapHint": "Intervaller kommer fra barneprofilen på plattformen. Rediger dem der; Android-varslingstillatelse administreres på denne enheten.",
+  "gapMinutes": "Minutter",
+  "gapInvalid": "Angi et intervall større enn null, opptil 365 dager.",
+  "gapFeedingHint": "Starter på slutten av siste lagrede fôring, inkludert bryst, flaske og faste stoffer.",
+  "gapDiaperHint": "Starter ved siste lagrede bleieskift.",
+  "gapSyncHint": "Ett varsel per intervall. En lagret post tilbakestiller varselet. Uten en tidligere registrering er ingen varsling planlagt. Profilendringer og registreringer fra andre enheter trer i kraft når appen synkroniseres. Et forsinket varsel varsler kort tid etter synkronisering.",
+  "gapSaved": "Innstillinger lagret og påminnelser synkronisert.",
+  "gapFailed": "Kunne ikke oppdatere profilintervaller eller varsler. Sjekk tilkoblingen og tillatelsen, og oppdater deretter.",
+  "gapSaving": "Lagrer …",
+  "gapReady": "Android-varsler er tillatt. Aktiverte varsler vil bruke de konfigurerte intervallene dine.",
+  "gapOff": "Aktiver Android-varsler for å motta intervallvarsler.",
+  "gapSave": "Lagre innstillinger",
+  "gapHours": "Timer",
+  "gapInvalidHours": "Bruk 0 til 8760 timer.",
+  "gapInvalidMinutes": "Bruk 0 til 59 minutter.",
+  "noteTags": "Tagger",
+  "noteTagName": "Taggnavn",
+  "noteAddTag": "Legg til tag",
+  "noteGeneralTags": "Generelle tagger",
+  "noteAttachments": "Vedlegg",
+  "noteAddFiles": "Legg til filer eller bilder",
+  "noteFileLimits": "Opptil 20 filer per opplasting, 10 MB hver og 90 MB totalt.",
+  "noteFileError": "Fikk ikke tilgang til filen. Velg ikke-tomme filer på opptil 10 MB hver, maksimalt 20 og 90 MB totalt. En kompatibel app kreves for å åpne vedlegg.",
+  "noteUploadsDisabled": "Opplastinger er deaktivert på denne serveren.",
+  "noteRemoveOnSave": "Vil bli fjernet når lagret",
+  "noteUndoRemove": "Angre fjerning",
+  "noteRemoveFile": "Fjern vedlegg",
+  "notePendingFile": "Venter på lagring",
+  "noteRequired": "Skriv et notat.",
+  "noteUncertain": "Serveren bekreftet ikke denne opplastingen. Sjekk journalen eller plattformen før du prøver igjen for å unngå duplikatnotat eller vedlegg. Utkastet ditt er beholdt.",
+  "noteRetryTitle": "Sjekk før du prøver på nytt",
+  "noteRetryConfirmed": "jeg sjekket; tillat forsøk på nytt",
+  "noteUploading": "Lagrer notat og filer …",
+  "noteOpen": "Åpne notat og vedlegg",
+  "noteLegacyImage": "Åpne eksisterende bilde",
+  "customActivities": "Tilpassede aktiviteter",
+  "incidents": "Hendelser",
+  "additionalCare": "Mer omsorg",
+  "activityCatalog": "Katalog",
+  "activityHistory": "Historie",
+  "activityEmpty": "Ingen registreringer ennå.",
+  "featureUnavailable": "Oppdater serveren din for å bruke denne funksjonen. Dine vanlige pleieverktøy er fortsatt tilgjengelige.",
+  "activityName": "Aktivitetsnavn",
+  "activityCategory": "Kategori",
+  "activityAreas": "Utviklingsområder",
+  "newActivity": "Ny aktivitet",
+  "newCategory": "Ny kategori",
+  "newArea": "Nytt utviklingsområde",
+  "manageActivities": "Administrer felt og veiledning på plattformen",
+  "activityFinishHint": "Sluttiden registreres når du åpner denne skjermen.",
+  "activityRetryHint": "Bekreftelse ble ikke mottatt. Prøv på nytt sender samme sluttid og svarer uten å duplisere posten.",
+  "activitySaved": "Aktiviteten er lagret",
+  "activityYes": "Ja",
+  "activityNo": "Nei",
+  "activityClear": "Klart",
+  "activitySearch": "Søkeaktiviteter",
+  "activityDetails": "Instruksjoner og materialer",
+  "incidentSituation": "Situasjon",
+  "incidentIntensity": "Intensitet (valgfritt)",
+  "incidentTime": "Oppstod kl",
+  "newSituation": "Ny situasjon",
+  "incidentUncertain": "Resultatet er usikkert. Sjekk loggen før du prøver på nytt for å unngå duplikat.",
+  "careReports": "Rapporter",
+  "incidentReport": "Hendelser etter dag og situasjon",
+  "activityCountReport": "Fullførte aktiviteter etter dag",
+  "activityDurationReport": "Daglig aktivitetstid",
+  "careAll": "Alle",
+  "summaryServerZone": "Valgt dag i serverens tidssone",
+  "summaryNewCompleted": "Ferdigstilte aktiviteter startet i dag",
+  "summaryNewDuration": "Fullført aktivitetstid i dag",
+  "summaryNewRunning": "Kjører for øyeblikket",
+  "summaryNewIncidents": "Hendelser i dag",
+  "careCollapse": "Kollaps",
+  "careExpand": "Utvid",
+  "carePrevious": "Tidligere",
+  "careNext": "Neste",
+  "careRetry": "Prøv på nytt",
+  "careNumberInvalid": "Skriv inn et gyldig nummer.",
+  "incidentSaved": "Hendelsen er reddet",
+  "rashCream": "Brukt bleieutslettkrem?",
+  "bath": "Bath",
+  "bathHistory": "Badehistorie",
+  "lastBath": "Siste bad",
+  "bathEmpty": "Ingen bad registrert.",
+  "bathTime": "Oppstod kl",
+  "bathNotes": "Merknader (valgfritt)",
+  "bathUncertain": "Responsen ble avbrutt. Sjekk historikken før du tar opp igjen.",
+  "bathChecked": "Jeg sjekket: dette badet ble ikke lagret",
+  "bathRecorded": "Bath registrert",
+  "bathPrevious": "Tidligere",
+  "bathNext": "Neste",
+  "bathSince": "Tid siden siste bad",
+  "developmentalMilestones": "Utviklingsmessige milepæler",
+  "refreshMilestones": "Oppdater milepæler",
+  "currentMilestonesHint": "Bare milepæler som ennå ikke er oppnådd og innenfor forventet periode vises.",
+  "noCurrentMilestones": "Ingen ventende milepæler i den nåværende forventede perioden.",
+  "milestoneExpectedUntil": "Forventet av {date}",
+  "markMilestoneAchieved": "Merk som oppnådd",
+  "milestoneSeenBefore": "Sett før",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Se milepæler",
+  "foodCatalog": "Matvarer",
+  "foodCatalogHint": "Valgfrie mengder og karakterer. Nye matvarer spares sammen med måltidet.",
+  "searchFoods": "Søk eller legg til mat",
+  "addFood": "Legg til mat",
+  "removeFood": "Fjern mat",
+  "foodRating": "Vurdering (valgfritt; trykk på nytt for å slette)",
+  "feedingUnit": "Enhet",
+  "chooseFeedingUnit": "Velg en måleenhet",
+  "foodQuantity": "Mengde",
+  "lastBreast": "Siste bryst (valgfritt)",
+  "milestonesTab": "Milepæler",
+  "milestonesConnect": "Koble til serveren din for å se milepæler.",
+  "milestonesPrevious": "Forrige måned",
+  "milestonesNext": "Neste måned",
+  "milestonesAll": "Alle",
+  "milestonesPending": "Venter",
+  "milestonesAchieved": "Oppnådd",
+  "milestonesOverdue": "Siste forventet periode",
+  "milestonesEmptyPeriod": "Ingen milepæler i dette utvalget.",
+  "milestonesPeriodHint": "Prestasjoner fra {start} til {end}. Venter inkluderer tidligere milepæler som ikke er oppnådd ved slutten av denne perioden.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Referanseperiode: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Registrert på {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Denne prestasjonen ble registrert etter den valgte perioden.",
+  "milestoneMarkOnDate": "Merk på {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Deaktivert i barneprofilen",
+  "gapProfileMinutes": "Hvert {minutes} min",
+  "gapProfileTarget": "Daglig mål: {target} bleieskift",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Varsler",
+  "notificationUnreadCount": "Varsler: {count} ulest",
+  "notificationInboxHint": "De siste 100 varslene utstedt på denne enheten, fra og med denne versjonen. Merking som lest registrerer ikke omsorg.",
+  "notificationInboxEmpty": "Ingen varsler ennå.",
+  "notificationInboxFailed": "Kunne ikke oppdatere varsler. Prøv igjen.",
+  "notificationRead": "Les",
+  "notificationMarkRead": "Merk som lest",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Varsler",
+  "todayAlertsEmpty": "Ingen varsler akkurat nå.",
+  "todayFeedingOverdue": "Intervallet for mating er overskredet",
+  "todayDiaperOverdue": "Intervallet for bleieskift er overskredet",
+  "todayLastCare": "Siste registrering: {time}",
+  "todayDoseSoon": "Dose innen de neste 15 minuttene",
+  "todayDoseOverdue": "Dose venter — tidspunktet er nådd",
+  "skipDose": "Hopp over",
+  "doseNotGiven": "Ikke gitt",
+  "skipDoseHint": "Merke denne dosen som ikke gitt?",
+  "confirmSkipDose": "Bekreft ikke gitt",
+  "activitiesTab": "Aktiviteter",
+  "calendarTitle": "Kalender",
+  "previousWeek": "Forrige uke",
+  "nextWeek": "Neste uke",
+  "noDayEvents": "Ingen avtaler denne dagen.",
+  "childAgeYears": "{count, plural, zero{{count} år} one{{count} år} other{{count} år}}",
+  "childAgeMonths": "{count, plural, zero{{count} måneder} one{{count} måned} other{{count} måneder}}",
+  "childAgeDays": "{count, plural, zero{{count} dager} one{{count} dag} other{{count} dager}}"
+}

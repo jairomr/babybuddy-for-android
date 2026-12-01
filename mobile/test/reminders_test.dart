@@ -14,6 +14,17 @@ class CountdownReminderApi extends EventsFakeApi {
     Map<String, dynamic>? json,
     Map<String, String>? form,
   }) async {
+    if (path == 'dashboard/' && delayedAgenda != null) {
+      return {
+        'children': [
+          {
+            'id': 7,
+            'feeding_interval_minutes': 60,
+            'diaper_interval_minutes': 120,
+          },
+        ],
+      };
+    }
     if (path.startsWith('upcoming/') && delayedAgenda != null) {
       return delayedAgenda!.future;
     }
@@ -215,7 +226,7 @@ void main() {
     },
   );
   test(
-    'disabled does not fetch; failed refresh preserves schedule; logout clears',
+    'disabled keeps profiles; failed refresh preserves schedule; logout clears',
     () async {
       final api = EventsFakeApi();
       addTearDown(api.close);
@@ -232,10 +243,10 @@ void main() {
         () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMethodCallHandler(ReminderService.channel, null),
       );
-      api.fail = true;
       await service.sync();
       expect(service.error, isNull);
       enabled = true;
+      api.fail = true;
       await service.syncQuietly();
       expect(service.error, isNotNull);
       expect(calls.where((c) => c.method == 'replace'), isEmpty);

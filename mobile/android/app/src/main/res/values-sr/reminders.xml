@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Подсетници за негу</string>
+  <string name="reminder_medication">Подсетник за лекове</string>
+  <string name="reminder_event">Предстојећи догађај</string>
+  <string name="reminder_countdown">Време одбројавања је протекло</string>
+  <string name="reminder_feeding_gap">Достигнут је интервал храњења</string>
+  <string name="reminder_diaper_gap">Достигнут је интервал замене пелена</string>
+</resources>

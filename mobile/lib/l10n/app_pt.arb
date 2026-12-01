@@ -31,7 +31,7 @@
   "breastMilk": "Leite materno",
   "formula": "Fórmula",
   "fortifiedMilk": "Leite fortificado",
-  "solidFood": "Comida sólida",
+  "solidFood": "Comida",
   "feedingMethod": "Como foi a alimentação?",
   "leftBreast": "Esquerdo",
   "rightBreast": "Direito",
@@ -240,14 +240,14 @@
     }
   },
   "gapTitle": "Alertas de intervalo",
-  "gapHint": "Escolha o intervalo de cada alerta. A configuração vale para esta criança neste aparelho.",
+  "gapHint": "Os intervalos vêm do perfil da criança na plataforma. Altere-os por lá; a permissão de notificações é controlada neste aparelho.",
   "gapMinutes": "Minutos",
   "gapInvalid": "Informe um intervalo maior que zero, até 365 dias.",
   "gapFeedingHint": "Conta desde o fim da última alimentação salva, incluindo peito, mamadeira e sólidos.",
   "gapDiaperHint": "Conta desde a última troca de fralda salva.",
-  "gapSyncHint": "Uma notificação por intervalo. Um novo registro salvo reinicia o alerta. Sem registro anterior, não há alerta agendado. Registros de outros aparelhos atualizam ao sincronizar este app. Se o prazo já passou, ativar o alerta notifica em seguida.",
+  "gapSyncHint": "Uma notificação por intervalo. Um registro salvo reinicia o alerta. Sem registro anterior, nenhum alerta é agendado. Mudanças no perfil e registros de outros aparelhos passam a valer ao sincronizar o app. Um alerta vencido é notificado logo após a sincronização.",
   "gapSaved": "Configuração salva e lembretes sincronizados.",
-  "gapFailed": "Não foi possível concluir o salvamento ou a sincronização. Confira a conexão e a permissão de notificações e salve novamente.",
+  "gapFailed": "Não foi possível atualizar os intervalos do perfil ou as notificações. Confira a conexão e a permissão e atualize novamente.",
   "gapSaving": "Salvando…",
   "gapReady": "Notificações permitidas no Android. Os alertas ativados usarão os intervalos configurados.",
   "gapOff": "Ative as notificações do Android para receber os alertas de intervalo.",
@@ -274,5 +274,164 @@
   "noteRetryConfirmed": "Conferi; permitir nova tentativa",
   "noteUploading": "Salvando nota e arquivos…",
   "noteOpen": "Abrir nota e anexos",
-  "noteLegacyImage": "Abrir foto existente"
+  "noteLegacyImage": "Abrir foto existente",
+  "customActivities": "Atividades personalizadas",
+  "incidents": "Intercorrências",
+  "additionalCare": "Mais cuidados",
+  "activityCatalog": "Catálogo",
+  "activityHistory": "Histórico",
+  "activityEmpty": "Nenhum registro ainda.",
+  "featureUnavailable": "Atualize o servidor para usar este recurso. Os cuidados habituais continuam disponíveis.",
+  "activityName": "Nome da atividade",
+  "activityCategory": "Categoria",
+  "activityAreas": "Áreas de desenvolvimento",
+  "newActivity": "Nova atividade",
+  "newCategory": "Nova categoria",
+  "newArea": "Nova área de desenvolvimento",
+  "manageActivities": "Gerenciar campos e orientações na plataforma",
+  "activityFinishHint": "O término é marcado ao abrir esta tela.",
+  "activityRetryHint": "A confirmação não chegou. Tentar novamente envia o mesmo término e respostas sem duplicar o registro.",
+  "activitySaved": "Atividade salva",
+  "activityYes": "Sim",
+  "activityNo": "Não",
+  "activityClear": "Limpar",
+  "activitySearch": "Buscar atividades",
+  "activityDetails": "Orientações e materiais",
+  "incidentSituation": "Situação",
+  "incidentIntensity": "Intensidade (opcional)",
+  "incidentTime": "Ocorreu em",
+  "newSituation": "Nova situação",
+  "incidentUncertain": "O resultado é incerto. Confira o histórico antes de tentar novamente para evitar duplicidade.",
+  "careReports": "Relatórios",
+  "incidentReport": "Intercorrências por dia e situação",
+  "activityCountReport": "Atividades concluídas por dia",
+  "activityDurationReport": "Tempo diário em atividades",
+  "careAll": "Todos",
+  "summaryServerZone": "Dia selecionado no fuso do servidor",
+  "summaryNewCompleted": "Atividades concluídas iniciadas hoje",
+  "summaryNewDuration": "Tempo de atividades concluídas hoje",
+  "summaryNewRunning": "Em andamento agora",
+  "summaryNewIncidents": "Intercorrências hoje",
+  "careCollapse": "Recolher",
+  "careExpand": "Expandir",
+  "carePrevious": "Anterior",
+  "careNext": "Próximo",
+  "careRetry": "Tentar novamente",
+  "careNumberInvalid": "Informe um número válido.",
+  "incidentSaved": "Intercorrência salva",
+  "rashCream": "Usou pomada para assadura?",
+  "bath": "Banho",
+  "bathHistory": "Histórico de banhos",
+  "lastBath": "Último banho",
+  "bathEmpty": "Nenhum banho registrado.",
+  "bathTime": "Quando ocorreu",
+  "bathNotes": "Observações (opcional)",
+  "bathUncertain": "A resposta foi interrompida. Confira o histórico antes de registrar novamente.",
+  "bathChecked": "Conferi: este banho não foi salvo",
+  "bathRecorded": "Banho registrado",
+  "bathPrevious": "Anterior",
+  "bathNext": "Próximo",
+  "bathSince": "Tempo desde o último banho",
+  "developmentalMilestones": "Marcos do desenvolvimento",
+  "refreshMilestones": "Atualizar marcos",
+  "currentMilestonesHint": "Aqui aparecem apenas os marcos ainda não atingidos e dentro do período esperado.",
+  "noCurrentMilestones": "Nenhum marco pendente dentro do período esperado.",
+  "milestoneExpectedUntil": "Esperado até {date}",
+  "markMilestoneAchieved": "Marcar como atingido",
+  "milestoneSeenBefore": "Visto antes",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Ver marcos",
+  "foodCatalog": "Alimentos",
+  "foodCatalogHint": "Quantidades e avaliações opcionais. Novos alimentos são salvos junto com a refeição.",
+  "searchFoods": "Buscar ou adicionar alimento",
+  "addFood": "Adicionar alimento",
+  "removeFood": "Remover alimento",
+  "foodRating": "Avaliação (opcional; toque novamente para limpar)",
+  "feedingUnit": "Unidade",
+  "chooseFeedingUnit": "Escolha uma unidade de medida",
+  "foodQuantity": "Quantidade",
+  "lastBreast": "Último seio (opcional)",
+  "milestonesTab": "Marcos",
+  "milestonesConnect": "Conecte ao servidor para consultar os marcos.",
+  "milestonesPrevious": "Mês anterior",
+  "milestonesNext": "Próximo mês",
+  "milestonesAll": "Todos",
+  "milestonesPending": "Pendentes",
+  "milestonesAchieved": "Atingidos",
+  "milestonesOverdue": "Período esperado ultrapassado",
+  "milestonesEmptyPeriod": "Nenhum marco nesta seleção.",
+  "milestonesPeriodHint": "Atingidos de {start} a {end}. Pendentes incluem os marcos anteriores não atingidos até o fim deste período.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Período de referência: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Atingido em {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Este marco foi atingido depois do período selecionado.",
+  "milestoneMarkOnDate": "Marcar em {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Desativado no perfil da criança",
+  "gapProfileMinutes": "A cada {minutes} min",
+  "gapProfileTarget": "Meta diária: {target} trocas de fralda",
+  "notificationInboxTitle": "Notificações",
+  "notificationUnreadCount": "Notificações: {count} não lidas",
+  "notificationInboxHint": "As últimas 100 notificações emitidas neste aparelho, a partir desta versão. Marcar como lida não registra um cuidado.",
+  "notificationInboxEmpty": "Nenhuma notificação ainda.",
+  "notificationInboxFailed": "Não foi possível atualizar as notificações. Tente novamente.",
+  "notificationRead": "Lida",
+  "notificationMarkRead": "Marcar como lida",
+  "todayAlertsTitle": "Alertas",
+  "todayAlertsEmpty": "Nenhum alerta no momento.",
+  "todayFeedingOverdue": "Passou do intervalo de alimentação",
+  "todayDiaperOverdue": "Passou do intervalo de fralda",
+  "todayLastCare": "Último registro: {time}",
+  "todayDoseSoon": "Dose nos próximos 15 minutos",
+  "todayDoseOverdue": "Dose pendente — horário atingido",
+  "skipDose": "Pular",
+  "doseNotGiven": "Não dada",
+  "skipDoseHint": "Marcar esta dose como não dada?",
+  "confirmSkipDose": "Confirmar que não foi dada",
+  "activitiesTab": "Atividades",
+  "calendarTitle": "Calendário",
+  "previousWeek": "Semana anterior",
+  "nextWeek": "Próxima semana",
+  "noDayEvents": "Nada agendado para este dia.",
+  "childAgeYears": "{count, plural, zero{{count} anos} one{{count} ano} other{{count} anos}}",
+  "childAgeMonths": "{count, plural, zero{{count} meses} one{{count} mês} other{{count} meses}}",
+  "childAgeDays": "{count, plural, zero{{count} dias} one{{count} dia} other{{count} dias}}"
 }

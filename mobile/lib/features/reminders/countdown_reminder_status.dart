@@ -72,6 +72,7 @@ class _CountdownReminderStatusState extends State<CountdownReminderStatus>
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    if (!ReminderService.supported) return Text(l.featureUnavailable);
     if (status == null && !failed) return const SizedBox.shrink();
     final enabled = status?['enabled'] == true;
     final allowed = status?['allowed'] == true;

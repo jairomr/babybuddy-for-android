@@ -31,7 +31,7 @@
   "breastMilk": "Breast milk",
   "formula": "Formula",
   "fortifiedMilk": "Fortified milk",
-  "solidFood": "Solid food",
+  "solidFood": "Food",
   "feedingMethod": "How was the feeding?",
   "leftBreast": "Left",
   "rightBreast": "Right",
@@ -268,14 +268,14 @@
     }
   },
   "gapTitle": "Care interval alerts",
-  "gapHint": "Choose a separate interval for each alert. Settings apply only to this child on this device.",
+  "gapHint": "Intervals come from the child profile on the platform. Edit them there; Android notification permission is managed on this device.",
   "gapMinutes": "Minutes",
   "gapInvalid": "Enter an interval greater than zero, up to 365 days.",
   "gapFeedingHint": "Starts at the end of the last saved feeding, including breast, bottle and solids.",
   "gapDiaperHint": "Starts at the last saved diaper change.",
-  "gapSyncHint": "One notification per interval. A new saved record resets the alert. Without a previous record, no alert is scheduled. Records from other devices update when this app synchronizes. If already overdue, enabling the alert notifies shortly afterwards.",
+  "gapSyncHint": "One notification per interval. A saved record resets the alert. Without a previous record, no alert is scheduled. Profile changes and records from other devices take effect when the app synchronizes. An overdue alert notifies shortly after synchronization.",
   "gapSaved": "Settings saved and reminders synchronized.",
-  "gapFailed": "Could not finish saving or synchronizing. Check the connection and notification permission, then save again.",
+  "gapFailed": "Could not update profile intervals or notifications. Check the connection and permission, then refresh.",
   "gapSaving": "Saving…",
   "gapReady": "Android notifications are allowed. Enabled alerts will use your configured intervals.",
   "gapOff": "Enable Android notifications to receive interval alerts.",
@@ -302,5 +302,213 @@
   "noteRetryConfirmed": "I checked; allow retry",
   "noteUploading": "Saving note and files…",
   "noteOpen": "Open note and attachments",
-  "noteLegacyImage": "Open existing photo"
+  "noteLegacyImage": "Open existing photo",
+  "customActivities": "Custom activities",
+  "incidents": "Incidents",
+  "additionalCare": "More care",
+  "activityCatalog": "Catalog",
+  "activityHistory": "History",
+  "activityEmpty": "No records yet.",
+  "featureUnavailable": "Update your server to use this feature. Your usual care tools are still available.",
+  "activityName": "Activity name",
+  "activityCategory": "Category",
+  "activityAreas": "Development areas",
+  "newActivity": "New activity",
+  "newCategory": "New category",
+  "newArea": "New development area",
+  "manageActivities": "Manage fields and guidance on the platform",
+  "activityFinishHint": "The end time is captured when you open this screen.",
+  "activityRetryHint": "Confirmation was not received. Retry sends the same end time and answers without duplicating the record.",
+  "activitySaved": "Activity saved",
+  "activityYes": "Yes",
+  "activityNo": "No",
+  "activityClear": "Clear",
+  "activitySearch": "Search activities",
+  "activityDetails": "Instructions and materials",
+  "incidentSituation": "Situation",
+  "incidentIntensity": "Intensity (optional)",
+  "incidentTime": "Occurred at",
+  "newSituation": "New situation",
+  "incidentUncertain": "The result is uncertain. Check the history before retrying to avoid a duplicate.",
+  "careReports": "Reports",
+  "incidentReport": "Incidents by day and situation",
+  "activityCountReport": "Completed activities by day",
+  "activityDurationReport": "Daily activity time",
+  "careAll": "All",
+  "summaryServerZone": "Selected day in the server time zone",
+  "summaryNewCompleted": "Completed activities started today",
+  "summaryNewDuration": "Completed activity time today",
+  "summaryNewRunning": "Currently running",
+  "summaryNewIncidents": "Incidents today",
+  "careCollapse": "Collapse",
+  "careExpand": "Expand",
+  "carePrevious": "Previous",
+  "careNext": "Next",
+  "careRetry": "Retry",
+  "careNumberInvalid": "Enter a valid number.",
+  "incidentSaved": "Incident saved",
+  "rashCream": "Used diaper rash cream?",
+  "bath": "Bath",
+  "bathHistory": "Bath history",
+  "lastBath": "Last bath",
+  "bathEmpty": "No baths recorded.",
+  "bathTime": "Occurred at",
+  "bathNotes": "Notes (optional)",
+  "bathUncertain": "The response was interrupted. Check the history before recording again.",
+  "bathChecked": "I checked: this bath was not saved",
+  "bathRecorded": "Bath recorded",
+  "bathPrevious": "Previous",
+  "bathNext": "Next",
+  "bathSince": "Time since last bath",
+  "developmentalMilestones": "Developmental milestones",
+  "refreshMilestones": "Refresh milestones",
+  "currentMilestonesHint": "Only milestones not yet achieved and within their expected period are shown.",
+  "noCurrentMilestones": "No pending milestones in the current expected period.",
+  "milestoneExpectedUntil": "Expected by {date}",
+  "markMilestoneAchieved": "Mark as achieved",
+  "milestoneSeenBefore": "Seen before",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "View milestones",
+  "foodCatalog": "Foods",
+  "foodCatalogHint": "Optional quantities and ratings. New foods are saved with the meal.",
+  "searchFoods": "Search or add food",
+  "addFood": "Add food",
+  "removeFood": "Remove food",
+  "foodRating": "Rating (optional; tap again to clear)",
+  "feedingUnit": "Unit",
+  "chooseFeedingUnit": "Choose a measurement unit",
+  "foodQuantity": "Quantity",
+  "lastBreast": "Last breast (optional)",
+  "milestonesTab": "Milestones",
+  "milestonesConnect": "Connect to your server to view milestones.",
+  "milestonesPrevious": "Previous month",
+  "milestonesNext": "Next month",
+  "milestonesAll": "All",
+  "milestonesPending": "Pending",
+  "milestonesAchieved": "Achieved",
+  "milestonesOverdue": "Past expected period",
+  "milestonesEmptyPeriod": "No milestones in this selection.",
+  "milestonesPeriodHint": "Achievements from {start} to {end}. Pending includes earlier milestones not achieved by the end of this period.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Reference period: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Recorded on {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "This achievement was recorded after the selected period.",
+  "milestoneMarkOnDate": "Mark on {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Disabled in the child profile",
+  "gapProfileMinutes": "Every {minutes} min",
+  "gapProfileTarget": "Daily target: {target} diaper changes",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Notifications",
+  "notificationUnreadCount": "Notifications: {count} unread",
+  "notificationInboxHint": "The last 100 notifications issued on this device, starting with this version. Marking as read does not record care.",
+  "notificationInboxEmpty": "No notifications yet.",
+  "notificationInboxFailed": "Could not update notifications. Try again.",
+  "notificationRead": "Read",
+  "notificationMarkRead": "Mark as read",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Alerts",
+  "todayAlertsEmpty": "No alerts right now.",
+  "todayFeedingOverdue": "Feeding interval overdue",
+  "todayDiaperOverdue": "Diaper interval overdue",
+  "todayLastCare": "Last record: {time}",
+  "todayDoseSoon": "Dose due within 15 minutes",
+  "todayDoseOverdue": "Dose due — not given",
+  "@todayLastCare": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "skipDose": "Skip",
+  "doseNotGiven": "Not given",
+  "skipDoseHint": "Mark this dose as not given?",
+  "confirmSkipDose": "Confirm not given",
+  "activitiesTab": "Activities",
+  "calendarTitle": "Calendar",
+  "previousWeek": "Previous week",
+  "nextWeek": "Next week",
+  "noDayEvents": "Nothing scheduled for this day.",
+  "childAgeYears": "{count, plural, zero{{count} years} one{{count} year} other{{count} years}}",
+  "@childAgeYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "childAgeMonths": "{count, plural, zero{{count} months} one{{count} month} other{{count} months}}",
+  "@childAgeMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "childAgeDays": "{count, plural, zero{{count} days} one{{count} day} other{{count} days}}",
+  "@childAgeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

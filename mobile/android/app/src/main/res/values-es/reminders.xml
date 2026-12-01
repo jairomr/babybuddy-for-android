@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Recordatorios de cuidados</string>
+  <string name="reminder_medication">recordatorio de medicación</string>
+  <string name="reminder_event">Próximo evento</string>
+  <string name="reminder_countdown">Tiempo de cuenta regresiva transcurrido</string>
+  <string name="reminder_feeding_gap">Intervalo de alimentación alcanzado</string>
+  <string name="reminder_diaper_gap">Intervalo de cambio de pañal alcanzado</string>
+</resources>

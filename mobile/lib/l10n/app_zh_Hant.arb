@@ -1,0 +1,486 @@
+{
+  "@@locale": "zh_Hant",
+  "appTitle": "Maria Morgana",
+  "today": "今天",
+  "medications": "藥品",
+  "history": "期刊",
+  "greeting": "一點點關心。很多的愛。",
+  "dayTogether": "一次一天。",
+  "demo": "示範版",
+  "demoDescription": "使用樣本資料進行探索。沒有任何內容傳送到您的伺服器；應用程式關閉時條目會重置。",
+  "sampleChild": "樣本兒童",
+  "quickCare": "關愛，觸手可及",
+  "quickCareHint": "熟悉的手勢。煥然一新。",
+  "feeding": "喂食",
+  "breastfeeding": "上一次餵食",
+  "sleep": "睡眠",
+  "tummyTime": "趴著時間",
+  "pumping": "吸奶",
+  "diaper": "換尿布",
+  "note": "記錄",
+  "wet": "小便",
+  "solid": "髒",
+  "start": "開始",
+  "finish": "完成",
+  "running": "進行中",
+  "ready": "當你準備好時",
+  "save": "儲存條目",
+  "cancel": "取消",
+  "notes": "註釋（可選）",
+  "feedingType": "食品",
+  "breastMilk": "母乳",
+  "formula": "配方奶",
+  "fortifiedMilk": "強化乳",
+  "solidFood": "食品",
+  "feedingMethod": "餵食情況如何？",
+  "leftBreast": "左",
+  "rightBreast": "右",
+  "bothBreasts": "兩者都",
+  "bottle": "奶瓶",
+  "parentFed": "父母餵養",
+  "selfFed": "自己吃",
+  "amount": "金額（可選）",
+  "amountHint": "如果沒有記錄則留空",
+  "invalidAmount": "輸入非負金額或留空。",
+  "noAmount": "未記錄",
+  "decreaseAmount": "減少金額",
+  "increaseAmount": "增加金額",
+  "saveDemo": "樣本條目已儲存",
+  "medicationsToday": "今日用藥",
+  "viewAll": "看全部",
+  "givenNow": "剛剛已給藥",
+  "givenEarlier": "之前已給藥",
+  "confirmDose": "確認給藥",
+  "confirmHint": "記錄現在給出的樣品劑量。",
+  "earlyHint": "該劑量安排在稍後進行。僅在已給出的情況下進行確認。",
+  "chooseTime": "選擇實際時間",
+  "givenAt": "已於 {time} 給藥",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "預定{time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "實際時間",
+  "pending": "未記錄",
+  "doseSaved": "記錄樣本劑量",
+  "doseConflict": "該劑量已被記錄。",
+  "futureTime": "管理時間不能是將來的時間。",
+  "sampleMedicine": "樣品藥",
+  "sampleDose": "治療的金額和單位",
+  "medicationHint": "對接下來發生的事情有清晰的認知。",
+  "todayFilter": "今天",
+  "nextDays": "未來 3 天",
+  "journalHint": "微小的時刻，都集中在一處。",
+  "noEntries": "你的一天從這裡開始",
+  "noEntriesHint": "保存的記錄出現在此。",
+  "settings": "外觀與關於",
+  "appearance": "外觀",
+  "system": "系統",
+  "light": "淺色",
+  "dark": "深色",
+  "language": "語言",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "原創圖示和製作人員名單",
+  "creditsHint": "Baby Buddy 中熟悉的圖標及其原創作品。",
+  "close": "關閉",
+  "recentCare": "最近的護理",
+  "selectChild": "選擇一個孩子",
+  "demoOnly": "互動式預覽·樣本數據",
+  "timerHint": "現在就開始吧。完成後添加詳細資訊。",
+  "elapsed": "經過時間",
+  "emptyNotes": "保存前寫下註釋。",
+  "childChanged": "選定的孩子",
+  "noneScheduled": "這段時間沒有任何安排。",
+  "serverAddress": "伺服器位址",
+  "username": "使用者名稱",
+  "password": "密碼",
+  "loginHint": "連接到您的 Baby Buddy 伺服器。",
+  "signIn": "登入",
+  "signOut": "退出/更改伺服器",
+  "connecting": "正在連線…",
+  "showPassword": "顯示或隱藏密碼",
+  "requiredField": "必填字段",
+  "invalidAddress": "輸入有效的 HTTP 或 HTTPS 伺服器位址。",
+  "connectionError": "無法連接。檢查地址和您的連接，然後再試一次。",
+  "sessionExpired": "再次登入。檢查您的使用者名稱和密碼。",
+  "permissionError": "伺服器拒絕存取。檢查您的帳戶權限並重新登入。",
+  "apiUnavailable": "該伺服器不提供所需的 API v2。檢查其地址和版本。",
+  "serverConflict": "該記錄在伺服器上發生了更改。繼續之前先刷新一下。",
+  "invalidRecord": "伺服器拒絕了這些欄位。儲存前查看記錄。",
+  "tlsError": "無法驗證伺服器憑證。檢查其 HTTPS 配置。",
+  "uncertainSave": "未收到確認。再次發送之前刷新並檢查歷史記錄。",
+  "savedOnServer": "記錄保存在伺服器上",
+  "refresh": "重新整理",
+  "loadMore": "加載更多",
+  "noChildren": "此帳戶沒有可用的兒童。",
+  "diaperColor": "顏色（可選）",
+  "colorNone": "未記錄",
+  "colorBlack": "黑色",
+  "colorBrown": "棕色",
+  "colorGray": "灰色",
+  "colorGreen": "綠色",
+  "colorOrange": "橘色",
+  "colorRed": "紅色",
+  "colorWhite": "白色",
+  "colorYellow": "黃色",
+  "realConfirmHint": "僅確認是否給予了該劑量。",
+  "realDoseSaved": "在伺服器上記錄的劑量",
+  "cannotConfirm": "您的帳戶無法確認該劑量。",
+  "openPlatform": "開放平台",
+  "openRecordPlatform": "平台開放",
+  "browserError": "無法打開瀏覽器。檢查是否安裝了瀏覽器。",
+  "countdowns": "倒數計時",
+  "countdownHint": "選擇一個已儲存的原因，例如打嗝，然後開始倒數。",
+  "newCountdownPreset": "新儲存的倒數計時",
+  "editCountdownPreset": "編輯預設",
+  "countdownReason": "原因",
+  "countdownExample": "例如打嗝",
+  "countdownMinutes": "持續時間（分鐘）",
+  "countdownDurationError": "輸入 1 到 1440 之間的整數。",
+  "activeCountdownPreset": "活動預設",
+  "countdownCompleted": "已完成",
+  "countdownCancelled": "取消",
+  "countdownEnds": "結束於 {time}",
+  "countdownWaiting": "時間結束——等待伺服器確認。",
+  "cancelCountdown": "取消倒數計時",
+  "countdownNotes": "新增或編輯註釋",
+  "countdownSyncHint": "伺服器上繼續倒數計時。刷新即可協調。",
+  "countdownFinished": "倒數結束。其記載是有史可查的。",
+  "savedCountdowns": "已儲存倒數計時",
+  "noCountdownPresets": "保存原因和持續時間以便下次重複使用。",
+  "countdownDuration": "{minutes} 分鐘",
+  "countdownArchived": "已存檔",
+  "noRunningCountdowns": "沒有倒數計時。",
+  "noCountdownHistory": "還沒有倒數記錄。",
+  "previousPage": "上一頁",
+  "countdownHistory": "倒數歷史",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "活動",
+  "newEvent": "新活動",
+  "eventDetails": "活動詳情",
+  "eventTitleLabel": "標題",
+  "eventStart": "開始",
+  "eventEnd": "結束",
+  "optionalEnd": "沒有結束時間",
+  "removeEnd": "刪除結束時間",
+  "eventLocation": "地點",
+  "cancelEvent": "活動取消",
+  "saveEvent": "保存事件",
+  "eventUncertain": "伺服器可能已儲存此事件。關閉並刷新議程，然後再試一次。",
+  "careReminders": "護理提醒",
+  "reminderTiming": "按規定時間服藥。事件發生前 15 分鐘。當時間用完時進行倒數計時。",
+  "reminderSyncHint": "包括所有兒童。每天打開或刷新應用程式以在接下來的三天內更新並接收來自平台的變更。預定提醒在應用程式關閉時起作用。",
+  "reminderCoverage": "提醒已同步至少 {time}",
+  "notificationsBlocked": "Android 設定中的通知被阻止。",
+  "exactAlarmHint": "允許在預定時間發出精確的警報提醒。否則 Android 可能會延遲它們。",
+  "allowExactAlarms": "允許精確的警報",
+  "notificationSettings": "安卓通知設定",
+  "reminderSyncFailed": "無法刷新提醒。之前的日程仍然保存；連接後再次刷新。",
+  "previousMonth": "上個月",
+  "nextMonth": "下個月",
+  "noCalendarItems": "這個月沒有任何安排。",
+  "doseRecorded": "已記錄給藥",
+  "refreshAgenda": "刷新議程和提醒",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "啟用護理提醒？",
+  "enableNotifications": "啟用通知",
+  "notNow": "現在不行",
+  "countdownNotificationReady": "計劃在倒數結束時發送通知，包括應用程式關閉時。",
+  "countdownNotificationOff": "啟用在倒數結束時發出提醒的通知。",
+  "summaryTitle": "總結",
+  "summaryFeedings": "喂食",
+  "summaryDiapers": "換尿布",
+  "summaryNotes": "成長記錄",
+  "summaryDayHint": "計數使用該設備時區中每筆記錄的開始時間。活動計時器單獨出現。",
+  "summaryNoAccess": "此帳戶沒有可用的護理類別。",
+  "summaryRecords": "這一天的記錄",
+  "summarySinceFeeding": "自上次餵食結束以來",
+  "summarySinceLast": "自上次記錄以來",
+  "summaryNoRecord": "還沒有記錄",
+  "summaryJustNow": "不到一分鐘",
+  "summaryRecordedTime": "這一天的記錄時間：{time}",
+  "summaryInProgress": "計時器正在進行中 · 尚未包含在已儲存的記錄中",
+  "summaryMinutes": "{minutes} 分鐘",
+  "summaryHours": "{hours} 小時 {minutes} 分鐘",
+  "summaryDays": "{days} 天 {hours} 小時",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "護理間隔警報",
+  "gapHint": "間隔來自平台上的兒童個人資料。在那裡編輯它們； Android 通知權限在此裝置上進行管理。",
+  "gapMinutes": "分分鐘",
+  "gapInvalid": "輸入大於零的間隔，最多 365 天。",
+  "gapFeedingHint": "從上次保存的餵食結束時開始，包括母乳、奶瓶和固體食物。",
+  "gapDiaperHint": "從上次保存的尿布更換開始。",
+  "gapSyncHint": "每個時間間隔一個通知。儲存的記錄會重置警報。如果沒有先前的記錄，則不會安排警報。當應用程式同步時，來自其他裝置的設定檔變更和記錄就會生效。同步後不久就會發出逾期警報通知。",
+  "gapSaved": "已儲存設定並同步提醒。",
+  "gapFailed": "無法更新設定檔間隔或通知。檢查連線和權限，然後刷新。",
+  "gapSaving": "正在儲存...",
+  "gapReady": "允許 Android 通知。啟用的警報將使用您配置的時間間隔。",
+  "gapOff": "啟用 Android 通知以接收間隔警報。",
+  "gapSave": "儲存設定",
+  "gapHours": "時間",
+  "gapInvalidHours": "使用 0 到 8760 小時。",
+  "gapInvalidMinutes": "使用 0 到 59 分鐘。",
+  "noteTags": "標籤",
+  "noteTagName": "標籤名",
+  "noteAddTag": "添加標籤",
+  "noteGeneralTags": "一般標籤",
+  "noteAttachments": "附件",
+  "noteAddFiles": "新增文件或照片",
+  "noteFileLimits": "每次上傳最多 20 個文件，每個文件 10 MB，總計 90 MB。",
+  "noteFileError": "無法存取該文件。選擇每個最大 10 MB 的非空文件，總計最多 20 到 90 MB。需要相容的應用程式才能開啟附件。",
+  "noteUploadsDisabled": "此伺服器上禁止上傳。",
+  "noteRemoveOnSave": "儲存後將被刪除",
+  "noteUndoRemove": "撤銷刪除操作",
+  "noteRemoveFile": "刪除附件",
+  "notePendingFile": "待保存",
+  "noteRequired": "寫個便條。",
+  "noteUncertain": "伺服器未確認此上傳。在再次嘗試之前檢查日記或平台，以避免重複的註釋或附件。您的草稿已保留。",
+  "noteRetryTitle": "重試前檢查",
+  "noteRetryConfirmed": "我查了一下；允許重試",
+  "noteUploading": "儲存筆記和文件...",
+  "noteOpen": "打開註釋和附件",
+  "noteLegacyImage": "開啟現有照片",
+  "customActivities": "客製化活動",
+  "incidents": "異常情況",
+  "additionalCare": "更多關愛",
+  "activityCatalog": "目錄",
+  "activityHistory": "歷史",
+  "activityEmpty": "暫無記錄。",
+  "featureUnavailable": "更新您的伺服器以使用此功能。您常用的護理工具仍然可用。",
+  "activityName": "活動名稱",
+  "activityCategory": "類別",
+  "activityAreas": "開發領域",
+  "newActivity": "新活動",
+  "newCategory": "新類別",
+  "newArea": "新開發區",
+  "manageActivities": "平台上的管理字段和指導",
+  "activityFinishHint": "當您開啟此畫面時，將擷取結束時間。",
+  "activityRetryHint": "未收到確認。重試發送相同的結束時間和應答，而不重複記錄。",
+  "activitySaved": "活動已儲存",
+  "activityYes": "是的",
+  "activityNo": "否",
+  "activityClear": "清除",
+  "activitySearch": "搜尋活動",
+  "activityDetails": "說明和材料",
+  "incidentSituation": "情況",
+  "incidentIntensity": "強度（可選）",
+  "incidentTime": "發生於",
+  "newSituation": "新情勢",
+  "incidentUncertain": "結果是不確定的。在重試之前檢查歷史記錄以避免重複。",
+  "careReports": "報告",
+  "incidentReport": "按日期和情況劃分的事件",
+  "activityCountReport": "當天完成的活動",
+  "activityDurationReport": "每日活動時間",
+  "careAll": "全部",
+  "summaryServerZone": "伺服器時區中的選定日期",
+  "summaryNewCompleted": "今天開始的活動已完成",
+  "summaryNewDuration": "今天完成活動時間",
+  "summaryNewRunning": "目前正在運行",
+  "summaryNewIncidents": "今天的事件",
+  "careCollapse": "崩潰",
+  "careExpand": "展開",
+  "carePrevious": "上一頁",
+  "careNext": "下一頁",
+  "careRetry": "重試",
+  "careNumberInvalid": "輸入有效號碼。",
+  "incidentSaved": "事件已儲存",
+  "rashCream": "用過尿布疹膏嗎？",
+  "bath": "巴斯",
+  "bathHistory": "巴斯歷史",
+  "lastBath": "最後一次洗澡",
+  "bathEmpty": "沒有洗澡記錄。",
+  "bathTime": "發生於",
+  "bathNotes": "註釋（可選）",
+  "bathUncertain": "回應被打斷。再次錄製前請​​檢查歷史記錄。",
+  "bathChecked": "我查了一下：這個浴池沒有保存",
+  "bathRecorded": "沐浴記錄",
+  "bathPrevious": "上一頁",
+  "bathNext": "下一頁",
+  "bathSince": "距離上次洗澡的時間",
+  "developmentalMilestones": "發展里程碑",
+  "refreshMilestones": "刷新里程碑",
+  "currentMilestonesHint": "僅顯示尚未實現且在預期期限內的里程碑。",
+  "noCurrentMilestones": "目前預期期間沒有待完成的里程碑。",
+  "milestoneExpectedUntil": "預計{date}",
+  "markMilestoneAchieved": "標記為已實現",
+  "milestoneSeenBefore": "以前見過",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "查看里程碑",
+  "foodCatalog": "食品",
+  "foodCatalogHint": "可選數量和額定值。新食物會隨餐一起保存。",
+  "searchFoods": "搜尋或添加食物",
+  "addFood": "添加食物",
+  "removeFood": "取出食物",
+  "foodRating": "評級（可選；再次點擊可清除）",
+  "feedingUnit": "單位",
+  "chooseFeedingUnit": "選擇測量單位",
+  "foodQuantity": "數量",
+  "lastBreast": "最後一個乳房（可選）",
+  "milestonesTab": "里程碑",
+  "milestonesConnect": "連接到您的伺服器以查看里程碑。",
+  "milestonesPrevious": "上個月",
+  "milestonesNext": "下個月",
+  "milestonesAll": "全部",
+  "milestonesPending": "待定",
+  "milestonesAchieved": "已達成",
+  "milestonesOverdue": "過去的預期期間",
+  "milestonesEmptyPeriod": "此選擇中沒有里程碑。",
+  "milestonesPeriodHint": "成就從 {start} 到 {end}。待定包括在此期間結束時尚未實現的早期里程碑。",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "參考期間：{start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "記錄於{date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "該成就是在選定的時間段之後記錄的。",
+  "milestoneMarkOnDate": "標記{date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "在兒童個人資料中停用",
+  "gapProfileMinutes": "每 {minutes} 分鐘",
+  "gapProfileTarget": "每日目標：{target} 次換尿布",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "通知",
+  "notificationUnreadCount": "通知：{count} 條未讀",
+  "notificationInboxHint": "從該版本開始，該裝置上最近發出的 100 條通知。標記為已讀並不記錄護理。",
+  "notificationInboxEmpty": "還沒有通知。",
+  "notificationInboxFailed": "無法更新通知。再試一次。",
+  "notificationRead": "閱讀",
+  "notificationMarkRead": "標記為已讀",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "提醒",
+  "todayAlertsEmpty": "目前沒有提醒。",
+  "todayFeedingOverdue": "已超過餵養間隔",
+  "todayDiaperOverdue": "已超過換尿布間隔",
+  "todayLastCare": "最後記錄：{time}",
+  "todayDoseSoon": "未來15分鐘內需要給藥",
+  "todayDoseOverdue": "尚未給藥 — 已到時間",
+  "skipDose": "略過",
+  "doseNotGiven": "未服藥",
+  "skipDoseHint": "將本次劑量標記為未服藥？",
+  "confirmSkipDose": "確認未服藥",
+  "activitiesTab": "活動",
+  "calendarTitle": "日曆",
+  "previousWeek": "上一週",
+  "nextWeek": "下一週",
+  "noDayEvents": "這一天沒有安排。",
+  "childAgeYears": "{count, plural, zero{{count} 年} one{{count} 年} other{{count} 年}}",
+  "childAgeMonths": "{count, plural, zero{{count} 個月} one{{count} 個月} other{{count} 個月}}",
+  "childAgeDays": "{count, plural, zero{{count} 天} one{{count} 天} other{{count} 天}}"
+}

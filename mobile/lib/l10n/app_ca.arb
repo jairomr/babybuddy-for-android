@@ -1,0 +1,486 @@
+{
+  "@@locale": "ca",
+  "appTitle": "Maria Morgana",
+  "today": "Avui",
+  "medications": "Medicaments",
+  "history": "Diari",
+  "greeting": "Una mica de cura. Molt amor.",
+  "dayTogether": "Un dia a la vegada.",
+  "demo": "DEMO",
+  "demoDescription": "Exploreu amb dades de mostra. No s'envia res al vostre servidor; les entrades es restableixen quan es tanca l'aplicació.",
+  "sampleChild": "Exemple de nen",
+  "quickCare": "Atenció, a l'abast",
+  "quickCareHint": "Els gestos coneguts. Una mirada fresca.",
+  "feeding": "Presa",
+  "breastfeeding": "Lactància materna",
+  "sleep": "Son",
+  "tummyTime": "Temps de panxa",
+  "pumping": "Extracció de llet",
+  "diaper": "Canvi de bolquer",
+  "note": "Nota",
+  "wet": "Pipí",
+  "solid": "Brut",
+  "start": "Inici",
+  "finish": "Acabar",
+  "running": "En curs",
+  "ready": "A punt quan estiguis",
+  "save": "Guarda l'entrada",
+  "cancel": "Cancel·la",
+  "notes": "Notes (opcional)",
+  "feedingType": "Menjar",
+  "breastMilk": "Llet materna",
+  "formula": "Llet de fórmula",
+  "fortifiedMilk": "Llet enriquida",
+  "solidFood": "Menjar",
+  "feedingMethod": "Com va ser l'alimentació?",
+  "leftBreast": "Esquerra",
+  "rightBreast": "D'acord",
+  "bothBreasts": "Tots dos",
+  "bottle": "Biberó",
+  "parentFed": "Amb ajuda",
+  "selfFed": "Sense ajuda",
+  "amount": "Import (opcional)",
+  "amountHint": "Deixeu-lo en blanc si no s'ha registrat",
+  "invalidAmount": "Introduïu un import no negatiu o deixeu-lo en blanc.",
+  "noAmount": "No gravat",
+  "decreaseAmount": "Disminuir la quantitat",
+  "increaseAmount": "Augmentar la quantitat",
+  "saveDemo": "S'ha desat l'entrada de mostra",
+  "medicationsToday": "Els medicaments d'avui",
+  "viewAll": "Veure-ho tot",
+  "givenNow": "Donat ara",
+  "givenEarlier": "Donat abans",
+  "confirmDose": "Confirma l’administració de la dosi",
+  "confirmHint": "Anoteu aquesta dosi de mostra tal com es dóna ara.",
+  "earlyHint": "Aquesta dosi està programada per més endavant. Confirmeu només si ja s'ha donat.",
+  "chooseTime": "Trieu l'hora real",
+  "givenAt": "Administrat a les {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Programat per al {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Temps real",
+  "pending": "No gravat",
+  "doseSaved": "Dosi de mostra registrada",
+  "doseConflict": "Aquesta dosi ja està registrada.",
+  "futureTime": "El temps d'administració no pot ser en el futur.",
+  "sampleMedicine": "Exemple de medicament",
+  "sampleDose": "Quantitat i unitat del tractament",
+  "medicationHint": "Una visió clara del que ve després.",
+  "todayFilter": "Avui",
+  "nextDays": "Els propers 3 dies",
+  "journalHint": "Els petits moments, tot en un sol lloc.",
+  "noEntries": "El teu dia comença aquí",
+  "noEntriesHint": "Els registres desats apareixen aquí.",
+  "settings": "Aparença i informació",
+  "appearance": "Aparença",
+  "system": "Sistema",
+  "light": "Clar",
+  "dark": "Fosc",
+  "language": "Idioma",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Icones i crèdits originals",
+  "creditsHint": "Les icones familiars de Baby Buddy, amb els seus crèdits originals.",
+  "close": "Tancar",
+  "recentCare": "Atenció recent",
+  "selectChild": "Trieu un nen",
+  "demoOnly": "Vista prèvia interactiva · dades de mostra",
+  "timerHint": "Comença ara. Afegeix detalls quan acabis.",
+  "elapsed": "Temps transcorregut",
+  "emptyNotes": "Escriu una nota abans de desar.",
+  "childChanged": "Nen seleccionat",
+  "noneScheduled": "Res programat en aquest període.",
+  "serverAddress": "Adreça del servidor",
+  "username": "Nom d'usuari",
+  "password": "Contrasenya",
+  "loginHint": "Connecteu-vos al vostre servidor Baby Buddy.",
+  "signIn": "Inicia sessió",
+  "signOut": "Tanca la sessió/canvia el servidor",
+  "connecting": "S'està connectant…",
+  "showPassword": "Mostra o amaga la contrasenya",
+  "requiredField": "Camp obligatori",
+  "invalidAddress": "Introduïu una adreça de servidor HTTP o HTTPS vàlida.",
+  "connectionError": "No s'ha pogut connectar. Comproveu l'adreça i la vostra connexió i torneu-ho a provar.",
+  "sessionExpired": "Torna a iniciar la sessió. Comproveu el vostre nom d'usuari i contrasenya.",
+  "permissionError": "El servidor ha denegat l'accés. Comproveu els permisos del vostre compte i torneu a iniciar la sessió.",
+  "apiUnavailable": "Aquest servidor no ofereix l'API v2 requerida. Comproveu la seva adreça i versió.",
+  "serverConflict": "Aquest registre ha canviat al servidor. Actualitzeu abans de continuar.",
+  "invalidRecord": "El servidor ha rebutjat els camps. Reviseu el registre abans de desar-lo.",
+  "tlsError": "No s'ha pogut validar el certificat del servidor. Comproveu la seva configuració HTTPS.",
+  "uncertainSave": "No s'ha rebut cap confirmació. Actualitzeu i comproveu l'historial abans de tornar a enviar-lo.",
+  "savedOnServer": "Registre desat al servidor",
+  "refresh": "Actualitzar",
+  "loadMore": "Carregueu més",
+  "noChildren": "No hi ha nens disponibles per a aquest compte.",
+  "diaperColor": "Color (opcional)",
+  "colorNone": "No gravat",
+  "colorBlack": "Negre",
+  "colorBrown": "Marró",
+  "colorGray": "Gris",
+  "colorGreen": "Verd",
+  "colorOrange": "Taronja",
+  "colorRed": "Vermell",
+  "colorWhite": "Blanc",
+  "colorYellow": "Groc",
+  "realConfirmHint": "Confirmeu només si s'ha donat aquesta dosi.",
+  "realDoseSaved": "Dosi registrada al servidor",
+  "cannotConfirm": "El vostre compte no pot confirmar aquesta dosi.",
+  "openPlatform": "Plataforma oberta",
+  "openRecordPlatform": "Obert a la plataforma",
+  "browserError": "No s'ha pogut obrir el navegador. Comproveu que hi hagi un navegador instal·lat.",
+  "countdowns": "Comptes enrere",
+  "countdownHint": "Trieu un motiu desat, com ara eructar, i inicieu el compte enrere.",
+  "newCountdownPreset": "Nou compte enrere guardat",
+  "editCountdownPreset": "Edita el valor predefinit",
+  "countdownReason": "Raó",
+  "countdownExample": "Per exemple, eructar",
+  "countdownMinutes": "Durada en minuts",
+  "countdownDurationError": "Introduïu un nombre sencer de l'1 al 1440.",
+  "activeCountdownPreset": "Preajust actiu",
+  "countdownCompleted": "Completat",
+  "countdownCancelled": "Cancel·lat",
+  "countdownEnds": "Finalitza al {time}",
+  "countdownWaiting": "Temps acabat: esperant la confirmació del servidor.",
+  "cancelCountdown": "Cancel·la el compte enrere",
+  "countdownNotes": "Afegeix o edita notes",
+  "countdownSyncHint": "El compte enrere continua al servidor. Actualitza per conciliar.",
+  "countdownFinished": "Compte enrere acabat. El seu registre està disponible a la història.",
+  "savedCountdowns": "Comptes enrere guardats",
+  "noCountdownPresets": "Deseu un motiu i una durada per reutilitzar-lo la propera vegada.",
+  "countdownDuration": "{minutes} minuts",
+  "countdownArchived": "Arxivat",
+  "noRunningCountdowns": "Sense comptes enrere en curs.",
+  "noCountdownHistory": "Encara no hi ha registres de compte enrere.",
+  "previousPage": "Anterior",
+  "countdownHistory": "Història del compte enrere",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Esdeveniments",
+  "newEvent": "Nou esdeveniment",
+  "eventDetails": "Detalls de l'esdeveniment",
+  "eventTitleLabel": "Títol",
+  "eventStart": "Comença",
+  "eventEnd": "Finalitza",
+  "optionalEnd": "Sense hora de finalització",
+  "removeEnd": "Elimina l'hora de finalització",
+  "eventLocation": "Ubicació",
+  "cancelEvent": "Esdeveniment cancel·lat",
+  "saveEvent": "Guarda l'esdeveniment",
+  "eventUncertain": "És possible que el servidor hagi desat aquest esdeveniment. Tanqueu i actualitzeu l'agenda abans de tornar-ho a provar.",
+  "careReminders": "Recordatoris de cura",
+  "reminderTiming": "Medicaments a l'hora programada. Esdeveniments 15 minuts abans. Compte enrere quan s'acaba el seu temps.",
+  "reminderSyncHint": "Inclou tots els nens. Obriu o actualitzeu l'aplicació diàriament per renovar els propers tres dies i rebre els canvis de la plataforma. Els recordatoris programats funcionen amb l'aplicació tancada.",
+  "reminderCoverage": "Recordatoris sincronitzats amb almenys {time}",
+  "notificationsBlocked": "Les notificacions estan bloquejades a la configuració d'Android.",
+  "exactAlarmHint": "Permet alarmes precises per als recordatoris a l'hora programada. En cas contrari, Android pot retardar-los.",
+  "allowExactAlarms": "Permet alarmes precises",
+  "notificationSettings": "Configuració de notificacions d'Android",
+  "reminderSyncFailed": "No s'han pogut actualitzar els recordatoris. La programació anterior encara està desada; Actualitzeu de nou quan estigui connectat.",
+  "previousMonth": "Mes anterior",
+  "nextMonth": "El mes vinent",
+  "noCalendarItems": "No hi ha res programat per a aquest mes.",
+  "doseRecorded": "Dosi administrada registrada",
+  "refreshAgenda": "Actualitza l'agenda i els recordatoris",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Vols activar els recordatoris d'atenció?",
+  "enableNotifications": "Activa les notificacions",
+  "notNow": "Ara no",
+  "countdownNotificationReady": "Es programa una notificació quan finalitza un compte enrere, inclòs amb l'aplicació tancada.",
+  "countdownNotificationOff": "Activa les notificacions perquè s'avisin quan finalitzi el compte enrere.",
+  "summaryTitle": "Resum",
+  "summaryFeedings": "Preses",
+  "summaryDiapers": "Canvis de bolquers",
+  "summaryNotes": "Notes",
+  "summaryDayHint": "Els recomptes utilitzen l'inici de cada registre a la zona horària d'aquest dispositiu. Els temporitzadors actius apareixen per separat.",
+  "summaryNoAccess": "No hi ha cap categoria d'atenció disponible per a aquest compte.",
+  "summaryRecords": "registres en aquest dia",
+  "summarySinceFeeding": "Des del final de l'última alimentació",
+  "summarySinceLast": "Des de l'últim disc",
+  "summaryNoRecord": "Encara no hi ha cap registre",
+  "summaryJustNow": "Menys d'un minut",
+  "summaryRecordedTime": "Hora registrada en aquest dia: {time}",
+  "summaryInProgress": "Temporitzador en curs · encara no inclòs als registres desats",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} h {minutes} min",
+  "summaryDays": "{days} d {hours} h",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Alertes d'interval de cura",
+  "gapHint": "Els intervals provenen del perfil del nen a la plataforma. Editeu-los allà; El permís de notificació d'Android es gestiona en aquest dispositiu.",
+  "gapMinutes": "Minuts",
+  "gapInvalid": "Introduïu un interval superior a zero, fins a 365 dies.",
+  "gapFeedingHint": "Comença al final de l'última alimentació guardada, inclòs el pit, el biberó i els sòlids.",
+  "gapDiaperHint": "Comença amb l'últim canvi de bolquer desat.",
+  "gapSyncHint": "Una notificació per interval. Un registre desat restableix l'alerta. Sense un registre previ, no es programa cap alerta. Els canvis de perfil i els registres d'altres dispositius tenen efecte quan l'aplicació es sincronitza. Una alerta de venciment es notifica poc després de la sincronització.",
+  "gapSaved": "Configuració desada i recordatoris sincronitzats.",
+  "gapFailed": "No s'han pogut actualitzar els intervals de perfil ni les notificacions. Comproveu la connexió i el permís i, a continuació, actualitzeu.",
+  "gapSaving": "S'està desant…",
+  "gapReady": "Es permeten les notificacions d'Android. Les alertes activades utilitzaran els vostres intervals configurats.",
+  "gapOff": "Activa les notificacions d'Android per rebre alertes d'interval.",
+  "gapSave": "Desa la configuració",
+  "gapHours": "Hores",
+  "gapInvalidHours": "Utilitzeu de 0 a 8760 hores.",
+  "gapInvalidMinutes": "Utilitzeu de 0 a 59 minuts.",
+  "noteTags": "Etiquetes",
+  "noteTagName": "Nom de l'etiqueta",
+  "noteAddTag": "Afegeix una etiqueta",
+  "noteGeneralTags": "Etiquetes generals",
+  "noteAttachments": "Adjunts",
+  "noteAddFiles": "Afegeix fitxers o fotos",
+  "noteFileLimits": "Fins a 20 fitxers per càrrega, 10 MB cadascun i 90 MB en total.",
+  "noteFileError": "No s'ha pogut accedir al fitxer. Seleccioneu fitxers no buits de fins a 10 MB cadascun, com a màxim 20 i 90 MB en total. Es necessita una aplicació compatible per obrir els fitxers adjunts.",
+  "noteUploadsDisabled": "Les càrregues estan desactivades en aquest servidor.",
+  "noteRemoveOnSave": "S'eliminarà quan es desi",
+  "noteUndoRemove": "Desfés l'eliminació",
+  "noteRemoveFile": "Elimina el fitxer adjunt",
+  "notePendingFile": "Desat pendent",
+  "noteRequired": "Escriu una nota.",
+  "noteUncertain": "El servidor no ha confirmat aquesta càrrega. Comproveu el diari o la plataforma abans de tornar-ho a provar per evitar una nota o un fitxer adjunt duplicats. El vostre esborrany s'ha conservat.",
+  "noteRetryTitle": "Comprova abans de tornar-ho a provar",
+  "noteRetryConfirmed": "vaig comprovar; permetre tornar-ho a provar",
+  "noteUploading": "S'estan desant la nota i els fitxers...",
+  "noteOpen": "Obriu la nota i els fitxers adjunts",
+  "noteLegacyImage": "Obre la foto existent",
+  "customActivities": "Activitats personalitzades",
+  "incidents": "Incidències",
+  "additionalCare": "Més cura",
+  "activityCatalog": "Catàleg",
+  "activityHistory": "Història",
+  "activityEmpty": "Encara no hi ha registres.",
+  "featureUnavailable": "Actualitzeu el vostre servidor per utilitzar aquesta funció. Les vostres eines de cura habituals encara estan disponibles.",
+  "activityName": "Nom de l'activitat",
+  "activityCategory": "Categoria",
+  "activityAreas": "Àrees de desenvolupament",
+  "newActivity": "Nova activitat",
+  "newCategory": "Nova categoria",
+  "newArea": "Nova zona de desenvolupament",
+  "manageActivities": "Gestionar camps i orientació a la plataforma",
+  "activityFinishHint": "L'hora de finalització es captura quan obriu aquesta pantalla.",
+  "activityRetryHint": "No s'ha rebut la confirmació. Tornar a provar envia la mateixa hora de finalització i respon sense duplicar el registre.",
+  "activitySaved": "Activitat desada",
+  "activityYes": "Sí",
+  "activityNo": "No",
+  "activityClear": "Clar",
+  "activitySearch": "Activitats de cerca",
+  "activityDetails": "Instruccions i materials",
+  "incidentSituation": "Situació",
+  "incidentIntensity": "Intensitat (opcional)",
+  "incidentTime": "Va passar a",
+  "newSituation": "Nova situació",
+  "incidentUncertain": "El resultat és incert. Comproveu l'historial abans de tornar-ho a intentar per evitar un duplicat.",
+  "careReports": "Informes",
+  "incidentReport": "Incidències per dia i situació",
+  "activityCountReport": "Activitats realitzades al dia",
+  "activityDurationReport": "Temps d'activitat diària",
+  "careAll": "Tots",
+  "summaryServerZone": "Dia seleccionat a la zona horària del servidor",
+  "summaryNewCompleted": "Avui han començat les activitats finalitzades",
+  "summaryNewDuration": "Hora d'activitat completada avui",
+  "summaryNewRunning": "Actualment en funcionament",
+  "summaryNewIncidents": "Incidents avui",
+  "careCollapse": "Col·lapse",
+  "careExpand": "Expandir",
+  "carePrevious": "Anterior",
+  "careNext": "Següent",
+  "careRetry": "Torna-ho a provar",
+  "careNumberInvalid": "Introduïu un número vàlid.",
+  "incidentSaved": "Incident guardat",
+  "rashCream": "Crema d'erupció del bolquer utilitzada?",
+  "bath": "Bany",
+  "bathHistory": "Història del bany",
+  "lastBath": "Últim bany",
+  "bathEmpty": "No hi ha banys registrats.",
+  "bathTime": "Va passar a",
+  "bathNotes": "Notes (opcional)",
+  "bathUncertain": "La resposta es va interrompre. Comproveu l'historial abans de tornar a gravar.",
+  "bathChecked": "Vaig comprovar: aquest bany no es va salvar",
+  "bathRecorded": "Bany gravat",
+  "bathPrevious": "Anterior",
+  "bathNext": "Següent",
+  "bathSince": "Temps des de l'últim bany",
+  "developmentalMilestones": "Fites del desenvolupament",
+  "refreshMilestones": "Actualitzar fites",
+  "currentMilestonesHint": "Només es mostren les fites encara no aconseguides i dins del període previst.",
+  "noCurrentMilestones": "No hi ha fites pendents en el període actual previst.",
+  "milestoneExpectedUntil": "Esperat per {date}",
+  "markMilestoneAchieved": "Marca com a aconseguit",
+  "milestoneSeenBefore": "Vist abans",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Veure fites",
+  "foodCatalog": "Aliments",
+  "foodCatalogHint": "Quantitats i qualificacions opcionals. Els aliments nous es guarden amb el menjar.",
+  "searchFoods": "Cerca o afegeix menjar",
+  "addFood": "Afegiu menjar",
+  "removeFood": "Traieu els aliments",
+  "foodRating": "Valoració (opcional; torna a tocar per esborrar)",
+  "feedingUnit": "Unitat",
+  "chooseFeedingUnit": "Trieu una unitat de mesura",
+  "foodQuantity": "Quantitat",
+  "lastBreast": "Últim pit (opcional)",
+  "milestonesTab": "Fites",
+  "milestonesConnect": "Connecteu-vos al vostre servidor per veure les fites.",
+  "milestonesPrevious": "Mes anterior",
+  "milestonesNext": "El mes vinent",
+  "milestonesAll": "Tots",
+  "milestonesPending": "Pendent",
+  "milestonesAchieved": "Aconseguida",
+  "milestonesOverdue": "Període esperat passat",
+  "milestonesEmptyPeriod": "No hi ha fites en aquesta selecció.",
+  "milestonesPeriodHint": "Assoliments del {start} al {end}. Pendent inclou fites anteriors no aconseguides al final d'aquest període.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Període de referència: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Enregistrat al {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Aquest assoliment es va registrar després del període seleccionat.",
+  "milestoneMarkOnDate": "Marqueu al {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Desactivat al perfil del nen",
+  "gapProfileMinutes": "Cada {minutes} min",
+  "gapProfileTarget": "Objectiu diari: {target} canvis de bolquers",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Notificacions",
+  "notificationUnreadCount": "Notificacions: {count} sense llegir",
+  "notificationInboxHint": "Les últimes 100 notificacions emeses en aquest dispositiu, a partir d'aquesta versió. Marcar com a llegit no enregistra la preocupació.",
+  "notificationInboxEmpty": "Encara no hi ha notificacions.",
+  "notificationInboxFailed": "No s'han pogut actualitzar les notificacions. Torna-ho a provar.",
+  "notificationRead": "Llegeix",
+  "notificationMarkRead": "Marca com a llegit",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Alertes",
+  "todayAlertsEmpty": "No hi ha alertes ara mateix.",
+  "todayFeedingOverdue": "S’ha superat l’interval d’alimentació",
+  "todayDiaperOverdue": "S’ha superat l’interval de canvi de bolquer",
+  "todayLastCare": "Últim registre: {time}",
+  "todayDoseSoon": "Dosi en els pròxims 15 minuts",
+  "todayDoseOverdue": "Dosi pendent — ha arribat l’hora",
+  "skipDose": "Omet",
+  "doseNotGiven": "No administrada",
+  "skipDoseHint": "Voleu marcar aquesta dosi com a no administrada?",
+  "confirmSkipDose": "Confirma no administrada",
+  "activitiesTab": "Activitats",
+  "calendarTitle": "Calendari",
+  "previousWeek": "Setmana anterior",
+  "nextWeek": "Setmana següent",
+  "noDayEvents": "No hi ha res programat per a aquest dia.",
+  "childAgeYears": "{count, plural, zero{{count} anys} one{{count} any} other{{count} anys}}",
+  "childAgeMonths": "{count, plural, zero{{count} mesos} one{{count} mes} other{{count} mesos}}",
+  "childAgeDays": "{count, plural, zero{{count} dies} one{{count} dia} other{{count} dies}}"
+}

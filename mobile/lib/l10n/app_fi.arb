@@ -1,0 +1,486 @@
+{
+  "@@locale": "fi",
+  "appTitle": "Maria Morgana",
+  "today": "tänään",
+  "medications": "Lääkkeet",
+  "history": "Journal",
+  "greeting": "Vähän huolenpitoa. Paljon rakkautta.",
+  "dayTogether": "Päivä kerrallaan.",
+  "demo": "DEMO",
+  "demoDescription": "Tutki esimerkkitietojen avulla. Mitään ei lähetetä palvelimellesi; merkinnät nollataan, kun sovellus sulkeutuu.",
+  "sampleChild": "Esimerkki lapsi",
+  "quickCare": "Hoito, käden ulottuvilla",
+  "quickCareHint": "Tutut eleet. Tuore ilme.",
+  "feeding": "Syöttö",
+  "breastfeeding": "Imetys",
+  "sleep": "Uni",
+  "tummyTime": "Vatsan aika",
+  "pumping": "Pumppaus",
+  "diaper": "Vaipan vaihto",
+  "note": "Muistiinpano",
+  "wet": "Märkä",
+  "solid": "Likainen",
+  "start": "Aloitus",
+  "finish": "Valmis",
+  "running": "Käynnissä",
+  "ready": "Valmiina kun olet",
+  "save": "Tallenna merkintä",
+  "cancel": "Peruuta",
+  "notes": "Huomautuksia (valinnainen)",
+  "feedingType": "Ruoka",
+  "breastMilk": "Rintamaito",
+  "formula": "Korvike",
+  "fortifiedMilk": "Vahvistettu maito",
+  "solidFood": "Ruoka",
+  "feedingMethod": "Miten ruokinta sujui?",
+  "leftBreast": "Vasen",
+  "rightBreast": "Oikein",
+  "bothBreasts": "Molemmat",
+  "bottle": "Pullo",
+  "parentFed": "Vanhempi syötti",
+  "selfFed": "Söi itse",
+  "amount": "Summa (valinnainen)",
+  "amountHint": "Jätä tyhjäksi, jos sitä ei ole tallennettu",
+  "invalidAmount": "Anna ei-negatiivinen summa tai jätä tyhjäksi.",
+  "noAmount": "Ei tallennettu",
+  "decreaseAmount": "Vähennä määrää",
+  "increaseAmount": "Lisää määrää",
+  "saveDemo": "Esimerkkimerkintä tallennettu",
+  "medicationsToday": "Tämän päivän lääkkeet",
+  "viewAll": "Näytä kaikki",
+  "givenNow": "Nyt annettu",
+  "givenEarlier": "Annettu aiemmin",
+  "confirmDose": "Vahvista annoksen antaminen",
+  "confirmHint": "Kirjaa tämä näyteannos nyt annetulla tavalla.",
+  "earlyHint": "Tämä annos on suunniteltu myöhemmin. Vahvista vain, jos se on jo annettu.",
+  "chooseTime": "Valitse todellinen aika",
+  "givenAt": "Annettu klo {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Suunniteltu hintaan {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Todellinen aika",
+  "pending": "Ei tallennettu",
+  "doseSaved": "Näyteannos kirjattiin",
+  "doseConflict": "Tämä annos on jo tallennettu.",
+  "futureTime": "Hallintoaika ei voi olla tulevaisuudessa.",
+  "sampleMedicine": "Näyte lääkettä",
+  "sampleDose": "Hoidon määrä ja yksikkö",
+  "medicationHint": "Selkeä näkemys tulevasta.",
+  "todayFilter": "tänään",
+  "nextDays": "Seuraavat 3 päivää",
+  "journalHint": "Pienet hetket, kaikki yhdessä paikassa.",
+  "noEntries": "Päiväsi alkaa tästä",
+  "noEntriesHint": "Tallennetut tietueet näkyvät täällä.",
+  "settings": "Ulkoasu ja tiedot",
+  "appearance": "Ulkonäkö",
+  "system": "Järjestelmä",
+  "light": "Vaalea",
+  "dark": "Tumma",
+  "language": "Kieli",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Alkuperäiset kuvakkeet ja tekijät",
+  "creditsHint": "Baby Buddyn tutut kuvakkeet alkuperäisineen.",
+  "close": "Sulje",
+  "recentCare": "Viimeaikainen hoito",
+  "selectChild": "Valitse lapsi",
+  "demoOnly": "Interaktiivinen esikatselu · esimerkkitiedot",
+  "timerHint": "Aloita nyt. Lisää tiedot, kun olet valmis.",
+  "elapsed": "Kulunut aika",
+  "emptyNotes": "Kirjoita muistiinpano ennen tallentamista.",
+  "childChanged": "Lapsi valittu",
+  "noneScheduled": "Tälle ajanjaksolle ei ole suunniteltu mitään.",
+  "serverAddress": "Palvelimen osoite",
+  "username": "Käyttäjätunnus",
+  "password": "Salasana",
+  "loginHint": "Yhdistä Baby Buddy -palvelimeesi.",
+  "signIn": "Kirjaudu sisään",
+  "signOut": "Kirjaudu ulos / vaihda palvelinta",
+  "connecting": "Yhdistetään…",
+  "showPassword": "Näytä tai piilota salasana",
+  "requiredField": "Pakollinen kenttä",
+  "invalidAddress": "Anna kelvollinen HTTP- tai HTTPS-palvelimen osoite.",
+  "connectionError": "Yhteyttä ei voitu muodostaa. Tarkista osoite ja yhteys ja yritä sitten uudelleen.",
+  "sessionExpired": "Kirjaudu uudelleen sisään. Tarkista käyttäjätunnuksesi ja salasanasi.",
+  "permissionError": "Palvelin esti pääsyn. Tarkista tilisi käyttöoikeudet ja kirjaudu sisään uudelleen.",
+  "apiUnavailable": "Tämä palvelin ei tarjoa vaadittua API v2:ta. Tarkista sen osoite ja versio.",
+  "serverConflict": "Tämä tietue muuttui palvelimella. Päivitä ennen kuin jatkat.",
+  "invalidRecord": "Palvelin hylkäsi kentät. Tarkista tietue ennen tallentamista.",
+  "tlsError": "Palvelinvarmennetta ei voitu vahvistaa. Tarkista sen HTTPS-asetukset.",
+  "uncertainSave": "Vahvistusta ei saatu. Päivitä ja tarkista historia ennen kuin lähetät uudelleen.",
+  "savedOnServer": "Tietue tallennettu palvelimelle",
+  "refresh": "Päivitä",
+  "loadMore": "Lataa lisää",
+  "noChildren": "Tälle tilille ei ole saatavilla lapsia.",
+  "diaperColor": "Väri (valinnainen)",
+  "colorNone": "Ei tallennettu",
+  "colorBlack": "Musta",
+  "colorBrown": "Ruskea",
+  "colorGray": "Harmaa",
+  "colorGreen": "Vihreä",
+  "colorOrange": "Oranssi",
+  "colorRed": "Punainen",
+  "colorWhite": "Valkoinen",
+  "colorYellow": "Keltainen",
+  "realConfirmHint": "Vahvista vain, jos tämä annos on annettu.",
+  "realDoseSaved": "Annos on tallennettu palvelimelle",
+  "cannotConfirm": "Tilisi ei voi vahvistaa tätä annosta.",
+  "openPlatform": "Avoin alusta",
+  "openRecordPlatform": "Avaa alustalla",
+  "browserError": "Selainta ei voitu avata. Tarkista, että selain on asennettu.",
+  "countdowns": "Lähtölaskenta",
+  "countdownHint": "Valitse tallennettu syy, kuten röyhtäily, ja aloita lähtölaskenta.",
+  "newCountdownPreset": "Uusi tallennettu lähtölaskenta",
+  "editCountdownPreset": "Muokkaa esiasetusta",
+  "countdownReason": "Syy",
+  "countdownExample": "Esimerkiksi röyhtäily",
+  "countdownMinutes": "Kesto minuutteina",
+  "countdownDurationError": "Syötä kokonaisluku väliltä 1–1440.",
+  "activeCountdownPreset": "Aktiivinen esiasetus",
+  "countdownCompleted": "Valmis",
+  "countdownCancelled": "Peruutettu",
+  "countdownEnds": "Päättyy klo {time}",
+  "countdownWaiting": "Aika päättyi — odottaa palvelimen vahvistusta.",
+  "cancelCountdown": "Peruuta lähtölaskenta",
+  "countdownNotes": "Lisää tai muokkaa muistiinpanoja",
+  "countdownSyncHint": "Lähtölaskenta jatkuu palvelimella. Päivitä sovittaaksesi.",
+  "countdownFinished": "Lähtölaskenta päättynyt. Sen ennätys on saatavilla historiassa.",
+  "savedCountdowns": "Tallennetut lähtölaskenta",
+  "noCountdownPresets": "Tallenna syy ja kesto käytettäväksi uudelleen seuraavan kerran.",
+  "countdownDuration": "{minutes} minuuttia",
+  "countdownArchived": "Arkistoitu",
+  "noRunningCountdowns": "Ei lähtölaskentaa käynnissä.",
+  "noCountdownHistory": "Ei vielä lähtölaskentatietueita.",
+  "previousPage": "Edellinen",
+  "countdownHistory": "Lähtölaskenta historia",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Tapahtumat",
+  "newEvent": "Uusi tapahtuma",
+  "eventDetails": "Tapahtuman tiedot",
+  "eventTitleLabel": "Otsikko",
+  "eventStart": "Alkaa",
+  "eventEnd": "Päättyy",
+  "optionalEnd": "Ei loppuaikaa",
+  "removeEnd": "Poista lopetusaika",
+  "eventLocation": "Sijainti",
+  "cancelEvent": "Peruutettu tapahtuma",
+  "saveEvent": "Tallenna tapahtuma",
+  "eventUncertain": "Palvelin on saattanut tallentaa tämän tapahtuman. Sulje ja päivitä asialista ennen kuin yrität uudelleen.",
+  "careReminders": "Hoitomuistutuksia",
+  "reminderTiming": "Lääkkeet sovittuna aikana. Tapahtumat 15 minuuttia ennen. Lähtölaskenta, kun heidän aikansa loppuu.",
+  "reminderSyncHint": "Sisältää kaikki lapset. Avaa tai päivitä sovellus päivittäin, jotta voit uusia seuraavat kolme päivää ja saada muutoksia alustalta. Ajoitetut muistutukset toimivat sovelluksen ollessa suljettuna.",
+  "reminderCoverage": "Muistutukset synkronoitu vähintään ajankohtaan {time} asti",
+  "notificationsBlocked": "Ilmoitukset on estetty Android-asetuksissa.",
+  "exactAlarmHint": "Salli tarkat hälytykset muistutuksille ajoitettuna aikana. Muuten Android voi viivyttää niitä.",
+  "allowExactAlarms": "Salli tarkat hälytykset",
+  "notificationSettings": "Android-ilmoitusasetukset",
+  "reminderSyncFailed": "Muistutuksia ei voitu päivittää. Edellinen aikataulu on edelleen tallennettu; päivitä uudelleen, kun yhteys on muodostettu.",
+  "previousMonth": "Edellinen kuukausi",
+  "nextMonth": "Ensi kuussa",
+  "noCalendarItems": "Tälle kuulle ei ole suunniteltu mitään.",
+  "doseRecorded": "Annoksen antaminen kirjattu",
+  "refreshAgenda": "Päivitä esityslista ja muistutukset",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Otetaanko hoitomuistutukset käyttöön?",
+  "enableNotifications": "Ota ilmoitukset käyttöön",
+  "notNow": "Ei nyt",
+  "countdownNotificationReady": "Ilmoitus ajoitetaan, kun lähtölaskenta päättyy, myös sovelluksen ollessa suljettuna.",
+  "countdownNotificationOff": "Ota ilmoitukset käyttöön, kun lähtölaskenta päättyy.",
+  "summaryTitle": "Yhteenveto",
+  "summaryFeedings": "Syötöt",
+  "summaryDiapers": "Vaippavaihdot",
+  "summaryNotes": "Muistiinpanot",
+  "summaryDayHint": "Laskuissa käytetään kunkin tietueen alkua tämän laitteen aikavyöhykkeellä. Aktiiviset ajastimet näkyvät erikseen.",
+  "summaryNoAccess": "Tälle tilille ei ole saatavilla hoitoluokkia.",
+  "summaryRecords": "tämän päivän ennätyksiä",
+  "summarySinceFeeding": "Viimeisen ruokinnan jälkeen",
+  "summarySinceLast": "Edellisestä levystä lähtien",
+  "summaryNoRecord": "Ei vielä ennätystä",
+  "summaryJustNow": "Alle minuutti",
+  "summaryRecordedTime": "Äänitysaika tänä päivänä: {time}",
+  "summaryInProgress": "Ajastin käynnissä · ei vielä sisälly tallennettuihin tietueisiin",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} h {minutes} min",
+  "summaryDays": "{days} vrk {hours} h",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Hoitovälin hälytykset",
+  "gapHint": "Välit tulevat alustan lapsiprofiilista. Muokkaa niitä siellä; Android-ilmoituslupaa hallinnoidaan tällä laitteella.",
+  "gapMinutes": "Minuutit",
+  "gapInvalid": "Anna aikaväli, joka on suurempi kuin nolla, enintään 365 päivää.",
+  "gapFeedingHint": "Alkaa viimeisen tallennetun ruokinnan lopussa, mukaan lukien rinta, pullo ja kiinteät aineet.",
+  "gapDiaperHint": "Alkaa viimeksi tallennetusta vaipanvaihdosta.",
+  "gapSyncHint": "Yksi ilmoitus intervallia kohden. Tallennettu tietue nollaa hälytyksen. Ilman aikaisempaa ennätystä ei ole ajoitettu hälytystä. Profiilimuutokset ja muiden laitteiden tietueet tulevat voimaan, kun sovellus synkronoituu. Myöhässä oleva hälytys ilmoittaa pian synkronoinnin jälkeen.",
+  "gapSaved": "Asetukset tallennettu ja muistutukset synkronoitu.",
+  "gapFailed": "Profiilien aikavälejä tai ilmoituksia ei voitu päivittää. Tarkista yhteys ja lupa ja päivitä sitten.",
+  "gapSaving": "Tallennetaan…",
+  "gapReady": "Android-ilmoitukset ovat sallittuja. Käytössä olevat hälytykset käyttävät määritettyjä aikavälejä.",
+  "gapOff": "Ota Android-ilmoitukset käyttöön, jos haluat saada aikavälihälytyksiä.",
+  "gapSave": "Tallenna asetukset",
+  "gapHours": "Tuntia",
+  "gapInvalidHours": "Käytä 0 - 8760 tuntia.",
+  "gapInvalidMinutes": "Käytä 0-59 minuuttia.",
+  "noteTags": "Tunnisteet",
+  "noteTagName": "Tunnisteen nimi",
+  "noteAddTag": "Lisää tunniste",
+  "noteGeneralTags": "Yleiset tunnisteet",
+  "noteAttachments": "Liitteet",
+  "noteAddFiles": "Lisää tiedostoja tai valokuvia",
+  "noteFileLimits": "Jopa 20 tiedostoa latausta kohden, kukin 10 Mt ja yhteensä 90 Mt.",
+  "noteFileError": "Tiedostoa ei voitu käyttää. Valitse ei-tyhjät tiedostot, joiden koko on enintään 10 Mt, yhteensä enintään 20 ja 90 Mt. Liitteiden avaamiseen tarvitaan yhteensopiva sovellus.",
+  "noteUploadsDisabled": "Lähetykset on poistettu käytöstä tällä palvelimella.",
+  "noteRemoveOnSave": "Poistetaan kun tallennetaan",
+  "noteUndoRemove": "Kumoa poisto",
+  "noteRemoveFile": "Poista liite",
+  "notePendingFile": "Odottaa tallennusta",
+  "noteRequired": "Kirjoita muistiinpano.",
+  "noteUncertain": "Palvelin ei vahvistanut tätä latausta. Tarkista päiväkirja tai alusta ennen kuin yrität uudelleen välttääksesi päällekkäisiä huomautuksia tai liitteitä. Luonnoksesi on säilytetty.",
+  "noteRetryTitle": "Tarkista ennen uudelleen yrittämistä",
+  "noteRetryConfirmed": "tarkistin; salli yrittää uudelleen",
+  "noteUploading": "Tallennetaan muistiinpanoa ja tiedostoja…",
+  "noteOpen": "Avaa muistiinpano ja liitteet",
+  "noteLegacyImage": "Avaa olemassa oleva valokuva",
+  "customActivities": "Räätälöityjä aktiviteetteja",
+  "incidents": "Poikkeavat tapahtumat",
+  "additionalCare": "Enemmän huolta",
+  "activityCatalog": "Katalogi",
+  "activityHistory": "Historia",
+  "activityEmpty": "Ei vielä kirjauksia.",
+  "featureUnavailable": "Päivitä palvelimesi käyttääksesi tätä ominaisuutta. Tavalliset hoitovälineet ovat edelleen saatavilla.",
+  "activityName": "Toiminnan nimi",
+  "activityCategory": "Luokka",
+  "activityAreas": "Kehitysalueet",
+  "newActivity": "Uusi toiminta",
+  "newCategory": "Uusi kategoria",
+  "newArea": "Uusi kehitysalue",
+  "manageActivities": "Hallitse kenttiä ja ohjeita alustalla",
+  "activityFinishHint": "Päättymisaika tallennetaan, kun avaat tämän näytön.",
+  "activityRetryHint": "Vahvistusta ei saatu. Yritä uudelleen lähettää saman lopetusajan ja vastaa tietueen kopioimatta.",
+  "activitySaved": "Toiminta tallennettu",
+  "activityYes": "Kyllä",
+  "activityNo": "Ei",
+  "activityClear": "Selkeä",
+  "activitySearch": "Hakutoiminnot",
+  "activityDetails": "Ohjeet ja materiaalit",
+  "incidentSituation": "Tilanne",
+  "incidentIntensity": "Intensiteetti (valinnainen)",
+  "incidentTime": "Tapahtui klo",
+  "newSituation": "Uusi tilanne",
+  "incidentUncertain": "Tulos on epävarma. Tarkista historia ennen kuin yrität uudelleen välttääksesi päällekkäisyydet.",
+  "careReports": "Raportit",
+  "incidentReport": "Tapahtumat päivän ja tilanteen mukaan",
+  "activityCountReport": "Päivittäin suoritettuja aktiviteetteja",
+  "activityDurationReport": "Päivittäinen toiminta-aika",
+  "careAll": "Kaikki",
+  "summaryServerZone": "Valittu päivä palvelimen aikavyöhykkeeltä",
+  "summaryNewCompleted": "Valmiit toiminnot alkoivat tänään",
+  "summaryNewDuration": "Tänään suoritettu toiminta-aika",
+  "summaryNewRunning": "Tällä hetkellä käynnissä",
+  "summaryNewIncidents": "Tämän päivän tapahtumat",
+  "careCollapse": "Kutista",
+  "careExpand": "Laajenna",
+  "carePrevious": "Edellinen",
+  "careNext": "Seuraava",
+  "careRetry": "Yritä uudelleen",
+  "careNumberInvalid": "Anna kelvollinen numero.",
+  "incidentSaved": "Tapahtuma pelastettu",
+  "rashCream": "Käytetty vaippa-ihottumavoide?",
+  "bath": "Kylpy",
+  "bathHistory": "Kylpylähistoria",
+  "lastBath": "Viimeinen kylpy",
+  "bathEmpty": "Kylpyjä ei ole tallennettu.",
+  "bathTime": "Tapahtui klo",
+  "bathNotes": "Huomautuksia (valinnainen)",
+  "bathUncertain": "Vastaus keskeytettiin. Tarkista historia ennen tallennusta uudelleen.",
+  "bathChecked": "Tarkistin: tätä kylpyä ei tallennettu",
+  "bathRecorded": "Bath tallennettu",
+  "bathPrevious": "Edellinen",
+  "bathNext": "Seuraava",
+  "bathSince": "Aika edellisestä kylvystä",
+  "developmentalMilestones": "Kehityksen virstanpylväät",
+  "refreshMilestones": "Päivitä virstanpylväät",
+  "currentMilestonesHint": "Vain välitavoitteet, joita ei ole vielä saavutettu ja jotka ovat odotetun ajanjakson sisällä, näytetään.",
+  "noCurrentMilestones": "Ei odottavia virstanpylväitä nykyisellä odotetulla kaudella.",
+  "milestoneExpectedUntil": "Odotettu {date}",
+  "markMilestoneAchieved": "Merkitse saavutetuksi",
+  "milestoneSeenBefore": "Ennen nähty",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Näytä virstanpylväät",
+  "foodCatalog": "Ruoat",
+  "foodCatalogHint": "Valinnaiset määrät ja arvosanat. Uudet ruoat säästyy aterian mukana.",
+  "searchFoods": "Etsi tai lisää ruokaa",
+  "addFood": "Lisää ruokaa",
+  "removeFood": "Poista ruoka",
+  "foodRating": "Arvio (valinnainen; tyhjennä napauttamalla uudelleen)",
+  "feedingUnit": "Yksikkö",
+  "chooseFeedingUnit": "Valitse mittayksikkö",
+  "foodQuantity": "Määrä",
+  "lastBreast": "Viimeinen rinta (valinnainen)",
+  "milestonesTab": "Virstanpylväät",
+  "milestonesConnect": "Muodosta yhteys palvelimeesi nähdäksesi virstanpylväät.",
+  "milestonesPrevious": "Edellinen kuukausi",
+  "milestonesNext": "Ensi kuussa",
+  "milestonesAll": "Kaikki",
+  "milestonesPending": "Odottaa",
+  "milestonesAchieved": "Saavutettu",
+  "milestonesOverdue": "Mennyt odotettu ajanjakso",
+  "milestonesEmptyPeriod": "Tässä valinnassa ei ole virstanpylväitä.",
+  "milestonesPeriodHint": "Saavutukset {start} - {end}. Odotettavissa sisältää aikaisemmat virstanpylväät, joita ei ole saavutettu tämän jakson loppuun mennessä.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Viitejakso: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Kirjattu {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Tämä saavutus kirjattiin valitun ajanjakson jälkeen.",
+  "milestoneMarkOnDate": "Merkitse päivälle {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Poistettu lapsiprofiilista",
+  "gapProfileMinutes": "{minutes} min välein",
+  "gapProfileTarget": "Päivittäinen tavoite: {target} vaipan vaihtoa",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Ilmoitukset",
+  "notificationUnreadCount": "Ilmoitukset: {count} lukematon",
+  "notificationInboxHint": "Viimeiset 100 tällä laitteella annettua ilmoitusta alkaen tästä versiosta. Luetuksi merkitseminen ei tallenna huolellisuutta.",
+  "notificationInboxEmpty": "Ei vielä ilmoituksia.",
+  "notificationInboxFailed": "Ilmoitusten päivittäminen epäonnistui. Yritä uudelleen.",
+  "notificationRead": "Lukea",
+  "notificationMarkRead": "Merkitse luetuksi",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Hälytykset",
+  "todayAlertsEmpty": "Ei hälytyksiä juuri nyt.",
+  "todayFeedingOverdue": "Ruokintaväli ylittynyt",
+  "todayDiaperOverdue": "Vaipanvaihtoväli ylittynyt",
+  "todayLastCare": "Viimeisin merkintä: {time}",
+  "todayDoseSoon": "Annos seuraavan 15 minuutin aikana",
+  "todayDoseOverdue": "Annos antamatta — määräaika saavutettu",
+  "skipDose": "Ohita",
+  "doseNotGiven": "Ei annettu",
+  "skipDoseHint": "Merkitäänkö tämä annos antamatta jääneeksi?",
+  "confirmSkipDose": "Vahvista, ettei annosta annettu",
+  "activitiesTab": "Toiminnot",
+  "calendarTitle": "Kalenteri",
+  "previousWeek": "Edellinen viikko",
+  "nextWeek": "Seuraava viikko",
+  "noDayEvents": "Tälle päivälle ei ole tapahtumia.",
+  "childAgeYears": "{count, plural, zero{{count} vuotta} one{{count} vuosi} other{{count} vuotta}}",
+  "childAgeMonths": "{count, plural, zero{{count} kuukautta} one{{count} kuukausi} other{{count} kuukautta}}",
+  "childAgeDays": "{count, plural, zero{{count} päivää} one{{count} päivä} other{{count} päivää}}"
+}

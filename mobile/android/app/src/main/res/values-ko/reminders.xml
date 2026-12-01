@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">케어 알림</string>
+  <string name="reminder_medication">약물 알림</string>
+  <string name="reminder_event">다가오는 이벤트</string>
+  <string name="reminder_countdown">카운트다운 시간 경과</string>
+  <string name="reminder_feeding_gap">수유 간격에 도달했습니다.</string>
+  <string name="reminder_diaper_gap">기저귀 교환 간격에 도달했습니다.</string>
+</resources>

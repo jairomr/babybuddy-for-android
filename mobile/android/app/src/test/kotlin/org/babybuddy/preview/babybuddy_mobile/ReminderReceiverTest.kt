@@ -76,6 +76,21 @@ class ReminderReceiverTest {
         Reminders.replaceCareGaps(app, mapOf("items" to emptyList<Map<String, Any?>>()))
         assertEquals(3, shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.size)
     }
+    @Test fun skippedDoseCancelsOnlyItsAlarmAndVisibleNotification() {
+        val skipped = "account|doses|1:date|date"
+        val next = "account|doses|1:next|next"
+        Reminders.replace(app, mapOf("items" to listOf(row("doses", skipped), row("doses", next), row("events", "event")), "until" to 0L, "syncedAt" to 0L))
+        Reminders.show(app, skipped)
+        val notifications = shadowOf(app.getSystemService(NotificationManager::class.java))
+        assertNotNull(notifications.getNotification(skipped, 0))
+        Reminders.removeDose(app, mapOf("prefix" to "account|doses|1:date|"))
+        assertNull(notifications.getNotification(skipped, 0))
+        assertEquals(2, shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.size)
+        ReminderReceiver().onReceive(app, Intent(Intent.ACTION_BOOT_COMPLETED))
+        assertEquals(2, shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.size)
+        Reminders.show(app, skipped)
+        assertNull(notifications.getNotification(skipped, 0))
+    }
     @Test fun revokedPermissionAndLogoutPreventDelivery() {
         Reminders.updateCountdown(app, row())
         shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)

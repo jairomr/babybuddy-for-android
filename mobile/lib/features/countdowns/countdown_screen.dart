@@ -1,3 +1,4 @@
+import '../../core/adaptive_layout.dart';
 import '../reminders/reminder_service.dart';
 import '../reminders/countdown_reminder_status.dart';
 import 'dart:async';
@@ -354,142 +355,151 @@ class _CountdownScreenState extends State<CountdownScreen>
         ),
       ],
     ),
-    body: ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        Text(store.childName, style: Theme.of(context).textTheme.headlineSmall),
-        const SizedBox(height: 8),
-        Text(l.countdownHint),
-        if (widget.reminders != null)
-          CountdownReminderStatus(service: widget.reminders!),
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final entry in [
-              l.running,
-              l.savedCountdowns,
-              l.history,
-            ].asMap().entries)
-              ChoiceChip(
-                label: Text(entry.value),
-                selected: tab == entry.key,
-                onSelected: store.busy ? null : (_) => chooseTab(entry.key),
+    body: ReadingWidth(
+      maxWidth: 840,
+      child: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Text(
+            store.childName,
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+          const SizedBox(height: 8),
+          Text(l.countdownHint),
+          if (widget.reminders != null)
+            CountdownReminderStatus(service: widget.reminders!),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final entry in [
+                l.running,
+                l.savedCountdowns,
+                l.history,
+              ].asMap().entries)
+                ChoiceChip(
+                  label: Text(entry.value),
+                  selected: tab == entry.key,
+                  onSelected: store.busy ? null : (_) => chooseTab(entry.key),
+                ),
+            ],
+          ),
+          if (!store.loaded && (store.busy || store.syncing))
+            const LinearProgressIndicator(),
+          if (store.error != null)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(
+                '${apiErrorMessage(store.error!, l)}\n${l.countdownSyncHint}',
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
-          ],
-        ),
-        if (!store.loaded && (store.busy || store.syncing))
-          const LinearProgressIndicator(),
-        if (store.error != null)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text(
-              '${apiErrorMessage(store.error!, l)}\n${l.countdownSyncHint}',
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
-          ),
-        if (store.completed)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text(l.countdownFinished),
-          ),
-        const SizedBox(height: 16),
-        if (tab != 2 && store.loaded) ...[
-          if (store.canCreatePreset)
-            FilledButton.icon(
-              onPressed: store.busy ? null : () => editPreset(),
-              icon: const Icon(Icons.add),
-              label: Text(l.newCountdownPreset),
+          if (store.completed)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(l.countdownFinished),
             ),
-          if (store.presets.isEmpty) Text(l.noCountdownPresets),
-          for (final preset in store.presets.where((p) => tab == 1 || p.active))
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      preset.reason,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    Text(l.countdownDuration(preset.minutes)),
-                    if (!preset.active) Text(l.countdownArchived),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        if (store.canStart && preset.active)
-                          FilledButton.icon(
-                            key: Key('start-countdown-${preset.id}'),
-                            onPressed: store.busy
-                                ? null
-                                : () async {
-                                    try {
-                                      await store.start(preset);
-                                      if (mounted) {
-                                        setState(
-                                          () => tab = store.filter == 'history'
-                                              ? 2
-                                              : 0,
-                                        );
+          const SizedBox(height: 16),
+          if (tab != 2 && store.loaded) ...[
+            if (store.canCreatePreset)
+              FilledButton.icon(
+                onPressed: store.busy ? null : () => editPreset(),
+                icon: const Icon(Icons.add),
+                label: Text(l.newCountdownPreset),
+              ),
+            if (store.presets.isEmpty) Text(l.noCountdownPresets),
+            for (final preset in store.presets.where(
+              (p) => tab == 1 || p.active,
+            ))
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        preset.reason,
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      Text(l.countdownDuration(preset.minutes)),
+                      if (!preset.active) Text(l.countdownArchived),
+                      Wrap(
+                        spacing: 8,
+                        children: [
+                          if (store.canStart && preset.active)
+                            FilledButton.icon(
+                              key: Key('start-countdown-${preset.id}'),
+                              onPressed: store.busy
+                                  ? null
+                                  : () async {
+                                      try {
+                                        await store.start(preset);
+                                        if (mounted) {
+                                          setState(
+                                            () =>
+                                                tab = store.filter == 'history'
+                                                ? 2
+                                                : 0,
+                                          );
+                                        }
+                                      } catch (_) {
+                                        changed();
                                       }
-                                    } catch (_) {
-                                      changed();
-                                    }
-                                  },
-                            icon: const Icon(Icons.play_arrow),
-                            label: Text(l.start),
-                          ),
-                        if (store.canEditPreset)
-                          TextButton(
-                            onPressed: store.busy
-                                ? null
-                                : () => editPreset(preset),
-                            child: Text(l.editCountdownPreset),
-                          ),
-                      ],
-                    ),
-                  ],
+                                    },
+                              icon: const Icon(Icons.play_arrow),
+                              label: Text(l.start),
+                            ),
+                          if (store.canEditPreset)
+                            TextButton(
+                              onPressed: store.busy
+                                  ? null
+                                  : () => editPreset(preset),
+                              child: Text(l.editCountdownPreset),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+          ],
+          if (tab != 1 && store.loaded) ...[
+            if (store.items.isEmpty)
+              Text(tab == 0 ? l.noRunningCountdowns : l.noCountdownHistory),
+            ...store.items.map(activityCard),
+            if (tab == 0)
+              OutlinedButton.icon(
+                onPressed: store.busy ? null : () => chooseTab(1),
+                icon: const Icon(Icons.hourglass_empty),
+                label: Text(l.savedCountdowns),
+              ),
+            if (store.page > 1 || store.page * 20 < store.total)
+              Wrap(
+                spacing: 8,
+                children: [
+                  if (store.page > 1)
+                    TextButton(
+                      onPressed: store.busy
+                          ? null
+                          : () => run(
+                              () => store.refresh(nextPage: store.page - 1),
+                            ),
+                      child: Text(l.previousPage),
+                    ),
+                  if (store.page * 20 < store.total)
+                    TextButton(
+                      onPressed: store.busy
+                          ? null
+                          : () => run(
+                              () => store.refresh(nextPage: store.page + 1),
+                            ),
+                      child: Text(l.loadMore),
+                    ),
+                ],
+              ),
+          ],
         ],
-        if (tab != 1 && store.loaded) ...[
-          if (store.items.isEmpty)
-            Text(tab == 0 ? l.noRunningCountdowns : l.noCountdownHistory),
-          ...store.items.map(activityCard),
-          if (tab == 0)
-            OutlinedButton.icon(
-              onPressed: store.busy ? null : () => chooseTab(1),
-              icon: const Icon(Icons.hourglass_empty),
-              label: Text(l.savedCountdowns),
-            ),
-          if (store.page > 1 || store.page * 20 < store.total)
-            Wrap(
-              spacing: 8,
-              children: [
-                if (store.page > 1)
-                  TextButton(
-                    onPressed: store.busy
-                        ? null
-                        : () => run(
-                            () => store.refresh(nextPage: store.page - 1),
-                          ),
-                    child: Text(l.previousPage),
-                  ),
-                if (store.page * 20 < store.total)
-                  TextButton(
-                    onPressed: store.busy
-                        ? null
-                        : () => run(
-                            () => store.refresh(nextPage: store.page + 1),
-                          ),
-                    child: Text(l.loadMore),
-                  ),
-              ],
-            ),
-        ],
-      ],
+      ),
     ),
   );
 }

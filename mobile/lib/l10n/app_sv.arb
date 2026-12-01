@@ -1,0 +1,486 @@
+{
+  "@@locale": "sv",
+  "appTitle": "Maria Morgana",
+  "today": "Idag",
+  "medications": "Läkemedel",
+  "history": "Journal",
+  "greeting": "Lite omsorg. Mycket kärlek.",
+  "dayTogether": "En dag i taget.",
+  "demo": "DEMO",
+  "demoDescription": "Utforska med exempeldata. Inget skickas till din server; poster återställs när appen stängs.",
+  "sampleChild": "Exempel på barn",
+  "quickCare": "Omtanke, inom räckhåll",
+  "quickCareHint": "De välbekanta gesterna. En fräsch look.",
+  "feeding": "Matning",
+  "breastfeeding": "Amning",
+  "sleep": "Sömn",
+  "tummyTime": "Magetid",
+  "pumping": "Pumpning",
+  "diaper": "Byte av blöja",
+  "note": "Anteckning",
+  "wet": "Våt",
+  "solid": "Smutsigt",
+  "start": "Starta",
+  "finish": "Avsluta",
+  "running": "Pågår",
+  "ready": "Klar när du är",
+  "save": "Spara posten",
+  "cancel": "Avbryt",
+  "notes": "Anteckningar (valfritt)",
+  "feedingType": "Mat",
+  "breastMilk": "Bröstmjölk",
+  "formula": "Formel",
+  "fortifiedMilk": "Förstärkt mjölk",
+  "solidFood": "Mat",
+  "feedingMethod": "Hur var matningen?",
+  "leftBreast": "Vänster",
+  "rightBreast": "Rätt",
+  "bothBreasts": "Båda",
+  "bottle": "Flaska",
+  "parentFed": "Föräldramatad",
+  "selfFed": "Självmatad",
+  "amount": "Belopp (valfritt)",
+  "amountHint": "Lämna tomt om det inte är inspelat",
+  "invalidAmount": "Ange ett icke-negativt belopp eller lämna tomt.",
+  "noAmount": "Ej inspelat",
+  "decreaseAmount": "Minska mängden",
+  "increaseAmount": "Öka mängden",
+  "saveDemo": "Exempelposten sparad",
+  "medicationsToday": "Dagens mediciner",
+  "viewAll": "Visa alla",
+  "givenNow": "Givet nu",
+  "givenEarlier": "Givet tidigare",
+  "confirmDose": "Bekräfta given dos",
+  "confirmHint": "Anteckna denna provdos som den ges nu.",
+  "earlyHint": "Denna dos är planerad till senare. Bekräfta endast om det redan har givits.",
+  "chooseTime": "Välj faktisk tid",
+  "givenAt": "Givet kl. {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Schemalagd för {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Faktisk tid",
+  "pending": "Ej inspelat",
+  "doseSaved": "Provdos registrerad",
+  "doseConflict": "Denna dos har redan registrerats.",
+  "futureTime": "Administrationstiden kan inte ligga i framtiden.",
+  "sampleMedicine": "Provmedicin",
+  "sampleDose": "Mängd och enhet från behandlingen",
+  "medicationHint": "En klar bild av vad som kommer härnäst.",
+  "todayFilter": "Idag",
+  "nextDays": "Nästa 3 dagar",
+  "journalHint": "De små ögonblicken, allt på ett ställe.",
+  "noEntries": "Din dag börjar här",
+  "noEntriesHint": "Sparade poster visas här.",
+  "settings": "Utseende och information",
+  "appearance": "Utseende",
+  "system": "System",
+  "light": "Ljust",
+  "dark": "Mörkt",
+  "language": "Språk",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Originalikoner och krediter",
+  "creditsHint": "De välbekanta ikonerna från Baby Buddy, med sina ursprungliga krediter.",
+  "close": "Stäng",
+  "recentCare": "Senaste vården",
+  "selectChild": "Välj ett barn",
+  "demoOnly": "Interaktiv förhandsvisning · exempeldata",
+  "timerHint": "Börja nu. Lägg till detaljer när du är klar.",
+  "elapsed": "Förfluten tid",
+  "emptyNotes": "Skriv en anteckning innan du sparar.",
+  "childChanged": "Barn valt",
+  "noneScheduled": "Inget planerat under denna period.",
+  "serverAddress": "Serveradress",
+  "username": "Användarnamn",
+  "password": "Lösenord",
+  "loginHint": "Anslut till din Baby Buddy-server.",
+  "signIn": "Logga in",
+  "signOut": "Logga ut / byt server",
+  "connecting": "Ansluter...",
+  "showPassword": "Visa eller dölj lösenord",
+  "requiredField": "Obligatoriskt fält",
+  "invalidAddress": "Ange en giltig HTTP- eller HTTPS-serveradress.",
+  "connectionError": "Kunde inte ansluta. Kontrollera adressen och din anslutning och försök sedan igen.",
+  "sessionExpired": "Logga in igen. Kontrollera ditt användarnamn och lösenord.",
+  "permissionError": "Servern nekad åtkomst. Kontrollera dina kontobehörigheter och logga in igen.",
+  "apiUnavailable": "Den här servern erbjuder inte den nödvändiga API v2. Kontrollera dess adress och version.",
+  "serverConflict": "Denna post ändrades på servern. Uppdatera innan du fortsätter.",
+  "invalidRecord": "Servern avvisade fälten. Granska posten innan du sparar.",
+  "tlsError": "Det gick inte att validera servercertifikatet. Kontrollera dess HTTPS-konfiguration.",
+  "uncertainSave": "Ingen bekräftelse mottogs. Uppdatera och kontrollera historiken innan du skickar igen.",
+  "savedOnServer": "Posten sparas på servern",
+  "refresh": "Uppdatera",
+  "loadMore": "Ladda mer",
+  "noChildren": "Inga barn tillgängliga för detta konto.",
+  "diaperColor": "Färg (valfritt)",
+  "colorNone": "Ej inspelat",
+  "colorBlack": "Svart",
+  "colorBrown": "Brunt",
+  "colorGray": "Grå",
+  "colorGreen": "Grönt",
+  "colorOrange": "Orange",
+  "colorRed": "Röd",
+  "colorWhite": "Vit",
+  "colorYellow": "Gult",
+  "realConfirmHint": "Bekräfta endast om denna dos gavs.",
+  "realDoseSaved": "Dos registrerad på servern",
+  "cannotConfirm": "Ditt konto kan inte bekräfta denna dos.",
+  "openPlatform": "Öppen plattform",
+  "openRecordPlatform": "Öppna på plattform",
+  "browserError": "Det gick inte att öppna webbläsaren. Kontrollera att en webbläsare är installerad.",
+  "countdowns": "Nedräkningar",
+  "countdownHint": "Välj en sparad anledning, som rapning, och starta nedräkningen.",
+  "newCountdownPreset": "Ny sparad nedräkning",
+  "editCountdownPreset": "Redigera förinställning",
+  "countdownReason": "Anledning",
+  "countdownExample": "Till exempel rapning",
+  "countdownMinutes": "Varaktighet i minuter",
+  "countdownDurationError": "Ange ett heltal från 1 till 1440.",
+  "activeCountdownPreset": "Aktiv förinställning",
+  "countdownCompleted": "Avslutad",
+  "countdownCancelled": "Avbruten",
+  "countdownEnds": "Slutar på {time}",
+  "countdownWaiting": "Tiden är slut — väntar på serverbekräftelse.",
+  "cancelCountdown": "Avbryt nedräkning",
+  "countdownNotes": "Lägg till eller redigera anteckningar",
+  "countdownSyncHint": "Nedräkningen fortsätter på servern. Uppdatera för att stämma av.",
+  "countdownFinished": "Nedräkningen avslutad. Dess rekord är tillgängligt i historien.",
+  "savedCountdowns": "Sparade nedräkningar",
+  "noCountdownPresets": "Spara en anledning och varaktighet för att återanvända nästa gång.",
+  "countdownDuration": "{minutes} minuter",
+  "countdownArchived": "Arkiverad",
+  "noRunningCountdowns": "Ingen nedräkning igång.",
+  "noCountdownHistory": "Inga nedräkningsrekord ännu.",
+  "previousPage": "Föregående",
+  "countdownHistory": "Nedräkningshistorik",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Händelser",
+  "newEvent": "Nytt evenemang",
+  "eventDetails": "Händelsedetaljer",
+  "eventTitleLabel": "Titel",
+  "eventStart": "Startar",
+  "eventEnd": "Slutar",
+  "optionalEnd": "Ingen sluttid",
+  "removeEnd": "Ta bort sluttid",
+  "eventLocation": "Plats",
+  "cancelEvent": "Inställt event",
+  "saveEvent": "Spara händelse",
+  "eventUncertain": "Servern kan ha sparat denna händelse. Stäng och uppdatera agendan innan du försöker igen.",
+  "careReminders": "Vårdpåminnelser",
+  "reminderTiming": "Mediciner vid schemalagd tid. Evenemang 15 minuter innan. Nedräkningar när deras tid tar slut.",
+  "reminderSyncHint": "Inkluderar alla barn. Öppna eller uppdatera appen dagligen för att förnya de kommande tre dagarna och ta emot ändringar från plattformen. Schemalagda påminnelser fungerar med appen stängd.",
+  "reminderCoverage": "Påminnelser synkroniserade med minst {time}",
+  "notificationsBlocked": "Aviseringar blockeras i Android-inställningar.",
+  "exactAlarmHint": "Tillåt exakta larm för påminnelser vid den schemalagda tiden. Annars kan Android försena dem.",
+  "allowExactAlarms": "Tillåt exakta larm",
+  "notificationSettings": "Android-aviseringsinställningar",
+  "reminderSyncFailed": "Det gick inte att uppdatera påminnelserna. Det tidigare schemat är fortfarande sparat; uppdatera igen när du är ansluten.",
+  "previousMonth": "Föregående månad",
+  "nextMonth": "Nästa månad",
+  "noCalendarItems": "Inget planerat för denna månad.",
+  "doseRecorded": "Given dos registrerad",
+  "refreshAgenda": "Uppdatera agenda och påminnelser",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Vill du aktivera vårdpåminnelser?",
+  "enableNotifications": "Aktivera aviseringar",
+  "notNow": "Inte nu",
+  "countdownNotificationReady": "Ett meddelande schemaläggs när en nedräkning slutar, inklusive när appen är stängd.",
+  "countdownNotificationOff": "Aktivera aviseringar när nedräkningen slutar.",
+  "summaryTitle": "Sammanfattning",
+  "summaryFeedings": "Matningar",
+  "summaryDiapers": "Blöjabyten",
+  "summaryNotes": "Anteckningar",
+  "summaryDayHint": "Räknar använder varje posts start i enhetens tidszon. Aktiva timer visas separat.",
+  "summaryNoAccess": "Inga vårdkategorier är tillgängliga för det här kontot.",
+  "summaryRecords": "rekord i denna dag",
+  "summarySinceFeeding": "Sedan slutet av den senaste matningen",
+  "summarySinceLast": "Sedan förra rekordet",
+  "summaryNoRecord": "Inget rekord ännu",
+  "summaryJustNow": "Mindre än en minut",
+  "summaryRecordedTime": "Inspelad tid denna dag: {time}",
+  "summaryInProgress": "Timer pågår · ännu inte inkluderad i sparade poster",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} h {minutes} min",
+  "summaryDays": "{days} d {hours} h",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Vårdintervallvarningar",
+  "gapHint": "Intervaller kommer från barnprofilen på plattformen. Redigera dem där; Android-aviseringsbehörighet hanteras på den här enheten.",
+  "gapMinutes": "Protokoll",
+  "gapInvalid": "Ange ett intervall som är större än noll, upp till 365 dagar.",
+  "gapFeedingHint": "Börjar i slutet av den senast sparade matningen, inklusive bröst, flaska och fasta partiklar.",
+  "gapDiaperHint": "Börjar vid det senast sparade blöjbytet.",
+  "gapSyncHint": "En avisering per intervall. En sparad post återställer varningen. Utan en tidigare post är ingen varning schemalagd. Profiländringar och registreringar från andra enheter träder i kraft när appen synkroniseras. En försenad varning meddelar kort efter synkronisering.",
+  "gapSaved": "Inställningar sparade och påminnelser synkroniserade.",
+  "gapFailed": "Kunde inte uppdatera profilintervall eller aviseringar. Kontrollera anslutningen och behörigheten och uppdatera sedan.",
+  "gapSaving": "Sparar...",
+  "gapReady": "Android-aviseringar är tillåtna. Aktiverade varningar kommer att använda dina konfigurerade intervaller.",
+  "gapOff": "Aktivera Android-aviseringar för att ta emot intervallvarningar.",
+  "gapSave": "Spara inställningar",
+  "gapHours": "Timmar",
+  "gapInvalidHours": "Använd 0 till 8760 timmar.",
+  "gapInvalidMinutes": "Använd 0 till 59 minuter.",
+  "noteTags": "Märken",
+  "noteTagName": "Taggningsnamn",
+  "noteAddTag": "Lägg till tagg",
+  "noteGeneralTags": "Allmänna taggar",
+  "noteAttachments": "Bilagor",
+  "noteAddFiles": "Lägg till filer eller foton",
+  "noteFileLimits": "Upp till 20 filer per uppladdning, 10 MB var och 90 MB totalt.",
+  "noteFileError": "Kunde inte komma åt filen. Välj icke-tomma filer på upp till 10 MB vardera, högst 20 och 90 MB totalt. En kompatibel app krävs för att öppna bilagor.",
+  "noteUploadsDisabled": "Uppladdningar är inaktiverade på den här servern.",
+  "noteRemoveOnSave": "Kommer att tas bort när den sparas",
+  "noteUndoRemove": "Ångra borttagning",
+  "noteRemoveFile": "Ta bort bilagan",
+  "notePendingFile": "Väntar på att spara",
+  "noteRequired": "Skriv en lapp.",
+  "noteUncertain": "Servern bekräftade inte denna uppladdning. Kontrollera journalen eller plattformen innan du försöker igen för att undvika en dubblett av anteckningar eller bilagor. Ditt utkast har bevarats.",
+  "noteRetryTitle": "Kontrollera innan du försöker igen",
+  "noteRetryConfirmed": "Jag kollade; tillåt ett nytt försök",
+  "noteUploading": "Sparar anteckning och filer...",
+  "noteOpen": "Öppna anteckning och bilagor",
+  "noteLegacyImage": "Öppna befintligt foto",
+  "customActivities": "Anpassade aktiviteter",
+  "incidents": "Avvikande händelser",
+  "additionalCare": "Mer omsorg",
+  "activityCatalog": "Katalog",
+  "activityHistory": "Historia",
+  "activityEmpty": "Inga registreringar ännu.",
+  "featureUnavailable": "Uppdatera din server för att använda den här funktionen. Dina vanliga vårdverktyg är fortfarande tillgängliga.",
+  "activityName": "Aktivitetsnamn",
+  "activityCategory": "Kategori",
+  "activityAreas": "Utvecklingsområden",
+  "newActivity": "Ny aktivitet",
+  "newCategory": "Ny kategori",
+  "newArea": "Nytt utvecklingsområde",
+  "manageActivities": "Hantera fält och vägledning på plattformen",
+  "activityFinishHint": "Sluttiden registreras när du öppnar den här skärmen.",
+  "activityRetryHint": "Bekräftelse mottogs inte. Försök igen skickar samma sluttid och svarar utan att duplicera posten.",
+  "activitySaved": "Aktiviteten har sparats",
+  "activityYes": "Ja",
+  "activityNo": "Nej",
+  "activityClear": "Rensa",
+  "activitySearch": "Sök aktiviteter",
+  "activityDetails": "Instruktioner och material",
+  "incidentSituation": "Situation",
+  "incidentIntensity": "Intensitet (valfritt)",
+  "incidentTime": "Inträffade kl",
+  "newSituation": "Ny situation",
+  "incidentUncertain": "Resultatet är osäkert. Kontrollera historiken innan du försöker igen för att undvika en dubblett.",
+  "careReports": "Rapporter",
+  "incidentReport": "Incidenter per dag och situation",
+  "activityCountReport": "Avslutade aktiviteter per dag",
+  "activityDurationReport": "Daglig aktivitetstid",
+  "careAll": "Alla",
+  "summaryServerZone": "Vald dag i serverns tidszon",
+  "summaryNewCompleted": "Avslutade aktiviteter startade idag",
+  "summaryNewDuration": "Avklarad aktivitetstid idag",
+  "summaryNewRunning": "Körs för närvarande",
+  "summaryNewIncidents": "Incidenter idag",
+  "careCollapse": "Kollapsa",
+  "careExpand": "Expandera",
+  "carePrevious": "Föregående",
+  "careNext": "Nästa",
+  "careRetry": "Försök igen",
+  "careNumberInvalid": "Ange ett giltigt nummer.",
+  "incidentSaved": "Incidenten räddad",
+  "rashCream": "Använda blöjutslagskräm?",
+  "bath": "Bad",
+  "bathHistory": "Badets historia",
+  "lastBath": "Sista badet",
+  "bathEmpty": "Inga bad registrerade.",
+  "bathTime": "Inträffade kl",
+  "bathNotes": "Anteckningar (valfritt)",
+  "bathUncertain": "Svaret avbröts. Kontrollera historiken innan du spelar in igen.",
+  "bathChecked": "Jag kollade: detta bad sparades inte",
+  "bathRecorded": "Bad inspelat",
+  "bathPrevious": "Föregående",
+  "bathNext": "Nästa",
+  "bathSince": "Tid sedan senaste badet",
+  "developmentalMilestones": "Utvecklingsmilstolpar",
+  "refreshMilestones": "Uppdatera milstolpar",
+  "currentMilestonesHint": "Endast milstolpar som ännu inte uppnåtts och inom den förväntade perioden visas.",
+  "noCurrentMilestones": "Inga pågående milstolpar under den nuvarande förväntade perioden.",
+  "milestoneExpectedUntil": "Förväntat {date}",
+  "markMilestoneAchieved": "Markera som uppnått",
+  "milestoneSeenBefore": "Sett förut",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Se milstolpar",
+  "foodCatalog": "Livsmedel",
+  "foodCatalogHint": "Valfria kvantiteter och betyg. Ny mat sparas med måltiden.",
+  "searchFoods": "Sök eller lägg till mat",
+  "addFood": "Lägg till mat",
+  "removeFood": "Ta bort maten",
+  "foodRating": "Betyg (valfritt; tryck igen för att rensa)",
+  "feedingUnit": "Enhet",
+  "chooseFeedingUnit": "Välj en måttenhet",
+  "foodQuantity": "Kvantitet",
+  "lastBreast": "Sista bröstet (valfritt)",
+  "milestonesTab": "Milstolpar",
+  "milestonesConnect": "Anslut till din server för att se milstolpar.",
+  "milestonesPrevious": "Föregående månad",
+  "milestonesNext": "Nästa månad",
+  "milestonesAll": "Alla",
+  "milestonesPending": "Väntar",
+  "milestonesAchieved": "Uppnådd",
+  "milestonesOverdue": "Tidigare förväntad period",
+  "milestonesEmptyPeriod": "Inga milstolpar i detta urval.",
+  "milestonesPeriodHint": "Prestationer från {start} till {end}. Pågående inkluderar tidigare milstolpar som inte uppnåtts vid slutet av denna period.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Referensperiod: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Inspelat på {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Denna prestation registrerades efter den valda perioden.",
+  "milestoneMarkOnDate": "Märka på {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Inaktiverad i barnprofilen",
+  "gapProfileMinutes": "Varje {minutes} min",
+  "gapProfileTarget": "Dagligt mål: {target} blöjbyten",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Aviseringar",
+  "notificationUnreadCount": "Meddelanden: {count} olästa",
+  "notificationInboxHint": "De senaste 100 aviseringarna som utfärdats på den här enheten, från och med den här versionen. Att markera som läst registrerar inte omsorg.",
+  "notificationInboxEmpty": "Inga aviseringar än.",
+  "notificationInboxFailed": "Det gick inte att uppdatera aviseringar. Försök igen.",
+  "notificationRead": "Läs",
+  "notificationMarkRead": "Markera som läst",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Varningar",
+  "todayAlertsEmpty": "Inga varningar just nu.",
+  "todayFeedingOverdue": "Matningsintervallet har överskridits",
+  "todayDiaperOverdue": "Blöjbytesintervallet har överskridits",
+  "todayLastCare": "Senaste registrering: {time}",
+  "todayDoseSoon": "Dos inom de närmaste 15 minuterna",
+  "todayDoseOverdue": "Dos väntar — tidpunkten har nåtts",
+  "skipDose": "Hoppa över",
+  "doseNotGiven": "Inte given",
+  "skipDoseHint": "Markera denna dos som inte given?",
+  "confirmSkipDose": "Bekräfta inte given",
+  "activitiesTab": "Aktiviteter",
+  "calendarTitle": "Kalender",
+  "previousWeek": "Föregående vecka",
+  "nextWeek": "Nästa vecka",
+  "noDayEvents": "Inget planerat för denna dag.",
+  "childAgeYears": "{count, plural, zero{{count} år} one{{count} år} other{{count} år}}",
+  "childAgeMonths": "{count, plural, zero{{count} månader} one{{count} månad} other{{count} månader}}",
+  "childAgeDays": "{count, plural, zero{{count} dagar} one{{count} dag} other{{count} dagar}}"
+}

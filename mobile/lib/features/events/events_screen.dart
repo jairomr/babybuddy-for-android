@@ -1,3 +1,4 @@
+import '../../core/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../core/network/api_error_message.dart';
@@ -23,7 +24,7 @@ class EventsScreen extends StatefulWidget {
 
 class _EventsScreenState extends State<EventsScreen>
     with WidgetsBindingObserver {
-  DateTime month = DateTime(DateTime.now().year, DateTime.now().month);
+  DateTime selectedDay = DateTime.now();
   bool busy = true, medications = false;
   bool loading = false;
   bool editorOpen = false;
@@ -57,9 +58,9 @@ class _EventsScreenState extends State<EventsScreen>
       error = null;
     });
     try {
-      final next = target ?? month;
-      await widget.store.load(next);
-      month = next;
+      final next = target ?? selectedDay;
+      await widget.store.loadWeek(next);
+      selectedDay = next;
       await widget.reminders.syncQuietly();
       notificationState = await widget.reminders.status();
     } catch (e) {
@@ -108,8 +109,18 @@ class _EventsScreenState extends State<EventsScreen>
         context: context,
         isScrollControlled: true,
         useSafeArea: true,
-        builder: (_) =>
-            EventEditor(store: widget.store, data: data, entry: entry),
+        builder: (_) => EventEditor(
+          store: widget.store,
+          data: data,
+          entry: entry,
+          initialStart: DateTime(
+            selectedDay.year,
+            selectedDay.month,
+            selectedDay.day,
+            DateTime.now().hour,
+            DateTime.now().minute,
+          ),
+        ),
       );
       editorOpen = false;
       if (saved == true) {
@@ -122,16 +133,64 @@ class _EventsScreenState extends State<EventsScreen>
     if (mounted) setState(() => busy = false);
   }
 
+  Widget weekDay(DateTime day) {
+    final selected =
+        day.year == selectedDay.year &&
+        day.month == selectedDay.month &&
+        day.day == selectedDay.day;
+    final count = widget.store.entries
+        .where((e) => e.medication == medications && eventOccursOn(e, day))
+        .length;
+    final colors = Theme.of(context).colorScheme;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: DateFormat.yMMMMEEEEd(locale).format(day),
+      child: InkWell(
+        key: ValueKey('calendar-day-${day.toIso8601String()}'),
+        onTap: busy ? null : () => setState(() => selectedDay = day),
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: selected ? colors.primaryContainer : null,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            children: [
+              Text(
+                DateFormat.E(locale).format(day),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                DateFormat.d(locale).format(day),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              Icon(
+                Icons.circle,
+                size: 5,
+                color: count > 0 ? colors.primary : Colors.transparent,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final rows = widget.store.entries
-        .where((e) => e.medication == medications)
+        .where(
+          (e) => e.medication == medications && eventOccursOn(e, selectedDay),
+        )
         .toList();
     final enabled = notificationState['enabled'] == true;
     final until = notificationState['until'] as int? ?? 0;
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.eventsTitle),
+        title: Text(l.calendarTitle),
         actions: [
           IconButton(
             tooltip: l.refreshAgenda,
@@ -147,157 +206,196 @@ class _EventsScreenState extends State<EventsScreen>
               label: Text(l.newEvent),
             )
           : null,
-      body: RefreshIndicator(
-        onRefresh: load,
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
-          children: [
-            Text(
-              widget.childName,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SwitchListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(l.careReminders),
-                      subtitle: Text(l.reminderTiming),
-                      value: enabled,
-                      onChanged: busy ? null : configure,
-                    ),
-                    Text(
-                      l.reminderSyncHint,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    if (enabled && until > 0)
-                      Text(
-                        l.reminderCoverage(
-                          DateFormat.MMMd(locale).add_Hm().format(
-                            DateTime.fromMillisecondsSinceEpoch(until),
+      body: ReadingWidth(
+        child: RefreshIndicator(
+          onRefresh: load,
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
+            children: [
+              Text(
+                widget.childName,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              Row(
+                children: [
+                  IconButton(
+                    tooltip: l.previousWeek,
+                    onPressed: busy
+                        ? null
+                        : () => load(
+                            target: DateTime(
+                              selectedDay.year,
+                              selectedDay.month,
+                              selectedDay.day - 7,
+                            ),
                           ),
-                        ),
-                      ),
-                    if (enabled && notificationState['allowed'] != true)
-                      Text(
-                        l.notificationsBlocked,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                      ),
-                    if (enabled && notificationState['exact'] != true) ...[
-                      Text(l.exactAlarmHint),
-                      TextButton(
-                        onPressed: () => settings('exactSettings'),
-                        child: Text(l.allowExactAlarms),
-                      ),
-                    ],
-                    TextButton(
-                      onPressed: () => settings('notificationSettings'),
-                      child: Text(l.notificationSettings),
+                    icon: const Icon(Icons.chevron_left),
+                  ),
+                  Expanded(
+                    child: Text(
+                      '${DateFormat.MMMd(locale).format(calendarWeekStart(selectedDay))} — ${DateFormat.yMMMd(locale).format(DateTime(calendarWeekStart(selectedDay).year, calendarWeekStart(selectedDay).month, calendarWeekStart(selectedDay).day + 6))}',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    if (widget.reminders.error != null)
-                      Text(
-                        l.reminderSyncFailed,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
+                  ),
+                  IconButton(
+                    tooltip: l.nextWeek,
+                    onPressed: busy
+                        ? null
+                        : () => load(
+                            target: DateTime(
+                              selectedDay.year,
+                              selectedDay.month,
+                              selectedDay.day + 7,
+                            ),
+                          ),
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ],
+              ),
+              Row(
+                children: [
+                  for (var offset = 0; offset < 7; offset++)
+                    Expanded(
+                      child: weekDay(
+                        DateTime(
+                          calendarWeekStart(selectedDay).year,
+                          calendarWeekStart(selectedDay).month,
+                          calendarWeekStart(selectedDay).day + offset,
                         ),
                       ),
-                  ],
-                ),
+                    ),
+                ],
               ),
-            ),
-            Row(
-              children: [
-                IconButton(
-                  tooltip: l.previousMonth,
-                  onPressed: busy
-                      ? null
-                      : () =>
-                            load(target: DateTime(month.year, month.month - 1)),
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Expanded(
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 8,
+                children: [
+                  ChoiceChip(
+                    label: Text(l.eventsTitle),
+                    selected: !medications,
+                    onSelected: (_) => setState(() => medications = false),
+                  ),
+                  ChoiceChip(
+                    label: Text(l.medications),
+                    selected: medications,
+                    onSelected: (_) => setState(() => medications = true),
+                  ),
+                ],
+              ),
+              if (busy) const LinearProgressIndicator(),
+              if (error != null)
+                Padding(
+                  padding: const EdgeInsets.all(12),
                   child: Text(
-                    DateFormat.yMMMM(locale).format(month),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium,
+                    apiErrorMessage(error!, l),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
                 ),
-                IconButton(
-                  tooltip: l.nextMonth,
-                  onPressed: busy
-                      ? null
-                      : () =>
-                            load(target: DateTime(month.year, month.month + 1)),
-                  icon: const Icon(Icons.chevron_right),
+              if (!busy && rows.isEmpty && error == null)
+                Padding(
+                  padding: const EdgeInsets.all(32),
+                  child: Text(l.noDayEvents),
                 ),
-              ],
-            ),
-            Wrap(
-              spacing: 8,
-              children: [
-                ChoiceChip(
-                  label: Text(l.eventsTitle),
-                  selected: !medications,
-                  onSelected: (_) => setState(() => medications = false),
-                ),
-                ChoiceChip(
-                  label: Text(l.medications),
-                  selected: medications,
-                  onSelected: (_) => setState(() => medications = true),
-                ),
-              ],
-            ),
-            if (busy) const LinearProgressIndicator(),
-            if (error != null)
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Text(
-                  apiErrorMessage(error!, l),
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ),
-            if (!busy && rows.isEmpty && error == null)
-              Padding(
-                padding: const EdgeInsets.all(32),
-                child: Text(l.noCalendarItems),
-              ),
-            for (final row in rows)
-              Card(
-                child: ListTile(
-                  leading: Icon(
-                    row.medication
-                        ? Icons.medication_outlined
-                        : Icons.event_outlined,
+              for (final row in rows)
+                Card(
+                  child: ListTile(
+                    leading: Icon(
+                      row.medication
+                          ? Icons.medication_outlined
+                          : Icons.event_outlined,
+                    ),
+                    title: Text(row.title),
+                    subtitle: Text(
+                      '${DateFormat.MMMEd(locale).add_Hm().format(row.at)}${row.end == null ? '' : ' — ${DateFormat.MMMd(locale).add_Hm().format(row.end!)}'}\n${row.detail}${row.skipped
+                          ? '\n${l.doseNotGiven}'
+                          : row.taken
+                          ? '\n${l.doseRecorded}'
+                          : ''}',
+                    ),
+                    isThreeLine: true,
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: busy
+                        ? null
+                        : () async {
+                            if (!row.medication) {
+                              await edit(row);
+                              return;
+                            }
+                            try {
+                              await PlatformBrowser.open(
+                                widget.store.api.base.toString(),
+                              );
+                            } catch (e) {
+                              if (mounted) setState(() => error = e);
+                            }
+                          },
                   ),
-                  title: Text(row.title),
-                  subtitle: Text(
-                    '${DateFormat.MMMEd(locale).add_Hm().format(row.at)}${row.end == null ? '' : ' — ${DateFormat.MMMd(locale).add_Hm().format(row.end!)}'}\n${row.detail}${row.taken ? '\n${l.doseRecorded}' : ''}',
-                  ),
-                  isThreeLine: true,
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: busy
-                      ? null
-                      : () async {
-                          if (!row.medication) {
-                            await edit(row);
-                            return;
-                          }
-                          try {
-                            await PlatformBrowser.open(
-                              widget.store.api.base.toString(),
-                            );
-                          } catch (e) {
-                            if (mounted) setState(() => error = e);
-                          }
-                        },
                 ),
+              ExpansionTile(
+                title: Text(l.careReminders),
+                children: [
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SwitchListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(l.careReminders),
+                            subtitle: Text(l.reminderTiming),
+                            value: enabled,
+                            onChanged: busy ? null : configure,
+                          ),
+                          Text(
+                            l.reminderSyncHint,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          if (enabled && until > 0)
+                            Text(
+                              l.reminderCoverage(
+                                DateFormat.MMMd(locale).add_Hm().format(
+                                  DateTime.fromMillisecondsSinceEpoch(until),
+                                ),
+                              ),
+                            ),
+                          if (enabled && notificationState['allowed'] != true)
+                            Text(
+                              l.notificationsBlocked,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          if (enabled &&
+                              notificationState['exact'] != true) ...[
+                            Text(l.exactAlarmHint),
+                            TextButton(
+                              onPressed: () => settings('exactSettings'),
+                              child: Text(l.allowExactAlarms),
+                            ),
+                          ],
+                          TextButton(
+                            onPressed: () => settings('notificationSettings'),
+                            child: Text(l.notificationSettings),
+                          ),
+                          if (widget.reminders.error != null)
+                            Text(
+                              l.reminderSyncFailed,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
               ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -310,10 +408,12 @@ class EventEditor extends StatefulWidget {
     required this.store,
     required this.data,
     this.entry,
+    this.initialStart,
   });
   final EventsStore store;
   final Map<String, dynamic> data;
   final CalendarEntry? entry;
+  final DateTime? initialStart;
   @override
   State<EventEditor> createState() => _EventEditorState();
 }
@@ -340,7 +440,10 @@ class _EventEditorState extends State<EventEditor> {
     title = TextEditingController(text: values['title'] as String? ?? '');
     location = TextEditingController(text: values['location'] as String? ?? '');
     notes = TextEditingController(text: values['notes'] as String? ?? '');
-    start = widget.entry?.at ?? DateTime.now().add(const Duration(hours: 1));
+    start =
+        widget.entry?.at ??
+        widget.initialStart ??
+        DateTime.now().add(const Duration(hours: 1));
     end = widget.entry?.end;
     cancelled = values['cancelled'] == true;
   }

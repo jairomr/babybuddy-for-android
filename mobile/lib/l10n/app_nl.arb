@@ -1,0 +1,486 @@
+{
+  "@@locale": "nl",
+  "appTitle": "Maria Morgana",
+  "today": "Vandaag",
+  "medications": "Geneesmiddelen",
+  "history": "Journaal",
+  "greeting": "Een beetje zorg. Veel liefde.",
+  "dayTogether": "Eén dag tegelijk.",
+  "demo": "DEMO",
+  "demoDescription": "Verken met voorbeeldgegevens. Er wordt niets naar uw server verzonden; vermeldingen worden gereset wanneer de app wordt gesloten.",
+  "sampleChild": "Voorbeeld kind",
+  "quickCare": "Zorg, binnen handbereik",
+  "quickCareHint": "De bekende gebaren. Een frisse blik.",
+  "feeding": "Voeding",
+  "breastfeeding": "Borstvoeding",
+  "sleep": "Slaap",
+  "tummyTime": "Buik tijd",
+  "pumping": "Afkolven",
+  "diaper": "Luier verschonen",
+  "note": "Notitie",
+  "wet": "Nat",
+  "solid": "Vies",
+  "start": "Begin",
+  "finish": "Afwerking",
+  "running": "In uitvoering",
+  "ready": "Klaar wanneer jij dat bent",
+  "save": "Invoer opslaan",
+  "cancel": "Annuleren",
+  "notes": "Opmerkingen (optioneel)",
+  "feedingType": "Voedsel",
+  "breastMilk": "Moedermelk",
+  "formula": "Kunstvoeding",
+  "fortifiedMilk": "Versterkte melk",
+  "solidFood": "Voedsel",
+  "feedingMethod": "Hoe was de voeding?",
+  "leftBreast": "Links",
+  "rightBreast": "Juist",
+  "bothBreasts": "Beide",
+  "bottle": "Fles",
+  "parentFed": "Gevoerd door ouder",
+  "selfFed": "Zelf gegeten/gedronken",
+  "amount": "Bedrag (optioneel)",
+  "amountHint": "Laat dit leeg als het niet is opgenomen",
+  "invalidAmount": "Voer een niet-negatief bedrag in of laat dit leeg.",
+  "noAmount": "Niet opgenomen",
+  "decreaseAmount": "Bedrag verlagen",
+  "increaseAmount": "Verhoog het bedrag",
+  "saveDemo": "Voorbeeldinvoer opgeslagen",
+  "medicationsToday": "De medicijnen van vandaag",
+  "viewAll": "Bekijk alles",
+  "givenNow": "Nu gegeven",
+  "givenEarlier": "Eerder gegeven",
+  "confirmDose": "Toediening bevestigen",
+  "confirmHint": "Noteer deze monsterdosis zoals nu aangegeven.",
+  "earlyHint": "Deze dosis staat gepland voor later. Bevestig alleen als deze al is gegeven.",
+  "chooseTime": "Kies de werkelijke tijd",
+  "givenAt": "Gegeven om {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Gepland voor {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Werkelijke tijd",
+  "pending": "Niet opgenomen",
+  "doseSaved": "Monsterdosis geregistreerd",
+  "doseConflict": "Deze dosis is al geregistreerd.",
+  "futureTime": "De administratietijd kan niet in de toekomst liggen.",
+  "sampleMedicine": "Voorbeeld medicijn",
+  "sampleDose": "Hoeveelheid en eenheid van de behandeling",
+  "medicationHint": "Een duidelijk beeld van wat er daarna komt.",
+  "todayFilter": "Vandaag",
+  "nextDays": "Volgende 3 dagen",
+  "journalHint": "De kleine momenten, allemaal op één plek.",
+  "noEntries": "Jouw dag begint hier",
+  "noEntriesHint": "Opgeslagen records verschijnen hier.",
+  "settings": "Uiterlijk en informatie",
+  "appearance": "Uiterlijk",
+  "system": "Systeem",
+  "light": "Licht",
+  "dark": "Donker",
+  "language": "Taal",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Originele iconen en aftiteling",
+  "creditsHint": "De bekende iconen van Baby Buddy, met hun originele aftiteling.",
+  "close": "Sluiten",
+  "recentCare": "Recente zorg",
+  "selectChild": "Kies een kind",
+  "demoOnly": "Interactief voorbeeld · voorbeeldgegevens",
+  "timerHint": "Begin nu. Voeg details toe als u klaar bent.",
+  "elapsed": "Verstreken tijd",
+  "emptyNotes": "Schrijf een notitie voordat u opslaat.",
+  "childChanged": "Kind geselecteerd",
+  "noneScheduled": "Er is niets gepland in deze periode.",
+  "serverAddress": "Serveradres",
+  "username": "Gebruikersnaam",
+  "password": "Wachtwoord",
+  "loginHint": "Maak verbinding met uw Baby Buddy-server.",
+  "signIn": "Log in",
+  "signOut": "Uitloggen / server wijzigen",
+  "connecting": "Verbinden…",
+  "showPassword": "Wachtwoord tonen of verbergen",
+  "requiredField": "Verplicht veld",
+  "invalidAddress": "Voer een geldig HTTP- of HTTPS-serveradres in.",
+  "connectionError": "Kan geen verbinding maken. Controleer het adres en uw verbinding en probeer het opnieuw.",
+  "sessionExpired": "Meld u opnieuw aan. Controleer uw gebruikersnaam en wachtwoord.",
+  "permissionError": "De server heeft de toegang geweigerd. Controleer uw accountrechten en log opnieuw in.",
+  "apiUnavailable": "Deze server biedt niet de vereiste API v2. Controleer het adres en de versie.",
+  "serverConflict": "Dit record is gewijzigd op de server. Vernieuw voordat u doorgaat.",
+  "invalidRecord": "De server heeft de velden afgewezen. Controleer de record voordat u deze opslaat.",
+  "tlsError": "Kan het servercertificaat niet valideren. Controleer de HTTPS-configuratie.",
+  "uncertainSave": "Geen bevestiging ontvangen. Ververs en controleer de geschiedenis voordat u opnieuw verzendt.",
+  "savedOnServer": "Opname opgeslagen op de server",
+  "refresh": "Vernieuwen",
+  "loadMore": "Laad meer",
+  "noChildren": "Er zijn geen kinderen beschikbaar voor dit account.",
+  "diaperColor": "Kleur (optioneel)",
+  "colorNone": "Niet opgenomen",
+  "colorBlack": "Zwart",
+  "colorBrown": "Bruin",
+  "colorGray": "Grijs",
+  "colorGreen": "Groen",
+  "colorOrange": "Oranje",
+  "colorRed": "Rood",
+  "colorWhite": "Wit",
+  "colorYellow": "Geel",
+  "realConfirmHint": "Alleen bevestigen als deze dosis is gegeven.",
+  "realDoseSaved": "Dosis geregistreerd op de server",
+  "cannotConfirm": "Uw account kan deze dosis niet bevestigen.",
+  "openPlatform": "Open platform",
+  "openRecordPlatform": "Openen op perron",
+  "browserError": "Kon de browser niet openen. Controleer of er een browser is geïnstalleerd.",
+  "countdowns": "Aftellingen",
+  "countdownHint": "Kies een opgeslagen reden, zoals boeren, en start het aftellen.",
+  "newCountdownPreset": "Nieuw opgeslagen aftelling",
+  "editCountdownPreset": "Voorinstelling bewerken",
+  "countdownReason": "Reden",
+  "countdownExample": "Bijvoorbeeld boeren",
+  "countdownMinutes": "Duur in minuten",
+  "countdownDurationError": "Voer een geheel getal in van 1 tot 1440.",
+  "activeCountdownPreset": "Actieve voorinstelling",
+  "countdownCompleted": "Voltooid",
+  "countdownCancelled": "Geannuleerd",
+  "countdownEnds": "Eindigt op {time}",
+  "countdownWaiting": "Tijd verstreken — wachtend op serverbevestiging.",
+  "cancelCountdown": "Annuleer het aftellen",
+  "countdownNotes": "Notities toevoegen of bewerken",
+  "countdownSyncHint": "Het aftellen gaat door op de server. Vernieuwen om af te stemmen.",
+  "countdownFinished": "Het aftellen is voltooid. Het record is beschikbaar in de geschiedenis.",
+  "savedCountdowns": "Opgeslagen aftellingen",
+  "noCountdownPresets": "Bewaar een reden en duur om de volgende keer opnieuw te gebruiken.",
+  "countdownDuration": "{minutes} minuten",
+  "countdownArchived": "Gearchiveerd",
+  "noRunningCountdowns": "Er lopen geen aftellingen.",
+  "noCountdownHistory": "Nog geen aftelrecords.",
+  "previousPage": "Vorige",
+  "countdownHistory": "Aftelgeschiedenis",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Evenementen",
+  "newEvent": "Nieuw evenement",
+  "eventDetails": "Evenementdetails",
+  "eventTitleLabel": "Titel",
+  "eventStart": "Begint",
+  "eventEnd": "Eindigt",
+  "optionalEnd": "Geen eindtijd",
+  "removeEnd": "Eindtijd verwijderen",
+  "eventLocation": "Locatie",
+  "cancelEvent": "Geannuleerd evenement",
+  "saveEvent": "Evenement opslaan",
+  "eventUncertain": "Mogelijk heeft de server deze gebeurtenis opgeslagen. Sluit en ververs de agenda voordat u het opnieuw probeert.",
+  "careReminders": "Zorgherinneringen",
+  "reminderTiming": "Medicijnen op de afgesproken tijd. Gebeurtenissen 15 minuten ervoor. Telt af als hun tijd om is.",
+  "reminderSyncHint": "Inclusief alle kinderen. Open of vernieuw de app dagelijks om de komende drie dagen te verlengen en wijzigingen van het platform te ontvangen. Geplande herinneringen werken als de app gesloten is.",
+  "reminderCoverage": "Herinneringen gesynchroniseerd via minimaal {time}",
+  "notificationsBlocked": "Meldingen worden geblokkeerd in de Android-instellingen.",
+  "exactAlarmHint": "Sta precieze alarmen toe voor herinneringen op het geplande tijdstip. Anders kan Android ze vertragen.",
+  "allowExactAlarms": "Zorg voor nauwkeurige alarmen",
+  "notificationSettings": "Instellingen voor Android-meldingen",
+  "reminderSyncFailed": "Herinneringen konden niet worden vernieuwd. Het vorige schema wordt nog steeds opgeslagen; opnieuw vernieuwen wanneer verbonden.",
+  "previousMonth": "Vorige maand",
+  "nextMonth": "Volgende maand",
+  "noCalendarItems": "Deze maand staat er niets gepland.",
+  "doseRecorded": "Toediening vastgelegd",
+  "refreshAgenda": "Agenda en herinneringen vernieuwen",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Zorgherinneringen inschakelen?",
+  "enableNotifications": "Schakel meldingen in",
+  "notNow": "Niet nu",
+  "countdownNotificationReady": "Er wordt een melding gepland wanneer het aftellen eindigt, ook als de app gesloten is.",
+  "countdownNotificationOff": "Zorg ervoor dat meldingen worden gewaarschuwd wanneer het aftellen eindigt.",
+  "summaryTitle": "Samenvatting",
+  "summaryFeedings": "Voedingen",
+  "summaryDiapers": "Luier veranderingen",
+  "summaryNotes": "Notities",
+  "summaryDayHint": "Tellingen gebruiken de start van elke record in de tijdzone van dit apparaat. Actieve timers verschijnen afzonderlijk.",
+  "summaryNoAccess": "Voor dit account zijn geen zorgcategorieën beschikbaar.",
+  "summaryRecords": "records op deze dag",
+  "summarySinceFeeding": "Sinds het einde van de laatste voeding",
+  "summarySinceLast": "Sinds de laatste plaat",
+  "summaryNoRecord": "Nog geen record",
+  "summaryJustNow": "Minder dan een minuut",
+  "summaryRecordedTime": "Opgenomen tijd op deze dag: {time}",
+  "summaryInProgress": "Timer bezig · nog niet opgenomen in opgeslagen records",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} u {minutes} min",
+  "summaryDays": "{days} d {hours} u",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Waarschuwingen voor onderhoudsintervallen",
+  "gapHint": "Intervallen komen uit het kinderprofiel op het platform. Bewerk ze daar; De toestemming voor Android-meldingen wordt beheerd op dit apparaat.",
+  "gapMinutes": "Minuten",
+  "gapInvalid": "Voer een interval groter dan nul in, maximaal 365 dagen.",
+  "gapFeedingHint": "Begint aan het einde van de laatst opgeslagen voeding, inclusief borst-, fles- en vaste voeding.",
+  "gapDiaperHint": "Begint bij de laatst opgeslagen luierwissel.",
+  "gapSyncHint": "Eén melding per interval. Een opgeslagen record reset de waarschuwing. Zonder een eerder record wordt er geen waarschuwing gepland. Profielwijzigingen en records van andere apparaten worden van kracht wanneer de app synchroniseert. Een waarschuwing voor te laat is wordt kort na de synchronisatie gemeld.",
+  "gapSaved": "Instellingen opgeslagen en herinneringen gesynchroniseerd.",
+  "gapFailed": "Kan profielintervallen of meldingen niet updaten. Controleer de verbinding en toestemming en vernieuw vervolgens.",
+  "gapSaving": "Opslaan…",
+  "gapReady": "Android-meldingen zijn toegestaan. Ingeschakelde waarschuwingen gebruiken uw geconfigureerde intervallen.",
+  "gapOff": "Schakel Android-meldingen in om intervalwaarschuwingen te ontvangen.",
+  "gapSave": "Instellingen opslaan",
+  "gapHours": "Uur",
+  "gapInvalidHours": "Gebruik 0 tot 8760 uur.",
+  "gapInvalidMinutes": "Gebruik 0 tot 59 minuten.",
+  "noteTags": "Labels",
+  "noteTagName": "Tagnaam",
+  "noteAddTag": "Label toevoegen",
+  "noteGeneralTags": "Algemene tags",
+  "noteAttachments": "Bijlagen",
+  "noteAddFiles": "Voeg bestanden of foto's toe",
+  "noteFileLimits": "Maximaal 20 bestanden per upload, elk 10 MB en in totaal 90 MB.",
+  "noteFileError": "Kon geen toegang krijgen tot het bestand. Selecteer niet-lege bestanden van elk maximaal 10 MB, maximaal 20 en 90 MB in totaal. Om bijlagen te openen is een compatibele app vereist.",
+  "noteUploadsDisabled": "Uploads zijn uitgeschakeld op deze server.",
+  "noteRemoveOnSave": "Wordt verwijderd wanneer opgeslagen",
+  "noteUndoRemove": "Verwijdering ongedaan maken",
+  "noteRemoveFile": "Bijlage verwijderen",
+  "notePendingFile": "In afwachting van opslaan",
+  "noteRequired": "Schrijf een notitie.",
+  "noteUncertain": "De server heeft deze upload niet bevestigd. Controleer het dagboek of platform voordat u het opnieuw probeert, om dubbele notities of bijlagen te voorkomen. Uw concept is bewaard.",
+  "noteRetryTitle": "Controleer voordat u het opnieuw probeert",
+  "noteRetryConfirmed": "Ik controleerde; opnieuw proberen toestaan",
+  "noteUploading": "Notitie en bestanden opslaan…",
+  "noteOpen": "Open notitie en bijlagen",
+  "noteLegacyImage": "Bestaande foto openen",
+  "customActivities": "Aangepaste activiteiten",
+  "incidents": "Bijzonderheden",
+  "additionalCare": "Meer zorg",
+  "activityCatalog": "Catalogus",
+  "activityHistory": "Geschiedenis",
+  "activityEmpty": "Nog geen registraties.",
+  "featureUnavailable": "Update uw server om deze functie te gebruiken. Uw gebruikelijke verzorgingshulpmiddelen zijn nog steeds beschikbaar.",
+  "activityName": "Naam van activiteit",
+  "activityCategory": "Categorie",
+  "activityAreas": "Ontwikkelingsgebieden",
+  "newActivity": "Nieuwe activiteit",
+  "newCategory": "Nieuwe categorie",
+  "newArea": "Nieuw ontwikkelingsgebied",
+  "manageActivities": "Beheer velden en begeleiding op het platform",
+  "activityFinishHint": "De eindtijd wordt vastgelegd wanneer u dit scherm opent.",
+  "activityRetryHint": "Er is geen bevestiging ontvangen. Opnieuw proberen verzendt dezelfde eindtijd en antwoorden zonder de record te dupliceren.",
+  "activitySaved": "Activiteit opgeslagen",
+  "activityYes": "Ja",
+  "activityNo": "Nee",
+  "activityClear": "Duidelijk",
+  "activitySearch": "Zoek activiteiten",
+  "activityDetails": "Instructies en materialen",
+  "incidentSituation": "Situatie",
+  "incidentIntensity": "Intensiteit (optioneel)",
+  "incidentTime": "Voorgekomen bij",
+  "newSituation": "Nieuwe situatie",
+  "incidentUncertain": "Het resultaat is onzeker. Controleer de geschiedenis voordat u het opnieuw probeert om een ​​duplicaat te voorkomen.",
+  "careReports": "Rapporten",
+  "incidentReport": "Incidenten per dag en situatie",
+  "activityCountReport": "Voltooide activiteiten per dag",
+  "activityDurationReport": "Dagelijkse activiteitstijd",
+  "careAll": "Allemaal",
+  "summaryServerZone": "Geselecteerde dag in de tijdzone van de server",
+  "summaryNewCompleted": "Vandaag zijn de afgeronde activiteiten gestart",
+  "summaryNewDuration": "Vandaag de activiteitstijd voltooid",
+  "summaryNewRunning": "Momenteel actief",
+  "summaryNewIncidents": "Incidenten vandaag",
+  "careCollapse": "Samenvouwen",
+  "careExpand": "Uitbreiden",
+  "carePrevious": "Vorige",
+  "careNext": "Volgende",
+  "careRetry": "Opnieuw proberen",
+  "careNumberInvalid": "Voer een geldig nummer in.",
+  "incidentSaved": "Incident opgeslagen",
+  "rashCream": "Luieruitslagcrème gebruikt?",
+  "bath": "Bad",
+  "bathHistory": "Bad geschiedenis",
+  "lastBath": "Laatste bad",
+  "bathEmpty": "Geen baden geregistreerd.",
+  "bathTime": "Voorgekomen bij",
+  "bathNotes": "Opmerkingen (optioneel)",
+  "bathUncertain": "Het antwoord werd onderbroken. Controleer de geschiedenis voordat u opnieuw opneemt.",
+  "bathChecked": "Ik controleerde: dit bad is niet opgeslagen",
+  "bathRecorded": "Bad opgenomen",
+  "bathPrevious": "Vorige",
+  "bathNext": "Volgende",
+  "bathSince": "Tijd sinds het laatste bad",
+  "developmentalMilestones": "Ontwikkelingsmijlpalen",
+  "refreshMilestones": "Vernieuw mijlpalen",
+  "currentMilestonesHint": "Alleen mijlpalen die nog niet zijn behaald en binnen de verwachte periode vallen, worden weergegeven.",
+  "noCurrentMilestones": "Geen lopende mijlpalen in de huidige verwachte periode.",
+  "milestoneExpectedUntil": "Verwacht tegen {date}",
+  "markMilestoneAchieved": "Markeer als behaald",
+  "milestoneSeenBefore": "Eerder gezien",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Bekijk mijlpalen",
+  "foodCatalog": "Voedingsmiddelen",
+  "foodCatalogHint": "Optionele hoeveelheden en beoordelingen. Nieuwe voedingsmiddelen worden bij de maaltijd bewaard.",
+  "searchFoods": "Zoek of voeg voedsel toe",
+  "addFood": "Voeg voedsel toe",
+  "removeFood": "Voedsel verwijderen",
+  "foodRating": "Beoordeling (optioneel; tik opnieuw om te wissen)",
+  "feedingUnit": "Eenheid",
+  "chooseFeedingUnit": "Kies een meeteenheid",
+  "foodQuantity": "Hoeveelheid",
+  "lastBreast": "Laatste borst (optioneel)",
+  "milestonesTab": "Mijlpalen",
+  "milestonesConnect": "Maak verbinding met uw server om mijlpalen te bekijken.",
+  "milestonesPrevious": "Vorige maand",
+  "milestonesNext": "Volgende maand",
+  "milestonesAll": "Allemaal",
+  "milestonesPending": "In behandeling",
+  "milestonesAchieved": "Bereikt",
+  "milestonesOverdue": "Verleden verwachte periode",
+  "milestonesEmptyPeriod": "Geen mijlpalen in deze selectie.",
+  "milestonesPeriodHint": "Prestaties van {start} tot {end}. In behandeling zijn eerdere mijlpalen opgenomen die aan het einde van deze periode nog niet zijn behaald.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Referentieperiode: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Opgenomen op {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Deze prestatie werd na de geselecteerde periode geregistreerd.",
+  "milestoneMarkOnDate": "Markeer op {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Uitgeschakeld in het kinderprofiel",
+  "gapProfileMinutes": "Elke {minutes} min",
+  "gapProfileTarget": "Dagelijks doel: {target} luierwissels",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Meldingen",
+  "notificationUnreadCount": "Meldingen: {count} ongelezen",
+  "notificationInboxHint": "De laatste 100 meldingen die op dit apparaat zijn uitgegeven, te beginnen met deze versie. Als u het als gelezen markeert, wordt er geen zorg geregistreerd.",
+  "notificationInboxEmpty": "Nog geen meldingen.",
+  "notificationInboxFailed": "Kan meldingen niet updaten. Probeer het opnieuw.",
+  "notificationRead": "Lees",
+  "notificationMarkRead": "Markeer als gelezen",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Meldingen",
+  "todayAlertsEmpty": "Momenteel geen meldingen.",
+  "todayFeedingOverdue": "Voedingsinterval overschreden",
+  "todayDiaperOverdue": "Luierwisselinterval overschreden",
+  "todayLastCare": "Laatste registratie: {time}",
+  "todayDoseSoon": "Dosis binnen de komende 15 minuten",
+  "todayDoseOverdue": "Dosis openstaand — tijdstip bereikt",
+  "skipDose": "Overslaan",
+  "doseNotGiven": "Niet gegeven",
+  "skipDoseHint": "Deze dosis als niet gegeven markeren?",
+  "confirmSkipDose": "Bevestig niet gegeven",
+  "activitiesTab": "Activiteiten",
+  "calendarTitle": "Kalender",
+  "previousWeek": "Vorige week",
+  "nextWeek": "Volgende week",
+  "noDayEvents": "Niets gepland voor deze dag.",
+  "childAgeYears": "{count, plural, zero{{count} jaar} one{{count} jaar} other{{count} jaar}}",
+  "childAgeMonths": "{count, plural, zero{{count} maanden} one{{count} maand} other{{count} maanden}}",
+  "childAgeDays": "{count, plural, zero{{count} dagen} one{{count} dag} other{{count} dagen}}"
+}

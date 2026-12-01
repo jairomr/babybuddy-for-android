@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Bakım hatırlatıcıları</string>
+  <string name="reminder_medication">İlaç hatırlatıcısı</string>
+  <string name="reminder_event">Yaklaşan etkinlik</string>
+  <string name="reminder_countdown">Geri sayım süresi doldu</string>
+  <string name="reminder_feeding_gap">Besleme aralığına ulaşıldı</string>
+  <string name="reminder_diaper_gap">Bebek bezi değiştirme aralığına ulaşıldı</string>
+</resources>

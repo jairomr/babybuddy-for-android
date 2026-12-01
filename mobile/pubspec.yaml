@@ -1,7 +1,7 @@
 name: babybuddy_mobile
-description: A new Android interface for Baby Buddy.
+description: Baby Buddy care logging for Android, iOS and Windows.
 publish_to: none
-version: 0.6.0+12
+version: 0.17.0+27
 environment:
   sdk: '>=3.10.0 <4.0.0'
 dependencies:
@@ -11,6 +11,11 @@ dependencies:
     sdk: flutter
   intl: 0.20.2
   flutter_secure_storage: 10.0.0
+  file_selector: 1.1.0
+  path_provider: 2.1.5
+  url_launcher: 6.3.2
+  open_filex: 5.0.0
+  path: 1.9.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

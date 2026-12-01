@@ -8,6 +8,7 @@ Future<void> offerReminders(
   ReminderService reminders,
   SessionStorage storage,
 ) async {
+  if (!ReminderService.supported) return;
   const key = 'reminder-permission-offered-v1';
   try {
     if (await storage.read(key) != null) return;

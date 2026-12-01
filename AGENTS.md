@@ -446,3 +446,223 @@ Contrato validado com fontes da API `1af88ab0` em backend sintético descartáve
 sem alterar API/web ou banco da família. Limites: 20 arquivos por envio, 10 MB
 cada, 90 MB totais. Teste físico do seletor e da abertura externa permanece
 pendente; execução completa dos contratos HTTP não foi concluída nesta entrega.
+
+## Catálogo de alimentos — feature 020
+
+Trazer busca e favoritos por criança, múltiplos alimentos por refeição, quantidade/
+unidade por alimento e avaliação opcional 1–5. Consumir o formulário da API atual;
+criar novos alimentos somente junto com a refeição. Preservar timer e rascunhos,
+com unidades e porções por conta/criança. Conversão de unidades feita pelo servidor.
+Amamentação conserva escolhas de lado e duração; fórmula/fortificado usam volume
+com mamadeira e alimentos usam com ajuda/sozinho, conforme contrato atualizado.
+Detalhes em `.spec/features/020-food-catalog/`. Relatórios/resumo analítico da web
+são separados deste incremento de registro. Validação física permanece necessária.
+
+Feature 020 entregue no APK 0.9.0+16: 107 testes Dart/widgets, sete nativos,
+contrato HTTP de alimentos e prévias claro/escuro aprovados no Docker Jatobá.
+Análise sem problemas, assinatura preservada e download LAN HTTP200 conferidos.
+Validação em aparelho físico ainda pendente.
+
+## Registro direto de comida — feature 021
+
+Pedido explícito: chamar de Comida e oferecer botão com o ícone original de
+alimentos na tela inicial, abrindo o formulário com tipo definido, sem timer.
+O formulário direto usa rascunho próprio por criança/conta e não altera timer
+nem rascunho de amamentação. A API recebe `solid food`, start=end no instante
+atual do servidor e nenhum timer_id; não há duração cronometrada. Catálogo,
+método, porções, unidades, avaliações e notas permanecem disponíveis.
+Plano/evidências em `.spec/features/021-quick-food-entry/`.
+
+Feature 021 entregue no APK 0.9.1+17: análise, 110 testes Dart/widgets, sete
+nativos e contrato HTTP aprovados no Docker Jatobá. Botão/formulário conferidos
+em prévias claro/escuro; assinatura preservada e download LAN HTTP200.
+Validação no aparelho permanece pendente.
+
+## Botão Banho e último seio — feature 022
+
+Tempo desde o último banho deve ficar dentro do mesmo botão clicável, sem cartão
+externo redundante. Ao escolher Ambos na amamentação, mostrar Último seio opcional
+com Esquerdo/Direito; tocar novamente limpa. Preservar a escolha no rascunho por
+conta/criança, inclusive ao fechar/retomar. Enviar last_breast left/right apenas
+para Ambos, sem levar uma escolha antiga para outro método. Não descartar escolha
+explícita se o servidor não oferecer esse campo. Plano/evidências na feature022.
+
+Feature 022 entregue no APK 0.9.2+18: análise, 112 testes Dart/widgets, sete
+nativos e contrato HTTP last_breast aprovados no Docker Jatobá. Prévias
+claro/escuro inspecionadas, assinatura preservada e download LAN HTTP200.
+Teste da nova versão no aparelho permanece pendente.
+
+## Aba Marcos — feature 023
+
+Marcos entre Remédios e Diário no menu inferior. A referência à plataforma é o
+visual dos cards e o destaque vermelho, não a seleção de sua janela móvel.
+Pendentes acumulam todos os marcos já aplicáveis e ainda não atingidos até o
+fim do período; atingidos são filtrados pela data real da conquista dentro do
+período. Período mensal, atual limitado a hoje, com navegação para meses anteriores.
+Usar também reports/milestones-achieved para não perder conquistas recentes de
+marcos antigos que milestones/ pode omitir. Cards vencidos: borda, título e estado
+vermelhos, além de texto/ícone. Manter resumo da tela Hoje e ações existentes.
+Sem mudanças na API/web. Plano e evidências em `.spec/features/023-milestones-tab/`.
+A feature023 mantém os dois botões pedidos: registro rápido em hoje e Visto antes
+com data escolhida, inclusive ao consultar meses anteriores. Não usar o fim do
+período consultado como data automática da conquista.
+
+Feature 023 entregue no APK 0.10.0+19: análise, 114 testes Dart/widgets, sete
+nativos e contrato HTTP de períodos aprovados no Docker Jatobá. Prévias com
+vermelho/dois botões e navegação inspecionadas; assinatura preservada e download
+LAN HTTP200. Validação no aparelho permanece pendente.
+
+## Intervalos no perfil da criança — feature 024
+
+O perfil agora é a fonte dos intervalos de alimentação e fralda. Ler
+feeding_interval_minutes, diaper_interval_minutes e diaper_daily_target do
+dashboard; meta diária equivale a 1440/meta minutos, preservando frações.
+Campos vazios desativam o alerta. Preferências locais antigas não prevalecem.
+Sincronizar todos os filhos acessíveis e remover os alarmes desativados/removidos.
+Alimentação continua desde o fim do registro. Cores do Resumo usam esses valores
+mesmo com notificações Android desativadas; permissão e oferta permanecem locais.
+A tela de intervalos apenas apresenta o perfil e a permissão Android. Mudanças
+na plataforma exigem sincronização; não há leitura com o app fechado.
+Plano e evidências em `.spec/features/024-profile-care-intervals/`.
+
+Feature024 entregue no APK0.11.0+20: análise,118 testes Dart/widgets, sete
+nativos e contrato HTTP de perfis aprovados no Docker Jatobá. Prévias claro/escuro
+inspecionadas, assinatura preservada e download LAN HTTP200. Notificações no
+aparelho físico permanecem pendentes de validação.
+
+## Caixa de notificações — feature 025
+
+Sino no topo ao lado do menu, com contador de não lidas. Histórico das últimas100
+notificações emitidas pelo Android desde esta versão; não há API de inbox/read
+status no backend inspecionado. Registrar após publicação nativa, sem inventar
+histórico a partir de agendamentos. Lista por conta/servidor, mais recentes
+primeiro, título/conteúdo/data e Marcar como lida persistente. Leitura não salva
+cuidados ou doses e não altera alarmes. Desativar notificações preserva histórico;
+logout limpa. Sincronização dos alarmes não apaga histórico. Detalhes na feature025.
+
+## Idiomas da plataforma — feature 026
+
+Oferecer as 28 opções da plataforma em um select compacto, inclusive no login.
+Inglês fonte e português brasileiro existente preservados; variantes regionais
+explícitas e hebraico RTL. Seleção persistida no aparelho e usada no cabeçalho
+Accept-Language e nos lembretes nativos. Catálogos novos reaproveitam gettext da
+plataforma e tradução automática inicial para mensagens exclusivas do Android;
+revisão por falantes permanece pendente. Não traduzir conteúdo dos cuidadores.
+Plano e evidências em `.spec/features/026-platform-languages/`.
+
+Feature025 entregue no APK0.12.0+21: análise sem problemas,120 testes Dart/widgets,
+nove testes nativos e quatro prévias claro/escuro aprovados no Docker Jatobá.
+Assinatura preservada, download versionado HTTP200. Snapshot testado anterior
+à integração concorrente026 de idiomas, cujas alterações locais foram preservadas.
+Emissão/retomada e leitura em aparelho físico permanecem pendentes.
+
+
+Feature026 entregue no APK0.13.0+22: 28 opções no select, catálogos de 333
+mensagens, análise sem problemas,151 testes Dart/widgets,10 testes nativos e
+prévias claro/escuro aprovados no Docker Jatobá. Assinatura preservada e download
+versionado HTTP200. Snapshot anterior às alterações concorrentes de alertas da
+0.14, que foram preservadas no checkout. Tradução automática com correções
+pontuais; revisão linguística completa e teste no aparelho pendentes. Novas
+mensagens devem entrar em todos os catálogos. O runner regenera l10n antes dos
+testes para não validar textos gerados antigos.
+
+## Alertas no topo de Hoje — feature 027
+
+Hoje passa a reunir os cards em alerta, abaixo da identificação da criança:
+doses não dadas a partir de15 minutos antes, intervalos vencidos de alimentação/
+fralda e marcos com prazo vencido ainda não atingidos. Pergunta opcional enviada
+sobre incluir também marcos dentro do prazo; por enquanto usar apenas vencidos,
+conforme interpretação comunicada. Retirar os blocos gerais de remédios e marcos
+de Hoje, mantendo Remédios/Marcos no menu inferior e os cuidados rápidos.
+
+Doses antigas não podem desaparecer na virada do dia: consultar tratamentos
+paginados e seus calendários, incluindo meses anteriores e margens para fusos,
+sem usar apenas upcoming de hoje. Confirmação continua Dei agora/Confirmar ou
+Já dei antes. Marcos conservam marcar hoje/data anterior. Alimentação conta
+desde a conclusão; fralda usa intervalo/meta do perfil. Atualizar ao retomar,
+a cada minuto em primeiro plano e após operação confirmada, sem gravar cuidados
+por sincronização. Erro mantém os últimos cards com aviso. Planos na feature027.
+
+Feature027 entregue no APK0.14.0+23: análise sem problemas,155 testes Dart/widgets,
+dez nativos e contrato HTTP de dose antiga aprovados no Docker Jatobá. Quatro
+prévias claro/escuro conferidas; assinatura preservada e download LAN HTTP200.
+Os28 idiomas da feature026 estão incluídos, com novas mensagens em todos os
+catálogos. Teste no aparelho físico permanece pendente.
+
+## Pular dose de remédio — feature 028
+
+Autorização explícita de 01/12/2026 inclui alterações da API no projeto irmão
+para esta feature (041 no backend). Pular → Confirmar que não foi dada grava
+status skipped em DoseAdministration, sem criar Medication. Apenas a ocorrência
+é resolvida; tratamento/próximas doses preservados. Card permanece em Remédios/
+calendário como Não dada e sai de Alertas após resposta confirmada. Remover seu
+alarme imediatamente, sem depender de uma recarga da API. Permissões, CSRF,
+assinatura do tratamento, unicidade, conflitos e idempotência preservados.
+API antiga sem can_skip não oferece o botão. Publicação do backend é separada
+à implementação; requer migração careplans.0005. Planos/evidências na feature028.
+
+Feature028 entregue como APK0.14.1+24: análise,160 testes Dart/widgets,11 nativos,
+contrato HTTP com API nova e seis prévias aprovados no Docker Jatobá. Backend
+SQLite/PostgreSQL, upgrade e concorrência validados; unitários com100% no escopo
+alterado. Assinatura preservada e download LAN HTTP200. API ainda não publicada;
+o botão depende dessa atualização. Validação no aparelho permanece pendente.
+
+Publicação posterior confirmada em01/12/2026: API1.0.12 disponibilizou Pular dose;
+a pedido do usuário, versão principal passou para3.0.0 mantendo /api/v2/.
+Tag v3.0.0, commit edcc091ede4f989e31bb47a723848c0c66adcf53,
+workflow46642952784 com imagem/deploy aprovados. API pública documenta skip;
+frontend público com novo buildId bebb8f64-6044-44c9-8192-0b523e05ac21 e estado
+Não dada. Evidências em artifacts/skip-dose/public-3*. Sem escrita em produção.
+
+## Atividades, Resumo/Diário e calendário semanal — feature029
+
+Menu inferior: Hoje, Remédios, Marcos, Atividades, Resumo. Diário segue o Resumo
+na mesma tela; atalho de cuidados recentes abre essa seção. Atividades oferece
+um botão por definição ativa, preservando iniciar/concluir e rascunhos; orientações
+ficam expansíveis. Cadastro da atividade e troca da criança refletem os atalhos.
+Idade abaixo do nome vem de birth_date do perfil, com meses/anos de calendário.
+Ícone no topo abre semana navegável e criação de evento na data selecionada.
+Eventos entram em Alertas uma hora antes, até o fim; sem término, até meia-noite
+local (interpretação comunicada). Notificação Android de eventos continua15min
+antes: este pedido alterou a exibição em Hoje. Sem novas alterações de API/web.
+
+APK0.15.0+25 entregue na LAN:167 testes Dart/widgets,11 nativos, contrato HTTP
+sintético e dez prévias claro/escuro aprovados no Docker Jatobá. Após ajuste visual,
+sete testes pertinentes, incluindo troca da criança, e análise passaram novamente.
+Assinatura preservada; manifesto dos233 fontes e hashes conferidos. Download
+Maria-Morgana-0.15.0.apk HTTP200. Plano/evidências na feature029; uso no aparelho
+e entrega real de notificações permanecem pendentes.
+
+## Tablet Android — feature030
+
+Mesmo aplicativo e assinatura para celular/tablet. Layout depende da janela:
+menu lateral desde840dp, inferior abaixo disso; duas colunas de cuidados/doses/
+resumo desde760dp úteis, ampliando esse limite com a fonte. Alturas naturais,
+sem esconder escolhas ou acrescentar toques. Estado de atividades e formulários
+preservado na rotação; janela dividida usa versão compacta. Calendário até960dp,
+formulários inferiores até640dp e telas auxiliares até840dp.
+Android mínimo10 preservado. Plano/evidências na feature030. Testes de widgets
+simulam retrato/paisagem/tela dividida; validação em tablet físico permanece
+pendente e não deve ser inferida de build/prévias.
+
+Feature030 entregue no APK 0.16.0+26 universal (ARMv7, ARM64, x86_64): análise,
+171 testes Dart/widgets e 11 testes nativos aprovados no Docker Jatobá; 28 prévias
+geradas, amostras de retrato/paisagem e dos dois temas inspecionadas. Após ajuste
+visual do fundo lateral, quatro testes de tablet e prévias em paisagem repetidos.
+Assinatura preservada, fontes/hashes conferidos e download LAN HTTP200.
+
+## iOS, Windows e GitHub Releases — feature031
+
+Pedido explícito em01/12/2026 amplia a plataforma inicial: gerar iOS/Windows e
+salvar esses builds e o APK nas Releases do GitHub. Builds nativos em runners
+GitHub Actions estão autorizados como exceção à execução exclusiva no Jatobá;
+nada de builds/testes no computador local. iOS sem assinatura foi confirmado.
+Usuário autorizou armazenar a chave Android existente no Secret
+ANDROID_KEYSTORE_BASE64 do repositório; nunca inserir chave no Git/artifacts.
+
+Mesmo app/API, com adaptadores de navegador e arquivos iOS/Windows. Alarmes e
+histórico nativo de notificações continuam exclusivos do Android; não oferecer
+ativação nas outras plataformas. Alertas em tela continuam funcionando.
+Planos em feature031 e procedimento em tools/releases/README.md. A publicação
+só é concluída após conferir jobs e arquivos efetivos da Release. Testes em
+aparelhos iOS/Windows e futura assinatura Apple permanecem separados.

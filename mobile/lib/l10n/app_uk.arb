@@ -1,0 +1,486 @@
+{
+  "@@locale": "uk",
+  "appTitle": "Maria Morgana",
+  "today": "Сьогодні",
+  "medications": "ліки",
+  "history": "журнал",
+  "greeting": "Трохи турботи. Багато любові.",
+  "dayTogether": "Один день за одним.",
+  "demo": "ДЕМО",
+  "demoDescription": "Досліджуйте за зразком даних. На ваш сервер нічого не надсилається; записи скидаються, коли програма закривається.",
+  "sampleChild": "Зразок дитини",
+  "quickCare": "Догляд, під рукою",
+  "quickCareHint": "Знайомі жести. Свіжий вигляд.",
+  "feeding": "Годування",
+  "breastfeeding": "Грудне вигодовування",
+  "sleep": "Сон",
+  "tummyTime": "Час животика",
+  "pumping": "Зціджування",
+  "diaper": "Зміна підгузників",
+  "note": "Нотатка",
+  "wet": "Рідкий",
+  "solid": "Брудний",
+  "start": "Початок",
+  "finish": "Закінчити",
+  "running": "В роботі",
+  "ready": "Готові, коли будете",
+  "save": "Зберегти запис",
+  "cancel": "Відміна",
+  "notes": "Примітки (необов'язково)",
+  "feedingType": "харчування",
+  "breastMilk": "Грудне молоко",
+  "formula": "Формула",
+  "fortifiedMilk": "Збагачене молоко",
+  "solidFood": "харчування",
+  "feedingMethod": "Як пройшло годування?",
+  "leftBreast": "Ліворуч",
+  "rightBreast": "правильно",
+  "bothBreasts": "Обидва",
+  "bottle": "Пляшка",
+  "parentFed": "Годували батьки",
+  "selfFed": "Самостійне годування",
+  "amount": "Сума (необов'язково)",
+  "amountHint": "Залиште порожнім, якщо не записано",
+  "invalidAmount": "Введіть невід’ємну суму або залиште поле пустим.",
+  "noAmount": "Не записано",
+  "decreaseAmount": "Зменшити суму",
+  "increaseAmount": "Збільшити суму",
+  "saveDemo": "Зразок запису збережено",
+  "medicationsToday": "Сучасні ліки",
+  "viewAll": "Переглянути всі",
+  "givenNow": "Дано зараз",
+  "givenEarlier": "Дано раніше",
+  "confirmDose": "Підтвердити прийом ліків",
+  "confirmHint": "Запишіть цю дозу зразка, як дано зараз.",
+  "earlyHint": "Ця доза запланована на пізніше. Підтверджуйте, лише якщо його вже було надано.",
+  "chooseTime": "Виберіть фактичний час",
+  "givenAt": "Дано о {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Заплановано на {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Фактичний час",
+  "pending": "Не записано",
+  "doseSaved": "Доза зразка записана",
+  "doseConflict": "Ця доза вже зафіксована.",
+  "futureTime": "Час адміністрування не може бути в майбутньому.",
+  "sampleMedicine": "Зразок ліків",
+  "sampleDose": "Сума та одиниця від обробки",
+  "medicationHint": "Чітке бачення того, що буде далі.",
+  "todayFilter": "Сьогодні",
+  "nextDays": "Наступні 3 дні",
+  "journalHint": "Маленькі моменти, все в одному місці.",
+  "noEntries": "Ваш день починається тут",
+  "noEntriesHint": "Тут відображаються збережені записи.",
+  "settings": "Вигляд та інформація",
+  "appearance": "Зовнішній вигляд",
+  "system": "система",
+  "light": "Світла",
+  "dark": "Темна",
+  "language": "Мова",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Оригінальні значки та титри",
+  "creditsHint": "Знайомі значки з Baby Buddy з оригінальними титрами.",
+  "close": "Закрити",
+  "recentCare": "Недавній догляд",
+  "selectChild": "Виберіть дитину",
+  "demoOnly": "Інтерактивний попередній перегляд · зразки даних",
+  "timerHint": "Почніть зараз. Додайте деталі, коли закінчите.",
+  "elapsed": "Час, що минув",
+  "emptyNotes": "Напишіть нотатку перед збереженням.",
+  "childChanged": "Вибрана дитина",
+  "noneScheduled": "На цей період нічого не заплановано.",
+  "serverAddress": "Адреса сервера",
+  "username": "Ім'я користувача",
+  "password": "Пароль",
+  "loginHint": "Підключіться до свого сервера Baby Buddy.",
+  "signIn": "Увійдіть",
+  "signOut": "Вийти / змінити сервер",
+  "connecting": "Підключення…",
+  "showPassword": "Показати або приховати пароль",
+  "requiredField": "Обов'язкове поле",
+  "invalidAddress": "Введіть дійсну адресу сервера HTTP або HTTPS.",
+  "connectionError": "Не вдалося підключитися. Перевірте адресу та з’єднання, а потім повторіть спробу.",
+  "sessionExpired": "Увійдіть знову. Перевірте своє ім'я користувача та пароль.",
+  "permissionError": "Сервер відмовив у доступі. Перевірте дозволи свого облікового запису та ввійдіть знову.",
+  "apiUnavailable": "Цей сервер не пропонує потрібний API v2. Перевірте його адресу та версію.",
+  "serverConflict": "Цей запис змінено на сервері. Оновіть, перш ніж продовжити.",
+  "invalidRecord": "Сервер відхилив поля. Перегляньте запис перед збереженням.",
+  "tlsError": "Не вдалося перевірити сертифікат сервера. Перевірте його конфігурацію HTTPS.",
+  "uncertainSave": "Підтвердження не отримано. Оновіть і перевірте історію перед повторним надсиланням.",
+  "savedOnServer": "Запис збережений на сервері",
+  "refresh": "Оновити",
+  "loadMore": "Завантажте більше",
+  "noChildren": "Для цього облікового запису немає дітей.",
+  "diaperColor": "Колір (необов'язково)",
+  "colorNone": "Не записано",
+  "colorBlack": "Чорні",
+  "colorBrown": "Коричневі",
+  "colorGray": "Сірий",
+  "colorGreen": "Зелені",
+  "colorOrange": "Помаранчевий",
+  "colorRed": "Червоний",
+  "colorWhite": "Білий",
+  "colorYellow": "Жовті",
+  "realConfirmHint": "Підтверджуйте, лише якщо дана доза.",
+  "realDoseSaved": "Доза записана на сервері",
+  "cannotConfirm": "Ваш обліковий запис не може підтвердити цю дозу.",
+  "openPlatform": "Відкрита платформа",
+  "openRecordPlatform": "Відкрити на платформі",
+  "browserError": "Не вдалося відкрити браузер. Перевірте, чи встановлено браузер.",
+  "countdowns": "Зворотний відлік",
+  "countdownHint": "Виберіть збережену причину, наприклад відрижку, і почніть зворотний відлік.",
+  "newCountdownPreset": "Новий збережений зворотний відлік",
+  "editCountdownPreset": "Редагувати попередні налаштування",
+  "countdownReason": "Причина",
+  "countdownExample": "Наприклад, відрижка",
+  "countdownMinutes": "Тривалість у хвилинах",
+  "countdownDurationError": "Введіть ціле число від 1 до 1440.",
+  "activeCountdownPreset": "Активний пресет",
+  "countdownCompleted": "Виконано",
+  "countdownCancelled": "Скасовано",
+  "countdownEnds": "Закінчується на {time}",
+  "countdownWaiting": "Час закінчився — очікуємо підтвердження сервера.",
+  "cancelCountdown": "Скасувати зворотний відлік",
+  "countdownNotes": "Додайте або відредагуйте нотатки",
+  "countdownSyncHint": "Зворотний відлік триває на сервері. Оновити для звірки.",
+  "countdownFinished": "Зворотний відлік завершено. Його запис доступний в історії.",
+  "savedCountdowns": "Збережені зворотні відліки",
+  "noCountdownPresets": "Збережіть причину та тривалість для повторного використання наступного разу.",
+  "countdownDuration": "{minutes} хвилин",
+  "countdownArchived": "Архівовано",
+  "noRunningCountdowns": "Зворотний відлік не працює.",
+  "noCountdownHistory": "Записів зворотного відліку ще немає.",
+  "previousPage": "Назад",
+  "countdownHistory": "Історія зворотного відліку",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Події",
+  "newEvent": "Нова подія",
+  "eventDetails": "Деталі події",
+  "eventTitleLabel": "Назва",
+  "eventStart": "Запускається",
+  "eventEnd": "Закінчується",
+  "optionalEnd": "Немає часу закінчення",
+  "removeEnd": "Видалити час закінчення",
+  "eventLocation": "Розташування",
+  "cancelEvent": "Скасована подія",
+  "saveEvent": "Зберегти подію",
+  "eventUncertain": "Можливо, сервер зберіг цю подію. Закрийте та оновіть порядок денний, перш ніж повторити спробу.",
+  "careReminders": "Нагадування про догляд",
+  "reminderTiming": "Ліки в призначений час. Події за 15 хвилин до. Зворотний відлік, коли їх час закінчується.",
+  "reminderSyncHint": "Включає всіх дітей. Відкривайте або оновлюйте програму щодня, щоб поновити наступні три дні та отримати зміни з платформи. Заплановані нагадування працюють із закритою програмою.",
+  "reminderCoverage": "Нагадування синхронізовано принаймні через {time}",
+  "notificationsBlocked": "Сповіщення заблоковано в налаштуваннях Android.",
+  "exactAlarmHint": "Дозволити точні будильники для нагадувань у запланований час. Інакше Android може затримати їх.",
+  "allowExactAlarms": "Дозволити точні сигнали тривоги",
+  "notificationSettings": "Налаштування сповіщень Android",
+  "reminderSyncFailed": "Не вдалося оновити нагадування. Попередній розклад все ще зберігається; оновити знову після підключення.",
+  "previousMonth": "Попередній місяць",
+  "nextMonth": "Наступного місяця",
+  "noCalendarItems": "На цей місяць нічого не заплановано.",
+  "doseRecorded": "Прийом ліків записано",
+  "refreshAgenda": "Оновити порядок денний і нагадування",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Увімкнути нагадування про догляд?",
+  "enableNotifications": "Увімкнути сповіщення",
+  "notNow": "Не зараз",
+  "countdownNotificationReady": "Сповіщення заплановано, коли закінчується зворотний відлік, у тому числі коли програма закрита.",
+  "countdownNotificationOff": "Увімкніть сповіщення, щоб отримувати сповіщення про закінчення зворотного відліку.",
+  "summaryTitle": "Резюме",
+  "summaryFeedings": "Годування",
+  "summaryDiapers": "Зміна підгузників",
+  "summaryNotes": "Нотатки",
+  "summaryDayHint": "Для підрахунку використовується початок кожного запису в часовому поясі цього пристрою. Активні таймери відображаються окремо.",
+  "summaryNoAccess": "Для цього облікового запису недоступні категорії догляду.",
+  "summaryRecords": "рекордів у цей день",
+  "summarySinceFeeding": "З моменту закінчення останнього годування",
+  "summarySinceLast": "З часу останнього запису",
+  "summaryNoRecord": "Запису ще немає",
+  "summaryJustNow": "Менше хвилини",
+  "summaryRecordedTime": "Час запису в цю добу: {time}",
+  "summaryInProgress": "Виконується таймер · ще не включено до збережених записів",
+  "summaryMinutes": "{minutes} хв",
+  "summaryHours": "{hours} год {minutes} хв",
+  "summaryDays": "{days} дн {hours} год",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Сповіщення про інтервал догляду",
+  "gapHint": "Інтервали надходять із дочірнього профілю на платформі. Відредагуйте їх там; Дозвіл на сповіщення Android керується на цьому пристрої.",
+  "gapMinutes": "хвилин",
+  "gapInvalid": "Введіть інтервал більше нуля, до 365 днів.",
+  "gapFeedingHint": "Починається в кінці останнього збереженого годування, включно з грудьми, пляшкою та твердою їжею.",
+  "gapDiaperHint": "Починається після останньої збереженої зміни підгузника.",
+  "gapSyncHint": "Одне сповіщення за інтервал. Збережений запис скидає сповіщення. Без попереднього запису сповіщення не планується. Зміни профілю та записи з інших пристроїв набувають чинності після синхронізації програми. Прострочене сповіщення з’являється незабаром після синхронізації.",
+  "gapSaved": "Налаштування збережено, нагадування синхронізовано.",
+  "gapFailed": "Не вдалося оновити інтервали профілю або сповіщення. Перевірте підключення та дозвіл, а потім оновіть.",
+  "gapSaving": "Збереження…",
+  "gapReady": "Сповіщення Android дозволено. Увімкнені сповіщення використовуватимуть ваші налаштовані інтервали.",
+  "gapOff": "Увімкніть сповіщення Android, щоб отримувати сповіщення з інтервалом.",
+  "gapSave": "Зберегти налаштування",
+  "gapHours": "години",
+  "gapInvalidHours": "Використовуйте від 0 до 8760 годин.",
+  "gapInvalidMinutes": "Використовуйте від 0 до 59 хвилин.",
+  "noteTags": "Мітки",
+  "noteTagName": "Ім'я мітки",
+  "noteAddTag": "Додати тег",
+  "noteGeneralTags": "Загальні теги",
+  "noteAttachments": "Додатки",
+  "noteAddFiles": "Додайте файли або фотографії",
+  "noteFileLimits": "До 20 файлів на завантаження, 10 МБ кожен і 90 МБ загалом.",
+  "noteFileError": "Не вдалося отримати доступ до файлу. Виберіть непорожні файли розміром до 10 МБ кожен, не більше 20 і 90 МБ загалом. Для відкриття вкладених файлів потрібна сумісна програма.",
+  "noteUploadsDisabled": "Завантаження на цьому сервері вимкнено.",
+  "noteRemoveOnSave": "Буде видалено після збереження",
+  "noteUndoRemove": "Скасувати видалення",
+  "noteRemoveFile": "Видаліть вкладення",
+  "notePendingFile": "Очікує збереження",
+  "noteRequired": "Напишіть записку.",
+  "noteUncertain": "Сервер не підтвердив це завантаження. Перевірте журнал або платформу, перш ніж спробувати знову, щоб уникнути дублікатів нотаток або вкладень. Вашу чернетку збережено.",
+  "noteRetryTitle": "Перевірте перед повторною спробою",
+  "noteRetryConfirmed": "я перевірив; дозволити повторити спробу",
+  "noteUploading": "Збереження нотаток і файлів…",
+  "noteOpen": "Відкрити нотатку та вкладення",
+  "noteLegacyImage": "Відкрити наявне фото",
+  "customActivities": "Замовні заходи",
+  "incidents": "Особливі події",
+  "additionalCare": "Більше догляду",
+  "activityCatalog": "Каталог",
+  "activityHistory": "історія",
+  "activityEmpty": "Записів ще немає.",
+  "featureUnavailable": "Оновіть свій сервер, щоб використовувати цю функцію. Ваші звичайні засоби догляду все ще доступні.",
+  "activityName": "Назва діяльності",
+  "activityCategory": "Категорія",
+  "activityAreas": "Зони розвитку",
+  "newActivity": "Нова діяльність",
+  "newCategory": "Нова категорія",
+  "newArea": "Район нової забудови",
+  "manageActivities": "Керуйте полями та вказівками на платформі",
+  "activityFinishHint": "Коли ви відкриваєте цей екран, фіксується час завершення.",
+  "activityRetryHint": "Підтвердження не отримано. Повторна спроба надсилає той самий час завершення та відповіді без дублювання запису.",
+  "activitySaved": "Активність збережено",
+  "activityYes": "так",
+  "activityNo": "немає",
+  "activityClear": "ясно",
+  "activitySearch": "Пошукова діяльність",
+  "activityDetails": "Інструкції та матеріали",
+  "incidentSituation": "Ситуація",
+  "incidentIntensity": "Інтенсивність (необов'язково)",
+  "incidentTime": "Відбулося о",
+  "newSituation": "Нова ситуація",
+  "incidentUncertain": "Результат невизначений. Перевірте історію перед повторною спробою, щоб уникнути повторення.",
+  "careReports": "Звіти",
+  "incidentReport": "Інциденти по днях і ситуаціях",
+  "activityCountReport": "Виконані заходи по днях",
+  "activityDurationReport": "Час щоденної активності",
+  "careAll": "все",
+  "summaryServerZone": "Вибраний день у часовому поясі сервера",
+  "summaryNewCompleted": "Завершені заходи розпочалися сьогодні",
+  "summaryNewDuration": "Завершений час діяльності сьогодні",
+  "summaryNewRunning": "Зараз працює",
+  "summaryNewIncidents": "Інциденти сьогодні",
+  "careCollapse": "Згорнути",
+  "careExpand": "Розгорнути",
+  "carePrevious": "Назад",
+  "careNext": "Вперед",
+  "careRetry": "Повторіть спробу",
+  "careNumberInvalid": "Введіть дійсний номер.",
+  "incidentSaved": "Інцидент збережено",
+  "rashCream": "Використовували крем від пелюшкового висипу?",
+  "bath": "Ванна",
+  "bathHistory": "Історія лазні",
+  "lastBath": "Остання ванна",
+  "bathEmpty": "Ванні не зафіксовано.",
+  "bathTime": "Відбулося о",
+  "bathNotes": "Примітки (необов'язково)",
+  "bathUncertain": "Відповідь було перервано. Перед повторним записом перевірте історію.",
+  "bathChecked": "Перевірила: ця ванна не збереглася",
+  "bathRecorded": "Ванна записана",
+  "bathPrevious": "Назад",
+  "bathNext": "Вперед",
+  "bathSince": "Час від останнього купання",
+  "developmentalMilestones": "Віхи розвитку",
+  "refreshMilestones": "Оновити віхи",
+  "currentMilestonesHint": "Показано лише етапи, які ще не досягнуто та протягом очікуваного періоду.",
+  "noCurrentMilestones": "Немає очікуваних етапів у поточному очікуваному періоді.",
+  "milestoneExpectedUntil": "Очікується до {date}",
+  "markMilestoneAchieved": "Позначити як досягнуте",
+  "milestoneSeenBefore": "Бачив раніше",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Переглянути віхи",
+  "foodCatalog": "Продукти харчування",
+  "foodCatalogHint": "Додаткові кількості та рейтинги. Нові продукти зберігаються разом із їжею.",
+  "searchFoods": "Знайдіть або додайте їжу",
+  "addFood": "Додайте їжу",
+  "removeFood": "Видаліть їжу",
+  "foodRating": "Оцінка (необов’язково; натисніть ще раз, щоб очистити)",
+  "feedingUnit": "одиниця",
+  "chooseFeedingUnit": "Виберіть одиницю вимірювання",
+  "foodQuantity": "Кількість",
+  "lastBreast": "Остання грудь (необов'язково)",
+  "milestonesTab": "Віхи",
+  "milestonesConnect": "Підключіться до свого сервера, щоб переглянути віхи.",
+  "milestonesPrevious": "Попередній місяць",
+  "milestonesNext": "Наступного місяця",
+  "milestonesAll": "все",
+  "milestonesPending": "В очікуванні",
+  "milestonesAchieved": "Досягнуто",
+  "milestonesOverdue": "Минулий очікуваний період",
+  "milestonesEmptyPeriod": "У цьому виборі немає віх.",
+  "milestonesPeriodHint": "Досягнення від {start} до {end}. Очікує на розгляд включає попередні етапи, не досягнуті до кінця цього періоду.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Базовий період: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Записано {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Це досягнення було зафіксовано після вибраного періоду.",
+  "milestoneMarkOnDate": "Марка на {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Вимкнено в дочірньому профілі",
+  "gapProfileMinutes": "Кожні {minutes} хв",
+  "gapProfileTarget": "Щоденна мета: {target} змін підгузників",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Сповіщення",
+  "notificationUnreadCount": "Сповіщення: {count} непрочитаних",
+  "notificationInboxHint": "Останні 100 сповіщень, виданих на цьому пристрої, починаючи з цієї версії. Позначення як прочитане не реєструє догляд.",
+  "notificationInboxEmpty": "Ще немає сповіщень.",
+  "notificationInboxFailed": "Не вдалося оновити сповіщення. Спробуйте знову.",
+  "notificationRead": "Прочитайте",
+  "notificationMarkRead": "Позначити як прочитане",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Попередження",
+  "todayAlertsEmpty": "Зараз попереджень немає.",
+  "todayFeedingOverdue": "Перевищено інтервал між годуваннями",
+  "todayDiaperOverdue": "Перевищено інтервал між змінами підгузка",
+  "todayLastCare": "Останній запис: {time}",
+  "todayDoseSoon": "Доза протягом наступних 15 хвилин",
+  "todayDoseOverdue": "Дозу не дано — час настав",
+  "skipDose": "Пропустити",
+  "doseNotGiven": "Не надана",
+  "skipDoseHint": "Позначити цю дозу як не надану?",
+  "confirmSkipDose": "Підтвердити пропуск",
+  "activitiesTab": "Заняття",
+  "calendarTitle": "Календар",
+  "previousWeek": "Попередній тиждень",
+  "nextWeek": "Наступний тиждень",
+  "noDayEvents": "На цей день нічого не заплановано.",
+  "childAgeYears": "{count, plural, zero{{count} років} one{{count} рік} other{{count} років}}",
+  "childAgeMonths": "{count, plural, zero{{count} місяців} one{{count} місяць} other{{count} місяців}}",
+  "childAgeDays": "{count, plural, zero{{count} днів} one{{count} день} other{{count} днів}}"
+}

@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Zorgherinneringen</string>
+  <string name="reminder_medication">Medicatieherinnering</string>
+  <string name="reminder_event">Aankomend evenement</string>
+  <string name="reminder_countdown">Afteltijd verstreken</string>
+  <string name="reminder_feeding_gap">Voerinterval bereikt</string>
+  <string name="reminder_diaper_gap">Luierwisselinterval bereikt</string>
+</resources>

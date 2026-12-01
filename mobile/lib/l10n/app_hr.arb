@@ -1,0 +1,486 @@
+{
+  "@@locale": "hr",
+  "appTitle": "Maria Morgana",
+  "today": "Danas",
+  "medications": "Lijekovi",
+  "history": "Časopis",
+  "greeting": "Malo brige. Puno ljubavi.",
+  "dayTogether": "Dan po dan.",
+  "demo": "DEMO",
+  "demoDescription": "Istražite s oglednim podacima. Ništa se ne šalje na vaš poslužitelj; unosi se resetiraju kada se aplikacija zatvori.",
+  "sampleChild": "Ogledno dijete",
+  "quickCare": "Njega, nadohvat ruke",
+  "quickCareHint": "Poznate geste. Svjež izgled.",
+  "feeding": "Hranjenje",
+  "breastfeeding": "Dojenje",
+  "sleep": "Spavanje",
+  "tummyTime": "Vrijeme za trbuščić",
+  "pumping": "Dojenje",
+  "diaper": "Promjena pelena",
+  "note": "Bilješka",
+  "wet": "Mokra",
+  "solid": "Prljavo",
+  "start": "Početak",
+  "finish": "završiti",
+  "running": "U tijeku",
+  "ready": "Spremni kad i vi",
+  "save": "Spremi unos",
+  "cancel": "Odustani",
+  "notes": "Bilješke (nije obavezno)",
+  "feedingType": "hrana",
+  "breastMilk": "Majčino mlijeko",
+  "formula": "Formula",
+  "fortifiedMilk": "Obogaćeno mlijeko",
+  "solidFood": "hrana",
+  "feedingMethod": "Kakvo je bilo hranjenje?",
+  "leftBreast": "lijevo",
+  "rightBreast": "točno",
+  "bothBreasts": "oboje",
+  "bottle": "Bočica",
+  "parentFed": "Roditelj hrani",
+  "selfFed": "Jede samostalno",
+  "amount": "Iznos (neobavezno)",
+  "amountHint": "Ostavite prazno ako nije zabilježeno",
+  "invalidAmount": "Unesite nenegativan iznos ili ostavite prazno.",
+  "noAmount": "Nije snimljeno",
+  "decreaseAmount": "Smanji iznos",
+  "increaseAmount": "Povećajte iznos",
+  "saveDemo": "Unos uzorka spremljen",
+  "medicationsToday": "Današnji lijekovi",
+  "viewAll": "Pogledaj sve",
+  "givenNow": "Dano sada",
+  "givenEarlier": "Dano ranije",
+  "confirmDose": "Potvrdi davanje doze",
+  "confirmHint": "Zabilježite ovu dozu uzorka kako je sada dana.",
+  "earlyHint": "Ova doza je zakazana za kasnije. Potvrdite samo ako je već dano.",
+  "chooseTime": "Odaberite stvarno vrijeme",
+  "givenAt": "Dano u {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Predviđeno za {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Stvarno vrijeme",
+  "pending": "Nije snimljeno",
+  "doseSaved": "Zabilježena doza uzorka",
+  "doseConflict": "Ova doza je već zabilježena.",
+  "futureTime": "Vrijeme administracije ne može biti u budućnosti.",
+  "sampleMedicine": "Uzorak lijeka",
+  "sampleDose": "Iznos i jedinica iz tretmana",
+  "medicationHint": "Jasan pogled na ono što slijedi.",
+  "todayFilter": "Danas",
+  "nextDays": "Sljedeća 3 dana",
+  "journalHint": "Mali trenuci, svi na jednom mjestu.",
+  "noEntries": "Vaš dan počinje ovdje",
+  "noEntriesHint": "Ovdje se pojavljuju spremljeni zapisi.",
+  "settings": "Izgled i informacije",
+  "appearance": "Izgled",
+  "system": "sustav",
+  "light": "Svijetlo",
+  "dark": "Tamno",
+  "language": "Jezik",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Izvorne ikone i zasluge",
+  "creditsHint": "Poznate ikone iz Baby Buddyja, s njihovim izvornim autorima.",
+  "close": "Zatvori",
+  "recentCare": "Nedavna njega",
+  "selectChild": "Odaberite dijete",
+  "demoOnly": "Interaktivni pregled · ogledni podaci",
+  "timerHint": "Počni sada. Dodajte detalje kada završite.",
+  "elapsed": "Proteklo vrijeme",
+  "emptyNotes": "Napišite bilješku prije spremanja.",
+  "childChanged": "Odabrano dijete",
+  "noneScheduled": "Ništa nije planirano u ovom razdoblju.",
+  "serverAddress": "Adresa poslužitelja",
+  "username": "Korisničko ime",
+  "password": "Lozinka",
+  "loginHint": "Povežite se s poslužiteljem Baby Buddy.",
+  "signIn": "Prijavite se",
+  "signOut": "Odjava / promjena poslužitelja",
+  "connecting": "Povezivanje…",
+  "showPassword": "Prikaži ili sakrij lozinku",
+  "requiredField": "Obavezno polje",
+  "invalidAddress": "Unesite valjanu adresu HTTP ili HTTPS poslužitelja.",
+  "connectionError": "Povezivanje nije uspjelo. Provjerite adresu i vezu, a zatim pokušajte ponovno.",
+  "sessionExpired": "Prijavite se ponovno. Provjerite svoje korisničko ime i lozinku.",
+  "permissionError": "Poslužitelj je odbio pristup. Provjerite dopuštenja računa i ponovno se prijavite.",
+  "apiUnavailable": "Ovaj poslužitelj ne nudi potrebni API v2. Provjerite njegovu adresu i verziju.",
+  "serverConflict": "Ovaj se zapis promijenio na poslužitelju. Osvježite prije nastavka.",
+  "invalidRecord": "Poslužitelj je odbio polja. Pregledajte zapis prije spremanja.",
+  "tlsError": "Nije moguće potvrditi potvrdu poslužitelja. Provjerite njegovu HTTPS konfiguraciju.",
+  "uncertainSave": "Nije primljena potvrda. Osvježite i provjerite povijest prije ponovnog slanja.",
+  "savedOnServer": "Zapis spremljen na poslužitelju",
+  "refresh": "Osvježi",
+  "loadMore": "Učitaj više",
+  "noChildren": "Nema dostupnih djece za ovaj račun.",
+  "diaperColor": "Boja (nije obavezno)",
+  "colorNone": "Nije snimljeno",
+  "colorBlack": "Crna",
+  "colorBrown": "Smeđa",
+  "colorGray": "Sivo",
+  "colorGreen": "Zelena",
+  "colorOrange": "Narančasto",
+  "colorRed": "crvena",
+  "colorWhite": "Bijela",
+  "colorYellow": "Žuta",
+  "realConfirmHint": "Potvrdite samo ako je ova doza dana.",
+  "realDoseSaved": "Doza zabilježena na serveru",
+  "cannotConfirm": "Vaš račun ne može potvrditi ovu dozu.",
+  "openPlatform": "Otvorena platforma",
+  "openRecordPlatform": "Otvoreno na platformi",
+  "browserError": "Nije moguće otvoriti preglednik. Provjerite je li preglednik instaliran.",
+  "countdowns": "Odbrojavanja",
+  "countdownHint": "Odaberite spremljeni razlog, kao što je podrigivanje, i pokrenite odbrojavanje.",
+  "newCountdownPreset": "Novo spremljeno odbrojavanje",
+  "editCountdownPreset": "Uredi unaprijed postavljeno",
+  "countdownReason": "razum",
+  "countdownExample": "Na primjer, podrigivanje",
+  "countdownMinutes": "Trajanje u minutama",
+  "countdownDurationError": "Unesite cijeli broj od 1 do 1440.",
+  "activeCountdownPreset": "Aktivno unaprijed postavljeno",
+  "countdownCompleted": "Završeno",
+  "countdownCancelled": "Otkazano",
+  "countdownEnds": "Završava na {time}",
+  "countdownWaiting": "Vrijeme je isteklo — čeka se potvrda poslužitelja.",
+  "cancelCountdown": "Otkaži odbrojavanje",
+  "countdownNotes": "Dodajte ili uredite bilješke",
+  "countdownSyncHint": "Odbrojavanje se nastavlja na serveru. Osvježite za pomirenje.",
+  "countdownFinished": "Odbrojavanje je završeno. Njegov zapis je dostupan u povijesti.",
+  "savedCountdowns": "Spremljena odbrojavanja",
+  "noCountdownPresets": "Spremite razlog i trajanje za ponovnu upotrebu sljedeći put.",
+  "countdownDuration": "{minutes} minuta",
+  "countdownArchived": "Arhivirano",
+  "noRunningCountdowns": "Nema odbrojavanja.",
+  "noCountdownHistory": "Još nema zapisa odbrojavanja.",
+  "previousPage": "Natrag",
+  "countdownHistory": "Povijest odbrojavanja",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Događaji",
+  "newEvent": "Novi događaj",
+  "eventDetails": "Detalji događaja",
+  "eventTitleLabel": "Naslov",
+  "eventStart": "Počinje",
+  "eventEnd": "Završava",
+  "optionalEnd": "Nema vremena završetka",
+  "removeEnd": "Ukloni vrijeme završetka",
+  "eventLocation": "Lokacija",
+  "cancelEvent": "Otkazan događaj",
+  "saveEvent": "Spremi događaj",
+  "eventUncertain": "Poslužitelj je možda spremio ovaj događaj. Zatvorite i osvježite dnevni red prije ponovnog pokušaja.",
+  "careReminders": "Podsjetnici za njegu",
+  "reminderTiming": "Lijekovi u zakazano vrijeme. Događaji 15 minuta prije. Odbrojavanja kada im istekne vrijeme.",
+  "reminderSyncHint": "Uključuje svu djecu. Svakodnevno otvarajte ili osvježavajte aplikaciju kako biste obnovili sljedeća tri dana i primili promjene s platforme. Zakazani podsjetnici rade kada je aplikacija zatvorena.",
+  "reminderCoverage": "Podsjetnici sinkronizirani kroz najmanje {time}",
+  "notificationsBlocked": "Obavijesti su blokirane u postavkama Androida.",
+  "exactAlarmHint": "Omogućite precizne alarme za podsjetnike u zakazano vrijeme. Inače ih Android može odgoditi.",
+  "allowExactAlarms": "Omogućuje precizne alarme",
+  "notificationSettings": "Android postavke obavijesti",
+  "reminderSyncFailed": "Nije moguće osvježiti podsjetnike. Prethodni raspored je još uvijek spremljen; ponovno osvježite kada se povežete.",
+  "previousMonth": "Prethodni mjesec",
+  "nextMonth": "Sljedeći mjesec",
+  "noCalendarItems": "Ništa nije planirano za ovaj mjesec.",
+  "doseRecorded": "Davanje doze zabilježeno",
+  "refreshAgenda": "Osvježite dnevni red i podsjetnike",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Omogućiti podsjetnike za skrb?",
+  "enableNotifications": "Omogući obavijesti",
+  "notNow": "Ne sad",
+  "countdownNotificationReady": "Obavijest je zakazana kada odbrojavanje završi, uključujući i kada je aplikacija zatvorena.",
+  "countdownNotificationOff": "Omogućite primanje obavijesti kada odbrojavanje završi.",
+  "summaryTitle": "Sažetak",
+  "summaryFeedings": "Hranjenja",
+  "summaryDiapers": "Mijenjanje pelena",
+  "summaryNotes": "Bilješke",
+  "summaryDayHint": "Brojevi koriste početak svakog zapisa u vremenskoj zoni ovog uređaja. Aktivni mjerači vremena pojavljuju se zasebno.",
+  "summaryNoAccess": "Za ovaj račun nisu dostupne kategorije skrbi.",
+  "summaryRecords": "rekorda u današnje vrijeme",
+  "summarySinceFeeding": "Od kraja zadnjeg hranjenja",
+  "summarySinceLast": "Od posljednjeg zapisa",
+  "summaryNoRecord": "Još nema zapisa",
+  "summaryJustNow": "Manje od minute",
+  "summaryRecordedTime": "Snimljeno vrijeme u ovom danu: {time}",
+  "summaryInProgress": "Odbrojavanje u tijeku · još nije uključeno u spremljene zapise",
+  "summaryMinutes": "{minutes} min",
+  "summaryHours": "{hours} h {minutes} min",
+  "summaryDays": "{days} d {hours} h",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Upozorenja o intervalima njege",
+  "gapHint": "Intervali dolaze iz profila djeteta na platformi. Uredite ih tamo; Dopuštenjem za obavijesti za Android upravlja se na ovom uređaju.",
+  "gapMinutes": "minuta",
+  "gapInvalid": "Unesite interval veći od nule, do 365 dana.",
+  "gapFeedingHint": "Počinje na kraju posljednjeg spremljenog hranjenja, uključujući dojku, bočicu i krutu hranu.",
+  "gapDiaperHint": "Počinje pri zadnjoj spremljenoj promjeni pelena.",
+  "gapSyncHint": "Jedna obavijest po intervalu. Spremljeni zapis poništava upozorenje. Bez prethodnog zapisa nijedno upozorenje nije zakazano. Promjene profila i zapisi s drugih uređaja stupaju na snagu kada se aplikacija sinkronizira. Obavijest o prekoračenom roku javlja se ubrzo nakon sinkronizacije.",
+  "gapSaved": "Postavke su spremljene, a podsjetnici sinkronizirani.",
+  "gapFailed": "Nije moguće ažurirati intervale profila ili obavijesti. Provjerite vezu i dozvolu, a zatim osvježite.",
+  "gapSaving": "Spremanje...",
+  "gapReady": "Android obavijesti su dopuštene. Omogućena upozorenja koristit će vaše konfigurirane intervale.",
+  "gapOff": "Omogućite Android obavijesti za primanje upozorenja u intervalima.",
+  "gapSave": "Spremi postavke",
+  "gapHours": "sati",
+  "gapInvalidHours": "Koristite 0 do 8760 sati.",
+  "gapInvalidMinutes": "Koristite 0 do 59 minuta.",
+  "noteTags": "Oznake",
+  "noteTagName": "Ime oznake",
+  "noteAddTag": "Dodaj oznaku",
+  "noteGeneralTags": "Općenite oznake",
+  "noteAttachments": "Prilozi",
+  "noteAddFiles": "Dodajte datoteke ili fotografije",
+  "noteFileLimits": "Do 20 datoteka po uploadu, 10 MB svaka i ukupno 90 MB.",
+  "noteFileError": "Nije moguće pristupiti datoteci. Odaberite neprazne datoteke do 10 MB svaka, najviše 20 i 90 MB ukupno. Za otvaranje privitaka potrebna je kompatibilna aplikacija.",
+  "noteUploadsDisabled": "Učitavanje je onemogućeno na ovom poslužitelju.",
+  "noteRemoveOnSave": "Bit će uklonjeno kada se spremi",
+  "noteUndoRemove": "Poništi uklanjanje",
+  "noteRemoveFile": "Ukloni privitak",
+  "notePendingFile": "Spremanje na čekanju",
+  "noteRequired": "Napiši bilješku.",
+  "noteUncertain": "Poslužitelj nije potvrdio ovaj prijenos. Prije ponovnog pokušaja provjerite dnevnik ili platformu kako biste izbjegli dvostruku bilješku ili privitak. Vaša skica je zadržana.",
+  "noteRetryTitle": "Provjerite prije ponovnog pokušaja",
+  "noteRetryConfirmed": "Provjerio sam; dopustiti ponovni pokušaj",
+  "noteUploading": "Spremanje bilješke i datoteka…",
+  "noteOpen": "Otvorite bilješku i privitke",
+  "noteLegacyImage": "Otvori postojeću fotografiju",
+  "customActivities": "Prilagođene aktivnosti",
+  "incidents": "Incidenti",
+  "additionalCare": "Više brige",
+  "activityCatalog": "Katalog",
+  "activityHistory": "Povijest",
+  "activityEmpty": "Još nema zapisa.",
+  "featureUnavailable": "Ažurirajte svoj poslužitelj za korištenje ove značajke. Vaši uobičajeni alati za njegu su i dalje dostupni.",
+  "activityName": "Naziv aktivnosti",
+  "activityCategory": "Kategorija",
+  "activityAreas": "Razvojna područja",
+  "newActivity": "Nova aktivnost",
+  "newCategory": "Nova kategorija",
+  "newArea": "Novo građevinsko područje",
+  "manageActivities": "Upravljanje poljima i smjernicama na platformi",
+  "activityFinishHint": "Vrijeme završetka se bilježi kada otvorite ovaj zaslon.",
+  "activityRetryHint": "Potvrda nije primljena. Pokušaj ponovno šalje isto vrijeme završetka i odgovore bez dupliciranja zapisa.",
+  "activitySaved": "Aktivnost je spremljena",
+  "activityYes": "da",
+  "activityNo": "br",
+  "activityClear": "čisto",
+  "activitySearch": "Tragačke aktivnosti",
+  "activityDetails": "Upute i materijali",
+  "incidentSituation": "Situacija",
+  "incidentIntensity": "Intenzitet (izborno)",
+  "incidentTime": "Dogodilo se u",
+  "newSituation": "Nova situacija",
+  "incidentUncertain": "Rezultat je neizvjestan. Provjerite povijest prije ponovnog pokušaja kako biste izbjegli duplikat.",
+  "careReports": "Izvještaji",
+  "incidentReport": "Incidenti po danu i situaciji",
+  "activityCountReport": "Završene aktivnosti po danima",
+  "activityDurationReport": "Dnevno vrijeme aktivnosti",
+  "careAll": "sve",
+  "summaryServerZone": "Odabrani dan u vremenskoj zoni poslužitelja",
+  "summaryNewCompleted": "Završene aktivnosti započete danas",
+  "summaryNewDuration": "Vrijeme dovršene aktivnosti danas",
+  "summaryNewRunning": "Trenutno radi",
+  "summaryNewIncidents": "Incidenti danas",
+  "careCollapse": "Sažimanje",
+  "careExpand": "Proširi",
+  "carePrevious": "Natrag",
+  "careNext": "Dalje",
+  "careRetry": "Pokušaj ponovo",
+  "careNumberInvalid": "Unesite važeći broj.",
+  "incidentSaved": "Incident spremljen",
+  "rashCream": "Koristio kremu za pelenski osip?",
+  "bath": "kupka",
+  "bathHistory": "Povijest kupke",
+  "lastBath": "Zadnje kupanje",
+  "bathEmpty": "Nema zabilježenih kupanja.",
+  "bathTime": "Dogodilo se u",
+  "bathNotes": "Bilješke (nije obavezno)",
+  "bathUncertain": "Odgovor je prekinut. Provjerite povijest prije ponovnog snimanja.",
+  "bathChecked": "Provjerio sam: ova kupka nije spremljena",
+  "bathRecorded": "Kupka snimljena",
+  "bathPrevious": "Natrag",
+  "bathNext": "Dalje",
+  "bathSince": "Vrijeme od zadnjeg kupanja",
+  "developmentalMilestones": "Razvojne prekretnice",
+  "refreshMilestones": "Osvježite prekretnice",
+  "currentMilestonesHint": "Prikazuju se samo prekretnice koje još nisu postignute i unutar očekivanog razdoblja.",
+  "noCurrentMilestones": "Nema prekretnica na čekanju u trenutnom očekivanom razdoblju.",
+  "milestoneExpectedUntil": "Očekuje se do {date}",
+  "markMilestoneAchieved": "Označi kao postignuto",
+  "milestoneSeenBefore": "Viđeno prije",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Pregledajte prekretnice",
+  "foodCatalog": "Hrana",
+  "foodCatalogHint": "Izborne količine i ocjene. Nove namirnice spremaju se uz obrok.",
+  "searchFoods": "Pretražite ili dodajte hranu",
+  "addFood": "Dodajte hranu",
+  "removeFood": "Uklonite hranu",
+  "foodRating": "Ocjena (neobavezno; ponovno dodirnite za brisanje)",
+  "feedingUnit": "Jedinica",
+  "chooseFeedingUnit": "Odaberite mjernu jedinicu",
+  "foodQuantity": "Količina",
+  "lastBreast": "Zadnja dojka (nije obavezno)",
+  "milestonesTab": "Prekretnice",
+  "milestonesConnect": "Povežite se sa svojim poslužiteljem da biste vidjeli prekretnice.",
+  "milestonesPrevious": "Prethodni mjesec",
+  "milestonesNext": "Sljedeći mjesec",
+  "milestonesAll": "sve",
+  "milestonesPending": "Na čekanju",
+  "milestonesAchieved": "Ostvareno",
+  "milestonesOverdue": "Prošlo očekivano razdoblje",
+  "milestonesEmptyPeriod": "Nema prekretnica u ovom odabiru.",
+  "milestonesPeriodHint": "Postignuća od {start} do {end}. Na čekanju uključuju ranije prekretnice koje nisu postignute do kraja ovog razdoblja.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Referentno razdoblje: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Snimljeno {date}",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Ovaj uspjeh je zabilježen nakon odabranog razdoblja.",
+  "milestoneMarkOnDate": "Oznaka na {date}",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Onemogućeno u profilu djeteta",
+  "gapProfileMinutes": "Svakih {minutes} min",
+  "gapProfileTarget": "Dnevni cilj: {target} promjena pelena",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Obavijesti",
+  "notificationUnreadCount": "Obavijesti: {count} nepročitano",
+  "notificationInboxHint": "Posljednjih 100 obavijesti izdanih na ovom uređaju, počevši od ove verzije. Označavanje kao pročitano ne bilježi brigu.",
+  "notificationInboxEmpty": "Još nema obavijesti.",
+  "notificationInboxFailed": "Nije moguće ažurirati obavijesti. Pokušajte ponovno.",
+  "notificationRead": "čitati",
+  "notificationMarkRead": "Označi kao pročitano",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Upozorenja",
+  "todayAlertsEmpty": "Trenutačno nema upozorenja.",
+  "todayFeedingOverdue": "Prekoračen je razmak između hranjenja",
+  "todayDiaperOverdue": "Prekoračen je razmak između mijenjanja pelena",
+  "todayLastCare": "Posljednji zapis: {time}",
+  "todayDoseSoon": "Doza u sljedećih 15 minuta",
+  "todayDoseOverdue": "Doza na čekanju — vrijeme je za davanje",
+  "skipDose": "Preskoči",
+  "doseNotGiven": "Nije dana",
+  "skipDoseHint": "Označiti ovu dozu kao nedanu?",
+  "confirmSkipDose": "Potvrdi da nije dana",
+  "activitiesTab": "Aktivnosti",
+  "calendarTitle": "Kalendar",
+  "previousWeek": "Prethodni tjedan",
+  "nextWeek": "Sljedeći tjedan",
+  "noDayEvents": "Ništa nije zakazano za ovaj dan.",
+  "childAgeYears": "{count, plural, zero{{count} godina} one{{count} godina} other{{count} godina}}",
+  "childAgeMonths": "{count, plural, zero{{count} mjeseci} one{{count} mjesec} other{{count} mjeseci}}",
+  "childAgeDays": "{count, plural, zero{{count} dana} one{{count} dan} other{{count} dana}}"
+}

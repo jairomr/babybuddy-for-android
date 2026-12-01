@@ -1,4 +1,5 @@
 import 'support/reminder_channel.dart';
+import 'support/countdown_fakes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/features/events/events_store.dart';
@@ -39,7 +40,7 @@ void main() {
       app(
         EventsScreen(
           store: store,
-          reminders: ReminderService(api),
+          reminders: ReminderService(api, storage: CountdownMemoryStorage()),
           childName: 'Test Child',
         ),
       ),

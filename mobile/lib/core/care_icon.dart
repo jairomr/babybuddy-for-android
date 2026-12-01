@@ -8,11 +8,13 @@ class CareIcon extends StatelessWidget {
     this.size = 28,
     this.color,
     this.asset,
+    this.resource,
   });
   final CareKind kind;
   final double size;
   final Color? color;
   final String? asset;
+  final String? resource;
   static const paths = {
     CareKind.feeding: 'assets/icons/breast.png',
     CareKind.sleep: 'assets/legacy_icons/sleep.png',
@@ -23,7 +25,9 @@ class CareIcon extends StatelessWidget {
   };
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: kind == CareKind.medication && asset == null
+    child: resource == 'baths'
+        ? Icon(Icons.bathtub_outlined, size: size, color: color)
+        : kind == CareKind.medication && asset == null
         ? Icon(Icons.medication_outlined, size: size, color: color)
         : Image.asset(
             asset ?? paths[kind]!,

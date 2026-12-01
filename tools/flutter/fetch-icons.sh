@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-test -f /.dockerenv || { echo 'Run in Docker on Jatoba.' >&2; exit 1; }
+[[ -f /.dockerenv || "${GITHUB_ACTIONS:-}" == true ]] || { echo 'Run in Docker on Jatoba or GitHub Actions.' >&2; exit 1; }
 cd "$(dirname "$0")/../.."
 mkdir -p mobile/assets/legacy_icons
 # Same artwork IDs used by resources.makefile; keep attribution in the app.
@@ -23,5 +23,9 @@ notes 1001 1001371
 pumping 1848 1848187
 ICONS
 if [[ -f tools/flutter/icons.sha256 ]]; then
-  sha256sum --check tools/flutter/icons.sha256
+  if command -v sha256sum >/dev/null; then
+    sha256sum --check tools/flutter/icons.sha256
+  else
+    shasum -a 256 --check tools/flutter/icons.sha256
+  fi
 fi

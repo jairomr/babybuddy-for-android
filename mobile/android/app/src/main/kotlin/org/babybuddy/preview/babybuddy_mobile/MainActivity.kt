@@ -32,6 +32,17 @@ class MainActivity : FlutterActivity() {
             .setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
+                        "language" -> {
+                            getSharedPreferences("app_language", MODE_PRIVATE).edit()
+                                .putString("tag", call.arguments as String).apply()
+                            Reminders.channel(this)
+                            result.success(null)
+                        }
+                        "notificationHistory" -> result.success(NotificationHistory.list(this, call.argument<String>("scope")!!))
+                        "markNotificationRead" -> {
+                            NotificationHistory.markRead(this, call.argument<String>("scope")!!, call.argument<String>("key")!!)
+                            result.success(null)
+                        }
                         "status" -> result.success(Reminders.status(this))
                         "enable" -> {
                             val enabled = call.arguments == true
@@ -50,6 +61,7 @@ class MainActivity : FlutterActivity() {
                         "replaceCareGaps" -> { Reminders.replaceCareGaps(this, call.arguments as Map<*, *>); result.success(null) }
                         "updateCountdown" -> { Reminders.updateCountdown(this, call.arguments as Map<*, *>); result.success(null) }
                         "replace" -> { Reminders.replace(this, call.arguments as Map<*, *>); result.success(null) }
+                        "removeDose" -> { Reminders.removeDose(this, call.arguments as Map<*, *>); result.success(null) }
                         "clear" -> { Reminders.clear(this); result.success(null) }
                         "exactSettings" -> {
                             if (android.os.Build.VERSION.SDK_INT >= 31) startActivity(Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))

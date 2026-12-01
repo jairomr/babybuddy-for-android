@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Vårdpåminnelser</string>
+  <string name="reminder_medication">Medicinering påminnelse</string>
+  <string name="reminder_event">Kommande event</string>
+  <string name="reminder_countdown">Nedräkningstiden har gått</string>
+  <string name="reminder_feeding_gap">Matningsintervall uppnått</string>
+  <string name="reminder_diaper_gap">Bytesintervall för blöjor uppnått</string>
+</resources>

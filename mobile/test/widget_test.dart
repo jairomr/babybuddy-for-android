@@ -79,6 +79,10 @@ void main() {
       await tester.tap(find.byKey(const Key('diaper-color-green')));
       await tester.pumpAndSettle();
       expect(store.draft(CareKind.diaper).color, 'green');
+      await tester.ensureVisible(find.byKey(const Key('rash-cream-true')));
+      await tester.tap(find.byKey(const Key('rash-cream-true')));
+      await tester.pumpAndSettle();
+      expect(store.draft(CareKind.diaper).rashCream, isTrue);
       store.selectChild('leo');
       expect(store.draft(CareKind.diaper).color, '');
       store.selectChild('bia');
@@ -89,6 +93,7 @@ void main() {
       await tester.tap(find.byKey(const Key('save-diaper')));
       await tester.pumpAndSettle();
       expect(store.entries.single.color, 'green');
+      expect(store.entries.single.rashCream, isTrue);
       expect(store.entries.single.wet && store.entries.single.solid, isTrue);
       expect(store.draft(CareKind.diaper).color, '');
     },
@@ -98,7 +103,17 @@ void main() {
   ) async {
     await launch(tester);
     expect(find.text('DEMONSTRAÇÃO'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Um dia de cada vez.'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Um dia de cada vez.'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('timer-feeding')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byKey(const Key('timer-feeding')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -106,7 +121,11 @@ void main() {
     tester,
   ) async {
     final store = await launch(tester);
-    await tester.ensureVisible(find.byKey(const Key('timer-feeding')));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('timer-feeding')),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('timer-feeding')));
     await tester.pump();
@@ -124,7 +143,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(store.entries, isEmpty);
     expect(store.startedAt(CareKind.feeding), isNotNull);
-    await tester.ensureVisible(find.byKey(const Key('timer-feeding')));
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('timer-feeding')),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('timer-feeding')));
     await tester.pumpAndSettle();
@@ -189,7 +212,7 @@ void main() {
       await tester.tap(find.text('Remédios').last);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      await tester.tap(find.text('Diário').last);
+      await tester.tap(find.text('Resumo').last);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });

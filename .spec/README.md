@@ -16,3 +16,39 @@ fases em [AGENTS.md](../AGENTS.md). Desenvolvimento autorizado em 29/11/2026.
 
 Cada feature contém `spec.md`, `plan.md` e `tasks.md`. Numeração identifica a
 feature; a ordem de execução segue as dependências e o plano geral.
+
+| [015 — Custom Activity Timers](features/015-custom-activity-timers/spec.md) | Especificado; fundação backend iniciada na feature 022 do servidor | Catálogo/áreas e Start/Finalizar Android; integração e validação pendentes |
+
+| [016 — Additional Care Overview](features/016-additional-care-overview/spec.md) | Em implementação | Intercorrências, atividades, resumos e relatórios Android; preservar cuidados rápidos |
+
+| 017 | [Bath and Diaper Care](features/017-bath-and-diaper-care/spec.md) | completed — preview | Native baths and diaper rash cream choices |
+
+| 018 | [Developmental Milestones](features/018-developmental-milestones/spec.md) | APK 0.8.0 entregue; HTTP e aparelho pendentes | Marcos pendentes dentro do período esperado |
+
+| 019 | [Milestone Overview](features/019-milestone-overview/spec.md) | APK 0.8.1 entregue | Pendentes no período diretamente na visão geral |
+
+- [020 — Food catalog](features/020-food-catalog/spec.md): catálogo, favoritos,
+  porções, unidades e avaliações no fluxo nativo de alimentação.
+- [021 — Quick food entry](features/021-quick-food-entry/spec.md): botão Comida
+  na tela inicial, formulário predefinido e registro sem cronômetro.
+- [022 — Bath button and last breast](features/022-bath-button-and-last-breast/spec.md):
+  tempo dentro do botão Banho e escolha do último seio para Ambos.
+- [023 — Milestones tab](features/023-milestones-tab/spec.md): aba Marcos,
+  pendentes acumulados, atingidos pela data real e cards com destaque vermelho.
+- [024 — Profile care intervals](features/024-profile-care-intervals/spec.md):
+  alertas e cores de alimentação/fralda a partir do perfil da criança.
+- [025 — Notification inbox](features/025-notification-inbox/spec.md): sino no
+  topo, histórico local de notificações emitidas e marcação de leitura.
+
+- [026 — Idiomas da plataforma e select compacto](features/026-platform-languages/spec.md)
+- [027 — Today alerts](features/027-today-alerts/spec.md): alertas no topo de
+  Hoje para doses pendentes, intervalos vencidos e marcos vencidos; abas próprias
+  preservadas, sem duplicar os blocos gerais na tela inicial.
+
+- [028 — Skip Medication Dose](features/028-skip-medication-dose/spec.md) — APK 0.14.1 entregue; API publicada na versão 3.0.0, mantendo /api/v2/.
+
+- [029 — Activities and Weekly Calendar](features/029-activities-and-weekly-calendar/spec.md): APK0.15.0 entregue; Resumo/Diário juntos, atividades, idade e calendário semanal.
+- [030 — Android Tablet Layout](features/030-android-tablet-layout/spec.md):
+  APK 0.16.0 entregue: navegação lateral, cartões adaptativos, rotação e janela dividida.
+- [031 — Multiplatform GitHub Releases](features/031-multiplatform-releases/spec.md):
+  Android APK, Windows instalador/ZIP e iOS sem assinatura via GitHub Actions.

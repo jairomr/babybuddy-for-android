@@ -1,3 +1,5 @@
+import '../feeding/feeding_options.dart';
+import '../feeding/food_portions_editor.dart';
 import 'package:flutter/material.dart';
 import '../../core/care_icon.dart';
 import '../../l10n/app_localizations.dart';
@@ -7,21 +9,79 @@ import 'amount_scale.dart';
 import '../../core/network/api_error_message.dart';
 
 class CareEditor extends StatefulWidget {
-  const CareEditor({super.key, required this.store, required this.kind});
+  const CareEditor({
+    super.key,
+    required this.store,
+    required this.kind,
+    this.quickFood = false,
+  });
   final CareStore store;
   final CareKind kind;
+  final bool quickFood;
   @override
   State<CareEditor> createState() => _CareEditorState();
 }
 
 class _CareEditorState extends State<CareEditor> {
-  late final CareDraft draft = widget.store.draft(widget.kind);
+  late final CareDraft draft = widget.quickFood
+      ? widget.store.foodDraft()
+      : widget.store.draft(widget.kind);
   bool saving = false;
+  FeedingOptions? options;
+  bool loadingOptions = false;
+  @override
+  void initState() {
+    super.initState();
+    if (widget.kind == CareKind.feeding) loadOptions();
+  }
+
+  Future<void> loadOptions() async {
+    setState(() {
+      loadingOptions = true;
+      error = null;
+    });
+    try {
+      final loaded = await widget.store.feedingOptions();
+      if (!mounted) return;
+      setState(() {
+        options = loaded;
+        draft.amountUnit ??= loaded.defaultUnit;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(
+          () => error = apiErrorMessage(e, AppLocalizations.of(context)!),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => loadingOptions = false);
+    }
+  }
+
+  List<FeedingMethod> get methods {
+    if (draft.food == null) return [];
+    if (options?.supported != true) return CareStore.methodsFor(draft.food!);
+    return switch (draft.food!) {
+      Food.breastMilk => [
+        FeedingMethod.left,
+        FeedingMethod.right,
+        FeedingMethod.both,
+      ],
+      Food.solidFood => [FeedingMethod.parentFed, FeedingMethod.selfFed],
+      _ => [FeedingMethod.bottle],
+    };
+  }
+
+  void changed() {
+    widget.store.persistDrafts();
+  }
+
   String? error;
   final formKey = GlobalKey<FormState>();
   late final amountController = TextEditingController(text: draft.amount);
   @override
   void dispose() {
+    changed();
     amountController.dispose();
     super.dispose();
   }
@@ -39,7 +99,16 @@ class _CareEditorState extends State<CareEditor> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final kind = widget.kind;
-    final hasAmount = kind == CareKind.feeding || kind == CareKind.pumping;
+    final hasAmount =
+        kind == CareKind.pumping ||
+        (kind == CareKind.feeding &&
+            !(options?.supported == true &&
+                [Food.breastMilk, Food.solidFood].contains(draft.food)));
+    final units = options == null
+        ? <String>[]
+        : [Food.formula, Food.fortifiedMilk].contains(draft.food)
+        ? options!.volumeUnits
+        : options!.units.keys.toList();
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(
@@ -54,11 +123,16 @@ class _CareEditorState extends State<CareEditor> {
           children: [
             Row(
               children: [
-                CareIcon(kind),
+                CareIcon(
+                  kind,
+                  asset: widget.quickFood
+                      ? 'assets/legacy_icons/solid_food.png'
+                      : null,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    careLabel(l, kind),
+                    widget.quickFood ? l.solidFood : careLabel(l, kind),
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                 ),
@@ -82,28 +156,31 @@ class _CareEditorState extends State<CareEditor> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (kind == CareKind.feeding) ...[
-                        Text(
-                          l.feedingType,
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 4,
-                          children: Food.values
-                              .map(
-                                (food) => ChoiceChip(
-                                  label: Text(foodLabel(l, food)),
-                                  selected: draft.food == food,
-                                  onSelected: (_) => setState(() {
-                                    draft.food = food;
-                                    draft.method = null;
-                                  }),
-                                ),
-                              )
-                              .toList(),
-                        ),
-                        const SizedBox(height: 20),
+                        if (!widget.quickFood) ...[
+                          Text(
+                            l.feedingType,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 4,
+                            children: Food.values
+                                .map(
+                                  (food) => ChoiceChip(
+                                    label: Text(foodLabel(l, food)),
+                                    selected: draft.food == food,
+                                    onSelected: (_) => setState(() {
+                                      draft.food = food;
+                                      draft.method = null;
+                                      changed();
+                                    }),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                          const SizedBox(height: 20),
+                        ],
                         Text(
                           l.feedingMethod,
                           style: Theme.of(context).textTheme.titleMedium,
@@ -112,27 +189,80 @@ class _CareEditorState extends State<CareEditor> {
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
-                          children:
-                              (draft.food == null
-                                      ? <FeedingMethod>[]
-                                      : CareStore.methodsFor(draft.food!))
-                                  .map(
-                                    (method) => ChoiceChip(
-                                      avatar: CareIcon(
-                                        CareKind.feeding,
-                                        asset: methodAsset(method),
-                                        size: 23,
-                                      ),
-                                      label: Text(methodLabel(l, method)),
-                                      selected: draft.method == method,
-                                      onSelected: (_) =>
-                                          setState(() => draft.method = method),
-                                    ),
-                                  )
-                                  .toList(),
+                          children: methods
+                              .map(
+                                (method) => ChoiceChip(
+                                  avatar: CareIcon(
+                                    CareKind.feeding,
+                                    asset: methodAsset(method),
+                                    size: 23,
+                                  ),
+                                  label: Text(methodLabel(l, method)),
+                                  selected: draft.method == method,
+                                  onSelected: (_) => setState(() {
+                                    draft.method = method;
+                                    changed();
+                                  }),
+                                ),
+                              )
+                              .toList(),
                         ),
                         const SizedBox(height: 20),
+                        if (draft.method == FeedingMethod.both) ...[
+                          Text(
+                            l.lastBreast,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 8),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final side in ['left', 'right'])
+                                ChoiceChip(
+                                  key: ValueKey('last-breast-$side'),
+                                  avatar: CareIcon(
+                                    CareKind.feeding,
+                                    asset: methodAsset(
+                                      side == 'left'
+                                          ? FeedingMethod.left
+                                          : FeedingMethod.right,
+                                    ),
+                                    size: 23,
+                                  ),
+                                  label: Text(
+                                    side == 'left'
+                                        ? l.leftBreast
+                                        : l.rightBreast,
+                                  ),
+                                  selected: draft.lastBreast == side,
+                                  onSelected: (selected) => setState(() {
+                                    draft.lastBreast = selected ? side : null;
+                                    changed();
+                                  }),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 20),
+                        ],
                       ],
+                      if (kind == CareKind.feeding && loadingOptions)
+                        const LinearProgressIndicator(),
+                      if (kind == CareKind.feeding &&
+                          options == null &&
+                          !loadingOptions)
+                        TextButton(
+                          onPressed: loadOptions,
+                          child: Text(l.careRetry),
+                        ),
+                      if (kind == CareKind.feeding &&
+                          draft.food == Food.solidFood &&
+                          options?.supported == true)
+                        FoodPortionsEditor(
+                          portions: draft.portions,
+                          options: options!,
+                          onChanged: changed,
+                        ),
                       if (hasAmount) ...[
                         Text(
                           l.amount,
@@ -203,6 +333,33 @@ class _CareEditorState extends State<CareEditor> {
                             }
                           },
                         ),
+                        if (kind == CareKind.feeding && units.isNotEmpty)
+                          DropdownButtonFormField<String>(
+                            key: ValueKey('feeding-unit-${draft.food}'),
+                            initialValue: units.contains(draft.amountUnit)
+                                ? draft.amountUnit
+                                : null,
+                            decoration: InputDecoration(
+                              labelText: l.feedingUnit,
+                            ),
+                            items: units
+                                .map(
+                                  (u) => DropdownMenuItem(
+                                    value: u,
+                                    child: Text(options!.units[u]!),
+                                  ),
+                                )
+                                .toList(),
+                            validator: (v) =>
+                                draft.amount.trim().isNotEmpty &&
+                                    !units.contains(v)
+                                ? l.chooseFeedingUnit
+                                : null,
+                            onChanged: (v) {
+                              draft.amountUnit = v;
+                              changed();
+                            },
+                          ),
                         TextButton(
                           onPressed: () => setAmount(null),
                           child: Text(l.noAmount),
@@ -240,7 +397,10 @@ class _CareEditorState extends State<CareEditor> {
                 onPressed:
                     saving ||
                         (kind == CareKind.feeding &&
-                            (draft.food == null || draft.method == null))
+                            (options == null ||
+                                loadingOptions ||
+                                draft.food == null ||
+                                !methods.contains(draft.method)))
                     ? null
                     : () async {
                         if (!formKey.currentState!.validate()) return;
@@ -249,7 +409,11 @@ class _CareEditorState extends State<CareEditor> {
                           error = null;
                         });
                         try {
-                          await widget.store.save(kind);
+                          if (widget.quickFood) {
+                            await widget.store.saveFood();
+                          } else {
+                            await widget.store.save(kind);
+                          }
                           if (!context.mounted) return;
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(

@@ -1,3 +1,4 @@
+import '../../core/adaptive_layout.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -27,7 +28,8 @@ String summaryDuration(Duration value, AppLocalizations l) {
 }
 
 class SummaryPanel extends StatefulWidget {
-  const SummaryPanel({super.key, required this.care});
+  const SummaryPanel({super.key, required this.care, this.onLoaded});
+  final VoidCallback? onLoaded;
   final CareStore care;
   @override
   State<SummaryPanel> createState() => _SummaryPanelState();
@@ -79,7 +81,11 @@ class _SummaryPanelState extends State<SummaryPanel>
   }
 
   void changed() {
-    if (mounted) setState(() {});
+    if (mounted) {
+      setState(() {});
+      loadIntervals();
+      if (remote?.loading == false) widget.onLoaded?.call();
+    }
   }
 
   @override
@@ -209,30 +215,31 @@ class _SummaryPanelState extends State<SummaryPanel>
               child: Text(l.summaryNoAccess),
             ),
           const SizedBox(height: 16),
-          for (final kind in summaryKinds.where(data.allowed.contains))
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: _SummaryCard(
-                kind: kind,
-                title: names[kind]!,
-                metric: data.metric(kind, now),
-                now: now,
-                intervalMinutes: switch (kind) {
-                  'feedings' => intervals['feedingMinutes'] as int?,
-                  'changes' => intervals['diaperMinutes'] as int?,
-                  _ => null,
-                },
-                active: widget.care.isDemo
-                    ? widget.care.startedAt(summaryCareKinds[kind]!) != null
-                    : data.activities.any(
-                        (row) =>
-                            row['kind'] == 'timers' &&
-                            row['ongoing'] == true &&
-                            timerKind(row['label'] as String? ?? '') ==
-                                summaryCareKinds[kind],
-                      ),
-              ),
-            ),
+          AdaptiveCards(
+            children: [
+              for (final kind in summaryKinds.where(data.allowed.contains))
+                _SummaryCard(
+                  kind: kind,
+                  title: names[kind]!,
+                  metric: data.metric(kind, now),
+                  now: now,
+                  intervalMinutes: switch (kind) {
+                    'feedings' => intervals['feedingMinutes'] as num?,
+                    'changes' => intervals['diaperMinutes'] as num?,
+                    _ => null,
+                  },
+                  active: widget.care.isDemo
+                      ? widget.care.startedAt(summaryCareKinds[kind]!) != null
+                      : data.activities.any(
+                          (row) =>
+                              row['kind'] == 'timers' &&
+                              row['ongoing'] == true &&
+                              timerKind(row['label'] as String? ?? '') ==
+                                  summaryCareKinds[kind],
+                        ),
+                ),
+            ],
+          ),
         ],
       ],
     );
@@ -252,7 +259,7 @@ class _SummaryCard extends StatelessWidget {
   final SummaryMetric metric;
   final DateTime now;
   final bool active;
-  final int? intervalMinutes;
+  final num? intervalMinutes;
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;

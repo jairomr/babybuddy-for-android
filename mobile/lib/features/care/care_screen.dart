@@ -1,3 +1,15 @@
+import '../../core/adaptive_layout.dart';
+import 'child_age.dart';
+import '../custom_activities/activity_store.dart';
+import '../custom_activities/activity_screen.dart';
+import '../../l10n/language_select.dart';
+import '../reminders/notification_inbox.dart';
+import '../alerts/today_alerts_panel.dart';
+import '../milestones/milestone_screen.dart';
+import '../milestones/milestone_store.dart';
+import '../baths/bath_overview.dart';
+import '../baths/bath_screen.dart';
+import '../baths/bath_store.dart';
 import '../notes/notes_screen.dart';
 import '../notes/notes_store.dart';
 import '../reminders/care_gap_settings_screen.dart';
@@ -46,6 +58,8 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
   int days = 1;
   Timer? ticker;
   final scroll = ScrollController();
+  final journalKey = GlobalKey();
+  bool journalRequested = false;
   CareStore get store => widget.store;
   AppLocalizations get l => AppLocalizations.of(context)!;
   ColorScheme get cs => Theme.of(context).colorScheme;
@@ -164,9 +178,44 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     if (mounted) run(store.reload);
   }
 
+  void showJournal({bool loaded = false}) {
+    if (!journalRequested || selected != 4) return;
+    if (loaded || store is! ApiCareStore) journalRequested = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || selected != 4) return;
+      final target = journalKey.currentContext;
+      if (target != null) {
+        Scrollable.ensureVisible(
+          target,
+          duration: const Duration(milliseconds: 250),
+        );
+      }
+    });
+  }
+
   void navigate(int value) {
+    journalRequested = false;
     setState(() => selected = value);
     if (scroll.hasClients) scroll.jumpTo(0);
+  }
+
+  Future<void> openMilestones() async {
+    navigate(2);
+  }
+
+  Future<void> openBath() async {
+    final care = store;
+    if (care is! ApiCareStore) return;
+    await Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BathScreen(
+          store: BathStore(care.api, care.childId, storage: care.storage),
+          childName: care.childNames[care.childId] ?? '',
+        ),
+      ),
+    );
+    if (mounted) await run(care.reload);
   }
 
   Future<void> openNote({String? id}) async {
@@ -197,7 +246,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     }
   }
 
-  void edit(CareKind kind) {
+  void edit(CareKind kind, {bool quickFood = false}) {
     if (kind == CareKind.note && store is ApiCareStore) {
       openNote();
       return;
@@ -206,7 +255,8 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (_) => CareEditor(store: store, kind: kind),
+      builder: (_) =>
+          CareEditor(store: store, kind: kind, quickFood: quickFood),
     );
   }
 
@@ -286,25 +336,15 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                 ],
               ),
               const SizedBox(height: 20),
-              Text(l.language, style: Theme.of(context).textTheme.titleMedium),
-              Wrap(
-                spacing: 8,
-                children: [
-                  TextButton(
-                    onPressed: () {
-                      widget.onLocale(const Locale('pt'));
-                      Navigator.pop(sheetContext);
-                    },
-                    child: Text(l.portuguese),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      widget.onLocale(const Locale('en'));
-                      Navigator.pop(sheetContext);
-                    },
-                    child: Text(l.english),
-                  ),
-                ],
+              LanguageSelect(
+                onChanged: (value) {
+                  widget.onLocale(value);
+                  final remote = store;
+                  if (remote is ApiCareStore) {
+                    remote.api.language = platformLanguageTag(value);
+                  }
+                  Navigator.pop(sheetContext);
+                },
               ),
               const Divider(),
               if (store is ApiCareStore && store.childId.isNotEmpty)
@@ -602,6 +642,22 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                   ),
               ],
             ),
+            const SizedBox(height: 12),
+            Text(l.rashCream, style: Theme.of(context).textTheme.labelLarge),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final value in [true, false])
+                  ChoiceChip(
+                    key: Key('rash-cream-$value'),
+                    label: Text(value ? l.activityYes : l.activityNo),
+                    selected: draft.rashCream == value,
+                    onSelected: store.busy
+                        ? null
+                        : (_) => store.setDiaper(rashCream: value),
+                  ),
+              ],
+            ),
             if (draft.wet || draft.solid) ...[
               const SizedBox(height: 12),
               SizedBox(
@@ -650,7 +706,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                   color: cs.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: CareIcon(entry.kind, size: 24),
+                child: CareIcon(entry.kind, size: 24, resource: entry.resource),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -712,6 +768,11 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     ),
   );
   List<Widget> home() => [
+    TodayAlertsPanel(
+      key: ValueKey('alerts-${store.childId}'),
+      care: store,
+      openCalendar: openEvents,
+    ),
     Text(l.dayTogether, style: Theme.of(context).textTheme.headlineLarge),
     const SizedBox(height: 6),
     Text(l.greeting, style: TextStyle(color: cs.onSurfaceVariant)),
@@ -734,52 +795,74 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
         ),
       ),
     heading(l.quickCare),
-    timerCard(CareKind.feeding, featured: true),
-    const SizedBox(height: 12),
-    LayoutBuilder(
-      builder: (context, constraints) {
-        final twoColumns =
-            constraints.maxWidth >= 340 &&
-            MediaQuery.textScalerOf(context).scale(16) <= 22;
-        if (!twoColumns) {
-          return Column(
-            children: [
-              timerCard(CareKind.sleep),
-              const SizedBox(height: 12),
-              timerCard(CareKind.tummyTime),
-            ],
-          );
-        }
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    AdaptiveCards(
+      children: [
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(child: timerCard(CareKind.sleep)),
-            const SizedBox(width: 12),
-            Expanded(child: timerCard(CareKind.tummyTime)),
+            timerCard(CareKind.feeding, featured: true),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              key: const Key('quick-food'),
+              onPressed: store.busy
+                  ? null
+                  : () => edit(CareKind.feeding, quickFood: true),
+              icon: const CareIcon(
+                CareKind.feeding,
+                asset: 'assets/legacy_icons/solid_food.png',
+                size: 24,
+              ),
+              label: Text(l.solidFood),
+            ),
           ],
-        );
+        ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final twoColumns =
+                constraints.maxWidth >= 340 &&
+                MediaQuery.textScalerOf(context).scale(16) <= 22;
+            if (!twoColumns) {
+              return Column(
+                children: [
+                  timerCard(CareKind.sleep),
+                  const SizedBox(height: 12),
+                  timerCard(CareKind.tummyTime),
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: timerCard(CareKind.sleep)),
+                const SizedBox(width: 12),
+                Expanded(child: timerCard(CareKind.tummyTime)),
+              ],
+            );
+          },
+        ),
+        diaperCard(),
+        timerCard(CareKind.pumping),
+        OutlinedButton.icon(
+          onPressed: () => edit(CareKind.note),
+          icon: const CareIcon(CareKind.note, size: 20),
+          label: Text(l.note),
+        ),
+        if (store case final ApiCareStore care)
+          BathOverview(
+            key: ValueKey('bath-${care.childId}'),
+            store: BathStore(care.api, care.childId, storage: care.storage),
+            open: openBath,
+          ),
+      ],
+    ),
+    heading(
+      l.recentCare,
+      more: () {
+        navigate(4);
+        journalRequested = true;
+        showJournal();
       },
     ),
-    const SizedBox(height: 12),
-    diaperCard(),
-    const SizedBox(height: 12),
-    timerCard(CareKind.pumping),
-    const SizedBox(height: 12),
-    OutlinedButton.icon(
-      onPressed: () => edit(CareKind.note),
-      icon: const CareIcon(CareKind.note, size: 20),
-      label: Text(l.note),
-    ),
-    heading(l.medicationsToday, more: () => navigate(1)),
-    ...store
-        .dosesForDays(1)
-        .map(
-          (dose) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: DoseCard(key: ValueKey(dose.id), dose: dose, store: store),
-          ),
-        ),
-    heading(l.recentCare, more: () => navigate(2)),
     if (store.entries.isEmpty)
       emptyHistory()
     else
@@ -788,6 +871,41 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final locale = Localizations.localeOf(context).toLanguageTag();
+    final age = childAgeLabel(
+      store.childBirthDate(store.childId),
+      store.clock(),
+      l,
+    );
+    final wide = MediaQuery.sizeOf(context).width >= expandedNavigationWidth;
+    final destinations = [
+      NavigationDestination(
+        icon: const Icon(Icons.wb_sunny_outlined),
+        selectedIcon: const Icon(Icons.wb_sunny),
+        label: l.today,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.medication_outlined),
+        selectedIcon: const Icon(Icons.medication),
+        label: l.medications,
+      ),
+      NavigationDestination(
+        key: const Key('milestones-tab'),
+        icon: const Icon(Icons.flag_outlined),
+        selectedIcon: const Icon(Icons.flag),
+        label: l.milestonesTab,
+      ),
+      NavigationDestination(
+        key: const Key('activities-tab'),
+        icon: const Icon(Icons.extension_outlined),
+        selectedIcon: const Icon(Icons.extension),
+        label: l.activitiesTab,
+      ),
+      NavigationDestination(
+        icon: const Icon(Icons.insights_outlined),
+        selectedIcon: const Icon(Icons.insights),
+        label: l.summaryTitle,
+      ),
+    ];
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -811,6 +929,19 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
         ),
         actions: [
           IconButton(
+            key: const Key('open-calendar'),
+            tooltip: l.calendarTitle,
+            onPressed: store is ApiCareStore && store.childId.isNotEmpty
+                ? openEvents
+                : null,
+            icon: const Icon(Icons.calendar_month_outlined),
+          ),
+          NotificationBell(
+            scope: store is ApiCareStore
+                ? (store as ApiCareStore).reminders.gaps.scope
+                : null,
+          ),
+          IconButton(
             onPressed: settings,
             icon: const Icon(Icons.tune_rounded),
             tooltip: l.settings,
@@ -818,219 +949,292 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
           const SizedBox(width: 8),
         ],
       ),
-      body: SafeArea(
-        top: false,
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 680),
-            child: ListView(
-              controller: scroll,
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        DateFormat.MMMMEEEEd(locale).format(store.clock()),
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                    ),
-                    if (store.isDemo)
-                      Tooltip(
-                        message: l.demoDescription,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: cs.secondaryContainer,
-                            borderRadius: BorderRadius.circular(8),
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (wide)
+            Container(
+              width: 112,
+              color: cs.surface,
+              child: SingleChildScrollView(
+                child: SizedBox(
+                  height: (MediaQuery.sizeOf(context).height - 112).clamp(
+                    520 * MediaQuery.textScalerOf(context).scale(16) / 16,
+                    double.infinity,
+                  ),
+                  child: NavigationRail(
+                    minWidth: 112,
+                    labelType: NavigationRailLabelType.all,
+                    selectedIndex: selected,
+                    onDestinationSelected: navigate,
+                    destinations: [
+                      for (final destination in destinations)
+                        NavigationRailDestination(
+                          icon: KeyedSubtree(
+                            key: destination.key,
+                            child: destination.icon,
                           ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 6,
-                            ),
+                          selectedIcon: destination.selectedIcon,
+                          label: SizedBox(
+                            width: 88,
                             child: Text(
-                              l.demo,
-                              style: TextStyle(
-                                fontSize: 10,
-                                fontWeight: FontWeight.w800,
-                                color: cs.onSecondaryContainer,
+                              destination.label,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          Expanded(
+            key: const ValueKey('care-content'),
+            child: SafeArea(
+              top: false,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: wide ? 1120 : 800),
+                  child: ListView(
+                    controller: scroll,
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              DateFormat.MMMMEEEEd(
+                                locale,
+                              ).format(store.clock()),
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
+                          ),
+                          if (store.isDemo)
+                            Tooltip(
+                              message: l.demoDescription,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: cs.secondaryContainer,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 9,
+                                    vertical: 6,
+                                  ),
+                                  child: Text(
+                                    l.demo,
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800,
+                                      color: cs.onSecondaryContainer,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Card(
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 6,
+                          ),
+                          leading: ChildAvatar(
+                            name: store.childNames[store.childId] ?? '',
+                            photo: store.childPhoto(store.childId),
+                          ),
+                          title: Text(
+                            store.childNames[store.childId] ?? l.noChildren,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          subtitle: age != null
+                              ? Text(age)
+                              : store.isDemo
+                              ? Text(l.sampleChild)
+                              : null,
+                          trailing: const Icon(Icons.unfold_more_rounded),
+                          onTap: () => showModalBottomSheet<void>(
+                            context: context,
+                            builder: (sheetContext) => SafeArea(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    l.selectChild,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.titleLarge,
+                                  ),
+                                  for (final child in store.childNames.entries)
+                                    ListTile(
+                                      leading: ChildAvatar(
+                                        name: child.value,
+                                        photo: store.childPhoto(child.key),
+                                      ),
+                                      title: Text(child.value),
+                                      subtitle: store.isDemo
+                                          ? Text(l.sampleChild)
+                                          : null,
+                                      trailing: child.key == store.childId
+                                          ? const Icon(Icons.check)
+                                          : null,
+                                      onTap: () {
+                                        run(() => store.selectChild(child.key));
+                                        Navigator.pop(sheetContext);
+                                      },
+                                    ),
+                                ],
                               ),
                             ),
                           ),
                         ),
                       ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Card(
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 6,
-                    ),
-                    leading: ChildAvatar(
-                      name: store.childNames[store.childId] ?? '',
-                      photo: store.childPhoto(store.childId),
-                    ),
-                    title: Text(
-                      store.childNames[store.childId] ?? l.noChildren,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    subtitle: store.isDemo ? Text(l.sampleChild) : null,
-                    trailing: const Icon(Icons.unfold_more_rounded),
-                    onTap: () => showModalBottomSheet<void>(
-                      context: context,
-                      builder: (sheetContext) => SafeArea(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              l.selectChild,
-                              style: Theme.of(context).textTheme.titleLarge,
+                      const SizedBox(height: 24),
+                      if (store.busy) const LinearProgressIndicator(),
+                      if (selected == 0 && store.childNames.isNotEmpty)
+                        ...home(),
+                      if (selected == 2 && store.childNames.isNotEmpty)
+                        if (store case final ApiCareStore care)
+                          MilestoneScreen(
+                            key: ValueKey('milestone-tab:${care.childId}'),
+                            store: MilestoneStore(
+                              care.api,
+                              care.childId,
+                              clock: () => care.serverNow,
                             ),
-                            for (final child in store.childNames.entries)
-                              ListTile(
-                                leading: ChildAvatar(
-                                  name: child.value,
-                                  photo: store.childPhoto(child.key),
-                                ),
-                                title: Text(child.value),
-                                subtitle: store.isDemo
-                                    ? Text(l.sampleChild)
-                                    : null,
-                                trailing: child.key == store.childId
-                                    ? const Icon(Icons.check)
-                                    : null,
-                                onTap: () {
-                                  run(() => store.selectChild(child.key));
-                                  Navigator.pop(sheetContext);
-                                },
+                            childName: care.childNames[care.childId] ?? '',
+                            embedded: true,
+                          )
+                        else
+                          Text(l.milestonesConnect),
+                      if (selected == 1) ...[
+                        Text(
+                          l.medications,
+                          style: Theme.of(context).textTheme.headlineLarge,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(l.medicationHint),
+                        const SizedBox(height: 20),
+                        Wrap(
+                          spacing: 8,
+                          children: [
+                            ChoiceChip(
+                              label: Text(l.todayFilter),
+                              selected: days == 1,
+                              onSelected: (_) => setState(() => days = 1),
+                            ),
+                            ChoiceChip(
+                              label: Text(l.nextDays),
+                              selected: days == 3,
+                              onSelected: (_) => setState(() => days = 3),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        if (store.dosesForDays(days).isEmpty)
+                          Text(l.noneScheduled),
+                        AdaptiveCards(
+                          children: [
+                            for (final dose in store.dosesForDays(days))
+                              DoseCard(
+                                key: ValueKey(dose.id),
+                                dose: dose,
+                                store: store,
                               ),
                           ],
                         ),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                if (store.busy) const LinearProgressIndicator(),
-                if (selected == 3 && store.childNames.isNotEmpty)
-                  SummaryPanel(
-                    key: ValueKey('summary:${store.childId}'),
-                    care: store,
-                  ),
-                if (selected == 0 && store.childNames.isNotEmpty) ...home(),
-                if (selected == 1) ...[
-                  Text(
-                    l.medications,
-                    style: Theme.of(context).textTheme.headlineLarge,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(l.medicationHint),
-                  const SizedBox(height: 20),
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      ChoiceChip(
-                        label: Text(l.todayFilter),
-                        selected: days == 1,
-                        onSelected: (_) => setState(() => days = 1),
-                      ),
-                      ChoiceChip(
-                        label: Text(l.nextDays),
-                        selected: days == 3,
-                        onSelected: (_) => setState(() => days = 3),
-                      ),
+                      ],
+                      if (selected == 3 && store.childNames.isNotEmpty)
+                        if (store case final ApiCareStore care)
+                          ActivityScreen(
+                            key: ValueKey('activities-${care.childId}'),
+                            store: ActivityStore(
+                              care.api,
+                              care.childId,
+                              storage: care.storage,
+                              clock: care.clock,
+                            ),
+                            childName: care.childNames[care.childId] ?? '',
+                            embedded: true,
+                          )
+                        else
+                          Text(l.featureUnavailable),
+                      if (selected == 4)
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (store.childNames.isNotEmpty)
+                              SummaryPanel(
+                                key: ValueKey('summary:${store.childId}'),
+                                care: store,
+                                onLoaded: () => showJournal(loaded: true),
+                              ),
+
+                            SizedBox(key: journalKey, height: 24),
+                            Text(
+                              l.history,
+                              style: Theme.of(context).textTheme.headlineLarge,
+                            ),
+                            const SizedBox(height: 6),
+                            Text(l.journalHint),
+                            if (store is ApiCareStore)
+                              TextButton.icon(
+                                onPressed: () => openCountdowns(history: true),
+                                icon: const Icon(Icons.hourglass_empty),
+                                label: Text(l.countdownHistory),
+                              ),
+                            if (!store.isDemo) ...[
+                              const SizedBox(height: 12),
+                              OutlinedButton.icon(
+                                key: const Key('open-platform'),
+                                onPressed: openPlatform,
+                                icon: const Icon(Icons.open_in_new),
+                                label: Text(l.openPlatform),
+                              ),
+                            ],
+                            const SizedBox(height: 20),
+                            if (store.entries.isEmpty)
+                              emptyHistory()
+                            else
+                              ...store.entries.map(entryCard),
+                            if (store is ApiCareStore &&
+                                (store as ApiCareStore).hasMore)
+                              TextButton(
+                                onPressed: store.busy
+                                    ? null
+                                    : () =>
+                                          run((store as ApiCareStore).loadMore),
+                                child: Text(l.loadMore),
+                              ),
+                          ],
+                        ),
+                      const SizedBox(height: 24),
+                      if (store.isDemo)
+                        Text(
+                          l.demoDescription,
+                          style: Theme.of(context).textTheme.bodySmall,
+                          textAlign: TextAlign.center,
+                        ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  if (store.dosesForDays(days).isEmpty) Text(l.noneScheduled),
-                  ...store
-                      .dosesForDays(days)
-                      .map(
-                        (dose) => Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: DoseCard(
-                            key: ValueKey(dose.id),
-                            dose: dose,
-                            store: store,
-                          ),
-                        ),
-                      ),
-                ],
-                if (selected == 2) ...[
-                  Text(
-                    l.history,
-                    style: Theme.of(context).textTheme.headlineLarge,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(l.journalHint),
-                  if (store is ApiCareStore)
-                    TextButton.icon(
-                      onPressed: () => openCountdowns(history: true),
-                      icon: const Icon(Icons.hourglass_empty),
-                      label: Text(l.countdownHistory),
-                    ),
-                  if (!store.isDemo) ...[
-                    const SizedBox(height: 12),
-                    OutlinedButton.icon(
-                      key: const Key('open-platform'),
-                      onPressed: openPlatform,
-                      icon: const Icon(Icons.open_in_new),
-                      label: Text(l.openPlatform),
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                  if (store.entries.isEmpty)
-                    emptyHistory()
-                  else
-                    ...store.entries.map(entryCard),
-                  if (store is ApiCareStore && (store as ApiCareStore).hasMore)
-                    TextButton(
-                      onPressed: store.busy
-                          ? null
-                          : () => run((store as ApiCareStore).loadMore),
-                      child: Text(l.loadMore),
-                    ),
-                ],
-                const SizedBox(height: 24),
-                if (store.isDemo)
-                  Text(
-                    l.demoDescription,
-                    style: Theme.of(context).textTheme.bodySmall,
-                    textAlign: TextAlign.center,
-                  ),
-              ],
+                ),
+              ),
             ),
-          ),
-        ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: selected,
-        onDestinationSelected: navigate,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.wb_sunny_outlined),
-            selectedIcon: const Icon(Icons.wb_sunny),
-            label: l.today,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.medication_outlined),
-            selectedIcon: const Icon(Icons.medication),
-            label: l.medications,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.auto_stories_outlined),
-            selectedIcon: const Icon(Icons.auto_stories),
-            label: l.history,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.insights_outlined),
-            selectedIcon: const Icon(Icons.insights),
-            label: l.summaryTitle,
           ),
         ],
       ),
+      bottomNavigationBar: wide
+          ? null
+          : NavigationBar(
+              selectedIndex: selected,
+              onDestinationSelected: navigate,
+              destinations: destinations,
+            ),
     );
   }
 }

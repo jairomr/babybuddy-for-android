@@ -1,0 +1,486 @@
+{
+  "@@locale": "hu",
+  "appTitle": "Maria Morgana",
+  "today": "Ma",
+  "medications": "Gyógyszerek",
+  "history": "Journal",
+  "greeting": "Egy kis törődés. Sok szeretettel.",
+  "dayTogether": "Egyszerre egy nap.",
+  "demo": "DEMO",
+  "demoDescription": "Fedezze fel a mintaadatokkal. Semmi sem kerül elküldésre a szerverére; a bejegyzések visszaállnak az alkalmazás bezárásakor.",
+  "sampleChild": "Minta gyermek",
+  "quickCare": "Gondozás, elérhető közelségben",
+  "quickCareHint": "Az ismerős gesztusok. Friss megjelenés.",
+  "feeding": "Etetés",
+  "breastfeeding": "Szoptatás",
+  "sleep": "Alvás",
+  "tummyTime": "Hasidő",
+  "pumping": "Pumpálás",
+  "diaper": "Pelenkacsere",
+  "note": "Megjegyzés",
+  "wet": "Pisis",
+  "solid": "Piszkos",
+  "start": "Kezdés",
+  "finish": "Befejezés",
+  "running": "Folyamatban",
+  "ready": "Készen állsz, ha vagy",
+  "save": "Bejegyzés mentése",
+  "cancel": "Mégse",
+  "notes": "Megjegyzések (opcionális)",
+  "feedingType": "Élelmiszer",
+  "breastMilk": "Anyatej",
+  "formula": "Tápszer",
+  "fortifiedMilk": "Dúsított tej",
+  "solidFood": "Élelmiszer",
+  "feedingMethod": "Milyen volt az etetés?",
+  "leftBreast": "Balra",
+  "rightBreast": "Igaz",
+  "bothBreasts": "Mindkettőt",
+  "bottle": "Cumisüveg",
+  "parentFed": "Szülő eteti",
+  "selfFed": "Önetető",
+  "amount": "Mennyiség (nem kötelező)",
+  "amountHint": "Ha nem rögzítették, hagyja üresen",
+  "invalidAmount": "Adjon meg egy nem negatív összeget, vagy hagyja üresen.",
+  "noAmount": "Nem rögzítették",
+  "decreaseAmount": "Csökkentse az összeget",
+  "increaseAmount": "Növelje az összeget",
+  "saveDemo": "Minta bejegyzés mentve",
+  "medicationsToday": "A mai gyógyszerek",
+  "viewAll": "Az összes megtekintése",
+  "givenNow": "Most beadtam",
+  "givenEarlier": "Korábban beadtam",
+  "confirmDose": "Adag beadásának megerősítése",
+  "confirmHint": "Jegyezze fel ezt a mintaadagot a most megadott módon.",
+  "earlyHint": "Ezt az adagot későbbre tervezik. Csak akkor erősítse meg, ha már megadta.",
+  "chooseTime": "Válassza ki a tényleges időt",
+  "givenAt": "Beadva: {time}",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "Tervezett {time}",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "Tényleges idő",
+  "pending": "Nem rögzítették",
+  "doseSaved": "A mintaadagot rögzítettük",
+  "doseConflict": "Ezt az adagot már rögzítették.",
+  "futureTime": "Az ügyintézési idő nem lehet a jövőben.",
+  "sampleMedicine": "Gyógyszerminta",
+  "sampleDose": "Mennyiség és egység a kezelésből",
+  "medicationHint": "Tiszta rálátás arra, ami ezután következik.",
+  "todayFilter": "Ma",
+  "nextDays": "Következő 3 nap",
+  "journalHint": "Az apró pillanatok egy helyen.",
+  "noEntries": "A napod itt kezdődik",
+  "noEntriesHint": "A mentett rekordok itt jelennek meg.",
+  "settings": "Megjelenés és névjegy",
+  "appearance": "Megjelenés",
+  "system": "Rendszer",
+  "light": "Világos",
+  "dark": "Sötét",
+  "language": "Nyelv",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "Eredeti ikonok és kreditek",
+  "creditsHint": "Az ismerős ikonok a Baby Buddy-tól, eredeti szövegeikkel.",
+  "close": "Bezárás",
+  "recentCare": "Legutóbbi gondozás",
+  "selectChild": "Válassz egy gyereket",
+  "demoOnly": "Interaktív előnézet · mintaadatok",
+  "timerHint": "Kezdje el most. Ha végzett, adja meg a részleteket.",
+  "elapsed": "Eltelt idő",
+  "emptyNotes": "Mentés előtt írjon egy megjegyzést.",
+  "childChanged": "Gyermek kiválasztva",
+  "noneScheduled": "Ebben az időszakban nincs beütemezve.",
+  "serverAddress": "Szerver címe",
+  "username": "Felhasználónév",
+  "password": "Jelszó",
+  "loginHint": "Csatlakozzon a Baby Buddy szerveréhez.",
+  "signIn": "Jelentkezzen be",
+  "signOut": "Kijelentkezés / kiszolgáló módosítása",
+  "connecting": "Csatlakozás…",
+  "showPassword": "Jelszó megjelenítése vagy elrejtése",
+  "requiredField": "Kötelező mező",
+  "invalidAddress": "Adjon meg egy érvényes HTTP- vagy HTTPS-kiszolgálócímet.",
+  "connectionError": "Nem sikerült csatlakozni. Ellenőrizze a címet és a kapcsolatot, majd próbálja újra.",
+  "sessionExpired": "Jelentkezzen be újra. Ellenőrizze felhasználónevét és jelszavát.",
+  "permissionError": "A szerver megtagadta a hozzáférést. Ellenőrizze fiókengedélyeit, és jelentkezzen be újra.",
+  "apiUnavailable": "Ez a szerver nem kínálja a szükséges API v2-t. Ellenőrizze a címét és a verzióját.",
+  "serverConflict": "Ez a rekord megváltozott a szerveren. Frissítsen a folytatás előtt.",
+  "invalidRecord": "A szerver elutasította a mezőket. Mentés előtt tekintse át a rekordot.",
+  "tlsError": "Nem sikerült érvényesíteni a szervertanúsítványt. Ellenőrizze a HTTPS konfigurációját.",
+  "uncertainSave": "Nem érkezett visszaigazolás. Az újbóli küldés előtt frissítse és ellenőrizze az előzményeket.",
+  "savedOnServer": "A rekord a szerverre mentve",
+  "refresh": "Frissítés",
+  "loadMore": "Töltsön be többet",
+  "noChildren": "Ehhez a fiókhoz nem áll rendelkezésre gyermek.",
+  "diaperColor": "Szín (opcionális)",
+  "colorNone": "Nem rögzítették",
+  "colorBlack": "Fekete",
+  "colorBrown": "Barna",
+  "colorGray": "Szürke",
+  "colorGreen": "Zöld",
+  "colorOrange": "narancs",
+  "colorRed": "Piros",
+  "colorWhite": "Fehér",
+  "colorYellow": "Sárga",
+  "realConfirmHint": "Csak akkor erősítse meg, ha ezt az adagot kapta.",
+  "realDoseSaved": "A szerveren rögzített adag",
+  "cannotConfirm": "Fiókja nem tudja megerősíteni ezt az adagot.",
+  "openPlatform": "Nyitott platform",
+  "openRecordPlatform": "Nyissa meg a platformon",
+  "browserError": "Nem sikerült megnyitni a böngészőt. Ellenőrizze, hogy telepítve van-e böngésző.",
+  "countdowns": "Visszaszámlálások",
+  "countdownHint": "Válasszon egy mentett okot, például böfögést, és indítsa el a visszaszámlálást.",
+  "newCountdownPreset": "Új elmentett visszaszámlálás",
+  "editCountdownPreset": "Előbeállítás szerkesztése",
+  "countdownReason": "Ok",
+  "countdownExample": "Például böfögés",
+  "countdownMinutes": "Időtartam percben",
+  "countdownDurationError": "Írjon be egy egész számot 1 és 1440 között.",
+  "activeCountdownPreset": "Aktív előbeállítás",
+  "countdownCompleted": "Befejezve",
+  "countdownCancelled": "Törölve",
+  "countdownEnds": "{time}-nál végződik",
+  "countdownWaiting": "Az idő lejárt – a szerver megerősítésére vár.",
+  "cancelCountdown": "Visszaszámlálás megszakítása",
+  "countdownNotes": "Jegyzetek hozzáadása vagy szerkesztése",
+  "countdownSyncHint": "A visszaszámlálás folytatódik a szerveren. Frissítés az egyeztetéshez.",
+  "countdownFinished": "A visszaszámlálás befejeződött. Feljegyzése elérhető a történelemben.",
+  "savedCountdowns": "Mentett visszaszámlálások",
+  "noCountdownPresets": "Mentse el az okot és az időtartamot, hogy legközelebb újra felhasználhassa.",
+  "countdownDuration": "{minutes} perc",
+  "countdownArchived": "Archivált",
+  "noRunningCountdowns": "Nem fut a visszaszámlálás.",
+  "noCountdownHistory": "Még nincsenek visszaszámlálási rekordok.",
+  "previousPage": "Előző",
+  "countdownHistory": "Visszaszámlálás előzményei",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "Események",
+  "newEvent": "Új esemény",
+  "eventDetails": "Az esemény részletei",
+  "eventTitleLabel": "Cím",
+  "eventStart": "Indul",
+  "eventEnd": "Véget ér",
+  "optionalEnd": "Nincs vége",
+  "removeEnd": "Távolítsa el a befejezési időt",
+  "eventLocation": "Helyszín",
+  "cancelEvent": "Törölt esemény",
+  "saveEvent": "Esemény mentése",
+  "eventUncertain": "Lehet, hogy a szerver mentette ezt az eseményt. Mielőtt újra próbálkozna, zárja be és frissítse a napirendet.",
+  "careReminders": "Gondozási emlékeztetők",
+  "reminderTiming": "Gyógyszerek a megbeszélt időpontban. Események 15 perccel előtte. Visszaszámlálás, amikor lejár az idejük.",
+  "reminderSyncHint": "Minden gyermeket tartalmaz. Nyissa meg vagy frissítse az alkalmazást naponta, hogy megújítsa a következő három napban, és megkapja a változásokat a platformon. Az ütemezett emlékeztetők az alkalmazás bezárása mellett működnek.",
+  "reminderCoverage": "Az emlékeztetők szinkronizálva legalább {time} számon",
+  "notificationsBlocked": "Az értesítések az Android beállításaiban le vannak tiltva.",
+  "exactAlarmHint": "Pontos riasztások engedélyezése az emlékeztetőkhöz az ütemezett időpontban. Ellenkező esetben az Android késleltetheti őket.",
+  "allowExactAlarms": "Pontos riasztások engedélyezése",
+  "notificationSettings": "Android értesítési beállítások",
+  "reminderSyncFailed": "Az emlékeztetőket nem sikerült frissíteni. Az előző ütemezés továbbra is mentve van; csatlakozáskor frissítse újra.",
+  "previousMonth": "Előző hónap",
+  "nextMonth": "Következő hónapban",
+  "noCalendarItems": "Ebben a hónapban nincs betervezve semmi.",
+  "doseRecorded": "Adag beadása rögzítve",
+  "refreshAgenda": "Napirend és emlékeztetők frissítése",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "Engedélyezi a gondozási emlékeztetőket?",
+  "enableNotifications": "Értesítések engedélyezése",
+  "notNow": "Most nem",
+  "countdownNotificationReady": "A rendszer értesítést ütemez, amikor a visszaszámlálás véget ér, beleértve az alkalmazás bezárását is.",
+  "countdownNotificationOff": "Az értesítések engedélyezése a visszaszámlálás végén.",
+  "summaryTitle": "Összegzés",
+  "summaryFeedings": "Etetések",
+  "summaryDiapers": "Pelenkacserék",
+  "summaryNotes": "Megjegyzések",
+  "summaryDayHint": "A számlálások az egyes rekordok kezdetét használják az eszköz időzónájában. Az aktív időzítők külön jelennek meg.",
+  "summaryNoAccess": "Ehhez a fiókhoz nem állnak rendelkezésre gondozási kategóriák.",
+  "summaryRecords": "rekordok a mai napon",
+  "summarySinceFeeding": "Az utolsó etetés vége óta",
+  "summarySinceLast": "Az utolsó lemez óta",
+  "summaryNoRecord": "Még nincs rekord",
+  "summaryJustNow": "Kevesebb, mint egy perc",
+  "summaryRecordedTime": "Felvétel ideje ezen a napon: {time}",
+  "summaryInProgress": "Időzítő folyamatban · még nem szerepel a mentett rekordokban",
+  "summaryMinutes": "{minutes} perc",
+  "summaryHours": "{hours} óra {minutes} perc",
+  "summaryDays": "{days} nap {hours} óra",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "Gondozási intervallum figyelmeztetések",
+  "gapHint": "Az intervallumok a platform gyermekprofiljából származnak. Szerkessze őket ott; Az Android értesítési engedélyét ezen az eszközön kezelik.",
+  "gapMinutes": "Jegyzőkönyv",
+  "gapInvalid": "Adjon meg egy nullánál nagyobb intervallumot, legfeljebb 365 napig.",
+  "gapFeedingHint": "Az utolsó mentett etetés végén kezdődik, beleértve a mellet, a cumisüveget és a szilárd táplálékot.",
+  "gapDiaperHint": "Az utolsó mentett pelenkacserével kezdődik.",
+  "gapSyncHint": "Időközönként egy értesítés. A mentett rekord visszaállítja a riasztást. Korábbi rekord nélkül nincs ütemezve riasztás. A profilváltozások és más eszközökről származó rekordok az alkalmazás szinkronizálásakor lépnek életbe. A késedelmes riasztás röviddel a szinkronizálás után értesít.",
+  "gapSaved": "A beállítások mentve és az emlékeztetők szinkronizálva.",
+  "gapFailed": "Nem sikerült frissíteni a profilintervallumokat vagy az értesítéseket. Ellenőrizze a kapcsolatot és az engedélyt, majd frissítse.",
+  "gapSaving": "Mentés…",
+  "gapReady": "Android-értesítések engedélyezettek. Az engedélyezett riasztások a beállított időközöket használják.",
+  "gapOff": "Az Android-értesítések engedélyezése időközönkénti figyelmeztetések fogadásához.",
+  "gapSave": "Mentse el a beállításokat",
+  "gapHours": "Órák",
+  "gapInvalidHours": "Használjon 0 és 8760 óra között.",
+  "gapInvalidMinutes": "Használjon 0-59 percet.",
+  "noteTags": "Címkék",
+  "noteTagName": "Címke név",
+  "noteAddTag": "Címke hozzáadása",
+  "noteGeneralTags": "Általános címkék",
+  "noteAttachments": "Mellékletek",
+  "noteAddFiles": "Fájlok vagy fényképek hozzáadása",
+  "noteFileLimits": "Feltöltésenként legfeljebb 20 fájl, egyenként 10 MB és összesen 90 MB.",
+  "noteFileError": "Nem sikerült hozzáférni a fájlhoz. Válasszon egyenként legfeljebb 10 MB méretű, nem üres fájlokat, összesen legfeljebb 20 és 90 MB méretű. A mellékletek megnyitásához kompatibilis alkalmazás szükséges.",
+  "noteUploadsDisabled": "A feltöltés le van tiltva ezen a szerveren.",
+  "noteRemoveOnSave": "Mentéskor el lesz távolítva",
+  "noteUndoRemove": "Az eltávolítás visszavonása",
+  "noteRemoveFile": "Távolítsa el a mellékletet",
+  "notePendingFile": "Mentés függőben",
+  "noteRequired": "Írj egy megjegyzést.",
+  "noteUncertain": "A szerver nem erősítette meg ezt a feltöltést. Mielőtt újra próbálkozna, ellenőrizze a naplót vagy a platformot, hogy elkerülje a jegyzet vagy melléklet ismétlődését. Piszkozatát megtartottuk.",
+  "noteRetryTitle": "Ellenőrizze, mielőtt újra próbálkozna",
+  "noteRetryConfirmed": "ellenőriztem; engedélyezze az újrapróbálást",
+  "noteUploading": "Jegyzet és fájlok mentése…",
+  "noteOpen": "Nyissa meg a jegyzetet és a mellékleteket",
+  "noteLegacyImage": "Meglévő fénykép megnyitása",
+  "customActivities": "Egyedi tevékenységek",
+  "incidents": "Események",
+  "additionalCare": "Több törődés",
+  "activityCatalog": "Katalógus",
+  "activityHistory": "Történelem",
+  "activityEmpty": "Még nincsenek bejegyzések.",
+  "featureUnavailable": "Frissítse szerverét a funkció használatához. A szokásos ápolási eszközök továbbra is rendelkezésre állnak.",
+  "activityName": "Tevékenység neve",
+  "activityCategory": "Kategória",
+  "activityAreas": "Fejlesztési területek",
+  "newActivity": "Új tevékenység",
+  "newCategory": "Új kategória",
+  "newArea": "Új fejlesztési terület",
+  "manageActivities": "Kezelje a mezőket és az útmutatást a platformon",
+  "activityFinishHint": "A képernyő megnyitásakor rögzítésre kerül a befejezési idő.",
+  "activityRetryHint": "A megerősítés nem érkezett meg. A Retry ugyanazt a befejezési időt küldi el, és a rekord megkettőzése nélkül válaszol.",
+  "activitySaved": "A tevékenység mentve",
+  "activityYes": "Igen",
+  "activityNo": "Nem",
+  "activityClear": "Világos",
+  "activitySearch": "Keresési tevékenységek",
+  "activityDetails": "Utasítások és anyagok",
+  "incidentSituation": "Helyzet",
+  "incidentIntensity": "Intenzitás (opcionális)",
+  "incidentTime": "-kor történt",
+  "newSituation": "Új helyzet",
+  "incidentUncertain": "Az eredmény bizonytalan. Az ismétlődés elkerülése érdekében ellenőrizze az előzményeket, mielőtt újra próbálkozna.",
+  "careReports": "Összesítők",
+  "incidentReport": "Események nap és helyzet szerint",
+  "activityCountReport": "Naponta befejezett tevékenységek",
+  "activityDurationReport": "Napi tevékenységi idő",
+  "careAll": "Mind",
+  "summaryServerZone": "Kiválasztott nap a szerver időzónájában",
+  "summaryNewCompleted": "A befejezett tevékenységek ma megkezdődtek",
+  "summaryNewDuration": "A mai tevékenység befejezésének ideje",
+  "summaryNewRunning": "Jelenleg fut",
+  "summaryNewIncidents": "A mai események",
+  "careCollapse": "Összeomlás",
+  "careExpand": "Bontsa ki",
+  "carePrevious": "Előző",
+  "careNext": "Következő",
+  "careRetry": "Próbálja újra",
+  "careNumberInvalid": "Adjon meg egy érvényes számot.",
+  "incidentSaved": "Az incidens mentve",
+  "rashCream": "Használt pelenkakiütés elleni krémet?",
+  "bath": "Fürdő",
+  "bathHistory": "A fürdő története",
+  "lastBath": "Utolsó fürdő",
+  "bathEmpty": "Fürdést nem rögzítettek.",
+  "bathTime": "-kor történt",
+  "bathNotes": "Megjegyzések (opcionális)",
+  "bathUncertain": "A válasz megszakadt. Az újbóli rögzítés előtt ellenőrizze az előzményeket.",
+  "bathChecked": "Megnéztem: ez a fürdő nem lett megmentve",
+  "bathRecorded": "Fürdő rögzítve",
+  "bathPrevious": "Előző",
+  "bathNext": "Következő",
+  "bathSince": "Az utolsó fürdés óta eltelt idő",
+  "developmentalMilestones": "Fejlődési mérföldkövek",
+  "refreshMilestones": "Frissítse a mérföldköveket",
+  "currentMilestonesHint": "Csak azok a mérföldkövek jelennek meg, amelyeket még nem értek el és a várható időtartamon belül.",
+  "noCurrentMilestones": "Nincsenek függőben lévő mérföldkövek a jelenlegi várható időszakban.",
+  "milestoneExpectedUntil": "{date} várható",
+  "markMilestoneAchieved": "Jelölje meg elértnek",
+  "milestoneSeenBefore": "Korábban látott",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "Mérföldkövek megtekintése",
+  "foodCatalog": "Élelmiszerek",
+  "foodCatalogHint": "A mennyiségek és az értékelések megadása nem kötelező. Az új ételek az étkezéssel együtt kerülnek mentésre.",
+  "searchFoods": "Keressen vagy adjon hozzá ételt",
+  "addFood": "Adjon hozzá ételt",
+  "removeFood": "Távolítsa el az ételt",
+  "foodRating": "Értékelés (opcionális; érintse meg újra a törléshez)",
+  "feedingUnit": "Egység",
+  "chooseFeedingUnit": "Válasszon mértékegységet",
+  "foodQuantity": "Mennyiség",
+  "lastBreast": "Utolsó mell (opcionális)",
+  "milestonesTab": "Mérföldkövek",
+  "milestonesConnect": "A mérföldkövek megtekintéséhez csatlakozzon a szerverhez.",
+  "milestonesPrevious": "Előző hónap",
+  "milestonesNext": "Következő hónapban",
+  "milestonesAll": "Mind",
+  "milestonesPending": "Függőben",
+  "milestonesAchieved": "Elérte",
+  "milestonesOverdue": "Várható elmúlt időszak",
+  "milestonesEmptyPeriod": "Ebben a kiválasztásban nincsenek mérföldkövek.",
+  "milestonesPeriodHint": "Eredmények {start} és {end} között. A függőben lévő korábbi mérföldköveket is tartalmazza, amelyeket ezen időszak végéig nem értek el.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "Referencia időszak: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "Felvétel a {date} számon",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "Ezt az eredményt a kiválasztott időszak után rögzítettük.",
+  "milestoneMarkOnDate": "Jelöld a {date} számon",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "Letiltva a gyermekprofilban",
+  "gapProfileMinutes": "{minutes} percenként",
+  "gapProfileTarget": "Napi cél: {target} pelenkacsere",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "Értesítések",
+  "notificationUnreadCount": "Értesítések: {count} olvasatlan",
+  "notificationInboxHint": "Az utolsó 100 értesítés ezen az eszközön, kezdve ezzel a verzióval. Az olvasottként való megjelölés nem rögzíti a törődést.",
+  "notificationInboxEmpty": "Még nincsenek értesítések.",
+  "notificationInboxFailed": "Nem sikerült frissíteni az értesítéseket. Próbáld újra.",
+  "notificationRead": "Olvassa el",
+  "notificationMarkRead": "Megjelölés olvasottként",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "Figyelmeztetések",
+  "todayAlertsEmpty": "Jelenleg nincs figyelmeztetés.",
+  "todayFeedingOverdue": "Az etetési időköz lejárt",
+  "todayDiaperOverdue": "A pelenkacsere időköze lejárt",
+  "todayLastCare": "Utolsó bejegyzés: {time}",
+  "todayDoseSoon": "Adag a következő 15 percben",
+  "todayDoseOverdue": "Függő adag — elérkezett az időpont",
+  "skipDose": "Kihagyás",
+  "doseNotGiven": "Nem lett beadva",
+  "skipDoseHint": "Megjelöli ezt az adagot be nem adottként?",
+  "confirmSkipDose": "Kihagyás megerősítése",
+  "activitiesTab": "Tevékenységek",
+  "calendarTitle": "Naptár",
+  "previousWeek": "Előző hét",
+  "nextWeek": "Következő hét",
+  "noDayEvents": "Erre a napra nincs esemény.",
+  "childAgeYears": "{count, plural, zero{{count} év} one{{count} év} other{{count} év}}",
+  "childAgeMonths": "{count, plural, zero{{count} hónap} one{{count} hónap} other{{count} hónap}}",
+  "childAgeDays": "{count, plural, zero{{count} nap} one{{count} nap} other{{count} nap}}"
+}

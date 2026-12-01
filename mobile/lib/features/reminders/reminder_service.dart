@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import '../../core/network/babybuddy_api.dart';
 import '../../core/network/care_records.dart';
@@ -16,7 +17,7 @@ List<Map<String, dynamic>> reminderPlan(
   for (final kind in ['events', 'doses']) {
     for (final raw in agenda[kind] as List) {
       final row = raw as Map<String, dynamic>;
-      if (row['taken_at'] != null) continue;
+      if (row['taken_at'] != null || row['status'] == 'skipped') continue;
       final at = DateTime.parse(row['at'] as String);
       if (!at.isAfter(serverNow)) continue;
       final due = at.subtract(Duration(minutes: kind == 'events' ? 15 : 0));
@@ -76,7 +77,17 @@ class ReminderService {
   Duration _serverOffset = Duration.zero;
   Future<void>? _flight;
 
+  static bool get supported => defaultTargetPlatform == TargetPlatform.android;
+
   Future<Map<String, dynamic>> status() async {
+    if (!supported) {
+      return {
+        'supported': false,
+        'enabled': false,
+        'allowed': false,
+        'exact': false,
+      };
+    }
     try {
       return Map<String, dynamic>.from(
         await channel.invokeMapMethod<String, dynamic>('status') ?? {},
@@ -87,6 +98,7 @@ class ReminderService {
   }
 
   Future<void> setEnabled(bool enabled) async {
+    if (!supported) throw UnsupportedError('Local reminders are Android-only');
     _generation++;
     await channel.invokeMethod<bool>('enable', enabled);
     if (enabled) {
@@ -104,7 +116,20 @@ class ReminderService {
   Future<void> _sync() async {
     final generation = _generation;
     try {
-      if ((await status())['enabled'] != true) return;
+      final enabled = (await status())['enabled'] == true;
+      // Profile thresholds also drive colors when Android notifications are off.
+      final dashboard = await api.request('dashboard/');
+      if (generation != _generation) return;
+      await _cacheProfiles(
+        dashboard['children'] as List,
+        valid: () => generation == _generation,
+      );
+      if (generation != _generation) return;
+      if (!enabled) {
+        error = null;
+        return;
+      }
+      await _replaceGaps(DateTime.now().add(_serverOffset));
       // All accessible children, independent of the selected child in the UI.
       final data = await api.request('upcoming/?dose_days=3');
       final receivedAt = DateTime.now();
@@ -193,25 +218,32 @@ class ReminderService {
     }, valid: () => generation == _generation);
   }
 
-  Future<void> configureGaps(
-    String childId,
-    Map<String, dynamic> settings,
-  ) async {
+  Future<void> refreshProfiles() async {
+    final generation = _generation;
+    final dashboard = await api.request('dashboard/');
+    if (generation != _generation) return;
+    await updateProfiles(dashboard['children'] as List);
+  }
+
+  Future<void> updateProfiles(List children) async {
     _generation++;
-    await gaps.update(
-      (data) => data[childId] = {...?data[childId] as Map?, ...settings},
-    );
-    // Remove disabled/changed alarms immediately, even if the network is down.
-    await _replaceGaps(DateTime.now().add(_serverOffset));
-    if (settings['feedingEnabled'] == true ||
-        settings['diaperEnabled'] == true) {
-      await setEnabled(true);
-      final state = await status();
-      if (state['enabled'] != true || state['allowed'] != true) {
-        throw StateError('Notifications are not allowed');
-      }
+    await _cacheProfiles(children);
+    try {
+      await _replaceGaps(DateTime.now().add(_serverOffset));
+    } catch (e) {
+      error = e;
     }
   }
+
+  Future<void> _cacheProfiles(List children, {bool Function()? valid}) =>
+      gaps.update((data) {
+        final ids = children.map((child) => '${child['id']}').toSet();
+        data.removeWhere((key, _) => !ids.contains(key));
+        for (final child in children) {
+          final id = '${child['id']}';
+          data[id] = {...?data[id] as Map?, ...childGapSettings(child as Map)};
+        }
+      }, valid: valid);
 
   Future<void> _replaceGaps(DateTime serverNow) async {
     final generation = _generation;
@@ -292,6 +324,19 @@ class ReminderService {
       await channel.invokeMethod<void>('updateCountdown', item);
       error = null;
     } catch (e) {
+      error = e;
+    }
+  }
+
+  Future<void> removeDose(String id) async {
+    _generation++;
+    try {
+      await channel.invokeMethod<void>('removeDose', {
+        'prefix': '${api.base}|${api.username}|doses|$id|',
+      });
+      error = null;
+    } catch (e) {
+      // The outcome is saved; do not turn an alarm error into a duplicate write.
       error = e;
     }
   }

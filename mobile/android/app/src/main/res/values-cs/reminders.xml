@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Připomenutí péče</string>
+  <string name="reminder_medication">Připomenutí léků</string>
+  <string name="reminder_event">Nadcházející událost</string>
+  <string name="reminder_countdown">Uplynula doba odpočítávání</string>
+  <string name="reminder_feeding_gap">Dosažený interval krmení</string>
+  <string name="reminder_diaper_gap">Byl dosažen interval výměny plenky</string>
+</resources>

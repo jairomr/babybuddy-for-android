@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Rappels de soins</string>
+  <string name="reminder_medication">Rappel de médicaments</string>
+  <string name="reminder_event">Événement à venir</string>
+  <string name="reminder_countdown">Temps de compte à rebours écoulé</string>
+  <string name="reminder_feeding_gap">Intervalle d\'alimentation atteint</string>
+  <string name="reminder_diaper_gap">Intervalle de changement de couche atteint</string>
+</resources>

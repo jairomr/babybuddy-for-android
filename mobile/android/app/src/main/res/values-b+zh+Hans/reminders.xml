@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">护理提醒</string>
+  <string name="reminder_medication">服药提醒</string>
+  <string name="reminder_event">即将举行的活动</string>
+  <string name="reminder_countdown">倒计时时间已过</string>
+  <string name="reminder_feeding_gap">已达到喂食间隔</string>
+  <string name="reminder_diaper_gap">已达到尿布更换间隔</string>
+</resources>

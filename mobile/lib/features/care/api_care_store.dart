@@ -1,3 +1,4 @@
+import '../feeding/feeding_options.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:math';
@@ -63,6 +64,9 @@ class ApiCareStore extends CareStore {
   final Map<String, String> _children = {};
   final List<CareEntry> _records = [];
   final Map<String, String?> _pictures = {};
+  final Map<String, DateTime> _birthDates = {};
+  @override
+  DateTime? childBirthDate(String id) => _birthDates[id];
   final Map<String, Future<Uint8List?>> _photoRequests = {};
   @override
   Future<Uint8List?>? childPhoto(String id) {
@@ -71,14 +75,18 @@ class ApiCareStore extends CareStore {
     return _photoRequests.putIfAbsent(id, () => api.picture(path));
   }
 
-  void _readChildren(Map<String, dynamic> dashboard) {
+  Future<void> _readChildren(Map<String, dynamic> dashboard) async {
+    await reminders.updateProfiles(dashboard['children'] as List);
     _children.clear();
     _pictures.clear();
+    _birthDates.clear();
     _photoRequests.clear();
     for (final child in dashboard['children'] as List) {
       final id = '${child['id']}';
       _children[id] = child['name'] as String;
       _pictures[id] = child['picture'] as String?;
+      final birth = DateTime.tryParse(child['birth_date'] as String? ?? '');
+      if (birth != null) _birthDates[id] = birth;
     }
   }
 
@@ -99,6 +107,7 @@ class ApiCareStore extends CareStore {
       )
       .toList();
   final Map<String, Map<String, dynamic>> _confirmations = {};
+  final Map<String, Map<String, dynamic>> _skips = {};
   @override
   bool get isDemo => false;
   @override
@@ -129,7 +138,7 @@ class ApiCareStore extends CareStore {
   Future<void> initialize() async {
     final saved = await storage.read(_draftKey);
     final dashboard = await api.request('dashboard/');
-    _readChildren(dashboard);
+    await _readChildren(dashboard);
     childId = _children.containsKey(saved?['childId'])
         ? saved!['childId'] as String
         : (_children.keys.firstOrNull ?? '');
@@ -137,16 +146,27 @@ class ApiCareStore extends CareStore {
       final selected = childId;
       for (final child in _children.keys) {
         childId = child;
-        for (final kind in CareKind.values) {
-          final data =
-              (saved['drafts'] as Map?)?['$child-${kind.name}'] as Map?;
+        for (final slot in [
+          for (final kind in CareKind.values)
+            (key: kind.name, value: draft(kind)),
+          (key: 'quick-food', value: foodDraft()),
+        ]) {
+          final data = (saved['drafts'] as Map?)?['$child-${slot.key}'] as Map?;
           if (data == null) continue;
-          final value = draft(kind);
+          final value = slot.value;
           value.notes = data['notes'] as String? ?? '';
           value.amount = data['amount'] as String? ?? '';
+          value.amountUnit = data['amount_unit'] as String?;
+          value.lastBreast = data['last_breast'] as String?;
+          value.portions.addAll(
+            (data['food_entries'] as List? ?? []).map(
+              (p) => FoodPortion.fromJson(p as Map),
+            ),
+          );
           value.color = data['color'] as String? ?? '';
           value.wet = data['wet'] == true;
           value.solid = data['solid'] == true;
+          value.rashCream = data['rash_cream'] == true;
           value.food = Food.values
               .where((v) => v.name == data['food'])
               .firstOrNull;
@@ -162,6 +182,9 @@ class ApiCareStore extends CareStore {
         );
       }
     }
+    for (final item in (saved?['skips'] as Map? ?? {}).entries) {
+      _skips[item.key as String] = Map<String, dynamic>.from(item.value as Map);
+    }
     await reload();
   }
 
@@ -171,16 +194,24 @@ class ApiCareStore extends CareStore {
     final values = <String, dynamic>{};
     for (final child in _children.keys) {
       childId = child;
-      for (final kind in CareKind.values) {
-        final value = draft(kind);
-        values['$child-${kind.name}'] = {
+      for (final slot in [
+        for (final kind in CareKind.values)
+          (key: kind.name, value: draft(kind)),
+        (key: 'quick-food', value: foodDraft()),
+      ]) {
+        final value = slot.value;
+        values['$child-${slot.key}'] = {
           'notes': value.notes,
           'amount': value.amount,
+          'amount_unit': value.amountUnit,
+          'food_entries': value.portions.map((p) => p.toJson()).toList(),
           'color': value.color,
           'wet': value.wet,
           'solid': value.solid,
+          'rash_cream': value.rashCream,
           'food': value.food?.name,
           'method': value.method?.name,
+          'last_breast': value.lastBreast,
         };
       }
     }
@@ -189,13 +220,14 @@ class ApiCareStore extends CareStore {
       'childId': selected,
       'drafts': values,
       'confirmations': _confirmations,
+      'skips': _skips,
     });
   }
 
   @override
   Future<void> reload() => _operation(_load);
   Future<void> _load() async {
-    _readChildren(await api.request('dashboard/'));
+    await _readChildren(await api.request('dashboard/'));
     if (!_children.containsKey(childId)) {
       childId = _children.keys.firstOrNull ?? '';
     }
@@ -264,6 +296,10 @@ class ApiCareStore extends CareStore {
             treatmentId: d['treatment_id'] as int?,
             signature: d['signature'] as String,
             canConfirm: d['can_confirm'] == true,
+            canSkip: d['can_skip'] == true,
+            skippedAt: d['skipped_at'] == null
+                ? null
+                : DateTime.parse(d['skipped_at'] as String).toLocal(),
             takenAt: d['taken_at'] == null
                 ? null
                 : DateTime.parse(d['taken_at'] as String).toLocal(),
@@ -283,6 +319,7 @@ class ApiCareStore extends CareStore {
         return CareEntry(
           childId: '${row['child_id']}',
           kind: kind ?? CareKind.note,
+          resource: row['kind'] as String,
           time: at,
           serverLabel: row['label'] as String,
           webRecordId: row['edit_path'] == null ? null : row['id'] as String,
@@ -344,16 +381,37 @@ class ApiCareStore extends CareStore {
   });
 
   @override
-  Future<void> save(CareKind kind) => _operation(() async {
-    final value = draft(kind);
+  Future<FeedingOptions> feedingOptions() async => FeedingOptions.fromForm(
+    await api.request('workspace/forms/feedings/?child_id=$childId'),
+  );
+
+  @override
+  Future<void> save(CareKind kind) => _save(kind);
+  @override
+  Future<void> saveFood() => _save(CareKind.feeding, quickFood: true);
+  Future<void> _save(
+    CareKind kind, {
+    bool quickFood = false,
+  }) => _operation(() async {
+    final value = quickFood ? foodDraft() : draft(kind);
+    if (quickFood &&
+        (value.food != Food.solidFood ||
+            ![
+              FeedingMethod.parentFed,
+              FeedingMethod.selfFed,
+            ].contains(value.method))) {
+      throw const ApiException(422);
+    }
     await persistDrafts();
-    final timed = [
-      CareKind.feeding,
-      CareKind.sleep,
-      CareKind.tummyTime,
-      CareKind.pumping,
-    ].contains(kind);
-    final timer = _active[kind];
+    final timed =
+        !quickFood &&
+        [
+          CareKind.feeding,
+          CareKind.sleep,
+          CareKind.tummyTime,
+          CareKind.pumping,
+        ].contains(kind);
+    final timer = quickFood ? null : _active[kind];
     if (timed && timer == null) throw const ApiException(409);
     final resource = resourceKinds[kind]!;
     final form = await api.request(
@@ -371,11 +429,23 @@ class ApiCareStore extends CareStore {
     if (timed) {
       values['start'] = timer!.start.toUtc().toIso8601String();
       values['end'] = serverNow.toUtc().toIso8601String();
+    } else if (quickFood) {
+      final now = serverNow.toUtc().toIso8601String();
+      values['start'] = now;
+      values['end'] = now;
     } else {
       values['time'] = serverNow.toUtc().toIso8601String();
     }
+    final feedingSettings = kind == CareKind.feeding
+        ? FeedingOptions.fromForm(form)
+        : null;
     if (kind == CareKind.feeding || kind == CareKind.pumping) {
-      values['amount'] = CareStore.parseAmount(value.amount) ?? '';
+      final hiddenAmount =
+          feedingSettings?.supported == true &&
+          [Food.breastMilk, Food.solidFood].contains(value.food);
+      values['amount'] = hiddenAmount
+          ? ''
+          : CareStore.parseAmount(value.amount) ?? '';
     }
     if (kind == CareKind.feeding) {
       if (value.food == null ||
@@ -384,8 +454,57 @@ class ApiCareStore extends CareStore {
       }
       values['type'] = foodValues[value.food];
       values['method'] = methodValues[value.method];
+      final lastBreast = value.method == FeedingMethod.both
+          ? value.lastBreast
+          : null;
+      if (lastBreast != null && !['left', 'right'].contains(lastBreast)) {
+        throw const ApiException(422);
+      }
+      if (values.containsKey('last_breast')) {
+        values['last_breast'] = lastBreast ?? '';
+      } else if (lastBreast != null) {
+        throw const ApiException(501);
+      }
+      final options = feedingSettings!;
+      if (value.portions.isNotEmpty && !options.supported) {
+        throw const ApiException(501);
+      }
+      if (options.supported) {
+        final allowed = switch (value.food!) {
+          Food.breastMilk => [
+            FeedingMethod.left,
+            FeedingMethod.right,
+            FeedingMethod.both,
+          ],
+          Food.solidFood => [FeedingMethod.parentFed, FeedingMethod.selfFed],
+          _ => [FeedingMethod.bottle],
+        };
+        if (!allowed.contains(value.method)) throw const ApiException(422);
+        if (value.food == Food.solidFood) values['amount'] = '';
+        values['food_entries'] = jsonEncode(
+          value.food == Food.solidFood
+              ? value.portions.map((p) => p.toJson()).toList()
+              : [],
+        );
+      }
+      if (values.containsKey('amount_unit')) {
+        values['amount_unit'] = value.amountUnit ?? options.defaultUnit;
+        if ([
+          FeedingMethod.left,
+          FeedingMethod.right,
+          FeedingMethod.both,
+        ].contains(value.method)) {
+          values['amount'] = '';
+          values['amount_unit'] = '';
+        }
+      }
     }
     if (kind == CareKind.diaper) {
+      if (values.containsKey('rash_cream')) {
+        values['rash_cream'] = value.rashCream;
+      } else if (value.rashCream) {
+        throw const ApiException(501);
+      }
       values.addAll({
         'wet': value.wet,
         'solid': value.solid,
@@ -402,11 +521,15 @@ class ApiCareStore extends CareStore {
     await reminders.recordCare(
       childId,
       resource,
-      DateTime.parse(values[timed ? 'end' : 'time'] as String),
+      DateTime.parse(values[timed || quickFood ? 'end' : 'time'] as String),
       serverNow: serverNow,
     );
-    clearDraft(kind);
-    _active.remove(kind);
+    if (quickFood) {
+      clearFoodDraft();
+    } else {
+      clearDraft(kind);
+      _active.remove(kind);
+    }
     await persistDrafts();
     // A successful save must not be presented as failed if the subsequent
     // read fails: that would invite duplicate submissions.
@@ -435,7 +558,8 @@ class ApiCareStore extends CareStore {
     if (dose.childId != childId ||
         dose.treatmentId == null ||
         !dose.canConfirm ||
-        dose.takenAt != null) {
+        dose.resolved ||
+        _skips.containsKey(dose.id)) {
       throw const ApiException(409);
     }
     if (actualTime != null && actualTime.isAfter(serverNow)) {
@@ -475,6 +599,47 @@ class ApiCareStore extends CareStore {
       await _load();
     } on ApiException {
       /* keep confirmed result */
+    }
+  });
+  @override
+  Future<void> skipDose(ScheduledDose dose) => _operation(() async {
+    if (dose.childId != childId ||
+        dose.treatmentId == null ||
+        !dose.canSkip ||
+        dose.resolved ||
+        _confirmations.containsKey(dose.id)) {
+      throw const ApiException(409);
+    }
+    final payload = _skips.putIfAbsent(
+      dose.id,
+      () => {
+        'scheduled_at': dose.scheduledAt.toUtc().toIso8601String(),
+        'expected_signature': dose.signature,
+        'request_key': _uuid(),
+      },
+    );
+    await persistDrafts();
+    Map<String, dynamic> result;
+    try {
+      result = await api.request(
+        'treatments/${dose.treatmentId}/skip/',
+        json: payload,
+      );
+    } on ApiException catch (error) {
+      if (!error.uncertain) {
+        _skips.remove(dose.id);
+        await persistDrafts();
+      }
+      rethrow;
+    }
+    dose.skippedAt = DateTime.parse(result['recorded_at'] as String).toLocal();
+    _skips.remove(dose.id);
+    await reminders.removeDose(dose.id);
+    await persistDrafts();
+    try {
+      await _load();
+    } on ApiException {
+      // Keep the acknowledged outcome even if the following refresh fails.
     }
   });
 }

@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">ケアリマインダー</string>
+  <string name="reminder_medication">服薬リマインダー</string>
+  <string name="reminder_event">今後のイベント</string>
+  <string name="reminder_countdown">カウントダウン経過時間</string>
+  <string name="reminder_feeding_gap">給餌間隔に達しました</string>
+  <string name="reminder_diaper_gap">おむつ交換間隔に達しました</string>
+</resources>

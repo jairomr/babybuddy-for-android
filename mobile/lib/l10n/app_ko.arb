@@ -1,0 +1,486 @@
+{
+  "@@locale": "ko",
+  "appTitle": "Maria Morgana",
+  "today": "오늘",
+  "medications": "의약품",
+  "history": "저널",
+  "greeting": "약간의 배려. 많은 사랑.",
+  "dayTogether": "한 번에 하루.",
+  "demo": "데모",
+  "demoDescription": "샘플 데이터로 탐색해 보세요. 서버로 아무 것도 전송되지 않습니다. 앱이 닫히면 항목이 재설정됩니다.",
+  "sampleChild": "샘플 아동",
+  "quickCare": "손이 닿는 곳에 있는 케어",
+  "quickCareHint": "익숙한 몸짓. 신선한 모습.",
+  "feeding": "수유",
+  "breastfeeding": "모유 수유",
+  "sleep": "수면",
+  "tummyTime": "터미타임",
+  "pumping": "유축",
+  "diaper": "기저귀 교환",
+  "note": "메모",
+  "wet": "소변",
+  "solid": "더러운",
+  "start": "시작",
+  "finish": "마침",
+  "running": "진행중",
+  "ready": "당신이 준비되면",
+  "save": "항목 저장",
+  "cancel": "취소",
+  "notes": "메모(선택사항)",
+  "feedingType": "음식",
+  "breastMilk": "모유",
+  "formula": "분유",
+  "fortifiedMilk": "강화우유",
+  "solidFood": "음식",
+  "feedingMethod": "수유는 어땠나요?",
+  "leftBreast": "왼쪽",
+  "rightBreast": "오른쪽",
+  "bothBreasts": "둘 다",
+  "bottle": "젖병",
+  "parentFed": "먹여주기",
+  "selfFed": "혼자 먹기",
+  "amount": "금액(선택사항)",
+  "amountHint": "기록되지 않은 경우 공백으로 남겨두세요",
+  "invalidAmount": "음수가 아닌 금액을 입력하거나 비워 두세요.",
+  "noAmount": "녹음되지 않음",
+  "decreaseAmount": "금액 감소",
+  "increaseAmount": "금액 증가",
+  "saveDemo": "샘플 항목이 저장되었습니다.",
+  "medicationsToday": "오늘의 약",
+  "viewAll": "모두 보기",
+  "givenNow": "지금 투약했어요",
+  "givenEarlier": "이전에 투약했어요",
+  "confirmDose": "투약 확인",
+  "confirmHint": "지금 주어진 대로 이 샘플 용량을 기록하십시오.",
+  "earlyHint": "이 복용량은 나중에 예정되어 있습니다. 이미 제공된 경우에만 확인하세요.",
+  "chooseTime": "실제 시간을 선택하세요",
+  "givenAt": "{time}에 투약함",
+  "@givenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "scheduledAt": "{time}으로 예정됨",
+  "@scheduledAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "actualTime": "실제 시간",
+  "pending": "녹음되지 않음",
+  "doseSaved": "기록된 샘플 용량",
+  "doseConflict": "이 복용량은 이미 기록되었습니다.",
+  "futureTime": "관리 시간은 미래일 수 없습니다.",
+  "sampleMedicine": "샘플 의약품",
+  "sampleDose": "치료 금액 및 단위",
+  "medicationHint": "다음에 무엇이 올지 명확하게 볼 수 있습니다.",
+  "todayFilter": "오늘",
+  "nextDays": "다음 3일",
+  "journalHint": "작은 순간들을 모두 한 곳에 모아보세요.",
+  "noEntries": "당신의 하루는 여기서 시작됩니다",
+  "noEntriesHint": "저장된 기록이 여기에 표시됩니다.",
+  "settings": "모양 및 정보",
+  "appearance": "외관",
+  "system": "시스템",
+  "light": "밝게",
+  "dark": "어둡게",
+  "language": "언어",
+  "english": "English",
+  "portuguese": "Português (Brasil)",
+  "credits": "원본 아이콘 및 크레딧",
+  "creditsHint": "Baby Buddy의 친숙한 아이콘과 원본 크레딧이 포함되어 있습니다.",
+  "close": "닫기",
+  "recentCare": "최근 진료",
+  "selectChild": "아이를 선택하세요",
+  "demoOnly": "대화형 미리보기 · 샘플 데이터",
+  "timerHint": "지금 시작하세요. 완료되면 세부정보를 추가하세요.",
+  "elapsed": "경과 시간",
+  "emptyNotes": "저장하기 전에 메모를 작성하세요.",
+  "childChanged": "선택한 어린이",
+  "noneScheduled": "이 기간에는 예정된 내용이 없습니다.",
+  "serverAddress": "서버 주소",
+  "username": "사용자 이름",
+  "password": "비밀번호",
+  "loginHint": "Baby Buddy 서버에 연결하세요.",
+  "signIn": "로그인",
+  "signOut": "로그아웃 / 서버 변경",
+  "connecting": "연결 중…",
+  "showPassword": "비밀번호 표시 또는 숨기기",
+  "requiredField": "필수항목",
+  "invalidAddress": "유효한 HTTP 또는 HTTPS 서버 주소를 입력하세요.",
+  "connectionError": "연결할 수 없습니다. 주소와 연결을 확인한 후 다시 시도하세요.",
+  "sessionExpired": "다시 로그인하세요. 사용자 이름과 비밀번호를 확인하세요.",
+  "permissionError": "서버가 액세스를 거부했습니다. 계정 권한을 확인하고 다시 로그인하세요.",
+  "apiUnavailable": "이 서버는 필수 API v2를 제공하지 않습니다. 주소와 버전을 확인하세요.",
+  "serverConflict": "이 기록은 서버에서 변경되었습니다. 계속하기 전에 새로고침하세요.",
+  "invalidRecord": "서버가 필드를 거부했습니다. 저장하기 전에 기록을 검토하세요.",
+  "tlsError": "서버 인증서의 유효성을 검사할 수 없습니다. HTTPS 구성을 확인하세요.",
+  "uncertainSave": "확인을 받지 못했습니다. 다시 보내기 전에 새로고침하고 기록을 확인하세요.",
+  "savedOnServer": "서버에 저장된 기록",
+  "refresh": "새로고침",
+  "loadMore": "더 로드하기",
+  "noChildren": "이 계정에는 자녀가 없습니다.",
+  "diaperColor": "색상(선택사항)",
+  "colorNone": "녹음되지 않음",
+  "colorBlack": "검정",
+  "colorBrown": "갈색",
+  "colorGray": "그레이",
+  "colorGreen": "초록",
+  "colorOrange": "오렌지",
+  "colorRed": "빨간색",
+  "colorWhite": "화이트",
+  "colorYellow": "노랑",
+  "realConfirmHint": "이 용량을 투여했는지만 확인하세요.",
+  "realDoseSaved": "서버에 기록된 복용량",
+  "cannotConfirm": "귀하의 계정에서는 이 복용량을 확인할 수 없습니다.",
+  "openPlatform": "개방형 플랫폼",
+  "openRecordPlatform": "플랫폼에서 열기",
+  "browserError": "브라우저를 열 수 없습니다. 브라우저가 설치되어 있는지 확인하세요.",
+  "countdowns": "카운트다운",
+  "countdownHint": "트림 등 저장된 이유를 선택하고 카운트다운을 시작하세요.",
+  "newCountdownPreset": "새로 저장된 카운트다운",
+  "editCountdownPreset": "사전 설정 편집",
+  "countdownReason": "이유",
+  "countdownExample": "예를 들어, 트림",
+  "countdownMinutes": "지속 시간(분)",
+  "countdownDurationError": "1부터 1440까지의 정수를 입력하세요.",
+  "activeCountdownPreset": "활성 사전 설정",
+  "countdownCompleted": "완료됨",
+  "countdownCancelled": "취소됨",
+  "countdownEnds": "{time}에서 끝납니다",
+  "countdownWaiting": "시간이 종료되었습니다. 서버 확인을 기다리는 중입니다.",
+  "cancelCountdown": "카운트다운 취소",
+  "countdownNotes": "메모 추가 또는 편집",
+  "countdownSyncHint": "카운트다운은 서버에서 계속됩니다. 조정하려면 새로고침하세요.",
+  "countdownFinished": "카운트다운이 완료되었습니다. 그 기록은 역사에서 볼 수 있습니다.",
+  "savedCountdowns": "저장된 카운트다운",
+  "noCountdownPresets": "다음에 다시 사용할 이유와 기간을 저장하세요.",
+  "countdownDuration": "{minutes}분",
+  "countdownArchived": "보관됨",
+  "noRunningCountdowns": "카운트다운이 실행되지 않습니다.",
+  "noCountdownHistory": "아직 카운트다운 기록이 없습니다.",
+  "previousPage": "이전",
+  "countdownHistory": "카운트다운 기록",
+  "@countdownEnds": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@countdownDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "eventsTitle": "이벤트",
+  "newEvent": "새로운 이벤트",
+  "eventDetails": "이벤트 세부정보",
+  "eventTitleLabel": "제목",
+  "eventStart": "시작",
+  "eventEnd": "종료",
+  "optionalEnd": "종료 시간 없음",
+  "removeEnd": "종료 시간 삭제",
+  "eventLocation": "위치",
+  "cancelEvent": "취소된 이벤트",
+  "saveEvent": "이벤트 저장",
+  "eventUncertain": "서버가 이 이벤트를 저장했을 수 있습니다. 다시 시도하기 전에 일정목록을 닫고 새로고침하세요.",
+  "careReminders": "케어 알림",
+  "reminderTiming": "예정된 시간에 약을 복용합니다. 15분 전 이벤트입니다. 시간이 다 되면 카운트다운됩니다.",
+  "reminderSyncHint": "모든 어린이가 포함됩니다. 매일 앱을 열거나 새로 고쳐 다음 3일 동안 갱신하고 플랫폼에서 변경 사항을 받으세요. 예약된 알림은 앱이 닫힌 상태에서도 작동합니다.",
+  "reminderCoverage": "최소 {time}을 통해 동기화된 알림",
+  "notificationsBlocked": "Android 설정에서 알림이 차단되었습니다.",
+  "exactAlarmHint": "예정된 시간에 미리 알림을 위한 정확한 알람을 허용합니다. 그렇지 않으면 Android에서 지연될 수 있습니다.",
+  "allowExactAlarms": "정확한 알람 허용",
+  "notificationSettings": "안드로이드 알림 설정",
+  "reminderSyncFailed": "알림을 새로고침할 수 없습니다. 이전 일정은 여전히 ​​저장되어 있습니다. 연결되면 다시 새로고침하세요.",
+  "previousMonth": "지난달",
+  "nextMonth": "다음 달",
+  "noCalendarItems": "이번 달에는 예정된 것이 없습니다.",
+  "doseRecorded": "투약이 기록되었습니다",
+  "refreshAgenda": "일정 및 알림 새로 고침",
+  "@reminderCoverage": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "enableReminderTitle": "진료 알림을 활성화하시겠습니까?",
+  "enableNotifications": "알림 활성화",
+  "notNow": "지금은 아님",
+  "countdownNotificationReady": "앱이 닫힌 경우를 포함하여 카운트다운이 종료되면 알림이 예약됩니다.",
+  "countdownNotificationOff": "카운트다운이 끝나면 알림을 받을 수 있도록 활성화합니다.",
+  "summaryTitle": "요약",
+  "summaryFeedings": "수유 목록",
+  "summaryDiapers": "기저귀 교환",
+  "summaryNotes": "메모 목록",
+  "summaryDayHint": "카운트는 이 기기의 시간대에 있는 각 레코드의 시작을 사용합니다. 활성 타이머는 별도로 표시됩니다.",
+  "summaryNoAccess": "이 계정에는 케어 카테고리가 없습니다.",
+  "summaryRecords": "이날의 기록",
+  "summarySinceFeeding": "지난번 수유가 끝난 이후로",
+  "summarySinceLast": "마지막 기록 이후",
+  "summaryNoRecord": "아직 기록이 없습니다",
+  "summaryJustNow": "1분 미만",
+  "summaryRecordedTime": "이날 녹화시간 : {time}",
+  "summaryInProgress": "타이머 진행 중 · 저장된 기록에 아직 포함되지 않음",
+  "summaryMinutes": "{minutes} 분",
+  "summaryHours": "{hours} 시간 {minutes} 분",
+  "summaryDays": "{days} 일 {hours} 시간",
+  "@summaryRecordedTime": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "@summaryMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@summaryDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "gapTitle": "진료 간격 알림",
+  "gapHint": "간격은 플랫폼의 하위 프로필에서 가져옵니다. 거기에서 편집하세요. Android 알림 권한은 이 기기에서 관리됩니다.",
+  "gapMinutes": "분",
+  "gapInvalid": "0보다 큰 간격(최대 365일)을 입력하세요.",
+  "gapFeedingHint": "모유, 젖병, 고형분유를 포함하여 마지막으로 저장된 수유가 끝나면 시작됩니다.",
+  "gapDiaperHint": "마지막으로 저장된 기저귀 교환부터 시작됩니다.",
+  "gapSyncHint": "간격당 하나의 알림입니다. 저장된 기록은 경고를 재설정합니다. 이전 기록이 없으면 알림이 예약되지 않습니다. 앱이 동기화되면 프로필 변경 사항과 다른 기기의 기록이 적용됩니다. 기한이 지난 경고는 동기화 직후에 알려줍니다.",
+  "gapSaved": "설정이 저장되고 알림이 동기화되었습니다.",
+  "gapFailed": "프로필 간격이나 알림을 업데이트할 수 없습니다. 연결 및 권한을 확인한 후 새로고침하세요.",
+  "gapSaving": "저장 중…",
+  "gapReady": "Android 알림이 허용됩니다. 활성화된 경고는 구성된 간격을 사용합니다.",
+  "gapOff": "간격 알림을 받으려면 Android 알림을 활성화하세요.",
+  "gapSave": "설정 저장",
+  "gapHours": "시간",
+  "gapInvalidHours": "0~8760시간을 사용합니다.",
+  "gapInvalidMinutes": "0~59분을 사용합니다.",
+  "noteTags": "태그 목록",
+  "noteTagName": "태그 이름",
+  "noteAddTag": "태그 추가",
+  "noteGeneralTags": "일반 태그",
+  "noteAttachments": "첨부파일",
+  "noteAddFiles": "파일 또는 사진 추가",
+  "noteFileLimits": "업로드당 최대 20개의 파일, 각각 10MB, 총 90MB.",
+  "noteFileError": "파일에 액세스할 수 없습니다. 각각 최대 10MB, 최대 총 20MB와 90MB의 비어 있지 않은 파일을 선택하세요. 첨부 파일을 열려면 호환되는 앱이 필요합니다.",
+  "noteUploadsDisabled": "이 서버에서는 업로드가 비활성화되었습니다.",
+  "noteRemoveOnSave": "저장되면 삭제됩니다",
+  "noteUndoRemove": "제거 실행 취소",
+  "noteRemoveFile": "첨부파일 삭제",
+  "notePendingFile": "저장 대기 중",
+  "noteRequired": "메모를 작성합니다.",
+  "noteUncertain": "서버에서 업로드를 확인하지 않았습니다. 중복된 메모나 첨부 파일을 피하기 위해 다시 시도하기 전에 저널이나 플랫폼을 확인하세요. 초안이 보관되었습니다.",
+  "noteRetryTitle": "다시 시도하기 전에 확인하세요",
+  "noteRetryConfirmed": "나는 확인했다; 재시도 허용",
+  "noteUploading": "메모와 파일을 저장하는 중…",
+  "noteOpen": "메모 및 첨부 파일 열기",
+  "noteLegacyImage": "기존 사진 열기",
+  "customActivities": "맞춤 활동",
+  "incidents": "특이 사항",
+  "additionalCare": "더 많은 배려",
+  "activityCatalog": "카탈로그",
+  "activityHistory": "역사",
+  "activityEmpty": "아직 기록이 없습니다.",
+  "featureUnavailable": "이 기능을 사용하려면 서버를 업데이트하세요. 평소에 사용하던 관리 도구를 계속 사용할 수 있습니다.",
+  "activityName": "활동명",
+  "activityCategory": "카테고리",
+  "activityAreas": "개발분야",
+  "newActivity": "새로운 활동",
+  "newCategory": "새로운 카테고리",
+  "newArea": "신규개발지역",
+  "manageActivities": "플랫폼에서 필드 및 지침을 관리합니다.",
+  "activityFinishHint": "이 화면을 열면 종료 시간이 캡처됩니다.",
+  "activityRetryHint": "확인을 받지 못했습니다. Retry는 기록을 중복하지 않고 동일한 종료 시간과 응답을 보냅니다.",
+  "activitySaved": "활동이 저장되었습니다.",
+  "activityYes": "예",
+  "activityNo": "아니요",
+  "activityClear": "지우기",
+  "activitySearch": "활동 검색",
+  "activityDetails": "지침 및 자료",
+  "incidentSituation": "상황",
+  "incidentIntensity": "강도(선택 사항)",
+  "incidentTime": "발생 시간",
+  "newSituation": "새로운 상황",
+  "incidentUncertain": "결과는 불확실합니다. 중복을 방지하려면 재시도하기 전에 기록을 확인하세요.",
+  "careReports": "통계",
+  "incidentReport": "요일별 사건 및 상황",
+  "activityCountReport": "일별 완료된 활동",
+  "activityDurationReport": "일일 활동 시간",
+  "careAll": "모두",
+  "summaryServerZone": "서버 시간대에서 선택한 날짜",
+  "summaryNewCompleted": "완료된 활동이 오늘부터 시작되었습니다.",
+  "summaryNewDuration": "오늘 활동 완료 시간",
+  "summaryNewRunning": "현재 실행 중",
+  "summaryNewIncidents": "오늘의 사건",
+  "careCollapse": "접기",
+  "careExpand": "펼치기",
+  "carePrevious": "이전",
+  "careNext": "다음",
+  "careRetry": "재시도",
+  "careNumberInvalid": "유효한 숫자를 입력하세요.",
+  "incidentSaved": "사건이 저장되었습니다",
+  "rashCream": "기저귀발진크림을 사용하셨나요?",
+  "bath": "목욕",
+  "bathHistory": "목욕 역사",
+  "lastBath": "마지막 목욕",
+  "bathEmpty": "기록된 목욕이 없습니다.",
+  "bathTime": "발생 시간",
+  "bathNotes": "메모(선택사항)",
+  "bathUncertain": "응답이 중단되었습니다. 다시 녹음하기 전에 기록을 확인하세요.",
+  "bathChecked": "확인했습니다: 이 목욕은 저장되지 않았습니다.",
+  "bathRecorded": "목욕 기록",
+  "bathPrevious": "이전",
+  "bathNext": "다음",
+  "bathSince": "마지막 목욕 이후 시간",
+  "developmentalMilestones": "발달 이정표",
+  "refreshMilestones": "이정표 새로 고침",
+  "currentMilestonesHint": "아직 달성되지 않았으며 예상 기간 내에 있는 마일스톤만 표시됩니다.",
+  "noCurrentMilestones": "현재 예상 기간에 보류 중인 마일스톤이 없습니다.",
+  "milestoneExpectedUntil": "{date}으로 예상",
+  "markMilestoneAchieved": "달성한 것으로 표시",
+  "milestoneSeenBefore": "이전에 본",
+  "@milestoneExpectedUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "viewMilestones": "이정표 보기",
+  "foodCatalog": "식품",
+  "foodCatalogHint": "선택적 수량 및 등급. 새로운 음식은 식사와 함께 저장됩니다.",
+  "searchFoods": "음식 검색 또는 추가",
+  "addFood": "음식 추가",
+  "removeFood": "음식을 제거하세요",
+  "foodRating": "평가(선택사항, 지우려면 다시 탭하세요)",
+  "feedingUnit": "단위",
+  "chooseFeedingUnit": "측정 단위를 선택하세요",
+  "foodQuantity": "수량",
+  "lastBreast": "마지막 가슴(선택사항)",
+  "milestonesTab": "마일스톤",
+  "milestonesConnect": "마일스톤을 보려면 서버에 연결하세요.",
+  "milestonesPrevious": "지난달",
+  "milestonesNext": "다음 달",
+  "milestonesAll": "모두",
+  "milestonesPending": "보류 중",
+  "milestonesAchieved": "달성",
+  "milestonesOverdue": "지난 예상 기간",
+  "milestonesEmptyPeriod": "이 선택에는 마일스톤이 없습니다.",
+  "milestonesPeriodHint": "{start}에서 {end}까지의 업적. 보류 중에는 이 기간이 끝날 때까지 달성하지 못한 이전 마일스톤이 포함됩니다.",
+  "@milestonesPeriodHint": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestonesReferenceRange": "참조 기간: {start} – {end}",
+  "@milestonesReferenceRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedOn": "{date}에 녹음됨",
+  "@milestoneRecordedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneRecordedLater": "이 성과는 선택한 기간 이후에 기록되었습니다.",
+  "milestoneMarkOnDate": "{date}에 표시",
+  "@milestoneMarkOnDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "gapProfileDisabled": "자녀 프로필에서 비활성화됨",
+  "gapProfileMinutes": "{minutes}분마다",
+  "gapProfileTarget": "일일 목표: {target} 기저귀 교환",
+  "@gapProfileMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "@gapProfileTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationInboxTitle": "알림",
+  "notificationUnreadCount": "알림: {count} 읽지 않음",
+  "notificationInboxHint": "이 버전부터 이 기기에서 발행된 최근 100개의 알림입니다. 읽음으로 표시해도 치료 내용이 기록되지 않습니다.",
+  "notificationInboxEmpty": "아직 알림이 없습니다.",
+  "notificationInboxFailed": "알림을 업데이트할 수 없습니다. 다시 시도해 보세요.",
+  "notificationRead": "읽다",
+  "notificationMarkRead": "읽음으로 표시",
+  "@notificationUnreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayAlertsTitle": "알림",
+  "todayAlertsEmpty": "현재 알림이 없습니다.",
+  "todayFeedingOverdue": "수유·식사 간격이 지났습니다",
+  "todayDiaperOverdue": "기저귀 교체 간격이 지났습니다",
+  "todayLastCare": "마지막 기록: {time}",
+  "todayDoseSoon": "15분 이내 투약 예정",
+  "todayDoseOverdue": "미투약 — 예정 시간이 되었습니다",
+  "skipDose": "건너뛰기",
+  "doseNotGiven": "투여하지 않음",
+  "skipDoseHint": "이 회차를 투여하지 않은 것으로 기록할까요?",
+  "confirmSkipDose": "미투여 확인",
+  "activitiesTab": "활동",
+  "calendarTitle": "달력",
+  "previousWeek": "이전 주",
+  "nextWeek": "다음 주",
+  "noDayEvents": "이 날에는 일정이 없습니다.",
+  "childAgeYears": "{count, plural, zero{{count} 년} one{{count} 년} other{{count} 년}}",
+  "childAgeMonths": "{count, plural, zero{{count} 개월} one{{count} 개월} other{{count} 개월}}",
+  "childAgeDays": "{count, plural, zero{{count} 일} one{{count} 일} other{{count} 일}}"
+}

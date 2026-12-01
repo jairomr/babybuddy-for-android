@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Gondozási emlékeztetők</string>
+  <string name="reminder_medication">Gyógyszeres emlékeztető</string>
+  <string name="reminder_event">Közelgő esemény</string>
+  <string name="reminder_countdown">A visszaszámlálás ideje letelt</string>
+  <string name="reminder_feeding_gap">Elérte az etetési intervallumot</string>
+  <string name="reminder_diaper_gap">Elérte a pelenkacsere intervallumát</string>
+</resources>

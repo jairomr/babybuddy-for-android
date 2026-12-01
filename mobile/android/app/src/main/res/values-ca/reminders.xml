@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Recordatoris de cura</string>
+  <string name="reminder_medication">Recordatori de medicació</string>
+  <string name="reminder_event">Pròxim esdeveniment</string>
+  <string name="reminder_countdown">Temps de compte enrere transcorregut</string>
+  <string name="reminder_feeding_gap">Interval d\'alimentació assolit</string>
+  <string name="reminder_diaper_gap">S\'ha arribat a l\'interval de canvi de bolquer</string>
+</resources>

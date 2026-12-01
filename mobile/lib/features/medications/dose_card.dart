@@ -5,9 +5,15 @@ import '../care/care_store.dart';
 import '../../core/network/api_error_message.dart';
 
 class DoseCard extends StatefulWidget {
-  const DoseCard({super.key, required this.dose, required this.store});
+  const DoseCard({
+    super.key,
+    required this.dose,
+    required this.store,
+    this.alert = false,
+  });
   final ScheduledDose dose;
   final CareStore store;
+  final bool alert;
   @override
   State<DoseCard> createState() => _DoseCardState();
 }
@@ -16,6 +22,7 @@ class _DoseCardState extends State<DoseCard> {
   bool confirming = false;
   bool sending = false;
   bool earlier = false;
+  bool skipping = false;
   DateTime? actual;
   String? error;
   Future<void> chooseTime() async {
@@ -47,11 +54,28 @@ class _DoseCardState extends State<DoseCard> {
     final dose = widget.dose;
     final future = dose.scheduledAt.isAfter(widget.store.clock());
     return Card(
+      shape: widget.alert
+          ? RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+              side: BorderSide(color: future ? cs.tertiary : cs.error),
+            )
+          : null,
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (widget.alert && !dose.resolved)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  future ? l.todayDoseSoon : l.todayDoseOverdue,
+                  style: TextStyle(
+                    color: future ? cs.tertiary : cs.error,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -95,7 +119,12 @@ class _DoseCardState extends State<DoseCard> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
-            if (dose.takenAt != null)
+            if (dose.skippedAt != null)
+              Text(
+                l.doseNotGiven,
+                style: Theme.of(context).textTheme.titleSmall,
+              )
+            else if (dose.takenAt != null)
               Row(
                 children: [
                   Icon(Icons.check_circle, color: cs.primary),
@@ -122,6 +151,7 @@ class _DoseCardState extends State<DoseCard> {
                     onPressed: () => setState(() {
                       confirming = true;
                       earlier = false;
+                      skipping = false;
                       error = null;
                     }),
                     child: Text(l.givenNow),
@@ -130,16 +160,32 @@ class _DoseCardState extends State<DoseCard> {
                     onPressed: () => setState(() {
                       confirming = true;
                       earlier = true;
+                      skipping = false;
                       error = null;
                       actual = null;
                     }),
                     child: Text(l.givenEarlier),
                   ),
+                  if (dose.canSkip)
+                    TextButton.icon(
+                      onPressed: widget.store.busy
+                          ? null
+                          : () => setState(() {
+                              confirming = true;
+                              skipping = true;
+                              earlier = false;
+                              error = null;
+                            }),
+                      icon: const Icon(Icons.skip_next_outlined),
+                      label: Text(l.skipDose),
+                    ),
                 ],
               )
             else ...[
               Text(
-                future
+                skipping
+                    ? l.skipDoseHint
+                    : future
                     ? l.earlyHint
                     : widget.store.isDemo
                     ? l.confirmHint
@@ -175,17 +221,23 @@ class _DoseCardState extends State<DoseCard> {
                         : () async {
                             setState(() => sending = true);
                             try {
-                              await widget.store.confirmDose(
-                                dose,
-                                actualTime: earlier ? actual : null,
-                                allowEarly: future,
-                              );
+                              if (skipping) {
+                                await widget.store.skipDose(dose);
+                              } else {
+                                await widget.store.confirmDose(
+                                  dose,
+                                  actualTime: earlier ? actual : null,
+                                  allowEarly: future,
+                                );
+                              }
                               if (!context.mounted) return;
                               setState(() => confirming = false);
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    widget.store.isDemo
+                                    skipping
+                                        ? l.doseNotGiven
+                                        : widget.store.isDemo
                                         ? l.doseSaved
                                         : l.realDoseSaved,
                                   ),
@@ -205,7 +257,7 @@ class _DoseCardState extends State<DoseCard> {
                               if (mounted) setState(() => sending = false);
                             }
                           },
-                    child: Text(l.confirmDose),
+                    child: Text(skipping ? l.confirmSkipDose : l.confirmDose),
                   ),
                   TextButton(
                     onPressed: sending

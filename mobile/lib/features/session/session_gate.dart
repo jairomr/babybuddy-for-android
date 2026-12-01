@@ -1,3 +1,4 @@
+import '../../l10n/language_select.dart';
 import 'package:flutter/material.dart';
 import '../../core/network/babybuddy_api.dart';
 import '../../core/network/api_error_message.dart';
@@ -48,6 +49,9 @@ class _SessionGateState extends State<SessionGate> {
       if (saved != null) {
         address.text = saved['address'] as String;
         api = BabyBuddyApi(address.text)..importSession(saved);
+        if (mounted) {
+          api!.language = platformLanguageTag(Localizations.localeOf(context));
+        }
         if (await api!.session()) {
           await connect();
         } else {
@@ -83,6 +87,7 @@ class _SessionGateState extends State<SessionGate> {
 
   Future<void> login() async {
     if (busy || !formKey.currentState!.validate()) return;
+    final language = platformLanguageTag(Localizations.localeOf(context));
     setState(() {
       busy = true;
       error = null;
@@ -90,7 +95,7 @@ class _SessionGateState extends State<SessionGate> {
     try {
       await ReminderService.clear();
       api?.close();
-      api = BabyBuddyApi(address.text);
+      api = BabyBuddyApi(address.text)..language = language;
       await api!.login(user.text, password.text);
       password.clear();
       await connect();
@@ -135,6 +140,7 @@ class _SessionGateState extends State<SessionGate> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    api?.language = platformLanguageTag(Localizations.localeOf(context));
     if (store != null) {
       return CareScreen(
         store: store!,
@@ -170,7 +176,9 @@ class _SessionGateState extends State<SessionGate> {
                       ),
                       const SizedBox(height: 12),
                       Text(l.loginHint, textAlign: TextAlign.center),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 24),
+                      LanguageSelect(onChanged: widget.onLocale),
+                      const SizedBox(height: 24),
                       TextFormField(
                         key: const Key('server-address'),
                         controller: address,

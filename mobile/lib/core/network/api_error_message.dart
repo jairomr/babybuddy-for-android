@@ -7,7 +7,7 @@ String apiErrorMessage(Object error, AppLocalizations l) {
     return switch (error.status) {
       401 => l.sessionExpired,
       403 => l.permissionError,
-      404 || 405 => l.apiUnavailable,
+      404 || 405 || 501 => l.apiUnavailable,
       409 => l.serverConflict,
       422 => l.invalidRecord,
       495 => l.tlsError,

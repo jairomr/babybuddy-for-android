@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">תזכורות לטיפול</string>
+  <string name="reminder_medication">תזכורת לטיפול תרופתי</string>
+  <string name="reminder_event">אירוע קרוב</string>
+  <string name="reminder_countdown">זמן הספירה לאחור חלף</string>
+  <string name="reminder_feeding_gap">מרווח האכלה הגיע</string>
+  <string name="reminder_diaper_gap">הגיע מרווח החלפת חיתולים</string>
+</resources>

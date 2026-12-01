@@ -1,0 +1,8 @@
+<resources>
+  <string name="reminder_channel">Lembretes de cuidados</string>
+  <string name="reminder_medication">Lembrete de medicação</string>
+  <string name="reminder_event">Próximo evento</string>
+  <string name="reminder_countdown">Tempo de contagem decrescente decorrido</string>
+  <string name="reminder_feeding_gap">Intervalo de alimentação atingido</string>
+  <string name="reminder_diaper_gap">Intervalo de muda de fralda atingido</string>
+</resources>
