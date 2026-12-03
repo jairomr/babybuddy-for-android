@@ -63,6 +63,21 @@ void main() {
           await tester.runAsync(() async {
             final root = Platform.environment['FLUTTER_ROOT'];
             expect(root, isNotNull);
+            final windows = Platform.environment['WINDIR'];
+            expect(windows, isNotNull);
+            final segoe = FontLoader('Segoe UI');
+            for (final name in [
+              'segoeui.ttf',
+              'segoeuib.ttf',
+              'segoeuil.ttf',
+            ]) {
+              segoe.addFont(
+                File(
+                  '$windows/Fonts/$name',
+                ).readAsBytes().then((data) => ByteData.sublistView(data)),
+              );
+            }
+            await segoe.load();
             for (final font in {
               'Roboto': 'Roboto-Regular.ttf',
               'MaterialIcons': 'MaterialIcons-Regular.otf',
