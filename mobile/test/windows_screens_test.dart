@@ -254,7 +254,10 @@ void main() {
             app(
               EventsScreen(
                 store: EventsStore(eventsApi, '7'),
-                reminders: ReminderService(eventsApi),
+                reminders: ReminderService(
+                  eventsApi,
+                  storage: CountdownMemoryStorage(),
+                ),
                 childName: 'Criança de teste',
               ),
             ),
