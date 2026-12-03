@@ -1,0 +1,30 @@
+name: Windows Screen Validation
+on:
+  push:
+    branches: ['feature/windows-screen-validation']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screens:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e
+        with:
+          flutter-version: '3.38.3'
+          cache: true
+      - run: python tools/releases/fetch-icons.py
+      - working-directory: mobile
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          dart format --output=none --set-exit-if-changed test/windows_screens_test.dart
+          flutter analyze test/windows_screens_test.dart
+          flutter test --update-goldens --dart-define=WINDOWS_PREVIEW=true test/windows_screens_test.dart --reporter expanded
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-screen-previews
+          path: mobile/test/windows_previews/*.png
+          if-no-files-found: warn

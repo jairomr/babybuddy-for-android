@@ -1,5 +1,7 @@
 # Flutter migration specifications
 
+- [042 — Windows Screen Validation](features/042-windows-screen-validation/spec.md): validação visual no runner Windows, claro/escuro e duas dimensões de janela.
+
 Planejamento e acompanhamento do aplicativo Android Flutter. Regras gerais e
 fases em [AGENTS.md](../AGENTS.md). Desenvolvimento autorizado em 29/11/2026.
 
