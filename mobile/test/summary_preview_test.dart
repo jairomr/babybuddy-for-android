@@ -54,7 +54,7 @@ void main() {
               supportedLocales: AppLocalizations.supportedLocales,
               theme: careTheme(dark ? Brightness.dark : Brightness.light),
               home: Scaffold(
-                appBar: AppBar(title: const Text('Maria Morgana')),
+                appBar: AppBar(title: const Text('Baby Buddy')),
                 body: ListView(
                   padding: const EdgeInsets.all(20),
                   children: [SummaryPanel(care: care)],

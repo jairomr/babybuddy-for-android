@@ -1,6 +1,7 @@
 {
+  "editRecord": "Rediger",
   "@@locale": "nb",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "I dag",
   "medications": "Medisiner",
   "history": "Journal",
@@ -482,5 +483,48 @@
   "noDayEvents": "Ingen avtaler denne dagen.",
   "childAgeYears": "{count, plural, zero{{count} år} one{{count} år} other{{count} år}}",
   "childAgeMonths": "{count, plural, zero{{count} måneder} one{{count} måned} other{{count} måneder}}",
-  "childAgeDays": "{count, plural, zero{{count} dager} one{{count} dag} other{{count} dager}}"
+  "childAgeDays": "{count, plural, zero{{count} dager} one{{count} dag} other{{count} dager}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Koble til med QR eller token",
+  "scanConnectionQr": "Skann QR-kode",
+  "scanConnectionHint": "Skann koden under Tilkoblede apper.",
+  "cameraUnavailable": "Kameraet er utilgjengelig. Tillat tilgang eller skriv inn token.",
+  "connectedAppHint": "Opprett en tilkobling i Baby Buddy: Tilkoblede apper.",
+  "connectionToken": "Tilkoblingstoken",
+  "pairingServerHint": "Kontroller serveradressen før tilkobling.",
+  "invalidConnectionQr": "Ugyldig tilkoblingskode eller token.",
+  "healthIncident": "Hendelse",
+  "healthIncidents": "Hendelser",
+  "healthMetrics": "Mål",
+  "healthCare": "Omsorg",
+  "healthWeight": "Vekt",
+  "healthHeight": "Høyde",
+  "healthHead": "Hodeomkrets",
+  "healthTemperature": "Temperatur",
+  "healthBmi": "BMI",
+  "healthSituation": "Situasjon",
+  "healthIntensity": "Intensitet (valgfritt)",
+  "healthNotes": "Merknader (valgfritt)",
+  "healthNoSituations": "Ingen tilgjengelige situasjoner. Lag en på plattformen.",
+  "healthDate": "Dato",
+  "healthOptionalTime": "Tid (valgfritt)",
+  "healthProfileUnit": "Enhet:{unit}. Definert av plattformprofilen.",
+  "healthChecked": "Jeg sjekket historien; denne posten ble ikke lagret",
+  "healthEvolution": "Evolusjon",
+  "healthUnconverted": "Noen poster har ingen anerkjent enhet og er ikke plottet. De forblir i historien.",
+  "healthMetricsHint": "Trykk på et kort for å se utviklingen og historien.",
+  "healthRegister": "Ta opp",
+  "healthAll": "Alle",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

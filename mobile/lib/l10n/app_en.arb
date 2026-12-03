@@ -1,6 +1,7 @@
 {
+  "editRecord": "Edit",
   "@@locale": "en",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Today",
   "medications": "Medicines",
   "history": "Journal",
@@ -508,6 +509,49 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Connect with QR or token",
+  "scanConnectionQr": "Scan QR code",
+  "scanConnectionHint": "Scan the code shown in Connected apps.",
+  "cameraUnavailable": "Camera unavailable. Allow camera access or enter the token manually.",
+  "connectedAppHint": "Create a connection in Baby Buddy: Connected apps.",
+  "connectionToken": "Connection token",
+  "pairingServerHint": "Check the server address before connecting.",
+  "invalidConnectionQr": "Invalid connection code or token.",
+  "healthIncident": "Incident",
+  "healthIncidents": "Incidents",
+  "healthMetrics": "Measurements",
+  "healthCare": "Care",
+  "healthWeight": "Weight",
+  "healthHeight": "Height",
+  "healthHead": "Head circumference",
+  "healthTemperature": "Temperature",
+  "healthBmi": "BMI",
+  "healthSituation": "Situation",
+  "healthIntensity": "Intensity (optional)",
+  "healthNotes": "Notes (optional)",
+  "healthNoSituations": "No situations available. Create one on the platform.",
+  "healthDate": "Date",
+  "healthOptionalTime": "Time (optional)",
+  "healthProfileUnit": "Unit: {unit}. Defined by the platform profile.",
+  "healthChecked": "I checked the history; this record was not saved",
+  "healthEvolution": "Evolution",
+  "healthUnconverted": "Some records have no recognized unit and are not plotted. They remain in the history.",
+  "healthMetricsHint": "Tap a card to see evolution and history.",
+  "healthRegister": "Record",
+  "healthAll": "All",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
       }
     }
   }

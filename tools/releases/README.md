@@ -1,7 +1,7 @@
 # GitHub Releases
 
 Workflow: `.github/workflows/flutter-release.yml`, Flutter 3.38.3.
-As versões em `mobile/pubspec.yaml` e na tag devem coincidir: `0.17.0+27` → `v0.17.0`.
+As versões em `mobile/pubspec.yaml` e na tag devem coincidir: `3.0.1+29` → `v3.0.1`.
 Branches/PRs validam e produzem artifacts; tags `v*` publicam a Release somente
 quando validação e os três builds passarem. Não reutilizar tags já publicadas.
 

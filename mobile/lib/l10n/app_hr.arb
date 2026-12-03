@@ -1,6 +1,7 @@
 {
+  "editRecord": "Uredi",
   "@@locale": "hr",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Danas",
   "medications": "Lijekovi",
   "history": "Časopis",
@@ -482,5 +483,48 @@
   "noDayEvents": "Ništa nije zakazano za ovaj dan.",
   "childAgeYears": "{count, plural, zero{{count} godina} one{{count} godina} other{{count} godina}}",
   "childAgeMonths": "{count, plural, zero{{count} mjeseci} one{{count} mjesec} other{{count} mjeseci}}",
-  "childAgeDays": "{count, plural, zero{{count} dana} one{{count} dan} other{{count} dana}}"
+  "childAgeDays": "{count, plural, zero{{count} dana} one{{count} dan} other{{count} dana}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Poveži QR kodom ili tokenom",
+  "scanConnectionQr": "Skeniraj QR kod",
+  "scanConnectionHint": "Skeniraj kod u Povezanim aplikacijama.",
+  "cameraUnavailable": "Kamera nije dostupna. Dopusti pristup ili unesi token.",
+  "connectedAppHint": "Stvori vezu u Baby Buddy: Povezane aplikacije.",
+  "connectionToken": "Token veze",
+  "pairingServerHint": "Provjeri adresu poslužitelja prije povezivanja.",
+  "invalidConnectionQr": "Nevažeći kod veze ili token.",
+  "healthIncident": "Incident",
+  "healthIncidents": "Incidenti",
+  "healthMetrics": "Mjerenja",
+  "healthCare": "Briga",
+  "healthWeight": "Težina",
+  "healthHeight": "Visina",
+  "healthHead": "Opseg glave",
+  "healthTemperature": "Temperatura",
+  "healthBmi": "BMI",
+  "healthSituation": "Situacija",
+  "healthIntensity": "Intenzitet (izborno)",
+  "healthNotes": "Bilješke (nije obavezno)",
+  "healthNoSituations": "Nema dostupnih situacija. Stvorite jedan na platformi.",
+  "healthDate": "Datum",
+  "healthOptionalTime": "Vrijeme (nije obavezno)",
+  "healthProfileUnit": "Jedinica:{unit}. Definirano profilom platforme.",
+  "healthChecked": "Provjerio sam povijest; ovaj zapis nije spremljen",
+  "healthEvolution": "Evolucija",
+  "healthUnconverted": "Neki zapisi nemaju prepoznatu jedinicu i nisu iscrtani. Ostaju u povijesti.",
+  "healthMetricsHint": "Dodirnite karticu da vidite evoluciju i povijest.",
+  "healthRegister": "Zapis",
+  "healthAll": "sve",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

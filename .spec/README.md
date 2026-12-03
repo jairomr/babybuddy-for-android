@@ -52,3 +52,18 @@ feature; a ordem de execução segue as dependências e o plano geral.
   APK 0.16.0 entregue: navegação lateral, cartões adaptativos, rotação e janela dividida.
 - [031 — Multiplatform GitHub Releases](features/031-multiplatform-releases/spec.md):
   Android APK, Windows instalador/ZIP e iOS sem assinatura via GitHub Actions.
+- [032 — Home Widgets](features/032-home-widgets/spec.md):
+  widgets Android de alimentação, fralda e comida, atalho por criança e Baby Buddy 3.0.0.
+
+- [033 — Widget Care Cards](features/033-widget-care-cards/spec.md):
+  tema dos cards, opções diretas de fralda, último cuidado e cores por intervalo do perfil.
+
+- [034 — QR App Pairing](features/034-qr-app-pairing/spec.md): APK 3.0.2, conexão por QR ou token individual e sessão revogável. Implantação backend e validação de câmera física pendentes.
+
+- [035 — Widget Live Updates](features/035-widget-live-updates/spec.md): SSE, recuperação Android e correção do relógio; backend feature046.
+
+- [039 — Hoje e histórico unificado no Resumo](features/039-home-shortcuts-and-unified-journal/spec.md)
+
+- [040 — Edição de intercorrências e métricas](features/040-health-record-editing/spec.md)
+
+- [041 — Edição de cuidados dentro do aplicativo](features/041-native-journal-editing/spec.md)

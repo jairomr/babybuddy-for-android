@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/app/app.dart';
@@ -71,7 +72,7 @@ void main() {
   testWidgets(
     'home Food opens directly, keeps cancelled draft and saves without timer',
     (tester) async {
-      final store = CareStore();
+      final store = TestCareStore();
       addTearDown(store.dispose);
       await tester.pumpWidget(
         BabyBuddyApp(store: store, initialLocale: const Locale('pt')),
@@ -125,7 +126,7 @@ void main() {
   test(
     'demo quick food never clears an active feeding or another child draft',
     () async {
-      final store = CareStore();
+      final store = TestCareStore();
       addTearDown(store.dispose);
       store.start(CareKind.feeding);
       final start = store.startedAt(CareKind.feeding);

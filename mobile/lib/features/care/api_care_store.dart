@@ -54,12 +54,14 @@ CareKind? timerKind(String name) {
 }
 
 class ApiCareStore extends CareStore {
-  ApiCareStore(this.api, {this.storage = const SessionStorage()})
-    : super(demo: false) {
-    childId = '';
-  }
+  ApiCareStore(
+    this.api, {
+    this.storage = const SessionStorage(),
+    DateTime Function()? deviceClock,
+  }) : _deviceClock = deviceClock ?? DateTime.now;
   final BabyBuddyApi api;
   final SessionStorage storage;
+  final DateTime Function() _deviceClock;
   late final ReminderService reminders = ReminderService(api, storage: storage);
   final Map<String, String> _children = {};
   final List<CareEntry> _records = [];
@@ -94,6 +96,7 @@ class ApiCareStore extends CareStore {
   bool _busy = false;
   bool hasMore = false;
   int _page = 1;
+  int dataRevision = 0;
   Duration _offset = Duration.zero;
   final Set<String> _todayDoseIds = {};
   @override
@@ -109,8 +112,6 @@ class ApiCareStore extends CareStore {
   final Map<String, Map<String, dynamic>> _confirmations = {};
   final Map<String, Map<String, dynamic>> _skips = {};
   @override
-  bool get isDemo => false;
-  @override
   bool get busy => _busy;
   @override
   String get serverAddress => api.base.toString();
@@ -120,7 +121,7 @@ class ApiCareStore extends CareStore {
   List<CareEntry> get entries => List.unmodifiable(_records);
   @override
   DateTime? startedAt(CareKind kind) => _active[kind]?.start;
-  DateTime get serverNow => DateTime.now().add(_offset);
+  DateTime get serverNow => _deviceClock().add(_offset);
   String get _draftKey => 'drafts:$serverAddress:${api.username}';
 
   Future<T> _operation<T>(Future<T> Function() action) async {
@@ -154,6 +155,12 @@ class ApiCareStore extends CareStore {
           final data = (saved['drafts'] as Map?)?['$child-${slot.key}'] as Map?;
           if (data == null) continue;
           final value = slot.value;
+          value.stoppedAt = DateTime.tryParse(
+            data['stoppedAt'] as String? ?? '',
+          );
+          value.stoppedTimerStart = DateTime.tryParse(
+            data['stoppedTimerStart'] as String? ?? '',
+          );
           value.notes = data['notes'] as String? ?? '';
           value.amount = data['amount'] as String? ?? '';
           value.amountUnit = data['amount_unit'] as String?;
@@ -201,6 +208,8 @@ class ApiCareStore extends CareStore {
       ]) {
         final value = slot.value;
         values['$child-${slot.key}'] = {
+          'stoppedAt': value.stoppedAt?.toIso8601String(),
+          'stoppedTimerStart': value.stoppedTimerStart?.toIso8601String(),
           'notes': value.notes,
           'amount': value.amount,
           'amount_unit': value.amountUnit,
@@ -244,6 +253,10 @@ class ApiCareStore extends CareStore {
     final upcoming = await api.request(
       'upcoming/?child_id=$childId&dose_days=3',
     );
+    // Sample before subsequent requests: their latency is not clock skew.
+    final serverOffset = DateTime.parse(
+      upcoming['server_now'] as String,
+    ).difference(_deviceClock());
     final today = await api.request('upcoming/?child_id=$childId&dose_days=1');
     final active = <CareKind, ({int id, DateTime start})>{};
     var page = 1;
@@ -280,9 +293,8 @@ class ApiCareStore extends CareStore {
     _active
       ..clear()
       ..addAll(active);
-    _offset = DateTime.parse(
-      upcoming['server_now'] as String,
-    ).difference(DateTime.now());
+    dataRevision++;
+    _offset = serverOffset;
     doses
       ..clear()
       ..addAll(
@@ -322,6 +334,8 @@ class ApiCareStore extends CareStore {
           resource: row['kind'] as String,
           time: at,
           serverLabel: row['label'] as String,
+          durationSeconds: row['duration_seconds'] as int? ?? 0,
+          editPath: row['edit_path'] as String?,
           webRecordId: row['edit_path'] == null ? null : row['id'] as String,
           notes: row['notes'] as String,
           tags: (row['tags'] as List? ?? []).cast<String>(),
@@ -428,7 +442,17 @@ class ApiCareStore extends CareStore {
     values[kind == CareKind.note ? 'note' : 'notes'] = value.notes.trim();
     if (timed) {
       values['start'] = timer!.start.toUtc().toIso8601String();
-      values['end'] = serverNow.toUtc().toIso8601String();
+      final stopped =
+          value.stoppedTimerStart?.isAtSameMomentAs(timer.start) == true
+          ? value.stoppedAt
+          : null;
+      final end =
+          stopped != null &&
+              !stopped.isBefore(timer.start) &&
+              !stopped.isAfter(serverNow)
+          ? stopped
+          : serverNow;
+      values['end'] = end.toUtc().toIso8601String();
     } else if (quickFood) {
       final now = serverNow.toUtc().toIso8601String();
       values['start'] = now;

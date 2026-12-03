@@ -106,43 +106,12 @@ class _SummaryPanelState extends State<SummaryPanel>
     super.dispose();
   }
 
-  SummarySnapshot demo(DateTime now) {
-    final entries = widget.care.entries
-        .where((e) => e.childId == widget.care.childId)
-        .toList();
-    final latest = <String, DateTime?>{};
-    final rows = <Map<String, dynamic>>[];
-    for (final entry in entries) {
-      final kind = resourceKinds[entry.kind]!;
-      final at = entry.startedAt ?? entry.time;
-      final lastTime = entry.kind == CareKind.feeding ? entry.time : at;
-      if (!lastTime.isAfter(now) &&
-          (latest[kind] == null || lastTime.isAfter(latest[kind]!))) {
-        latest[kind] = lastTime;
-      }
-      rows.add({
-        'id': rows.length.toString(),
-        'kind': kind,
-        'start_at': at.toIso8601String(),
-        'end_at': entry.time.toIso8601String(),
-        'point': entry.startedAt == null,
-        'ongoing': false,
-      });
-    }
-    return SummarySnapshot(
-      day: summaryDay(now),
-      activities: rows,
-      latest: latest,
-      allowed: summaryKinds.toSet(),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final now = remote?.now ?? widget.care.clock();
-    final data = remote?.data ?? (widget.care.isDemo ? demo(now) : null);
+    final data = remote?.data;
     final names = {
       'feedings': l.summaryFeedings,
       'changes': l.summaryDiapers,
@@ -228,15 +197,13 @@ class _SummaryPanelState extends State<SummaryPanel>
                     'changes' => intervals['diaperMinutes'] as num?,
                     _ => null,
                   },
-                  active: widget.care.isDemo
-                      ? widget.care.startedAt(summaryCareKinds[kind]!) != null
-                      : data.activities.any(
-                          (row) =>
-                              row['kind'] == 'timers' &&
-                              row['ongoing'] == true &&
-                              timerKind(row['label'] as String? ?? '') ==
-                                  summaryCareKinds[kind],
-                        ),
+                  active: data.activities.any(
+                    (row) =>
+                        row['kind'] == 'timers' &&
+                        row['ongoing'] == true &&
+                        timerKind(row['label'] as String? ?? '') ==
+                            summaryCareKinds[kind],
+                  ),
                 ),
             ],
           ),

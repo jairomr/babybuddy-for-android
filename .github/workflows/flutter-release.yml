@@ -60,7 +60,7 @@ jobs:
           if (!$crt) { throw "Visual C++ redistributable runtime missing" }
           Copy-Item "$($crt.FullName)\*.dll" mobile/build/windows/x64/runner/Release/
           New-Item -ItemType Directory -Force dist
-          Compress-Archive -Path mobile/build/windows/x64/runner/Release/* -DestinationPath "dist/Maria-Morgana-$env:APP_VERSION-Windows-x64.zip"
+          Compress-Archive -Path mobile/build/windows/x64/runner/Release/* -DestinationPath "dist/Baby-Buddy-$env:APP_VERSION-Windows-x64.zip"
           $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (!(Test-Path $compiler)) { choco install innosetup --yes --no-progress }
           & $compiler "/DAppVersion=$env:APP_VERSION" tools/releases/windows.iss
@@ -90,7 +90,7 @@ jobs:
         run: |
           mkdir -p dist Payload
           cp -R mobile/build/ios/iphoneos/Runner.app Payload/
-          ditto -c -k --keepParent Payload "dist/Maria-Morgana-$APP_VERSION-iOS-unsigned.ipa"
+          ditto -c -k --keepParent Payload "dist/Baby-Buddy-$APP_VERSION-iOS-unsigned.ipa"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: release-ios
@@ -135,7 +135,7 @@ jobs:
           APP_VERSION: ${{ needs.validate.outputs.version }}
         run: |
           mkdir -p dist
-          cp mobile/build/app/outputs/flutter-apk/app-release.apk "dist/Maria-Morgana-$APP_VERSION-Android.apk"
+          cp mobile/build/app/outputs/flutter-apk/app-release.apk "dist/Baby-Buddy-$APP_VERSION-Android.apk"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: release-android
@@ -168,7 +168,7 @@ jobs:
           if gh release view "$RELEASE_TAG" --json isDraft >/tmp/release-state.json 2>/dev/null; then
             jq -e '.isDraft == true' /tmp/release-state.json >/dev/null || { echo 'Published releases are immutable; use a new version.' >&2; exit 1; }
           else
-            gh release create "$RELEASE_TAG" --verify-tag --draft --title "Maria Morgana $RELEASE_TAG" --notes-file tools/releases/NOTES.md
+            gh release create "$RELEASE_TAG" --verify-tag --draft --title "Baby Buddy $RELEASE_TAG" --notes-file tools/releases/NOTES.md
           fi
           gh release upload "$RELEASE_TAG" dist/* --clobber
           gh release edit "$RELEASE_TAG" --draft=false --latest

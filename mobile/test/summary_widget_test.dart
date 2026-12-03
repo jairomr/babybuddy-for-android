@@ -1,5 +1,6 @@
 import 'package:babybuddy_mobile/app/app.dart';
-import 'package:babybuddy_mobile/features/care/care_store.dart';
+import 'support/navigation_fakes.dart';
+import 'support/reminder_channel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/app/theme.dart';
@@ -11,8 +12,15 @@ import 'support/summary_fakes.dart';
 import 'support/countdown_fakes.dart';
 
 void main() {
+  mockReminderChannel();
   testWidgets('summary is reachable from bottom navigation', (tester) async {
-    final care = CareStore(clock: () => summaryNow);
+    final api = NavigationApi();
+    addTearDown(api.close);
+    final care = NavigationCare(api);
+    await care.initialize();
+    await care.storage.write('reminder-permission-offered-v1', {
+      'offered': true,
+    });
     addTearDown(care.dispose);
     await tester.pumpWidget(
       BabyBuddyApp(store: care, initialLocale: const Locale('pt')),

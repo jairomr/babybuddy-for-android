@@ -1,6 +1,7 @@
 {
+  "editRecord": "Upravit",
   "@@locale": "cs",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Dnes",
   "medications": "Léky",
   "history": "Deník",
@@ -482,5 +483,48 @@
   "noDayEvents": "Na tento den není nic naplánováno.",
   "childAgeYears": "{count, plural, zero{{count} let} one{{count} rok} other{{count} let}}",
   "childAgeMonths": "{count, plural, zero{{count} měsíců} one{{count} měsíc} other{{count} měsíců}}",
-  "childAgeDays": "{count, plural, zero{{count} dní} one{{count} den} other{{count} dní}}"
+  "childAgeDays": "{count, plural, zero{{count} dní} one{{count} den} other{{count} dní}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Připojit pomocí QR nebo tokenu",
+  "scanConnectionQr": "Naskenovat QR kód",
+  "scanConnectionHint": "Naskenujte kód v Připojených aplikacích.",
+  "cameraUnavailable": "Fotoaparát není dostupný. Povolte přístup nebo zadejte token.",
+  "connectedAppHint": "Vytvořte připojení v Baby Buddy: Připojené aplikace.",
+  "connectionToken": "Token připojení",
+  "pairingServerHint": "Před připojením ověřte adresu serveru.",
+  "invalidConnectionQr": "Neplatný kód připojení nebo token.",
+  "healthIncident": "Incident",
+  "healthIncidents": "Incidenty",
+  "healthMetrics": "Měření",
+  "healthCare": "Péče",
+  "healthWeight": "Hmotnost",
+  "healthHeight": "Výška",
+  "healthHead": "Obvod hlavy",
+  "healthTemperature": "Teplota",
+  "healthBmi": "BMI",
+  "healthSituation": "Situace",
+  "healthIntensity": "Intenzita (volitelné)",
+  "healthNotes": "Poznámky (volitelné)",
+  "healthNoSituations": "Žádné dostupné situace. Vytvořte jeden na platformě.",
+  "healthDate": "Datum",
+  "healthOptionalTime": "Čas (volitelné)",
+  "healthProfileUnit": "Jednotka:{unit}. Definováno profilem platformy.",
+  "healthChecked": "Zkontroloval jsem historii; tento záznam nebyl uložen",
+  "healthEvolution": "Evoluce",
+  "healthUnconverted": "Některé záznamy nemají rozpoznanou jednotku a nejsou vykresleny. Zůstávají v historii.",
+  "healthMetricsHint": "Klepnutím na kartu zobrazíte vývoj a historii.",
+  "healthRegister": "Záznam",
+  "healthAll": "všechny",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

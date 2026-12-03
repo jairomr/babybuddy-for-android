@@ -1,6 +1,7 @@
 {
+  "editRecord": "Edita",
   "@@locale": "ca",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Avui",
   "medications": "Medicaments",
   "history": "Diari",
@@ -482,5 +483,48 @@
   "noDayEvents": "No hi ha res programat per a aquest dia.",
   "childAgeYears": "{count, plural, zero{{count} anys} one{{count} any} other{{count} anys}}",
   "childAgeMonths": "{count, plural, zero{{count} mesos} one{{count} mes} other{{count} mesos}}",
-  "childAgeDays": "{count, plural, zero{{count} dies} one{{count} dia} other{{count} dies}}"
+  "childAgeDays": "{count, plural, zero{{count} dies} one{{count} dia} other{{count} dies}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Connecta amb QR o testimoni",
+  "scanConnectionQr": "Escaneja el codi QR",
+  "scanConnectionHint": "Escaneja el codi d’Aplicacions connectades.",
+  "cameraUnavailable": "Càmera no disponible. Permet l’accés o introdueix el testimoni.",
+  "connectedAppHint": "Crea una connexió a Baby Buddy: Aplicacions connectades.",
+  "connectionToken": "Testimoni de connexió",
+  "pairingServerHint": "Comprova l’adreça del servidor abans de connectar.",
+  "invalidConnectionQr": "Codi de connexió o testimoni no vàlid.",
+  "healthIncident": "Incident",
+  "healthIncidents": "Incidències",
+  "healthMetrics": "Mides",
+  "healthCare": "Atenció",
+  "healthWeight": "Pes",
+  "healthHeight": "Alçada",
+  "healthHead": "Circumferència del cap",
+  "healthTemperature": "Temperatura",
+  "healthBmi": "IMC",
+  "healthSituation": "Situació",
+  "healthIntensity": "Intensitat (opcional)",
+  "healthNotes": "Notes (opcional)",
+  "healthNoSituations": "No hi ha situacions disponibles. Creeu-ne un a la plataforma.",
+  "healthDate": "Data",
+  "healthOptionalTime": "Hora (opcional)",
+  "healthProfileUnit": "Unitat:{unit}. Definida pel perfil de plataforma.",
+  "healthChecked": "Vaig comprovar la història; aquest registre no s'ha desat",
+  "healthEvolution": "Evolució",
+  "healthUnconverted": "Alguns registres no tenen cap unitat reconeguda i no estan representats. Queden a la història.",
+  "healthMetricsHint": "Toca una targeta per veure l'evolució i la història.",
+  "healthRegister": "Registre",
+  "healthAll": "Tots",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'support/reminder_channel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,7 @@ Future<CareStore> launch(
   Size size = const Size(390, 844),
   ThemeMode theme = ThemeMode.light,
   double scale = 1,
+  CareStore? store,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -19,7 +21,7 @@ Future<CareStore> launch(
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  final store = CareStore(clock: () => DateTime(2026, 11, 29, 12));
+  store ??= TestCareStore(clock: () => DateTime(2026, 11, 29, 12));
   addTearDown(store.dispose);
   await tester.pumpWidget(
     BabyBuddyApp(
@@ -98,11 +100,11 @@ void main() {
       expect(store.draft(CareKind.diaper).color, '');
     },
   );
-  testWidgets('home exposes preserved feeding artwork and clear demo label', (
+  testWidgets('home exposes preserved feeding artwork and no demo label', (
     tester,
   ) async {
     await launch(tester);
-    expect(find.text('DEMONSTRAÇÃO'), findsOneWidget);
+    expect(find.text('DEMONSTRAÇÃO'), findsNothing);
     await tester.scrollUntilVisible(
       find.text('Um dia de cada vez.'),
       250,

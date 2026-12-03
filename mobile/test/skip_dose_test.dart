@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -142,7 +143,8 @@ void main() {
   testWidgets(
     'skip requires confirmation, cancellation preserves pending, history says not given',
     (tester) async {
-      final care = CareStore(demo: false, clock: () => skipNow)..childId = '1';
+      final care = TestCareStore(seedDoses: false, clock: () => skipNow)
+        ..childId = '1';
       final dose = skipFixture();
       care.doses.add(dose);
       addTearDown(care.dispose);
@@ -179,7 +181,7 @@ void main() {
   testWidgets('older API without capability does not offer skip', (
     tester,
   ) async {
-    final care = CareStore();
+    final care = TestCareStore();
     addTearDown(care.dispose);
     await tester.pumpWidget(
       MaterialApp(

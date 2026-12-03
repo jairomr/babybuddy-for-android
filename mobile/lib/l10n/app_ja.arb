@@ -1,6 +1,7 @@
 {
+  "editRecord": "編集",
   "@@locale": "ja",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "今日",
   "medications": "薬",
   "history": "日記",
@@ -482,5 +483,48 @@
   "noDayEvents": "この日の予定はありません。",
   "childAgeYears": "{count, plural, zero{{count} 年} one{{count} 年} other{{count} 年}}",
   "childAgeMonths": "{count, plural, zero{{count} か月} one{{count} か月} other{{count} か月}}",
-  "childAgeDays": "{count, plural, zero{{count} 日} one{{count} 日} other{{count} 日}}"
+  "childAgeDays": "{count, plural, zero{{count} 日} one{{count} 日} other{{count} 日}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "QRまたはトークンで接続",
+  "scanConnectionQr": "QRコードを読み取る",
+  "scanConnectionHint": "接続済みアプリに表示されたコードを読み取ってください。",
+  "cameraUnavailable": "カメラを利用できません。アクセスを許可するか、トークンを入力してください。",
+  "connectedAppHint": "Baby Buddy: 接続済みアプリで接続を作成してください。",
+  "connectionToken": "接続トークン",
+  "pairingServerHint": "接続前にサーバーのアドレスを確認してください。",
+  "invalidConnectionQr": "接続コードまたはトークンが無効です。",
+  "healthIncident": "事件",
+  "healthIncidents": "事件",
+  "healthMetrics": "測定",
+  "healthCare": "ケア",
+  "healthWeight": "重量",
+  "healthHeight": "高さ",
+  "healthHead": "頭囲",
+  "healthTemperature": "温度",
+  "healthBmi": "BMI",
+  "healthSituation": "状況",
+  "healthIntensity": "強度 (オプション)",
+  "healthNotes": "注記 (オプション)",
+  "healthNoSituations": "利用可能な状況はありません。プラットフォーム上に作成します。",
+  "healthDate": "日付",
+  "healthOptionalTime": "時間 (オプション)",
+  "healthProfileUnit": "単位:{unit}。プラットフォーム プロファイルによって定義されます。",
+  "healthChecked": "履歴を確認してみました。この記録は保存されませんでした",
+  "healthEvolution": "進化",
+  "healthUnconverted": "一部のレコードには認識される単位がないため、プロットされません。それらは歴史に残ります。",
+  "healthMetricsHint": "カードをタップすると進化と歴史が表示されます。",
+  "healthRegister": "記録",
+  "healthAll": "すべて",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

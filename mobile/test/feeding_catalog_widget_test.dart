@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/features/care/care_editor.dart';
@@ -6,7 +7,7 @@ import 'package:babybuddy_mobile/features/feeding/feeding_options.dart';
 import 'package:babybuddy_mobile/features/feeding/food_portions_editor.dart';
 import 'package:babybuddy_mobile/l10n/app_localizations.dart';
 
-class CatalogStore extends CareStore {
+class CatalogStore extends TestCareStore {
   @override
   Future<FeedingOptions> feedingOptions() async => const FeedingOptions(
     supported: true,

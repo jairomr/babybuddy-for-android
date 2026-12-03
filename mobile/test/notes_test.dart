@@ -6,6 +6,29 @@ import 'support/notes_fakes.dart';
 
 void main() {
   test(
+    'edited note date survives reopening and is sent with the same record',
+    () async {
+      final api = NotesFakeApi();
+      addTearDown(api.close);
+      final storage = NotesMemoryStorage();
+      final first = NotesStore(api, '7', id: '3', storage: storage);
+      await first.load();
+      first.updateTime('2026-11-28T09:28:04');
+      await first.persist();
+      first.dispose();
+      final restored = NotesStore(api, '7', id: '3', storage: storage);
+      addTearDown(restored.dispose);
+      await restored.load();
+      expect(restored.values['time'], '2026-11-28T09:28:04');
+      expect(await restored.save(), true);
+      final fields = api.writes.single['fields'] as Map;
+      expect(
+        jsonDecode((fields['values'] as List).single)['time'],
+        '2026-11-28T09:28:04',
+      );
+    },
+  );
+  test(
     'selection enforces the current 10 MB per-file and 90 MB aggregate limits',
     () async {
       final api = NotesFakeApi();

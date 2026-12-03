@@ -30,7 +30,11 @@ class PlatformBrowser {
   }
 
   static Future<void> openSection(String address, String section) async {
-    if (!['custom-activities', 'resources/baths'].contains(section)) {
+    if (![
+      'custom-activities',
+      'resources/baths',
+      'countdowns',
+    ].contains(section)) {
       throw const FormatException('Invalid section');
     }
     await launch(

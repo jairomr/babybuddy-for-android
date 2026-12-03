@@ -1,6 +1,7 @@
 {
+  "editRecord": "Редагувати",
   "@@locale": "uk",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Сьогодні",
   "medications": "ліки",
   "history": "журнал",
@@ -482,5 +483,48 @@
   "noDayEvents": "На цей день нічого не заплановано.",
   "childAgeYears": "{count, plural, zero{{count} років} one{{count} рік} other{{count} років}}",
   "childAgeMonths": "{count, plural, zero{{count} місяців} one{{count} місяць} other{{count} місяців}}",
-  "childAgeDays": "{count, plural, zero{{count} днів} one{{count} день} other{{count} днів}}"
+  "childAgeDays": "{count, plural, zero{{count} днів} one{{count} день} other{{count} днів}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Підключитися через QR або токен",
+  "scanConnectionQr": "Сканувати QR-код",
+  "scanConnectionHint": "Відскануйте код у підключених застосунках.",
+  "cameraUnavailable": "Камера недоступна. Дозвольте доступ або введіть токен.",
+  "connectedAppHint": "Створіть підключення в Baby Buddy: Підключені застосунки.",
+  "connectionToken": "Токен підключення",
+  "pairingServerHint": "Перевірте адресу сервера перед підключенням.",
+  "invalidConnectionQr": "Неправильний код підключення або токен.",
+  "healthIncident": "Інцидент",
+  "healthIncidents": "Інциденти",
+  "healthMetrics": "Вимірювання",
+  "healthCare": "Догляд",
+  "healthWeight": "вага",
+  "healthHeight": "Висота",
+  "healthHead": "Окружність голови",
+  "healthTemperature": "температура",
+  "healthBmi": "ІМТ",
+  "healthSituation": "Ситуація",
+  "healthIntensity": "Інтенсивність (необов'язково)",
+  "healthNotes": "Примітки (необов'язково)",
+  "healthNoSituations": "Немає доступних ситуацій. Створіть його на платформі.",
+  "healthDate": "Дата",
+  "healthOptionalTime": "Час (необов'язково)",
+  "healthProfileUnit": "Одиниця:{unit}. Визначається профілем платформи.",
+  "healthChecked": "Я перевірив історію; цей запис не зберігся",
+  "healthEvolution": "Еволюція",
+  "healthUnconverted": "Деякі записи не мають розпізнаних одиниць і не наносяться на графіку. Вони залишаються в історії.",
+  "healthMetricsHint": "Торкніться картки, щоб побачити еволюцію та історію.",
+  "healthRegister": "запис",
+  "healthAll": "все",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

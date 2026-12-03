@@ -22,6 +22,22 @@
   de classes, arquivos, métodos e testes. Textos de interface devem ser
   localizáveis, com inglês como fonte e português brasileiro como tradução.
 
+## Telas do Flutter e validação no Jatobá
+
+- Não criar telas, modos ou fluxos de demonstração no Flutter. Usar as telas
+  que o usuário acessa pelo fluxo normal do aplicativo.
+- Para apresentar ou validar uma tela, abrir o app Flutter, conectar ao servidor
+  de testes do Jatobá pelo próprio app e usar os dados cadastrados nesse
+  servidor. Percorrer o fluxo e conferir os controles, as permissões e o
+  resultado das ações na sessão conectada.
+- Aplicar a mesma regra às prévias e à reprodução das telas no Penpot. Usar
+  o Dart da tela para montar os componentes editáveis e conferir o resultado
+  com o app conectado. Um mock, uma imagem ou um teste isolado de widget não
+  comprova que a tela entregue funciona nesse fluxo.
+- Se o servidor de testes estiver indisponível ou faltar um dado necessário,
+  registrar o que ficou sem validação. Não substituir a tela por uma simulação
+  nem usar a instalação da família para testar gravações.
+
 ## Requisito de produto: preservar a mecânica dos registros
 
 - O usuário considera a mecânica atual de registrar amamentação, alimentação
@@ -216,8 +232,9 @@ Flutter; usar integração nativa somente onde houver necessidade demonstrada.
   antecipada, idempotência, conflitos entre cuidadores e horário do servidor.
 - Começar este incremento após a fundação e a autenticação; ele pode ser
   entregue junto da fase 3 e não depende da migração completa do calendário.
-- A implementação da interface está autorizada. Na demonstração, identificar
-  registros como simulados e nunca enviar administrações ao backend real.
+- A implementação da interface está autorizada. Para validar a administração de
+  uma dose, usar um tratamento cadastrado no servidor de testes do Jatobá e
+  conferir no app o estado retornado pela API após a confirmação.
 
 ### 4. Interface e recursos complementares
 
@@ -666,3 +683,74 @@ ativação nas outras plataformas. Alertas em tela continuam funcionando.
 Planos em feature031 e procedimento em tools/releases/README.md. A publicação
 só é concluída após conferir jobs e arquivos efetivos da Release. Testes em
 aparelhos iOS/Windows e futura assinatura Apple permanecem separados.
+
+## Widgets Android e nome original — feature032
+
+Nome solicitado volta a Baby Buddy, versão 3.0.0+28; preservar applicationId,
+assinatura e ícone atual. Widgets por conta/servidor/criança: alimentação inicia
+no widget e Parar abre o app para método, com horário de término preservado no
+rascunho. Fralda oferece xixi/cocô/cor e Salvar diretamente. Comida abre formulário
+pré-selecionado sem timer para completar e salvar. Atalho fixado abre a criança.
+
+Escritas de widget usam sessão segura existente e API real, com confirmação do
+servidor, bloqueio durante envio e sem reenvio automático após resposta incerta.
+Nenhuma credencial é copiada para RemoteViews/intents. Widgets de outra conta ou
+criança removida não podem redirecionar o registro para outra criança. Atualizar
+timer consulta o servidor; não há polling contínuo com o app fechado. Testes e
+builds no Docker Jatobá; teste no launcher/dispositivo real é evidência separada.
+Plano e resultados em `.spec/features/032-home-widgets/`.
+
+Feature032 entregue em APK release 3.0.0+28 na LAN: análise aprovada, suíte com
+179 testes Dart/widgets e três novos cenários de navegação (nove casos pertinentes
+revalidados), 16 testes nativos e três prévias Android inspecionadas. Nome,
+versionCode, arquiteturas e assinatura conferidos. ADB sem dispositivos e KVM
+ausente; interação real no launcher/serviço ainda pendente. Sem nova publicação
+GitHub/iOS/Windows nesta entrega. Evidências completas em feature032/tasks.md.
+
+
+## Cards dos widgets — feature 033
+
+Widgets seguem o tema claro/escuro/sistema e os cards do app. Fralda oferece
+xixi, cocô, todas as cores, pomada e Salvar diretamente. Alimentação e fralda
+mostram tempo desde o último registro confirmado e sua data/hora; alimentação
+conta desde o fim, separada do timer ativo. Intervalos do perfil: verde antes
+de 80%, amarelo desde 80%, vermelho após ultrapassar; meta diária de fraldas
+tem precedência. Redesenho local não consulta servidor; sincronização pelo app
+ou atualizar do widget. Alarmes inexatos podem atrasar a mudança visual.
+
+APK 3.0.1+29 compilado no Docker Jatobá, análise limpa, 184 testes Flutter
+aprovados (47 condicionais ignorados), 19 nativos e prévias claro/escuro.
+Assinatura preservada. Evidências em .spec/features/033-widget-care-cards/.
+Validação física no launcher permanece pendente; widgets existentes podem
+exigir redimensionamento ou adição novamente.
+
+## QR App Pairing — 2026-12-01
+
+Feature 034 adiciona conexão Android por QR/token individual, mantendo senha.
+Exige backend feature 043 (`POST /api/v2/session/connect/`), ainda sem implantação
+nesta tarefa. Sessões vinculadas são invalidadas por revogação/rotação. Token não
+é persistido no aparelho. Validação Docker Jatobá: 195 testes Flutter, 11 unidades
+direcionadas com cobertura >=95%, 19 testes nativos e integração HTTP real com
+backend descartável. Prévia de login, pareamento e erro de câmera em claro/escuro.
+Captura em aparelho físico continua pendente. Detalhes e APK em feature 034.
+
+## Atualização SSE dos widgets — feature035
+
+Usuário autorizou em02/12/2026 implementar SSE no aplicativo e no projeto irmão
+(API feature046). Avisos invalidam leituras de crianças, alimentação, fraldas e
+timers; consultar REST para dados confirmados. Reconexão com último ID, leituras
+agrupadas, sem repetir escritas. Corrigir amostragem do relógio antes das próximas
+requisições/gravação para não descontar latência do tempo desde a última troca.
+
+Android usa serviço dataSync com notificação para widgets e recuperação periódica
+via JobScheduler (15min solicitados, inexatos). Logout/último widget cancelam ambos;
+limites Android/Doze continuam aplicáveis, sem promessa de SSE permanente. Não
+confundir testes de parser/HTTP/Robolectric com entrega no launcher físico.
+Fontes e evidências em `.spec/features/035-widget-live-updates/`. Não houve
+implantação da API de produção nesta tarefa.
+
+APK3.0.3+31 entregue na LAN, assinatura preservada e SHA256 do download conferido.
+202 testes Flutter,26 nativos, contrato HTTP SSE por Nginx e análise aprovados;
+ajustes finais tiveram13 testes pertinentes e análise repetidos. Backend: sete
+unidades com100% de cobertura e32 regressões/integrações aprovadas. Não confundir
+APK entregue com API implantada ou atualização comprovada no aparelho físico.

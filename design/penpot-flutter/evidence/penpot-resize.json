@@ -1,0 +1,12 @@
+{
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"result\": [\n    {\n      \"key\": \"home\",\n      \"width\": 319.9999905048353,\n      \"overflow\": []\n    },\n    {\n      \"key\": \"profile\",\n      \"width\": 319.9999905048353,\n      \"overflow\": []\n    },\n    {\n      \"key\": \"food\",\n      \"width\": 319.9999905048362,\n      \"overflow\": []\n    },\n    {\n      \"key\": \"menu\",\n      \"width\": 320.00000174949355,\n      \"overflow\": []\n    },\n    {\n      \"key\": \"login\",\n      \"width\": 319.9999905048354,\n      \"overflow\": []\n    },\n    {\n      \"component\": \"PrimaryButton\",\n      \"width\": 159.99999437576662,\n      \"labelWidth\": 131.99998057326258,\n      \"centerDelta\": -0.0000061622873772648745\n    }\n  ],\n  \"log\": \"\"\n}"
+      }
+    ]
+  },
+  "jsonrpc": "2.0",
+  "id": 1
+}

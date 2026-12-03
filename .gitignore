@@ -42,3 +42,5 @@ pkg_pumping.png
 
 # Local conversation attachments are not application sources.
 .codex-attachments/
+/.env
+/.agets/

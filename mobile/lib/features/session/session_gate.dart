@@ -1,3 +1,4 @@
+import '../home_widgets/home_widgets.dart';
 import '../../l10n/language_select.dart';
 import 'package:flutter/material.dart';
 import '../../core/network/babybuddy_api.dart';
@@ -6,6 +7,8 @@ import '../../l10n/app_localizations.dart';
 import '../care/api_care_store.dart';
 import '../care/care_screen.dart';
 import 'session_storage.dart';
+import 'app_pairing.dart';
+import 'app_pairing_screen.dart';
 import '../reminders/reminder_service.dart';
 
 class SessionGate extends StatefulWidget {
@@ -15,11 +18,13 @@ class SessionGate extends StatefulWidget {
     required this.onTheme,
     required this.onLocale,
     this.storage = const SessionStorage(),
+    this.apiFactory = BabyBuddyApi.new,
   });
   final ThemeMode theme;
   final ValueChanged<ThemeMode> onTheme;
   final ValueChanged<Locale?> onLocale;
   final SessionStorage storage;
+  final BabyBuddyApi Function(String) apiFactory;
   @override
   State<SessionGate> createState() => _SessionGateState();
 }
@@ -48,7 +53,7 @@ class _SessionGateState extends State<SessionGate> {
       final saved = await widget.storage.read('session');
       if (saved != null) {
         address.text = saved['address'] as String;
-        api = BabyBuddyApi(address.text)..importSession(saved);
+        api = widget.apiFactory(address.text)..importSession(saved);
         if (mounted) {
           api!.language = platformLanguageTag(Localizations.localeOf(context));
         }
@@ -95,7 +100,7 @@ class _SessionGateState extends State<SessionGate> {
     try {
       await ReminderService.clear();
       api?.close();
-      api = BabyBuddyApi(address.text)..language = language;
+      api = widget.apiFactory(address.text)..language = language;
       await api!.login(user.text, password.text);
       password.clear();
       await connect();
@@ -108,6 +113,7 @@ class _SessionGateState extends State<SessionGate> {
 
   Future<void> logout() async {
     await store?.persistDrafts();
+    await HomeWidgets.clear();
     await ReminderService.clear();
     // Local logout remains possible when the server is unavailable.
     try {
@@ -125,6 +131,23 @@ class _SessionGateState extends State<SessionGate> {
       error = null;
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => old?.dispose());
+  }
+
+  Future<void> pair(AppPairing pairing) async {
+    final language = platformLanguageTag(Localizations.localeOf(context));
+    await ReminderService.clear();
+    api?.close();
+    api = widget.apiFactory(pairing.address)..language = language;
+    try {
+      await api!.pair(pairing.key, ingressCookie: pairing.ingressCookie);
+      await connect();
+      address.text = pairing.address;
+      password.clear();
+    } catch (_) {
+      api?.close();
+      api = null;
+      rethrow;
+    }
   }
 
   @override
@@ -253,6 +276,21 @@ class _SessionGateState extends State<SessionGate> {
                       FilledButton(
                         onPressed: busy ? null : login,
                         child: Text(busy ? l.connecting : l.signIn),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: busy
+                            ? null
+                            : () => Navigator.of(context).push<void>(
+                                MaterialPageRoute(
+                                  builder: (_) => AppPairingScreen(
+                                    initialAddress: address.text,
+                                    onConnect: pair,
+                                  ),
+                                ),
+                              ),
+                        icon: const Icon(Icons.qr_code),
+                        label: Text(l.connectWithToken),
                       ),
                       if (busy)
                         const Padding(

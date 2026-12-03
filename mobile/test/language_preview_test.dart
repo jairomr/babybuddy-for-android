@@ -1,9 +1,9 @@
+import 'support/test_care_store.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/app/app.dart';
-import 'package:babybuddy_mobile/features/care/care_store.dart';
 import 'support/reminder_channel.dart';
 
 void main() {
@@ -29,7 +29,7 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        final store = CareStore(clock: () => DateTime(2026, 12, 1, 12));
+        final store = TestCareStore(clock: () => DateTime(2026, 12, 1, 12));
         addTearDown(store.dispose);
         await tester.pumpWidget(
           RepaintBoundary(

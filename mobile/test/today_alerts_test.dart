@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/app/app.dart';
@@ -144,7 +145,7 @@ void main() {
     'Today shows eligible doses at top and removes a confirmed card; medication tab keeps all',
     (tester) async {
       final now = DateTime(2026, 12, 1, 12);
-      final care = CareStore(clock: () => now)..doses.clear();
+      final care = TestCareStore(clock: () => now)..doses.clear();
       addTearDown(care.dispose);
       care.doses.addAll([
         ScheduledDose(

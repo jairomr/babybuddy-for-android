@@ -1,6 +1,7 @@
 {
+  "editRecord": "Szerkesztés",
   "@@locale": "hu",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Ma",
   "medications": "Gyógyszerek",
   "history": "Journal",
@@ -482,5 +483,48 @@
   "noDayEvents": "Erre a napra nincs esemény.",
   "childAgeYears": "{count, plural, zero{{count} év} one{{count} év} other{{count} év}}",
   "childAgeMonths": "{count, plural, zero{{count} hónap} one{{count} hónap} other{{count} hónap}}",
-  "childAgeDays": "{count, plural, zero{{count} nap} one{{count} nap} other{{count} nap}}"
+  "childAgeDays": "{count, plural, zero{{count} nap} one{{count} nap} other{{count} nap}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Csatlakozás QR-kóddal vagy tokennel",
+  "scanConnectionQr": "QR-kód beolvasása",
+  "scanConnectionHint": "Olvasd be a kódot a Csatlakoztatott alkalmazások oldalon.",
+  "cameraUnavailable": "A kamera nem érhető el. Engedélyezd vagy add meg a tokent.",
+  "connectedAppHint": "Hozz létre kapcsolatot: Baby Buddy: Csatlakoztatott alkalmazások.",
+  "connectionToken": "Kapcsolati token",
+  "pairingServerHint": "Csatlakozás előtt ellenőrizd a szerver címét.",
+  "invalidConnectionQr": "Érvénytelen kapcsolati kód vagy token.",
+  "healthIncident": "Incidens",
+  "healthIncidents": "Incidensek",
+  "healthMetrics": "Mérések",
+  "healthCare": "Gondozás",
+  "healthWeight": "Súly",
+  "healthHeight": "Magasság",
+  "healthHead": "Fej kerülete",
+  "healthTemperature": "Hőmérséklet",
+  "healthBmi": "BMI",
+  "healthSituation": "Helyzet",
+  "healthIntensity": "Intenzitás (opcionális)",
+  "healthNotes": "Megjegyzések (opcionális)",
+  "healthNoSituations": "Nincsenek elérhető helyzetek. Hozzon létre egyet a platformon.",
+  "healthDate": "Dátum",
+  "healthOptionalTime": "Idő (opcionális)",
+  "healthProfileUnit": "Egység:{unit}. A platform profilja határozza meg.",
+  "healthChecked": "Megnéztem az előzményeket; ez a rekord nem lett elmentve",
+  "healthEvolution": "Evolúció",
+  "healthUnconverted": "Egyes rekordoknak nincs felismert egysége, és nincsenek ábrázolva. A történelemben maradnak.",
+  "healthMetricsHint": "Koppintson egy kártyára az evolúció és a történelem megtekintéséhez.",
+  "healthRegister": "Felvétel",
+  "healthAll": "Mind",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

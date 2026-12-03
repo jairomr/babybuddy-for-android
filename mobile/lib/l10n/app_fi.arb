@@ -1,6 +1,7 @@
 {
+  "editRecord": "Muokkaa",
   "@@locale": "fi",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "tänään",
   "medications": "Lääkkeet",
   "history": "Journal",
@@ -482,5 +483,48 @@
   "noDayEvents": "Tälle päivälle ei ole tapahtumia.",
   "childAgeYears": "{count, plural, zero{{count} vuotta} one{{count} vuosi} other{{count} vuotta}}",
   "childAgeMonths": "{count, plural, zero{{count} kuukautta} one{{count} kuukausi} other{{count} kuukautta}}",
-  "childAgeDays": "{count, plural, zero{{count} päivää} one{{count} päivä} other{{count} päivää}}"
+  "childAgeDays": "{count, plural, zero{{count} päivää} one{{count} päivä} other{{count} päivää}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Yhdistä QR-koodilla tai tunnisteella",
+  "scanConnectionQr": "Skannaa QR-koodi",
+  "scanConnectionHint": "Skannaa koodi Yhdistetyt sovellukset -näkymässä.",
+  "cameraUnavailable": "Kamera ei ole käytettävissä. Salli käyttö tai syötä tunniste.",
+  "connectedAppHint": "Luo yhteys kohdassa Baby Buddy: Yhdistetyt sovellukset.",
+  "connectionToken": "Yhteyden tunniste",
+  "pairingServerHint": "Tarkista palvelimen osoite ennen yhdistämistä.",
+  "invalidConnectionQr": "Virheellinen yhteyskoodi tai tunniste.",
+  "healthIncident": "Tapahtuma",
+  "healthIncidents": "Tapahtumat",
+  "healthMetrics": "Mittaukset",
+  "healthCare": "Hoito",
+  "healthWeight": "Paino",
+  "healthHeight": "Korkeus",
+  "healthHead": "Pään ympärysmitta",
+  "healthTemperature": "Lämpötila",
+  "healthBmi": "BMI",
+  "healthSituation": "Tilanne",
+  "healthIntensity": "Intensiteetti (valinnainen)",
+  "healthNotes": "Huomautuksia (valinnainen)",
+  "healthNoSituations": "Ei tilanteita saatavilla. Luo sellainen alustalle.",
+  "healthDate": "Päivämäärä",
+  "healthOptionalTime": "Aika (valinnainen)",
+  "healthProfileUnit": "Yksikkö:{unit}. Määrittää alustan profiilin.",
+  "healthChecked": "Tarkistin historian; tätä tietuetta ei tallennettu",
+  "healthEvolution": "Evoluutio",
+  "healthUnconverted": "Joillakin tietueilla ei ole tunnistettua yksikköä, eikä niitä ole piirretty. Ne jäävät historiaan.",
+  "healthMetricsHint": "Napauta korttia nähdäksesi kehityksen ja historian.",
+  "healthRegister": "Record",
+  "healthAll": "Kaikki",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

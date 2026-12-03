@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'support/reminder_channel.dart';
 import 'dart:io';
 import 'package:babybuddy_mobile/features/events/events_screen.dart';
@@ -11,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/app/app.dart';
-import 'package:babybuddy_mobile/features/care/care_store.dart';
 import 'package:babybuddy_mobile/core/care_icon.dart';
 import 'package:babybuddy_mobile/features/session/session_gate.dart';
 import 'package:babybuddy_mobile/features/session/session_storage.dart';
@@ -73,7 +73,7 @@ void main() {
         find.byKey(const Key('login-preview')),
         matchesGoldenFile('previews/login-${theme.name}.png'),
       );
-      final store = CareStore(clock: () => DateTime(2026, 11, 29, 12));
+      final store = TestCareStore(clock: () => DateTime(2026, 11, 29, 12));
       addTearDown(store.dispose);
       await tester.pumpWidget(
         RepaintBoundary(

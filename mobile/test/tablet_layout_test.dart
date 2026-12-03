@@ -9,15 +9,54 @@ import 'support/navigation_fakes.dart';
 import 'support/reminder_channel.dart';
 import 'widget_test.dart' show launch;
 
+class TabletApi extends NavigationApi {
+  @override
+  Future<Map<String, dynamic>> request(
+    String path, {
+    Map<String, dynamic>? json,
+    Map<String, String>? form,
+  }) async {
+    if (path == 'workspace/resources/timers/' && form != null) return {'id': 1};
+    if (path == 'workspace/timers/1/status/') {
+      return {'start_at': navigationNow.toIso8601String()};
+    }
+    if (path.startsWith('workspace/resources/timers/?')) {
+      return {'rows': [], 'count': 0, 'page_size': 20};
+    }
+    if (path.startsWith('upcoming/')) {
+      return {
+        'server_now': navigationNow.toIso8601String(),
+        'doses': [],
+        'events': [],
+      };
+    }
+    return super.request(path, json: json, form: form);
+  }
+}
+
+Future<NavigationCare> launchSummary(
+  WidgetTester tester, {
+  required Size size,
+  double scale = 1,
+}) async {
+  final api = TabletApi();
+  addTearDown(api.close);
+  final care = NavigationCare(api);
+  await care.initialize();
+  await care.storage.write('reminder-permission-offered-v1', {'offered': true});
+  await launch(tester, size: size, scale: scale, store: care);
+  return care;
+}
+
 void main() {
   mockReminderChannel();
   testWidgets(
     'tablet care columns retain timer and diaper draft across window resize',
     (tester) async {
-      final care = await launch(tester, size: const Size(1280, 800));
+      final care = await launchSummary(tester, size: const Size(1280, 800));
       expect(find.byType(NavigationRail), findsOneWidget);
       expect(find.byType(NavigationBar), findsNothing);
-      care.start(CareKind.feeding);
+      await care.start(CareKind.feeding);
       care.setDiaper(wet: true, solid: true);
       await tester.pumpAndSettle();
       final started = care.startedAt(CareKind.feeding);
@@ -74,7 +113,7 @@ void main() {
   testWidgets(
     'tablet large text and low split window keep navigation reachable',
     (tester) async {
-      await launch(tester, size: const Size(1024, 600), scale: 1.6);
+      await launchSummary(tester, size: const Size(1024, 600), scale: 1.6);
       await tester.tap(find.text('Resumo').last);
       await tester.pumpAndSettle();
       final first = tester.getTopLeft(

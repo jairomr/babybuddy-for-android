@@ -1,3 +1,4 @@
+import 'bath_time_button.dart';
 import '../../core/adaptive_layout.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -56,23 +57,13 @@ class _BathScreenState extends State<BathScreen> with WidgetsBindingObserver {
   }
 
   Future<void> pickTime() async {
-    final initial = (store.occurredAt ?? store.now).toLocal();
-    final day = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: DateTime(1900),
-      lastDate: store.now.toLocal(),
+    final next = await pickBathTime(
+      context,
+      (store.occurredAt ?? store.now).toLocal(),
+      latest: store.now.toLocal(),
+      preserveSeconds: false,
     );
-    if (day == null || !mounted) return;
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(initial),
-    );
-    if (time != null) {
-      store.update(
-        time: DateTime(day.year, day.month, day.day, time.hour, time.minute),
-      );
-    }
+    if (next != null && mounted) store.update(time: next);
   }
 
   @override
@@ -112,13 +103,11 @@ class _BathScreenState extends State<BathScreen> with WidgetsBindingObserver {
               ),
             if (ready && !store.supported) Text(l.featureUnavailable),
             if (ready && store.canAdd) ...[
-              OutlinedButton.icon(
+              BathTimeButton(
                 key: const Key('bath-time'),
+                at: (store.occurredAt ?? store.now).toLocal(),
+                label: l.bathTime,
                 onPressed: store.saving || store.uncertain ? null : pickTime,
-                icon: const Icon(Icons.schedule),
-                label: Text(
-                  '${l.bathTime}: ${date(store.occurredAt ?? store.now)}',
-                ),
               ),
               const SizedBox(height: 12),
               TextField(

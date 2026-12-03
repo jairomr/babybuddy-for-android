@@ -1,0 +1,6 @@
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="220dp" android:minHeight="128dp" android:minResizeWidth="220dp" android:minResizeHeight="128dp"
+    android:targetCellWidth="3" android:targetCellHeight="2" android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/care_widget" android:previewLayout="@layout/care_widget"
+    android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
+    android:widgetFeatures="reconfigurable" android:configure="org.babybuddy.preview.babybuddy_mobile.CareWidgetConfigureActivity" />

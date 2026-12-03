@@ -1,3 +1,4 @@
+import 'care_events.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -16,7 +17,12 @@ class ApiUpload {
 }
 
 class ApiException implements Exception {
-  const ApiException(this.status, {this.uncertain = false});
+  const ApiException(
+    this.status, {
+    this.uncertain = false,
+    this.messages = const [],
+  });
+  final List<String> messages;
   final int status;
   final bool uncertain;
   @override
@@ -37,6 +43,7 @@ class BabyBuddyApi {
   String csrf = '';
   String language = 'pt-br';
   String? username;
+  bool supportsCareEvents = false;
 
   static Uri normalizeAddress(String address) {
     var text = address.trim();
@@ -167,8 +174,28 @@ class BabyBuddyApi {
           .join()
           .timeout(const Duration(seconds: 25));
       if (response.statusCode < 200 || response.statusCode >= 300) {
+        final messages = <String>[];
+        if (response.statusCode == 422) {
+          try {
+            final data = jsonDecode(body);
+            final errors = data is Map ? data['errors'] : null;
+            if (errors is Map) {
+              for (final items in errors.values.whereType<List>()) {
+                messages.addAll(
+                  items
+                      .whereType<String>()
+                      .map((s) => s.replaceAll(RegExp(r'<[^>]+>'), '').trim())
+                      .where((s) => s.isNotEmpty),
+                );
+              }
+            }
+          } on FormatException {
+            /* Use the localized fallback for non-JSON responses. */
+          }
+        }
         throw ApiException(
           response.statusCode,
+          messages: messages,
           uncertain: write && response.statusCode >= 500,
         );
       }
@@ -187,6 +214,35 @@ class BabyBuddyApi {
       throw const ApiException(495);
     } on HttpException {
       throw ApiException(0, uncertain: write);
+    }
+  }
+
+  final Set<HttpClient> _eventClients = {};
+
+  Stream<CareEvent> careEvents(String? lastId) async* {
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 15);
+    _eventClients.add(client);
+    try {
+      final uri = base.resolve('api/v2/care-events/');
+      final request = await client.getUrl(uri);
+      _authorize(request, uri);
+      request.headers.set(HttpHeaders.acceptHeader, 'text/event-stream');
+      if (lastId != null) request.headers.set('Last-Event-ID', lastId);
+      final response = await request.close().timeout(
+        const Duration(seconds: 25),
+      );
+      if ([401, 403].contains(response.statusCode)) {
+        throw const CareSessionExpired();
+      }
+      if (response.statusCode != 200 ||
+          response.headers.contentType?.mimeType != 'text/event-stream') {
+        throw ApiException(response.statusCode);
+      }
+      yield* decodeCareEvents(response.timeout(const Duration(seconds: 30)));
+    } finally {
+      _eventClients.remove(client);
+      client.close(force: true);
     }
   }
 
@@ -333,6 +389,7 @@ class BabyBuddyApi {
 
   Future<bool> session() async {
     final data = await request('session/');
+    supportsCareEvents = data['care_events_supported'] == true;
     csrf = data['csrf_token'] as String;
     username = data['username'] as String?;
     return username != null;
@@ -347,6 +404,25 @@ class BabyBuddyApi {
     if (!await session()) throw const ApiException(401);
   }
 
+  Future<void> pair(String key, {String? ingressCookie}) async {
+    _cookies.clear();
+    if (ingressCookie != null) {
+      _cookies['ingress_session'] = Cookie('ingress_session', ingressCookie)
+        ..path = base.path
+        ..secure = base.scheme == 'https';
+    }
+    try {
+      await session();
+      await request('session/connect/', json: {'key': key});
+      if (!await session()) throw const ApiException(401);
+    } catch (_) {
+      _cookies.clear();
+      csrf = '';
+      username = null;
+      rethrow;
+    }
+  }
+
   Future<void> logout() async {
     await request('session/logout/', json: {});
     _cookies.clear();
@@ -354,5 +430,11 @@ class BabyBuddyApi {
     username = null;
   }
 
-  void close() => _client.close(force: true);
+  void close() {
+    for (final client in _eventClients) {
+      client.close(force: true);
+    }
+    _eventClients.clear();
+    _client.close(force: true);
+  }
 }

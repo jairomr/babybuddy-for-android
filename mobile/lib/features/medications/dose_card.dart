@@ -96,13 +96,14 @@ class _DoseCardState extends State<DoseCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        dose.title ?? l.sampleMedicine,
+                        dose.title ?? l.medications,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      Text(
-                        dose.detail ?? l.sampleDose,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
+                      if (dose.detail?.isNotEmpty == true)
+                        Text(
+                          dose.detail!,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                     ],
                   ),
                 ),
@@ -115,7 +116,7 @@ class _DoseCardState extends State<DoseCard> {
             ),
             const SizedBox(height: 4),
             Text(
-              '${widget.store.childNames[dose.childId]}${widget.store.isDemo ? ' · ${l.sampleChild}' : ''}',
+              widget.store.childNames[dose.childId] ?? '',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
@@ -187,8 +188,6 @@ class _DoseCardState extends State<DoseCard> {
                     ? l.skipDoseHint
                     : future
                     ? l.earlyHint
-                    : widget.store.isDemo
-                    ? l.confirmHint
                     : l.realConfirmHint,
               ),
               if (earlier)
@@ -235,11 +234,7 @@ class _DoseCardState extends State<DoseCard> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    skipping
-                                        ? l.doseNotGiven
-                                        : widget.store.isDemo
-                                        ? l.doseSaved
-                                        : l.realDoseSaved,
+                                    skipping ? l.doseNotGiven : l.realDoseSaved,
                                   ),
                                 ),
                               );

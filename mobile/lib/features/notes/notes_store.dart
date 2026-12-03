@@ -99,6 +99,12 @@ class NotesStore extends ChangeNotifier {
       tags = noteTagNames(tagField?['value'] as String? ?? '');
       final draft = await storage.read(draftKey);
       if (draft != null && canChange) {
+        if (id != null &&
+            values.containsKey('time') &&
+            draft['editedTime'] is String) {
+          editedTime = draft['editedTime'] as String;
+          values['time'] = editedTime;
+        }
         text = draft['text'] as String? ?? text;
         tags = (draft['tags'] as List? ?? tags).cast<String>();
         pending = (draft['files'] as List? ?? [])
@@ -120,6 +126,7 @@ class NotesStore extends ChangeNotifier {
 
   Future<void> persist() {
     final snapshot = {
+      if (editedTime != null) 'editedTime': editedTime,
       'text': text,
       'tags': List<String>.from(tags),
       'files': pending.map((f) => f.toJson()).toList(),
@@ -132,6 +139,15 @@ class NotesStore extends ChangeNotifier {
       changed();
     });
     return write;
+  }
+
+  String? editedTime;
+  void updateTime(String value) {
+    if (id == null || !canChange || saving || uncertain) return;
+    editedTime = value;
+    values['time'] = value;
+    persist();
+    changed();
   }
 
   void updateText(String value) {

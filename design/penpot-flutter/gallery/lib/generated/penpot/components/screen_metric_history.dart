@@ -1,0 +1,244 @@
+import '../../../design_text.dart';
+import 'package:flutter/material.dart';
+import '../theme/app_typography.dart';
+import '../prototype_destinations.dart';
+import 'choice_chip.dart';
+import 'list_item.dart';
+import 'primary_button.dart';
+import 'secondary_button.dart';
+
+// Generated reusable design-system component. Regeneration may replace this file.
+class ScreenMetricHistory extends StatelessWidget {
+  const ScreenMetricHistory({
+    super.key,
+    this.onPrototypeInteraction,
+    this.label,
+    this.label2,
+    this.label3,
+  });
+
+  final ValueChanged<PenpotPrototypeInteraction>? onPrototypeInteraction;
+  final String? label;
+  final String? label2;
+  final String? label3;
+
+  @override
+  Widget build(BuildContext context) {
+    // ScreenMetricHistory
+    return Container(
+      width: 430,
+      decoration: const BoxDecoration(color: Color(0xfff8f7f2)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // AppHeader
+          SizedBox(
+            width: double.infinity,
+            child: Container(
+              width: 430,
+              decoration: const BoxDecoration(color: Color(0xfff8f7f2)),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  top: 12,
+                  start: 12,
+                  end: 12,
+                  bottom: 12,
+                ),
+                child: Row(
+                  spacing: 8,
+                  children: [
+                    // Leading
+                    SizedBox(
+                      width: 44,
+                      child: Row(
+                        spacing: 4,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
+                            child:
+                                // Action · ‹
+                                GestureDetector(
+                                  behavior: HitTestBehavior.opaque,
+                                  onTap: onPrototypeInteraction == null
+                                      ? null
+                                      : () {
+                                          onPrototypeInteraction!(
+                                            penpotPrototypeInteractions['f1ec444f-7dfd-8001-8009-092f9e961cae:0']!,
+                                          );
+                                        },
+                                  child: const SecondaryButton(label: '‹'),
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    // Label
+                    Expanded(
+                      child: SizedBox(
+                        width: 345,
+                        child: DesignText(
+                          label3 ?? 'Evolução e histórico',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.roboto21Bold,
+                        ),
+                      ),
+                    ),
+                    // Trailing
+                    const SizedBox(
+                      width: 1,
+                      child: Row(
+                        spacing: 4,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          // ScreenContent
+          SizedBox(
+            width: double.infinity,
+            child: SizedBox(
+              width: 430,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  top: 20,
+                  start: 20,
+                  end: 20,
+                  bottom: 20,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 18,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // ChoiceGroup
+                    SizedBox(
+                      width: double.infinity,
+                      child: SizedBox(
+                        width: 390,
+                        child: Wrap(
+                          spacing: 8,
+                          children: [
+                            // Choice · 7 dias
+                            const DesignChoiceChip(label: '7 dias'),
+                            // Choice · 30 dias
+                            const DesignChoiceChip(
+                              backgroundColor: const Color(0xff9ef0de),
+                              label: '30 dias',
+                            ),
+                            // Choice · 90 dias
+                            const DesignChoiceChip(label: '90 dias'),
+                          ],
+                          runSpacing: 8,
+                        ),
+                      ),
+                    ),
+                    // Card · Peso
+                    SizedBox(
+                      width: double.infinity,
+                      child: Container(
+                        width: 390,
+                        decoration: const BoxDecoration(
+                          color: Color(0xfffffdf9),
+                          border: Border.fromBorderSide(
+                            BorderSide(color: Color(0xffe3e6dd), width: 1),
+                          ),
+                          borderRadius: BorderRadius.all(Radius.circular(24)),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            top: 16,
+                            start: 16,
+                            end: 16,
+                            bottom: 16,
+                          ),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 12,
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              // Label
+                              SizedBox(
+                                width: double.infinity,
+                                child: SizedBox(
+                                  width: 358,
+                                  child: DesignText(
+                                    label2 ?? 'Peso',
+                                    textAlign: TextAlign.left,
+                                    style: AppTextStyles.roboto19Medium,
+                                  ),
+                                ),
+                              ),
+                              // Label
+                              SizedBox(
+                                width: double.infinity,
+                                child: SizedBox(
+                                  width: 358,
+                                  child: DesignText(
+                                    label ?? '01 nov: 5,8 kg → 02 dez: 6,2 kg',
+                                    textAlign: TextAlign.left,
+                                    style: AppTextStyles.roboto15Regular,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    // Item · 6,2 kg
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onPrototypeInteraction == null
+                          ? null
+                          : () {
+                              onPrototypeInteraction!(
+                                penpotPrototypeInteractions['f1ec444f-7dfd-8001-8009-092f9fa5dec2:0']!,
+                              );
+                            },
+                      child: const ListItem(
+                        label2: '02/12/2026, 09:00',
+                        label3: '6,2 kg',
+                      ),
+                    ),
+                    // Item · 5,8 kg
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onPrototypeInteraction == null
+                          ? null
+                          : () {
+                              onPrototypeInteraction!(
+                                penpotPrototypeInteractions['f1ec444f-7dfd-8001-8009-092f9fba5a1b:0']!,
+                              );
+                            },
+                      child: const ListItem(
+                        label2: '01/11/2026, 09:00',
+                        label3: '5,8 kg',
+                      ),
+                    ),
+                    // Action · Nova medição
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: onPrototypeInteraction == null
+                          ? null
+                          : () {
+                              onPrototypeInteraction!(
+                                penpotPrototypeInteractions['f1ec444f-7dfd-8001-8009-092f9fcef7f5:0']!,
+                              );
+                            },
+                      child: const PrimaryButton(label: 'Nova medição'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

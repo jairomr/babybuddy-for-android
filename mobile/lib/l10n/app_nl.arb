@@ -1,6 +1,7 @@
 {
+  "editRecord": "Bewerken",
   "@@locale": "nl",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Vandaag",
   "medications": "Geneesmiddelen",
   "history": "Journaal",
@@ -482,5 +483,48 @@
   "noDayEvents": "Niets gepland voor deze dag.",
   "childAgeYears": "{count, plural, zero{{count} jaar} one{{count} jaar} other{{count} jaar}}",
   "childAgeMonths": "{count, plural, zero{{count} maanden} one{{count} maand} other{{count} maanden}}",
-  "childAgeDays": "{count, plural, zero{{count} dagen} one{{count} dag} other{{count} dagen}}"
+  "childAgeDays": "{count, plural, zero{{count} dagen} one{{count} dag} other{{count} dagen}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Verbinden met QR of token",
+  "scanConnectionQr": "QR-code scannen",
+  "scanConnectionHint": "Scan de code bij Verbonden apps.",
+  "cameraUnavailable": "Camera niet beschikbaar. Geef toegang of voer het token in.",
+  "connectedAppHint": "Maak een verbinding in Baby Buddy: Verbonden apps.",
+  "connectionToken": "Verbindingstoken",
+  "pairingServerHint": "Controleer het serveradres voordat je verbinding maakt.",
+  "invalidConnectionQr": "Ongeldige verbindingscode of token.",
+  "healthIncident": "Voorval",
+  "healthIncidents": "Incidenten",
+  "healthMetrics": "Afmetingen",
+  "healthCare": "Zorg",
+  "healthWeight": "Gewicht",
+  "healthHeight": "Hoogte",
+  "healthHead": "Hoofdomtrek",
+  "healthTemperature": "Temperatuur",
+  "healthBmi": "BMI",
+  "healthSituation": "Situatie",
+  "healthIntensity": "Intensiteit (optioneel)",
+  "healthNotes": "Opmerkingen (optioneel)",
+  "healthNoSituations": "Geen situaties beschikbaar. Maak er een op het platform.",
+  "healthDate": "Datum",
+  "healthOptionalTime": "Tijd (optioneel)",
+  "healthProfileUnit": "Eenheid:{unit}. Gedefinieerd door het platformprofiel.",
+  "healthChecked": "Ik controleerde de geschiedenis; dit record is niet opgeslagen",
+  "healthEvolution": "Evolutie",
+  "healthUnconverted": "Sommige records hebben geen erkende eenheid en zijn niet geplot. Ze blijven in de geschiedenis.",
+  "healthMetricsHint": "Tik op een kaart om evolutie en geschiedenis te zien.",
+  "healthRegister": "Opnemen",
+  "healthAll": "Allemaal",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/features/care/care_store.dart';
 import 'package:babybuddy_mobile/features/care/amount_scale.dart';
@@ -7,7 +8,7 @@ void main() {
   late CareStore store;
   setUp(() {
     now = DateTime(2026, 11, 29, 12);
-    store = CareStore(clock: () => now);
+    store = TestCareStore(clock: () => now);
   });
   tearDown(() => store.dispose());
   test('repeated starts preserve the original timer', () {

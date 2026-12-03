@@ -3,6 +3,9 @@ import 'babybuddy_api.dart';
 
 String apiErrorMessage(Object error, AppLocalizations l) {
   if (error is ApiException) {
+    if (error.status == 422 && error.messages.isNotEmpty) {
+      return error.messages.join('\n');
+    }
     if (error.uncertain) return l.uncertainSave;
     return switch (error.status) {
       401 => l.sessionExpired,

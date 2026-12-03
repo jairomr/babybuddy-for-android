@@ -1,0 +1,1039 @@
+{
+  "page": "f1ec444f-7dfd-8001-8009-092e2cd9e798",
+  "boards": [
+    {
+      "key": "login",
+      "id": "f1ec444f-7dfd-8001-8009-092f14b9b7ce",
+      "name": "BabyBuddy / Screens / ScreenLogin",
+      "width": 430.0000190734863,
+      "height": 662.9999831642263
+    },
+    {
+      "key": "pairing",
+      "id": "f1ec444f-7dfd-8001-8009-092f23a2f7a9",
+      "name": "BabyBuddy / Screens / ScreenPairing",
+      "width": 430.0000190734863,
+      "height": 462.00006022321406
+    },
+    {
+      "key": "scanner",
+      "id": "f1ec444f-7dfd-8001-8009-092f2424cb25",
+      "name": "BabyBuddy / Screens / ScreenScanner",
+      "width": 430.0000190734863,
+      "height": 308.0000365587144
+    },
+    {
+      "key": "children",
+      "id": "f1ec444f-7dfd-8001-8009-092f24a73226",
+      "name": "BabyBuddy / Screens / ScreenChildren",
+      "width": 430.0000190734863,
+      "height": 361.99999875623234
+    },
+    {
+      "key": "home",
+      "id": "f1ec444f-7dfd-8001-8009-09302714ffed",
+      "name": "BabyBuddy / Screens / ScreenHome",
+      "width": 430.0000190734863,
+      "height": 2264.9997750714924
+    },
+    {
+      "key": "feeding_active",
+      "id": "f1ec444f-7dfd-8001-8009-092f2794d12e",
+      "name": "BabyBuddy / Screens / ScreenFeedingActive",
+      "width": 430.0000190734863,
+      "height": 443.00002336759866
+    },
+    {
+      "key": "sleep_active",
+      "id": "f1ec444f-7dfd-8001-8009-09303dc083ff",
+      "name": "BabyBuddy / Screens / ScreenSleepActive",
+      "width": 430.0000190734863,
+      "height": 434.9999989762655
+    },
+    {
+      "key": "tummy_active",
+      "id": "f1ec444f-7dfd-8001-8009-0930456d27d9",
+      "name": "BabyBuddy / Screens / ScreenTummyActive",
+      "width": 430.0000190734863,
+      "height": 442.9999967839285
+    },
+    {
+      "key": "pumping_active",
+      "id": "f1ec444f-7dfd-8001-8009-092f2ad546f4",
+      "name": "BabyBuddy / Screens / ScreenPumpingActive",
+      "width": 430.0000190734863,
+      "height": 442.9999967839276
+    },
+    {
+      "key": "timer_notes",
+      "id": "f1ec444f-7dfd-8001-8009-092f2b597adb",
+      "name": "BabyBuddy / Screens / ScreenTimerNotes",
+      "width": 430.0000190734863,
+      "height": 296.999997738671
+    },
+    {
+      "key": "feeding_editor",
+      "id": "f1ec444f-7dfd-8001-8009-092f2bc0e7c2",
+      "name": "BabyBuddy / Screens / ScreenFeedingEditor",
+      "width": 430.0000190734863,
+      "height": 752.0000751451107
+    },
+    {
+      "key": "formula",
+      "id": "f1ec444f-7dfd-8001-8009-092f2cbef10d",
+      "name": "BabyBuddy / Screens / ScreenFormula",
+      "width": 430.0000190734863,
+      "height": 628.9999422106121
+    },
+    {
+      "key": "food",
+      "id": "f1ec444f-7dfd-8001-8009-09304cc47e03",
+      "name": "BabyBuddy / Screens / ScreenFood",
+      "width": 430.0000190734863,
+      "height": 1068.999950869671
+    },
+    {
+      "key": "food_search",
+      "id": "f1ec444f-7dfd-8001-8009-092f2f6454a8",
+      "name": "BabyBuddy / Screens / ScreenFoodSearch",
+      "width": 430.0000190734863,
+      "height": 520.9999962917209
+    },
+    {
+      "key": "food_portion",
+      "id": "f1ec444f-7dfd-8001-8009-092f2ff9bd1a",
+      "name": "BabyBuddy / Screens / ScreenFoodPortion",
+      "width": 430.0000190734863,
+      "height": 553.0002249841973
+    },
+    {
+      "key": "food_new",
+      "id": "f1ec444f-7dfd-8001-8009-092f30c0b7fc",
+      "name": "BabyBuddy / Screens / ScreenFoodNew",
+      "width": 430.0000190734863,
+      "height": 491.00000760664443
+    },
+    {
+      "key": "sleep_editor",
+      "id": "f1ec444f-7dfd-8001-8009-092f3140faf2",
+      "name": "BabyBuddy / Screens / ScreenSleepEditor",
+      "width": 430.0000190734863,
+      "height": 296.999997738671
+    },
+    {
+      "key": "tummy_editor",
+      "id": "f1ec444f-7dfd-8001-8009-092f31affd33",
+      "name": "BabyBuddy / Screens / ScreenTummyEditor",
+      "width": 430.0000190734863,
+      "height": 305.0000061465307
+    },
+    {
+      "key": "pumping_editor",
+      "id": "f1ec444f-7dfd-8001-8009-092f321cd871",
+      "name": "BabyBuddy / Screens / ScreenPumpingEditor",
+      "width": 430.0000190734863,
+      "height": 393.9999878032377
+    },
+    {
+      "key": "diaper",
+      "id": "f1ec444f-7dfd-8001-8009-093034f7ff2f",
+      "name": "BabyBuddy / Screens / ScreenDiaper",
+      "width": 430.0000190734863,
+      "height": 654.9999611616508
+    },
+    {
+      "key": "note",
+      "id": "f1ec444f-7dfd-8001-8009-092f3516a616",
+      "name": "BabyBuddy / Screens / ScreenNote",
+      "width": 430.0000190734863,
+      "height": 568.9999559225598
+    },
+    {
+      "key": "attachments",
+      "id": "f1ec444f-7dfd-8001-8009-092f35dbd437",
+      "name": "BabyBuddy / Screens / ScreenAttachments",
+      "width": 430.0000190734863,
+      "height": 397.9999992463718
+    },
+    {
+      "key": "note_detail",
+      "id": "f1ec444f-7dfd-8001-8009-092f36651c47",
+      "name": "BabyBuddy / Screens / ScreenNoteDetail",
+      "width": 430.0000190734863,
+      "height": 537.9999433106614
+    },
+    {
+      "key": "bath",
+      "id": "f1ec444f-7dfd-8001-8009-092f372abad3",
+      "name": "BabyBuddy / Screens / ScreenBath",
+      "width": 430.0000190734863,
+      "height": 441.9999808890843
+    },
+    {
+      "key": "medications",
+      "id": "f1ec444f-7dfd-8001-8009-092f37c401cc",
+      "name": "BabyBuddy / Screens / ScreenMedications",
+      "width": 430.0000190734863,
+      "height": 675.9999688363059
+    },
+    {
+      "key": "medications_next",
+      "id": "f1ec444f-7dfd-8001-8009-092f3bcc92cd",
+      "name": "BabyBuddy / Screens / ScreenMedicationsNext",
+      "width": 430.0000190734863,
+      "height": 293.9999854856296
+    },
+    {
+      "key": "medications_history",
+      "id": "f1ec444f-7dfd-8001-8009-092f3c3ac12e",
+      "name": "BabyBuddy / Screens / ScreenMedicationsHistory",
+      "width": 430.0000190734863,
+      "height": 193.99998721032716
+    },
+    {
+      "key": "dose_confirm",
+      "id": "f1ec444f-7dfd-8001-8009-092f3ca3a898",
+      "name": "BabyBuddy / Screens / ScreenDoseConfirm",
+      "width": 430.0000190734863,
+      "height": 320.99997825118135
+    },
+    {
+      "key": "dose_time",
+      "id": "f1ec444f-7dfd-8001-8009-092f3d2c1b40",
+      "name": "BabyBuddy / Screens / ScreenDoseTime",
+      "width": 430.0000190734863,
+      "height": 258.999995810791
+    },
+    {
+      "key": "dose_skip",
+      "id": "f1ec444f-7dfd-8001-8009-092f3d99a8fc",
+      "name": "BabyBuddy / Screens / ScreenDoseSkip",
+      "width": 430.0000190734863,
+      "height": 364.99997571280346
+    },
+    {
+      "key": "dose_done",
+      "id": "f1ec444f-7dfd-8001-8009-092f3e29be6d",
+      "name": "BabyBuddy / Screens / ScreenDoseDone",
+      "width": 430.0000190734863,
+      "height": 307.9999798746994
+    },
+    {
+      "key": "milestones",
+      "id": "f1ec444f-7dfd-8001-8009-092f40998c82",
+      "name": "BabyBuddy / Screens / ScreenMilestones",
+      "width": 430.0000190734863,
+      "height": 704.0000249236218
+    },
+    {
+      "key": "milestones_done",
+      "id": "f1ec444f-7dfd-8001-8009-092f42ea49d4",
+      "name": "BabyBuddy / Screens / ScreenMilestonesDone",
+      "width": 430.0000190734863,
+      "height": 193.99998721032716
+    },
+    {
+      "key": "milestone_date",
+      "id": "f1ec444f-7dfd-8001-8009-092f4352147b",
+      "name": "BabyBuddy / Screens / ScreenMilestoneDate",
+      "width": 430.0000190734863,
+      "height": 303.9999825027726
+    },
+    {
+      "key": "activities",
+      "id": "f1ec444f-7dfd-8001-8009-092f43d7a255",
+      "name": "BabyBuddy / Screens / ScreenActivities",
+      "width": 430.0000190734863,
+      "height": 876.9999202583958
+    },
+    {
+      "key": "activity_detail",
+      "id": "f1ec444f-7dfd-8001-8009-092f461c907b",
+      "name": "BabyBuddy / Screens / ScreenActivityDetail",
+      "width": 430.0000190734863,
+      "height": 482.9999969806595
+    },
+    {
+      "key": "activity_active",
+      "id": "f1ec444f-7dfd-8001-8009-092f46dfc24e",
+      "name": "BabyBuddy / Screens / ScreenActivityActive",
+      "width": 430.0000190734863,
+      "height": 313.99998279534884
+    },
+    {
+      "key": "activity_finish",
+      "id": "f1ec444f-7dfd-8001-8009-092f4a334cdf",
+      "name": "BabyBuddy / Screens / ScreenActivityFinish",
+      "width": 430.0000190734863,
+      "height": 438.9999709188978
+    },
+    {
+      "key": "activity_new",
+      "id": "f1ec444f-7dfd-8001-8009-092f4ae04442",
+      "name": "BabyBuddy / Screens / ScreenActivityNew",
+      "width": 430.0000190734863,
+      "height": 382.99997589567647
+    },
+    {
+      "key": "activity_catalog",
+      "id": "f1ec444f-7dfd-8001-8009-092f4bbbf6da",
+      "name": "BabyBuddy / Screens / ScreenActivityCatalog",
+      "width": 430.0000190734863,
+      "height": 429.9999842510715
+    },
+    {
+      "key": "category_new",
+      "id": "f1ec444f-7dfd-8001-8009-092f4c5c9b40",
+      "name": "BabyBuddy / Screens / ScreenCategoryNew",
+      "width": 430.0000190734863,
+      "height": 258.999995810791
+    },
+    {
+      "key": "area_new",
+      "id": "f1ec444f-7dfd-8001-8009-092f4cdecefb",
+      "name": "BabyBuddy / Screens / ScreenAreaNew",
+      "width": 430.0000190734863,
+      "height": 258.999995810791
+    },
+    {
+      "key": "countdowns",
+      "id": "f1ec444f-7dfd-8001-8009-092f4d56348b",
+      "name": "BabyBuddy / Screens / ScreenCountdowns",
+      "width": 430.0000190734863,
+      "height": 499.9999836098759
+    },
+    {
+      "key": "countdown_presets",
+      "id": "f1ec444f-7dfd-8001-8009-092f508ab3cd",
+      "name": "BabyBuddy / Screens / ScreenCountdownPresets",
+      "width": 430.0000190734863,
+      "height": 401.9999906287467
+    },
+    {
+      "key": "countdown_edit",
+      "id": "f1ec444f-7dfd-8001-8009-092f5176de9c",
+      "name": "BabyBuddy / Screens / ScreenCountdownEdit",
+      "width": 430.0000190734863,
+      "height": 417.99999334627864
+    },
+    {
+      "key": "countdown_history",
+      "id": "f1ec444f-7dfd-8001-8009-092f526110c9",
+      "name": "BabyBuddy / Screens / ScreenCountdownHistory",
+      "width": 430.0000190734863,
+      "height": 201.99999040544208
+    },
+    {
+      "key": "countdown_notes",
+      "id": "f1ec444f-7dfd-8001-8009-092f52fe4b04",
+      "name": "BabyBuddy / Screens / ScreenCountdownNotes",
+      "width": 430.0000190734863,
+      "height": 296.9999977386706
+    },
+    {
+      "key": "countdown_cancel",
+      "id": "f1ec444f-7dfd-8001-8009-092f53a66db3",
+      "name": "BabyBuddy / Screens / ScreenCountdownCancel",
+      "width": 430.0000190734863,
+      "height": 267.9999810213885
+    },
+    {
+      "key": "summary",
+      "id": "f1ec444f-7dfd-8001-8009-093054c176db",
+      "name": "BabyBuddy / Screens / ScreenSummary",
+      "width": 430.0000190734863,
+      "height": 1448.9999252547486
+    },
+    {
+      "key": "journal",
+      "id": "f1ec444f-7dfd-8001-8009-092f5ab2f16f",
+      "name": "BabyBuddy / Screens / ScreenJournal",
+      "width": 430.0000190734863,
+      "height": 688.9999800618625
+    },
+    {
+      "key": "record",
+      "id": "f1ec444f-7dfd-8001-8009-092f5bc9dd26",
+      "name": "BabyBuddy / Screens / ScreenRecord",
+      "width": 430.0000190734863,
+      "height": 350.9999862805562
+    },
+    {
+      "key": "delete",
+      "id": "f1ec444f-7dfd-8001-8009-092f5c7a7a5b",
+      "name": "BabyBuddy / Screens / ScreenDelete",
+      "width": 430.0000190734863,
+      "height": 267.9999810213885
+    },
+    {
+      "key": "platform",
+      "id": "f1ec444f-7dfd-8001-8009-092f5d414970",
+      "name": "BabyBuddy / Screens / ScreenPlatform",
+      "width": 430.0000190734863,
+      "height": 219.99997983476533
+    },
+    {
+      "key": "events",
+      "id": "f1ec444f-7dfd-8001-8009-092f5de8ff7d",
+      "name": "BabyBuddy / Screens / ScreenEvents",
+      "width": 430.0000190734863,
+      "height": 543.9999991373315
+    },
+    {
+      "key": "events_month",
+      "id": "f1ec444f-7dfd-8001-8009-092f5f54354d",
+      "name": "BabyBuddy / Screens / ScreenEventsMonth",
+      "width": 430.0000190734863,
+      "height": 455.9999949243211
+    },
+    {
+      "key": "event_new",
+      "id": "f1ec444f-7dfd-8001-8009-092f63853c96",
+      "name": "BabyBuddy / Screens / ScreenEventNew",
+      "width": 430.0000190734863,
+      "height": 646.9999702314453
+    },
+    {
+      "key": "event_edit",
+      "id": "f1ec444f-7dfd-8001-8009-092f6456cea3",
+      "name": "BabyBuddy / Screens / ScreenEventEdit",
+      "width": 430.0000190734863,
+      "height": 714.999983502048
+    },
+    {
+      "key": "event_cancel",
+      "id": "f1ec444f-7dfd-8001-8009-092f652dbdeb",
+      "name": "BabyBuddy / Screens / ScreenEventCancel",
+      "width": 430.0000190734863,
+      "height": 267.9999810213885
+    },
+    {
+      "key": "notifications",
+      "id": "f1ec444f-7dfd-8001-8009-092f65facb91",
+      "name": "BabyBuddy / Screens / ScreenNotifications",
+      "width": 430.0000190734863,
+      "height": 491.9999881813965
+    },
+    {
+      "key": "reminders",
+      "id": "f1ec444f-7dfd-8001-8009-092f66f63763",
+      "name": "BabyBuddy / Screens / ScreenReminders",
+      "width": 430.0000190734863,
+      "height": 621.9999861039469
+    },
+    {
+      "key": "notification_prompt",
+      "id": "f1ec444f-7dfd-8001-8009-092f6843cecf",
+      "name": "BabyBuddy / Screens / ScreenNotificationPrompt",
+      "width": 430.0000190734863,
+      "height": 287.99999744554225
+    },
+    {
+      "key": "system_settings",
+      "id": "f1ec444f-7dfd-8001-8009-092f6c0d5491",
+      "name": "BabyBuddy / Screens / ScreenSystemSettings",
+      "width": 430.0000190734863,
+      "height": 227.9999793936222
+    },
+    {
+      "key": "settings",
+      "id": "f1ec444f-7dfd-8001-8009-092f6ca0a72f",
+      "name": "BabyBuddy / Screens / ScreenSettings",
+      "width": 430.0000190734863,
+      "height": 606.9999982512873
+    },
+    {
+      "key": "language",
+      "id": "f1ec444f-7dfd-8001-8009-092f6ddcc919",
+      "name": "BabyBuddy / Screens / ScreenLanguage",
+      "width": 430.0000190734863,
+      "height": 529.0019266241106
+    },
+    {
+      "key": "credits",
+      "id": "f1ec444f-7dfd-8001-8009-092f6ecb3497",
+      "name": "BabyBuddy / Screens / ScreenCredits",
+      "width": 430.0000190734863,
+      "height": 282.9999500797421
+    },
+    {
+      "key": "menu",
+      "id": "f1ec444f-7dfd-8001-8009-092f6fa713a4",
+      "name": "BabyBuddy / Screens / ScreenMenu",
+      "width": 329.9999925840722,
+      "height": 461.99903322443424
+    },
+    {
+      "key": "profile",
+      "id": "f1ec444f-7dfd-8001-8009-092f709f93e4",
+      "name": "BabyBuddy / Screens / ScreenProfile",
+      "width": 430.0000190734863,
+      "height": 826.9999412547058
+    },
+    {
+      "key": "profile7",
+      "id": "f1ec444f-7dfd-8001-8009-092f764c54d4",
+      "name": "BabyBuddy / Screens / ScreenProfile7",
+      "width": 430.0000190734863,
+      "height": 826.9999412547058
+    },
+    {
+      "key": "profile9",
+      "id": "f1ec444f-7dfd-8001-8009-092f782fa273",
+      "name": "BabyBuddy / Screens / ScreenProfile9",
+      "width": 430.0000190734863,
+      "height": 826.9999412547058
+    },
+    {
+      "key": "profile_interval",
+      "id": "f1ec444f-7dfd-8001-8009-092f79d56d78",
+      "name": "BabyBuddy / Screens / ScreenProfileInterval",
+      "width": 430.0000190734863,
+      "height": 817.9989790269647
+    },
+    {
+      "key": "profile_off",
+      "id": "f1ec444f-7dfd-8001-8009-092f7b4d924b",
+      "name": "BabyBuddy / Screens / ScreenProfileOff",
+      "width": 430.0000190734863,
+      "height": 758.9999693545287
+    },
+    {
+      "key": "photo",
+      "id": "f1ec444f-7dfd-8001-8009-092f7cb8c9e4",
+      "name": "BabyBuddy / Screens / ScreenPhoto",
+      "width": 430.0000190734863,
+      "height": 298.00000097107113
+    },
+    {
+      "key": "metrics",
+      "id": "f1ec444f-7dfd-8001-8009-092f7dba9ba6",
+      "name": "BabyBuddy / Screens / ScreenMetrics",
+      "width": 430.0000190734863,
+      "height": 1541.999937875582
+    },
+    {
+      "key": "metric_weight",
+      "id": "f1ec444f-7dfd-8001-8009-092f9939bef3",
+      "name": "BabyBuddy / Screens / ScreenMetricWeight",
+      "width": 430.0000190734863,
+      "height": 452.99998302111635
+    },
+    {
+      "key": "metric_height",
+      "id": "f1ec444f-7dfd-8001-8009-092f9a61a6e4",
+      "name": "BabyBuddy / Screens / ScreenMetricHeight",
+      "width": 430.0000190734863,
+      "height": 452.99998302111635
+    },
+    {
+      "key": "metric_head",
+      "id": "f1ec444f-7dfd-8001-8009-092f9b50b084",
+      "name": "BabyBuddy / Screens / ScreenMetricHead",
+      "width": 430.0000190734863,
+      "height": 452.99998302111635
+    },
+    {
+      "key": "metric_temperature",
+      "id": "f1ec444f-7dfd-8001-8009-092f9c39c26b",
+      "name": "BabyBuddy / Screens / ScreenMetricTemperature",
+      "width": 430.0000190734863,
+      "height": 452.99998302111635
+    },
+    {
+      "key": "metric_bmi",
+      "id": "f1ec444f-7dfd-8001-8009-092f9d620184",
+      "name": "BabyBuddy / Screens / ScreenMetricBmi",
+      "width": 430.0000190734863,
+      "height": 452.9999832512003
+    },
+    {
+      "key": "metric_history",
+      "id": "f1ec444f-7dfd-8001-8009-092f9e548b8c",
+      "name": "BabyBuddy / Screens / ScreenMetricHistory",
+      "width": 430.0000190734863,
+      "height": 532.9999884767931
+    },
+    {
+      "key": "incident",
+      "id": "f1ec444f-7dfd-8001-8009-092fa42041c4",
+      "name": "BabyBuddy / Screens / ScreenIncident",
+      "width": 430.0000190734863,
+      "height": 644.9999649314123
+    },
+    {
+      "key": "incident_history",
+      "id": "f1ec444f-7dfd-8001-8009-092fa6044df3",
+      "name": "BabyBuddy / Screens / ScreenIncidentHistory",
+      "width": 430.0000190734863,
+      "height": 270.0000036760466
+    },
+    {
+      "key": "saved",
+      "id": "f1ec444f-7dfd-8001-8009-092fa6bc2155",
+      "name": "BabyBuddy / Screens / ScreenSaved",
+      "width": 430.0000190734863,
+      "height": 269.99997590028215
+    },
+    {
+      "key": "empty",
+      "id": "f1ec444f-7dfd-8001-8009-092fa7b3e324",
+      "name": "BabyBuddy / Screens / ScreenEmpty",
+      "width": 430.0000190734863,
+      "height": 269.9999869919302
+    },
+    {
+      "key": "error",
+      "id": "f1ec444f-7dfd-8001-8009-092fa8a4a4e1",
+      "name": "BabyBuddy / Screens / ScreenError",
+      "width": 430.0000190734863,
+      "height": 287.99999744554225
+    },
+    {
+      "key": "loading",
+      "id": "f1ec444f-7dfd-8001-8009-092fa9793f30",
+      "name": "BabyBuddy / Screens / ScreenLoading",
+      "width": 430.0000190734863,
+      "height": 269.999993244699
+    },
+    {
+      "key": "widgets",
+      "id": "f1ec444f-7dfd-8001-8009-092faf187ec6",
+      "name": "BabyBuddy / Screens / ScreenWidgets",
+      "width": 430.0000190734863,
+      "height": 665.9999421033317
+    }
+  ],
+  "components": [
+    {
+      "key": "login",
+      "id": "f1ec444f-7dfd-8001-8009-093097ecf710",
+      "name": "ScreenLogin"
+    },
+    {
+      "key": "pairing",
+      "id": "f1ec444f-7dfd-8001-8009-09309802bf0d",
+      "name": "ScreenPairing"
+    },
+    {
+      "key": "scanner",
+      "id": "f1ec444f-7dfd-8001-8009-09309813f14a",
+      "name": "ScreenScanner"
+    },
+    {
+      "key": "children",
+      "id": "f1ec444f-7dfd-8001-8009-0930981cc37c",
+      "name": "ScreenChildren"
+    },
+    {
+      "key": "home",
+      "id": "f1ec444f-7dfd-8001-8009-093098237d8e",
+      "name": "ScreenHome"
+    },
+    {
+      "key": "feeding_active",
+      "id": "f1ec444f-7dfd-8001-8009-09309833ae1b",
+      "name": "ScreenFeedingActive"
+    },
+    {
+      "key": "sleep_active",
+      "id": "f1ec444f-7dfd-8001-8009-0930983909a9",
+      "name": "ScreenSleepActive"
+    },
+    {
+      "key": "tummy_active",
+      "id": "f1ec444f-7dfd-8001-8009-0930983e18de",
+      "name": "ScreenTummyActive"
+    },
+    {
+      "key": "pumping_active",
+      "id": "f1ec444f-7dfd-8001-8009-0930984526ec",
+      "name": "ScreenPumpingActive"
+    },
+    {
+      "key": "timer_notes",
+      "id": "f1ec444f-7dfd-8001-8009-0930984d7472",
+      "name": "ScreenTimerNotes"
+    },
+    {
+      "key": "feeding_editor",
+      "id": "f1ec444f-7dfd-8001-8009-09309fda80e2",
+      "name": "ScreenFeedingEditor"
+    },
+    {
+      "key": "formula",
+      "id": "f1ec444f-7dfd-8001-8009-09309fe94d5f",
+      "name": "ScreenFormula"
+    },
+    {
+      "key": "food",
+      "id": "f1ec444f-7dfd-8001-8009-09309ff10dd8",
+      "name": "ScreenFood"
+    },
+    {
+      "key": "food_search",
+      "id": "f1ec444f-7dfd-8001-8009-09309ffb580d",
+      "name": "ScreenFoodSearch"
+    },
+    {
+      "key": "food_portion",
+      "id": "f1ec444f-7dfd-8001-8009-0930a0046acf",
+      "name": "ScreenFoodPortion"
+    },
+    {
+      "key": "food_new",
+      "id": "f1ec444f-7dfd-8001-8009-0930a00c886a",
+      "name": "ScreenFoodNew"
+    },
+    {
+      "key": "sleep_editor",
+      "id": "f1ec444f-7dfd-8001-8009-0930a0167274",
+      "name": "ScreenSleepEditor"
+    },
+    {
+      "key": "tummy_editor",
+      "id": "f1ec444f-7dfd-8001-8009-0930a01e3b77",
+      "name": "ScreenTummyEditor"
+    },
+    {
+      "key": "pumping_editor",
+      "id": "f1ec444f-7dfd-8001-8009-0930a025ad55",
+      "name": "ScreenPumpingEditor"
+    },
+    {
+      "key": "diaper",
+      "id": "f1ec444f-7dfd-8001-8009-0930a02c09a2",
+      "name": "ScreenDiaper"
+    },
+    {
+      "key": "note",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7a1c311",
+      "name": "ScreenNote"
+    },
+    {
+      "key": "attachments",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7aa3aad",
+      "name": "ScreenAttachments"
+    },
+    {
+      "key": "note_detail",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7b16640",
+      "name": "ScreenNoteDetail"
+    },
+    {
+      "key": "bath",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7b88a37",
+      "name": "ScreenBath"
+    },
+    {
+      "key": "medications",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7c260ca",
+      "name": "ScreenMedications"
+    },
+    {
+      "key": "medications_next",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7caed82",
+      "name": "ScreenMedicationsNext"
+    },
+    {
+      "key": "medications_history",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7d0ee80",
+      "name": "ScreenMedicationsHistory"
+    },
+    {
+      "key": "dose_confirm",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7d804f4",
+      "name": "ScreenDoseConfirm"
+    },
+    {
+      "key": "dose_time",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7df0a5a",
+      "name": "ScreenDoseTime"
+    },
+    {
+      "key": "dose_skip",
+      "id": "f1ec444f-7dfd-8001-8009-0930a7e61909",
+      "name": "ScreenDoseSkip"
+    },
+    {
+      "key": "dose_done",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae1d85c4",
+      "name": "ScreenDoseDone"
+    },
+    {
+      "key": "milestones",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae283163",
+      "name": "ScreenMilestones"
+    },
+    {
+      "key": "milestones_done",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae341172",
+      "name": "ScreenMilestonesDone"
+    },
+    {
+      "key": "milestone_date",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae3eafd7",
+      "name": "ScreenMilestoneDate"
+    },
+    {
+      "key": "activities",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae45fbd4",
+      "name": "ScreenActivities"
+    },
+    {
+      "key": "activity_detail",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae54d3f3",
+      "name": "ScreenActivityDetail"
+    },
+    {
+      "key": "activity_active",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae61b8b8",
+      "name": "ScreenActivityActive"
+    },
+    {
+      "key": "activity_finish",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae69eb43",
+      "name": "ScreenActivityFinish"
+    },
+    {
+      "key": "activity_new",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae71d436",
+      "name": "ScreenActivityNew"
+    },
+    {
+      "key": "activity_catalog",
+      "id": "f1ec444f-7dfd-8001-8009-0930ae7a0183",
+      "name": "ScreenActivityCatalog"
+    },
+    {
+      "key": "category_new",
+      "id": "f1ec444f-7dfd-8001-8009-0930b4ff21cc",
+      "name": "ScreenCategoryNew"
+    },
+    {
+      "key": "area_new",
+      "id": "f1ec444f-7dfd-8001-8009-0930b507d4cd",
+      "name": "ScreenAreaNew"
+    },
+    {
+      "key": "countdowns",
+      "id": "f1ec444f-7dfd-8001-8009-0930b510d97d",
+      "name": "ScreenCountdowns"
+    },
+    {
+      "key": "countdown_presets",
+      "id": "f1ec444f-7dfd-8001-8009-0930b518c813",
+      "name": "ScreenCountdownPresets"
+    },
+    {
+      "key": "countdown_edit",
+      "id": "f1ec444f-7dfd-8001-8009-0930b51f2253",
+      "name": "ScreenCountdownEdit"
+    },
+    {
+      "key": "countdown_history",
+      "id": "f1ec444f-7dfd-8001-8009-0930b5260828",
+      "name": "ScreenCountdownHistory"
+    },
+    {
+      "key": "countdown_notes",
+      "id": "f1ec444f-7dfd-8001-8009-0930b52bf454",
+      "name": "ScreenCountdownNotes"
+    },
+    {
+      "key": "countdown_cancel",
+      "id": "f1ec444f-7dfd-8001-8009-0930b531aeed",
+      "name": "ScreenCountdownCancel"
+    },
+    {
+      "key": "summary",
+      "id": "f1ec444f-7dfd-8001-8009-0930b5371f71",
+      "name": "ScreenSummary"
+    },
+    {
+      "key": "journal",
+      "id": "f1ec444f-7dfd-8001-8009-0930b5451a5f",
+      "name": "ScreenJournal"
+    },
+    {
+      "key": "record",
+      "id": "f1ec444f-7dfd-8001-8009-0930bcfaa980",
+      "name": "ScreenRecord"
+    },
+    {
+      "key": "delete",
+      "id": "f1ec444f-7dfd-8001-8009-0930bd081225",
+      "name": "ScreenDelete"
+    },
+    {
+      "key": "platform",
+      "id": "f1ec444f-7dfd-8001-8009-0930bd164327",
+      "name": "ScreenPlatform"
+    },
+    {
+      "key": "events",
+      "id": "f1ec444f-7dfd-8001-8009-0930bd26cf78",
+      "name": "ScreenEvents"
+    },
+    {
+      "key": "events_month",
+      "id": "f1ec444f-7dfd-8001-8009-0930bd4db57b",
+      "name": "ScreenEventsMonth"
+    },
+    {
+      "key": "event_new",
+      "id": "f1ec444f-7dfd-8001-8009-0930bd59e4ad",
+      "name": "ScreenEventNew"
+    },
+    {
+      "key": "event_edit",
+      "id": "f1ec444f-7dfd-8001-8009-0930bd6a91aa",
+      "name": "ScreenEventEdit"
+    },
+    {
+      "key": "event_cancel",
+      "id": "f1ec444f-7dfd-8001-8009-0930bd8e9579",
+      "name": "ScreenEventCancel"
+    },
+    {
+      "key": "notifications",
+      "id": "f1ec444f-7dfd-8001-8009-0930bdaca2bc",
+      "name": "ScreenNotifications"
+    },
+    {
+      "key": "reminders",
+      "id": "f1ec444f-7dfd-8001-8009-0930bdc937be",
+      "name": "ScreenReminders"
+    },
+    {
+      "key": "notification_prompt",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5aaf7d0",
+      "name": "ScreenNotificationPrompt"
+    },
+    {
+      "key": "system_settings",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5b78808",
+      "name": "ScreenSystemSettings"
+    },
+    {
+      "key": "settings",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5c07b02",
+      "name": "ScreenSettings"
+    },
+    {
+      "key": "language",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5c8c4b1",
+      "name": "ScreenLanguage"
+    },
+    {
+      "key": "credits",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5d5ef6a",
+      "name": "ScreenCredits"
+    },
+    {
+      "key": "menu",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5dcabd9",
+      "name": "ScreenMenu"
+    },
+    {
+      "key": "profile",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5e4798c",
+      "name": "ScreenProfile"
+    },
+    {
+      "key": "profile7",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5ee25e1",
+      "name": "ScreenProfile7"
+    },
+    {
+      "key": "profile9",
+      "id": "f1ec444f-7dfd-8001-8009-0930c5f72350",
+      "name": "ScreenProfile9"
+    },
+    {
+      "key": "profile_interval",
+      "id": "f1ec444f-7dfd-8001-8009-0930c6004e04",
+      "name": "ScreenProfileInterval"
+    },
+    {
+      "key": "profile_off",
+      "id": "f1ec444f-7dfd-8001-8009-0930ccf01e00",
+      "name": "ScreenProfileOff"
+    },
+    {
+      "key": "photo",
+      "id": "f1ec444f-7dfd-8001-8009-0930ccf74799",
+      "name": "ScreenPhoto"
+    },
+    {
+      "key": "metrics",
+      "id": "f1ec444f-7dfd-8001-8009-0930ccfdf4f4",
+      "name": "ScreenMetrics"
+    },
+    {
+      "key": "metric_weight",
+      "id": "f1ec444f-7dfd-8001-8009-0930cd060890",
+      "name": "ScreenMetricWeight"
+    },
+    {
+      "key": "metric_height",
+      "id": "f1ec444f-7dfd-8001-8009-0930cd0bce7b",
+      "name": "ScreenMetricHeight"
+    },
+    {
+      "key": "metric_head",
+      "id": "f1ec444f-7dfd-8001-8009-0930cd16163a",
+      "name": "ScreenMetricHead"
+    },
+    {
+      "key": "metric_temperature",
+      "id": "f1ec444f-7dfd-8001-8009-0930cd1c39ad",
+      "name": "ScreenMetricTemperature"
+    },
+    {
+      "key": "metric_bmi",
+      "id": "f1ec444f-7dfd-8001-8009-0930cd23299e",
+      "name": "ScreenMetricBmi"
+    },
+    {
+      "key": "metric_history",
+      "id": "f1ec444f-7dfd-8001-8009-0930cd28c6d6",
+      "name": "ScreenMetricHistory"
+    },
+    {
+      "key": "incident",
+      "id": "f1ec444f-7dfd-8001-8009-0930cd302b89",
+      "name": "ScreenIncident"
+    },
+    {
+      "key": "incident_history",
+      "id": "f1ec444f-7dfd-8001-8009-0930d3cbc2fa",
+      "name": "ScreenIncidentHistory"
+    },
+    {
+      "key": "saved",
+      "id": "f1ec444f-7dfd-8001-8009-0930d3dbebc9",
+      "name": "ScreenSaved"
+    },
+    {
+      "key": "empty",
+      "id": "f1ec444f-7dfd-8001-8009-0930d3e8d6e7",
+      "name": "ScreenEmpty"
+    },
+    {
+      "key": "error",
+      "id": "f1ec444f-7dfd-8001-8009-0930d3f2a114",
+      "name": "ScreenError"
+    },
+    {
+      "key": "loading",
+      "id": "f1ec444f-7dfd-8001-8009-0930d3fbc8ea",
+      "name": "ScreenLoading"
+    },
+    {
+      "key": "widgets",
+      "id": "f1ec444f-7dfd-8001-8009-0930d402d181",
+      "name": "ScreenWidgets"
+    }
+  ]
+}

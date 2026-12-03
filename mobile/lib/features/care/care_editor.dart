@@ -5,7 +5,7 @@ import '../../core/care_icon.dart';
 import '../../l10n/app_localizations.dart';
 import 'care_store.dart';
 import 'labels.dart';
-import 'amount_scale.dart';
+import 'amount_adjuster.dart';
 import '../../core/network/api_error_message.dart';
 
 class CareEditor extends StatefulWidget {
@@ -144,8 +144,6 @@ class _CareEditorState extends State<CareEditor> {
               ],
             ),
             const SizedBox(height: 6),
-            if (widget.store.isDemo)
-              Text(l.demoOnly, style: Theme.of(context).textTheme.labelMedium),
             const SizedBox(height: 20),
             Flexible(
               child: SingleChildScrollView(
@@ -268,51 +266,9 @@ class _CareEditorState extends State<CareEditor> {
                           l.amount,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
-                        Row(
-                          children: [
-                            IconButton(
-                              tooltip: l.decreaseAmount,
-                              onPressed: () {
-                                final value =
-                                    double.tryParse(
-                                      draft.amount.replaceAll(',', '.'),
-                                    ) ??
-                                    0;
-                                setAmount(
-                                  value <= 0
-                                      ? null
-                                      : (value - 1).clamp(0, double.infinity),
-                                );
-                              },
-                              icon: const Icon(Icons.remove),
-                            ),
-                            Expanded(
-                              child: Slider(
-                                min: -1,
-                                max: 46,
-                                value: AmountScale.position(
-                                  double.tryParse(
-                                    draft.amount.replaceAll(',', '.'),
-                                  ),
-                                ),
-                                semanticFormatterCallback: (v) =>
-                                    AmountScale.value(v)?.toString() ??
-                                    l.noAmount,
-                                onChanged: (v) =>
-                                    setAmount(AmountScale.value(v)),
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: l.increaseAmount,
-                              onPressed: () {
-                                final value = double.tryParse(
-                                  draft.amount.replaceAll(',', '.'),
-                                );
-                                setAmount(value == null ? 0 : value + 1);
-                              },
-                              icon: const Icon(Icons.add),
-                            ),
-                          ],
+                        AmountAdjuster(
+                          amount: draft.amount,
+                          setAmount: setAmount,
                         ),
                         TextFormField(
                           controller: amountController,
@@ -417,13 +373,7 @@ class _CareEditorState extends State<CareEditor> {
                           if (!context.mounted) return;
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text(
-                                widget.store.isDemo
-                                    ? l.saveDemo
-                                    : l.savedOnServer,
-                              ),
-                            ),
+                            SnackBar(content: Text(l.savedOnServer)),
                           );
                         } catch (e) {
                           if (mounted) {

@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/features/care/care_store.dart';
@@ -81,7 +82,7 @@ void main() {
   testWidgets(
     'both exposes left/right, toggles optional choice and retains after close',
     (tester) async {
-      final store = CareStore();
+      final store = TestCareStore();
       addTearDown(store.dispose);
       store.start(CareKind.feeding);
       store.draft(CareKind.feeding)

@@ -1,6 +1,7 @@
 {
+  "editRecord": "Düzenle",
   "@@locale": "tr",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "bugün",
   "medications": "İlaçlar",
   "history": "Günlük",
@@ -482,5 +483,48 @@
   "noDayEvents": "Bu gün için planlanmış etkinlik yok.",
   "childAgeYears": "{count, plural, zero{{count} yıl} one{{count} yıl} other{{count} yıl}}",
   "childAgeMonths": "{count, plural, zero{{count} ay} one{{count} ay} other{{count} ay}}",
-  "childAgeDays": "{count, plural, zero{{count} gün} one{{count} gün} other{{count} gün}}"
+  "childAgeDays": "{count, plural, zero{{count} gün} one{{count} gün} other{{count} gün}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "QR veya belirteç ile bağlan",
+  "scanConnectionQr": "QR kodunu tara",
+  "scanConnectionHint": "Bağlı uygulamalardaki kodu tarayın.",
+  "cameraUnavailable": "Kamera kullanılamıyor. Erişime izin verin veya belirteci girin.",
+  "connectedAppHint": "Baby Buddy: Bağlı uygulamalar bölümünde bağlantı oluşturun.",
+  "connectionToken": "Bağlantı belirteci",
+  "pairingServerHint": "Bağlanmadan önce sunucu adresini kontrol edin.",
+  "invalidConnectionQr": "Geçersiz bağlantı kodu veya belirteç.",
+  "healthIncident": "Olay",
+  "healthIncidents": "Olaylar",
+  "healthMetrics": "Ölçümler",
+  "healthCare": "Bakım",
+  "healthWeight": "Ağırlık",
+  "healthHeight": "Yükseklik",
+  "healthHead": "Baş çevresi",
+  "healthTemperature": "Sıcaklık",
+  "healthBmi": "BMI",
+  "healthSituation": "Durum",
+  "healthIntensity": "Yoğunluk (isteğe bağlı)",
+  "healthNotes": "Notlar (isteğe bağlı)",
+  "healthNoSituations": "Mevcut durum yok. Platformda bir tane oluşturun.",
+  "healthDate": "Tarih",
+  "healthOptionalTime": "Zaman (isteğe bağlı)",
+  "healthProfileUnit": "Birim:{unit}. Platform profili tarafından tanımlanır.",
+  "healthChecked": "Geçmişi kontrol ettim; bu kayıt kaydedilmedi",
+  "healthEvolution": "Evrim",
+  "healthUnconverted": "Bazı kayıtların tanınan birimi yoktur ve çizilmemiştir. Tarihte kaldılar.",
+  "healthMetricsHint": "Evrimi ve geçmişi görmek için bir karta dokunun.",
+  "healthRegister": "Kayıt",
+  "healthAll": "Hepsi",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

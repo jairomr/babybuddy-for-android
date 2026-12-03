@@ -1,3 +1,4 @@
+import '../care/record_date_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../core/care_icon.dart';
@@ -155,6 +156,16 @@ class _NotesScreenState extends State<NotesScreen> with WidgetsBindingObserver {
                         if (store.values.isEmpty)
                           TextButton(onPressed: load, child: Text(l.refresh)),
                       ],
+                      if (store.id != null && store.values.containsKey('time'))
+                        AbsorbPointer(
+                          absorbing: !editable,
+                          child: RecordDateField(
+                            label: l.healthDate,
+                            value: '${store.values['time']}',
+                            hasTime: true,
+                            update: store.updateTime,
+                          ),
+                        ),
                       TextFormField(
                         key: const Key('note-text'),
                         controller: text,

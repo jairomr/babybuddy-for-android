@@ -1,6 +1,7 @@
 {
+  "editRecord": "편집",
   "@@locale": "ko",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "오늘",
   "medications": "의약품",
   "history": "저널",
@@ -482,5 +483,48 @@
   "noDayEvents": "이 날에는 일정이 없습니다.",
   "childAgeYears": "{count, plural, zero{{count} 년} one{{count} 년} other{{count} 년}}",
   "childAgeMonths": "{count, plural, zero{{count} 개월} one{{count} 개월} other{{count} 개월}}",
-  "childAgeDays": "{count, plural, zero{{count} 일} one{{count} 일} other{{count} 일}}"
+  "childAgeDays": "{count, plural, zero{{count} 일} one{{count} 일} other{{count} 일}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "QR 또는 토큰으로 연결",
+  "scanConnectionQr": "QR 코드 스캔",
+  "scanConnectionHint": "연결된 앱에 표시된 코드를 스캔하세요.",
+  "cameraUnavailable": "카메라를 사용할 수 없습니다. 접근을 허용하거나 토큰을 입력하세요.",
+  "connectedAppHint": "Baby Buddy: 연결된 앱에서 연결을 만드세요.",
+  "connectionToken": "연결 토큰",
+  "pairingServerHint": "연결 전에 서버 주소를 확인하세요.",
+  "invalidConnectionQr": "연결 코드 또는 토큰이 올바르지 않습니다.",
+  "healthIncident": "사건",
+  "healthIncidents": "사건",
+  "healthMetrics": "측정",
+  "healthCare": "관리",
+  "healthWeight": "무게",
+  "healthHeight": "신장",
+  "healthHead": "머리 둘레",
+  "healthTemperature": "온도",
+  "healthBmi": "BMI",
+  "healthSituation": "상황",
+  "healthIntensity": "강도(선택 사항)",
+  "healthNotes": "메모(선택사항)",
+  "healthNoSituations": "상황이 없습니다. 플랫폼에서 하나를 만듭니다.",
+  "healthDate": "날짜",
+  "healthOptionalTime": "시간(선택사항)",
+  "healthProfileUnit": "단위:{unit}. 플랫폼 프로필에 의해 정의됩니다.",
+  "healthChecked": "나는 역사를 확인했다. 이 기록은 저장되지 않았습니다",
+  "healthEvolution": "진화",
+  "healthUnconverted": "일부 레코드에는 인식된 단위가 없으며 표시되지 않습니다. 그들은 역사 속에 남아있습니다.",
+  "healthMetricsHint": "카드를 탭하면 진화와 역사를 볼 수 있습니다.",
+  "healthRegister": "기록",
+  "healthAll": "모두",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

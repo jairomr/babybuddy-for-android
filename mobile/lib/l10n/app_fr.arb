@@ -1,6 +1,7 @@
 {
+  "editRecord": "Modifier",
   "@@locale": "fr",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Aujourd'hui",
   "medications": "Médicaments",
   "history": "Revue",
@@ -482,5 +483,48 @@
   "noDayEvents": "Rien de prévu pour ce jour.",
   "childAgeYears": "{count, plural, zero{{count} ans} one{{count} an} other{{count} ans}}",
   "childAgeMonths": "{count, plural, zero{{count} mois} one{{count} mois} other{{count} mois}}",
-  "childAgeDays": "{count, plural, zero{{count} jours} one{{count} jour} other{{count} jours}}"
+  "childAgeDays": "{count, plural, zero{{count} jours} one{{count} jour} other{{count} jours}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Connexion par QR ou jeton",
+  "scanConnectionQr": "Scanner le QR code",
+  "scanConnectionHint": "Scannez le code dans Applications connectées.",
+  "cameraUnavailable": "Caméra indisponible. Autorisez son accès ou saisissez le jeton.",
+  "connectedAppHint": "Créez une connexion dans Baby Buddy: Applications connectées.",
+  "connectionToken": "Jeton de connexion",
+  "pairingServerHint": "Vérifiez l’adresse du serveur avant de vous connecter.",
+  "invalidConnectionQr": "Code de connexion ou jeton invalide.",
+  "healthIncident": "Incident",
+  "healthIncidents": "Incidents",
+  "healthMetrics": "Mesures",
+  "healthCare": "Soins",
+  "healthWeight": "Poids",
+  "healthHeight": "Hauteur",
+  "healthHead": "Tour de tête",
+  "healthTemperature": "Température",
+  "healthBmi": "IMC",
+  "healthSituation": "Situation",
+  "healthIntensity": "Intensité (facultatif)",
+  "healthNotes": "Remarques (facultatif)",
+  "healthNoSituations": "Aucune situation disponible. Créez-en un sur la plateforme.",
+  "healthDate": "Date",
+  "healthOptionalTime": "Heure (facultatif)",
+  "healthProfileUnit": "Unité :{unit}. Défini par le profil de la plateforme.",
+  "healthChecked": "J'ai vérifié l'historique ; cet enregistrement n'a pas été sauvegardé",
+  "healthEvolution": "Évolution",
+  "healthUnconverted": "Certains enregistrements n'ont pas d'unité reconnue et ne sont pas tracés. Ils restent dans l'histoire.",
+  "healthMetricsHint": "Appuyez sur une carte pour voir l'évolution et l'historique.",
+  "healthRegister": "Enregistrer",
+  "healthAll": "Tout",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

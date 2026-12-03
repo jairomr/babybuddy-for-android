@@ -1,6 +1,7 @@
 {
+  "editRecord": "עריכה",
   "@@locale": "he",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "היום",
   "medications": "תרופות",
   "history": "יומן",
@@ -482,5 +483,48 @@
   "noDayEvents": "אין אירועים מתוכננים ליום זה.",
   "childAgeYears": "{count, plural, zero{{count} שנים} one{{count} שנה} other{{count} שנים}}",
   "childAgeMonths": "{count, plural, zero{{count} חודשים} one{{count} חודש} other{{count} חודשים}}",
-  "childAgeDays": "{count, plural, zero{{count} ימים} one{{count} יום} other{{count} ימים}}"
+  "childAgeDays": "{count, plural, zero{{count} ימים} one{{count} יום} other{{count} ימים}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "התחברות באמצעות QR או אסימון",
+  "scanConnectionQr": "סריקת קוד QR",
+  "scanConnectionHint": "יש לסרוק את הקוד באפליקציות מחוברות.",
+  "cameraUnavailable": "המצלמה אינה זמינה. יש לאפשר גישה או להזין אסימון.",
+  "connectedAppHint": "יש ליצור חיבור ב־Baby Buddy: אפליקציות מחוברות.",
+  "connectionToken": "אסימון חיבור",
+  "pairingServerHint": "יש לבדוק את כתובת השרת לפני ההתחברות.",
+  "invalidConnectionQr": "קוד החיבור או האסימון אינו תקין.",
+  "healthIncident": "תקרית",
+  "healthIncidents": "תקריות",
+  "healthMetrics": "מדידות",
+  "healthCare": "טיפול",
+  "healthWeight": "משקל",
+  "healthHeight": "גובה",
+  "healthHead": "היקף ראש",
+  "healthTemperature": "טמפרטורה",
+  "healthBmi": "BMI",
+  "healthSituation": "מצב",
+  "healthIntensity": "עוצמה (אופציונלי)",
+  "healthNotes": "הערות (אופציונלי)",
+  "healthNoSituations": "אין מצבים זמינים. צור אחד בפלטפורמה.",
+  "healthDate": "תאריך",
+  "healthOptionalTime": "זמן (אופציונלי)",
+  "healthProfileUnit": "יחידה:{unit}. מוגדר על ידי פרופיל הפלטפורמה.",
+  "healthChecked": "בדקתי את ההיסטוריה; רשומה זו לא נשמרה",
+  "healthEvolution": "אבולוציה",
+  "healthUnconverted": "לחלק מהרשומות אין יחידה מוכרת ואינן משורטטות. הם נשארים בהיסטוריה.",
+  "healthMetricsHint": "הקש על כרטיס כדי לראות את האבולוציה וההיסטוריה.",
+  "healthRegister": "הקלט",
+  "healthAll": "הכל",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

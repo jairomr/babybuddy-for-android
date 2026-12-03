@@ -1,10 +1,11 @@
-Maria Morgana para Android, Windows e iOS.
+Baby Buddy 3.1.0 for Android, Windows and iOS.
 
-- Android: APK universal, Android 10+, com a assinatura das versões anteriores.
-- Windows: instalador por usuário e ZIP portátil x64. Extraia o ZIP inteiro antes de abrir babybuddy_mobile.exe.
-- iOS: IPA **sem assinatura**, para posterior assinatura Apple. Não instala diretamente no iPhone/iPad e não representa publicação no TestFlight/App Store.
+Connect with an individual app token or scan its QR code on Android. Each connection can be revoked independently. Requires the updated Baby Buddy server with Mobile App Pairing.
 
-Servidor e login são configurados dentro do app. Dados e registros usam a API existente.
-Nesta primeira versão, alarmes locais e histórico de notificações são exclusivos do Android; Alertas de Hoje continuam disponíveis nas três plataformas. Testes em aparelhos Windows/iOS permanecem necessários.
+This release includes Android home widgets with care cards and live updates, health records and editing, shared journal editors, quick care shortcuts, and removal of the demo entry point. Username/password login remains available.
 
-SHA256SUMS.txt contém os checksums dos downloads.
+Downloads: universal Android APK, Windows x64 portable ZIP and installer, and unsigned iOS IPA. The iOS package requires Apple signing and provisioning before installation. The Windows installer is not Authenticode-signed.
+
+Android signing identity is preserved. Native reminders, notification history and widgets remain Android-specific. Automated validation does not replace testing the camera and launcher on a physical device.
+
+Server address and credentials are entered inside the application. SHA256SUMS.txt contains the download checksums.

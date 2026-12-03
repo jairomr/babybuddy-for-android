@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../features/care/care_store.dart';
+import '../features/health/health_kind.dart';
 
 class CareIcon extends StatelessWidget {
   const CareIcon(
@@ -25,7 +26,13 @@ class CareIcon extends StatelessWidget {
   };
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: resource == 'baths'
+    child: HealthKind.fromResource(resource) != null
+        ? Icon(
+            HealthKind.fromResource(resource)!.icon,
+            size: size,
+            color: color,
+          )
+        : resource == 'baths'
         ? Icon(Icons.bathtub_outlined, size: size, color: color)
         : kind == CareKind.medication && asset == null
         ? Icon(Icons.medication_outlined, size: size, color: color)

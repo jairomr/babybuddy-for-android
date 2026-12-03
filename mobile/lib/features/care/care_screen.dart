@@ -1,3 +1,11 @@
+import '../health/health_editor.dart';
+import '../health/health_kind.dart';
+import '../health/health_store.dart';
+import '../health/metrics_panel.dart';
+import '../health/health_history.dart';
+import '../../core/network/babybuddy_api.dart';
+import '../../core/network/care_events.dart';
+import '../home_widgets/home_widgets.dart';
 import '../../core/adaptive_layout.dart';
 import 'child_age.dart';
 import '../custom_activities/activity_store.dart';
@@ -25,9 +33,14 @@ import '../../l10n/app_localizations.dart';
 import '../medications/dose_card.dart';
 import 'care_editor.dart';
 import 'care_store.dart';
+import 'quick_care_card.dart';
+import 'latest_shortcut_time.dart';
+import 'journal_countdowns.dart';
+import 'journal_record_editor.dart';
 import 'child_avatar.dart';
 import 'labels.dart';
 import 'diaper_colors.dart';
+import 'diaper_choices.dart';
 import 'api_care_store.dart';
 import '../countdowns/countdown_store.dart';
 import '../countdowns/countdown_screen.dart';
@@ -56,10 +69,16 @@ class CareScreen extends StatefulWidget {
 class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
   int selected = 0;
   int days = 1;
+  bool metricsSelected = false;
+  bool journalIncidents = false;
   Timer? ticker;
+  CareEventWatcher? careEvents;
   final scroll = ScrollController();
   final journalKey = GlobalKey();
   bool journalRequested = false;
+  bool handlingWidget = false;
+  bool widgetLaunchFailed = false;
+  String? widgetCatalog;
   CareStore get store => widget.store;
   AppLocalizations get l => AppLocalizations.of(context)!;
   ColorScheme get cs => Theme.of(context).colorScheme;
@@ -67,15 +86,45 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     store.addListener(refresh);
+    final liveStore = store;
+    if (liveStore is ApiCareStore && liveStore.api.supportsCareEvents) {
+      careEvents = CareEventWatcher(
+        connect: liveStore.api.careEvents,
+        refresh: () async {
+          if (!mounted || liveStore.busy || handlingWidget) {
+            throw StateError('Care read deferred');
+          }
+          await liveStore.reload();
+        },
+        onExpired: () {
+          if (mounted) {
+            run(() async {
+              throw const ApiException(401);
+            });
+          }
+        },
+      )..start();
+    }
+    if (HomeWidgets.supported && store is ApiCareStore) {
+      HomeWidgets.channel.setMethodCallHandler((call) async {
+        if (call.method == 'launch') {
+          widgetLaunchFailed = false;
+          await handleWidgetLaunch();
+        }
+      });
+    }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final remote = store;
       if (mounted && remote is ApiCareStore) {
+        syncWidgets();
+        handleWidgetLaunch();
         offerReminders(context, remote.reminders, remote.storage);
       }
     });
     WidgetsBinding.instance.addObserver(this);
     ticker = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
+      if (mounted && !handlingWidget) handleWidgetLaunch();
       if (ticker!.tick % 60 == 0 &&
           WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed &&
           !store.busy) {
@@ -85,14 +134,171 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     });
   }
 
+  @override
+  void didUpdateWidget(covariant CareScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.theme != widget.theme) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) syncWidgets();
+      });
+    }
+  }
+
   void refresh() {
-    if (mounted) setState(() {});
+    if (mounted) {
+      setState(() {});
+      syncWidgets();
+    }
+  }
+
+  void syncWidgets() {
+    final care = store;
+    if (care is! ApiCareStore || !HomeWidgets.supported) return;
+    final signature =
+        '${HomeWidgets.scope(care)}|${care.childNames}|${care.childId}|${care.startedAt(CareKind.feeding)}|${l.localeName}|${widget.theme}|${care.dataRevision}|${care.draft(CareKind.feeding).stoppedAt}';
+    if (signature == widgetCatalog) return;
+    widgetCatalog = signature;
+    unawaited(run(() => HomeWidgets.sync(care, l, themeMode: widget.theme)));
+  }
+
+  Future<void> handleWidgetLaunch() async {
+    final care = store;
+    if (!mounted ||
+        handlingWidget ||
+        widgetLaunchFailed ||
+        care is! ApiCareStore ||
+        !HomeWidgets.supported ||
+        care.busy ||
+        ModalRoute.of(context)?.isCurrent != true ||
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.paused) {
+      return;
+    }
+    handlingWidget = true;
+    try {
+      final target = await HomeWidgets.channel
+          .invokeMapMethod<Object?, Object?>('consume');
+      if (target == null || !mounted) return;
+      if (!HomeWidgets.accepts(care, target)) {
+        await HomeWidgets.channel.invokeMethod<void>('ack');
+        if (!mounted) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.widgetUnavailable)));
+        return;
+      }
+      await care.selectChild(target['child'] as String);
+      if (!mounted) return;
+      if (care.childId != target['child'] ||
+          !HomeWidgets.accepts(care, target)) {
+        await HomeWidgets.channel.invokeMethod<void>('ack');
+        if (!mounted) return;
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.widgetUnavailable)));
+        return;
+      }
+      await HomeWidgets.channel.invokeMethod<void>('ack');
+      if (!mounted) return;
+      setState(() => selected = 0);
+      if (scroll.hasClients) scroll.jumpTo(0);
+      if (target['action'] == 'food') {
+        edit(CareKind.feeding, quickFood: true);
+      } else if (target['action'] == 'feeding') {
+        final start = care.startedAt(CareKind.feeding);
+        final expected = DateTime.tryParse(
+          target['timerStart'] as String? ?? '',
+        );
+        final stopped = int.tryParse(target['stoppedAt'] as String? ?? '');
+        if (start != null &&
+            expected != null &&
+            start.isAtSameMomentAs(expected) &&
+            stopped != null) {
+          final draft = care.draft(CareKind.feeding);
+          if (draft.stoppedTimerStart?.isAtSameMomentAs(start) != true) {
+            draft.stoppedAt = DateTime.fromMillisecondsSinceEpoch(
+              stopped,
+            ).add(care.serverNow.difference(DateTime.now()));
+            draft.stoppedTimerStart = start;
+          }
+          await care.persistDrafts();
+          if (mounted) {
+            syncWidgets();
+            edit(CareKind.feeding);
+          }
+        }
+      } else if (target['action'] == 'diaper') {
+        edit(CareKind.diaper);
+      }
+    } on MissingPluginException {
+      /* Native bridge is absent in widget tests. */
+    } catch (error) {
+      widgetLaunchFailed = true;
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(apiErrorMessage(error, l))));
+      }
+    } finally {
+      handlingWidget = false;
+    }
+  }
+
+  Future<void> homeWidgets() async {
+    final care = store;
+    if (care is! ApiCareStore) return;
+    await HomeWidgets.sync(
+      care,
+      l,
+      themeMode: widget.theme,
+      includeHistory: true,
+    );
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      useSafeArea: true,
+      builder: (sheetContext) => Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              care.childNames[care.childId] ?? '',
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+            for (final item in [
+              ('child', l.childShortcut, Icons.person_add_alt),
+              ('feeding', l.widgetFeeding, Icons.widgets_outlined),
+              ('diaper', l.widgetDiaper, Icons.widgets_outlined),
+              ('food', l.solidFood, Icons.restaurant),
+            ])
+              ListTile(
+                leading: Icon(item.$3),
+                title: Text(item.$2),
+                onTap: () async {
+                  Navigator.pop(sheetContext);
+                  await run(() async {
+                    if (!await HomeWidgets.pin(care, item.$1) && mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(l.launcherUnavailable)),
+                      );
+                    }
+                  });
+                },
+              ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     store.removeListener(refresh);
+    if (HomeWidgets.supported && store is ApiCareStore) {
+      HomeWidgets.channel.setMethodCallHandler(null);
+    }
+    careEvents?.stop();
     ticker?.cancel();
     scroll.dispose();
     super.dispose();
@@ -100,8 +306,16 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      careEvents?.start();
+    } else if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      careEvents?.stop();
+    }
     if (state == AppLifecycleState.resumed && !store.busy) {
+      widgetLaunchFailed = false;
       run(store.reload);
+      handleWidgetLaunch();
     } else if (state == AppLifecycleState.inactive) {
       run(store.persistDrafts);
     }
@@ -114,9 +328,9 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     try {
       await action();
       if (saved && mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(store.isDemo ? l.saveDemo : l.savedOnServer)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l.savedOnServer)));
       }
     } catch (error) {
       if (mounted) {
@@ -201,6 +415,27 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
 
   Future<void> openMilestones() async {
     navigate(2);
+  }
+
+  Future<void> openIncident() async {
+    final care = store;
+    if (care is! ApiCareStore) return;
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => HealthEditor(
+          store: HealthRecordStore(
+            care.api,
+            care.childId,
+            HealthKind.incident,
+            storage: care.storage,
+            clock: () => care.serverNow,
+          ),
+          childName: care.childNames[care.childId] ?? '',
+        ),
+      ),
+    );
+    if (saved == true && mounted) await run(care.reload, saved: true);
   }
 
   Future<void> openBath() async {
@@ -385,14 +620,13 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                         child: SelectableText(credits),
                       ),
                       actions: [
-                        if (!store.isDemo)
-                          IconButton(
-                            onPressed: store.busy
-                                ? null
-                                : () => run(store.reload),
-                            tooltip: l.refresh,
-                            icon: const Icon(Icons.refresh),
-                          ),
+                        IconButton(
+                          onPressed: store.busy
+                              ? null
+                              : () => run(store.reload),
+                          tooltip: l.refresh,
+                          icon: const Icon(Icons.refresh),
+                        ),
                         TextButton(
                           onPressed: () => Navigator.pop(dialogContext),
                           child: Text(l.close),
@@ -403,14 +637,14 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                 },
               ),
               const SizedBox(height: 16),
-              if (store.isDemo) Text(l.demoDescription),
-              if (!store.isDemo) ...[
+              if (widget.onLogout != null) ...[
                 Text(store.serverAddress),
                 TextButton.icon(
                   onPressed: store.busy
                       ? null
                       : () async {
                           Navigator.pop(sheetContext);
+                          careEvents?.stop();
                           await run(widget.onLogout!);
                         },
                   icon: const Icon(Icons.logout),
@@ -494,7 +728,17 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                       child: Text(
                         start == null
                             ? '00:00:00'
-                            : elapsed(start, store.clock()),
+                            : elapsed(
+                                start,
+                                store
+                                            .draft(kind)
+                                            .stoppedTimerStart
+                                            ?.isAtSameMomentAs(start) ==
+                                        true
+                                    ? store.draft(kind).stoppedAt ??
+                                          store.clock()
+                                    : store.clock(),
+                              ),
                         style: TextStyle(
                           fontSize: featured ? 38 : 27,
                           fontWeight: FontWeight.w600,
@@ -587,60 +831,18 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
               ],
             ),
             const SizedBox(height: 16),
-            Wrap(
-              spacing: 12,
-              runSpacing: 8,
-              children: [
-                FilterChip(
-                  avatar: const CareIcon(
-                    CareKind.diaper,
-                    asset: 'assets/legacy_icons/wet.png',
-                    size: 23,
-                  ),
-                  label: Text(l.wet),
-                  selected: draft.wet,
-                  onSelected: (v) => store.setDiaper(wet: v),
-                ),
-                FilterChip(
-                  avatar: const CareIcon(
-                    CareKind.diaper,
-                    asset: 'assets/legacy_icons/poop.png',
-                    size: 23,
-                  ),
-                  label: Text(l.solid),
-                  selected: draft.solid,
-                  onSelected: (v) => store.setDiaper(solid: v),
-                ),
-              ],
+            DiaperContents(
+              wet: draft.wet,
+              solid: draft.solid,
+              onWet: (v) => store.setDiaper(wet: v),
+              onSolid: (v) => store.setDiaper(solid: v),
             ),
             const SizedBox(height: 12),
-            Text(l.diaperColor, style: Theme.of(context).textTheme.labelLarge),
-            const SizedBox(height: 6),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              children: [
-                for (final color in ['', ...diaperColors.keys])
-                  ChoiceChip(
-                    key: Key('diaper-color-$color'),
-                    avatar: color.isEmpty
-                        ? null
-                        : Container(
-                            width: 18,
-                            height: 18,
-                            decoration: BoxDecoration(
-                              color: diaperColors[color],
-                              shape: BoxShape.circle,
-                              border: Border.all(color: cs.outline),
-                            ),
-                          ),
-                    label: Text(diaperColorLabel(l, color)),
-                    selected: draft.color == color,
-                    onSelected: store.busy
-                        ? null
-                        : (_) => setState(() => draft.color = color),
-                  ),
-              ],
+            DiaperColorChoices(
+              value: draft.color,
+              onChanged: store.busy
+                  ? null
+                  : (color) => setState(() => draft.color = color),
             ),
             const SizedBox(height: 12),
             Text(l.rashCream, style: Theme.of(context).textTheme.labelLarge),
@@ -679,7 +881,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget entryCard(CareEntry entry) {
+  Widget entryCard(CareEntry entry, {bool journal = false}) {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final details = [
       ...entry.details,
@@ -690,7 +892,10 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
       if (entry.solid) l.solid,
       if (entry.amount != null)
         NumberFormat.decimalPattern(locale).format(entry.amount),
-      if (entry.startedAt != null) elapsed(entry.startedAt!, entry.time),
+      if (journal && entry.durationSeconds > 60)
+        '${l.elapsed}: ${countdownClock(entry.durationSeconds)}',
+      if (!journal && entry.startedAt != null)
+        elapsed(entry.startedAt!, entry.time),
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
@@ -730,19 +935,84 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                           for (final tag in entry.tags) Chip(label: Text(tag)),
                         ],
                       ),
-                    if (entry.noteId != null && !store.isDemo)
+                    if (entry.noteId != null)
                       TextButton.icon(
                         onPressed: () => openNote(id: entry.noteId),
                         icon: const Icon(Icons.attach_file, size: 18),
                         label: Text(l.noteOpen),
                       ),
-                    if (!store.isDemo && entry.webRecordId != null)
-                      TextButton.icon(
-                        onPressed: () =>
-                            openPlatform(recordId: entry.webRecordId),
-                        icon: const Icon(Icons.open_in_new, size: 18),
-                        label: Text(l.openRecordPlatform),
-                      ),
+                    Wrap(
+                      children: [
+                        if (journal && entry.editPath != null)
+                          TextButton(
+                            onPressed: () async {
+                              final kind = HealthKind.fromResource(
+                                entry.resource,
+                              );
+                              final care = store;
+                              if (kind != null && care is ApiCareStore) {
+                                final id = int.parse(
+                                  entry.webRecordId!.split(':').last,
+                                );
+                                final saved = await Navigator.push<bool>(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => HealthEditor(
+                                      childName:
+                                          care.childNames[care.childId] ?? '',
+                                      store: HealthRecordStore(
+                                        care.api,
+                                        care.childId,
+                                        kind,
+                                        recordId: id,
+                                        recordTime: entry.time,
+                                        storage: care.storage,
+                                      ),
+                                    ),
+                                  ),
+                                );
+                                if (saved == true && mounted) {
+                                  await run(care.reload);
+                                }
+                                return;
+                              }
+                              if (entry.noteId != null) {
+                                await openNote(id: entry.noteId);
+                                return;
+                              }
+                              if (care is ApiCareStore) {
+                                final saved = await Navigator.push<bool>(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => JournalRecordEditor(
+                                      api: care.api,
+                                      resource: entry.resource!,
+                                      id: int.parse(
+                                        entry.webRecordId!.split(':').last,
+                                      ),
+                                      child: care.childId,
+                                      title:
+                                          entry.serverLabel ??
+                                          careLabel(l, entry.kind),
+                                    ),
+                                  ),
+                                );
+                                if (saved == true && mounted) {
+                                  await run(care.reload);
+                                }
+                              }
+                            },
+                            child: Text(l.editRecord),
+                          ),
+                        if (entry.webRecordId != null)
+                          TextButton.icon(
+                            onPressed: () =>
+                                openPlatform(recordId: entry.webRecordId),
+                            icon: const Icon(Icons.open_in_new, size: 18),
+                            label: Text(l.openRecordPlatform),
+                          ),
+                      ],
+                    ),
                   ],
                 ),
               ),
@@ -767,6 +1037,40 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
       ),
     ),
   );
+  Widget quickCard(
+    String title,
+    Widget icon,
+    String key,
+    String resource,
+    bool Function(CareEntry) matches,
+    VoidCallback open,
+  ) {
+    final last = store.entries.where(matches).firstOrNull;
+    return QuickCareCard(
+      key: Key(key),
+      title: title,
+      icon: icon,
+      caption: l.summarySinceLast,
+      value: store is ApiCareStore
+          ? LatestShortcutTime(
+              key: ValueKey('${store.childId}:$resource'),
+              api: (store as ApiCareStore).api,
+              child: store.childId,
+              resource: resource,
+              revision: (store as ApiCareStore).dataRevision,
+              now: store.clock(),
+            )
+          : Text(
+              last == null
+                  ? '—'
+                  : summaryDuration(store.clock().difference(last.time), l),
+              textAlign: TextAlign.center,
+            ),
+      action: l.healthRegister,
+      onPressed: store.busy ? null : open,
+    );
+  }
+
   List<Widget> home() => [
     TodayAlertsPanel(
       key: ValueKey('alerts-${store.childId}'),
@@ -797,25 +1101,8 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     heading(l.quickCare),
     AdaptiveCards(
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            timerCard(CareKind.feeding, featured: true),
-            const SizedBox(height: 12),
-            OutlinedButton.icon(
-              key: const Key('quick-food'),
-              onPressed: store.busy
-                  ? null
-                  : () => edit(CareKind.feeding, quickFood: true),
-              icon: const CareIcon(
-                CareKind.feeding,
-                asset: 'assets/legacy_icons/solid_food.png',
-                size: 24,
-              ),
-              label: Text(l.solidFood),
-            ),
-          ],
-        ),
+        timerCard(CareKind.feeding, featured: true),
+        diaperCard(),
         LayoutBuilder(
           builder: (context, constraints) {
             final twoColumns =
@@ -840,24 +1127,73 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
             );
           },
         ),
-        diaperCard(),
         timerCard(CareKind.pumping),
-        OutlinedButton.icon(
-          onPressed: () => edit(CareKind.note),
-          icon: const CareIcon(CareKind.note, size: 20),
-          label: Text(l.note),
+        LayoutBuilder(
+          builder: (context, bounds) {
+            final two =
+                bounds.maxWidth >= 320 &&
+                MediaQuery.textScalerOf(context).scale(16) <= 22;
+            final width = two ? (bounds.maxWidth - 12) / 2 : bounds.maxWidth;
+            final shortcuts = [
+              if (store case final ApiCareStore care)
+                BathOverview(
+                  key: ValueKey('bath-${care.childId}'),
+                  store: BathStore(
+                    care.api,
+                    care.childId,
+                    storage: care.storage,
+                  ),
+                  open: openBath,
+                ),
+              quickCard(
+                l.solidFood,
+                const CareIcon(
+                  CareKind.feeding,
+                  asset: 'assets/legacy_icons/solid_food.png',
+                  size: 32,
+                ),
+                'quick-food',
+                'feedings',
+                (e) => e.food == Food.solidFood,
+                () => edit(CareKind.feeding, quickFood: true),
+              ),
+              if (store is ApiCareStore)
+                quickCard(
+                  l.healthIncident,
+                  const Icon(Icons.assignment_outlined, size: 32),
+                  'quick-incident',
+                  'incidents',
+                  (e) => e.resource == 'incidents',
+                  openIncident,
+                ),
+              quickCard(
+                l.note,
+                const CareIcon(CareKind.note, size: 32),
+                'quick-note',
+                'notes',
+                (e) =>
+                    e.resource == 'notes' ||
+                    (e.resource == null && e.kind == CareKind.note),
+                () => edit(CareKind.note),
+              ),
+            ];
+            return Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final card in shortcuts)
+                  SizedBox(width: width, child: card),
+              ],
+            );
+          },
         ),
-        if (store case final ApiCareStore care)
-          BathOverview(
-            key: ValueKey('bath-${care.childId}'),
-            store: BathStore(care.api, care.childId, storage: care.storage),
-            open: openBath,
-          ),
       ],
     ),
     heading(
       l.recentCare,
       more: () {
+        metricsSelected = false;
+        journalIncidents = false;
         navigate(4);
         journalRequested = true;
         showJournal();
@@ -1011,30 +1347,6 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                               style: Theme.of(context).textTheme.labelLarge,
                             ),
                           ),
-                          if (store.isDemo)
-                            Tooltip(
-                              message: l.demoDescription,
-                              child: DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: cs.secondaryContainer,
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 9,
-                                    vertical: 6,
-                                  ),
-                                  child: Text(
-                                    l.demo,
-                                    style: TextStyle(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
-                                      color: cs.onSecondaryContainer,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -1052,12 +1364,23 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                             store.childNames[store.childId] ?? l.noChildren,
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
-                          subtitle: age != null
-                              ? Text(age)
-                              : store.isDemo
-                              ? Text(l.sampleChild)
-                              : null,
-                          trailing: const Icon(Icons.unfold_more_rounded),
+                          subtitle: age != null ? Text(age) : null,
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (HomeWidgets.supported &&
+                                  store is ApiCareStore &&
+                                  store.childNames.isNotEmpty)
+                                IconButton(
+                                  tooltip: l.homeWidgets,
+                                  onPressed: store.busy
+                                      ? null
+                                      : () => run(homeWidgets),
+                                  icon: const Icon(Icons.widgets_outlined),
+                                ),
+                              const Icon(Icons.unfold_more_rounded),
+                            ],
+                          ),
                           onTap: () => showModalBottomSheet<void>(
                             context: context,
                             builder: (sheetContext) => SafeArea(
@@ -1077,9 +1400,6 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                                         photo: store.childPhoto(child.key),
                                       ),
                                       title: Text(child.value),
-                                      subtitle: store.isDemo
-                                          ? Text(l.sampleChild)
-                                          : null,
                                       trailing: child.key == store.childId
                                           ? const Icon(Icons.check)
                                           : null,
@@ -1168,7 +1488,33 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (store.childNames.isNotEmpty)
+                            SegmentedButton<bool>(
+                              key: const Key('summary-sections'),
+                              segments: [
+                                ButtonSegment(
+                                  value: false,
+                                  label: Text(l.healthCare),
+                                ),
+                                ButtonSegment(
+                                  value: true,
+                                  label: Text(l.healthMetrics),
+                                ),
+                              ],
+                              selected: {metricsSelected},
+                              onSelectionChanged: (values) => setState(
+                                () => metricsSelected = values.single,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            if (metricsSelected && store.childNames.isNotEmpty)
+                              if (store case final ApiCareStore care)
+                                MetricsPanel(
+                                  key: ValueKey('metrics:${care.childId}'),
+                                  care: care,
+                                )
+                              else
+                                Text(l.featureUnavailable),
+                            if (!metricsSelected && store.childNames.isNotEmpty)
                               SummaryPanel(
                                 key: ValueKey('summary:${store.childId}'),
                                 care: store,
@@ -1182,13 +1528,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                             ),
                             const SizedBox(height: 6),
                             Text(l.journalHint),
-                            if (store is ApiCareStore)
-                              TextButton.icon(
-                                onPressed: () => openCountdowns(history: true),
-                                icon: const Icon(Icons.hourglass_empty),
-                                label: Text(l.countdownHistory),
-                              ),
-                            if (!store.isDemo) ...[
+                            if (store.serverAddress.isNotEmpty) ...[
                               const SizedBox(height: 12),
                               OutlinedButton.icon(
                                 key: const Key('open-platform'),
@@ -1198,11 +1538,55 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                               ),
                             ],
                             const SizedBox(height: 20),
-                            if (store.entries.isEmpty)
+                            if (store is ApiCareStore) ...[
+                              Wrap(
+                                spacing: 8,
+                                children: [
+                                  ChoiceChip(
+                                    label: Text(l.healthAll),
+                                    selected: !journalIncidents,
+                                    onSelected: (_) => setState(
+                                      () => journalIncidents = false,
+                                    ),
+                                  ),
+                                  ChoiceChip(
+                                    key: const Key('journal-incidents'),
+                                    label: Text(l.healthIncidents),
+                                    selected: journalIncidents,
+                                    onSelected: (_) =>
+                                        setState(() => journalIncidents = true),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 12),
+                            ],
+                            if (journalIncidents && store is ApiCareStore)
+                              HealthHistoryPanel(
+                                childName: store.childNames[store.childId],
+                                onChanged: () => run(store.reload),
+                                key: ValueKey(
+                                  'incident-history:${store.childId}',
+                                ),
+                                store: HealthHistoryStore(
+                                  (store as ApiCareStore).api,
+                                  store.childId,
+                                  HealthKind.incident,
+                                  storage: (store as ApiCareStore).storage,
+                                ),
+                              )
+                            else if (store case final ApiCareStore care)
+                              JournalCountdowns(
+                                key: ValueKey(care.childId),
+                                care: care,
+                                entryCard: (e) => entryCard(e, journal: true),
+                                empty: emptyHistory,
+                              )
+                            else if (store.entries.isEmpty)
                               emptyHistory()
                             else
                               ...store.entries.map(entryCard),
-                            if (store is ApiCareStore &&
+                            if (!journalIncidents &&
+                                store is ApiCareStore &&
                                 (store as ApiCareStore).hasMore)
                               TextButton(
                                 onPressed: store.busy
@@ -1214,12 +1598,6 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                           ],
                         ),
                       const SizedBox(height: 24),
-                      if (store.isDemo)
-                        Text(
-                          l.demoDescription,
-                          style: Theme.of(context).textTheme.bodySmall,
-                          textAlign: TextAlign.center,
-                        ),
                     ],
                   ),
                 ),

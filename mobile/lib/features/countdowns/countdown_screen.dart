@@ -208,72 +208,16 @@ class _CountdownScreenState extends State<CountdownScreen>
   }
 
   Future<void> editNotes(CountdownActivity item) async {
-    final notes = TextEditingController(text: item.notes);
-    bool saving = false;
-    String? error;
     editing = true;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (sheet) => StatefulBuilder(
-        builder: (sheet, update) => SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            24,
-            12,
-            24,
-            24 + MediaQuery.viewInsetsOf(sheet).bottom,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(item.reason, style: Theme.of(sheet).textTheme.titleLarge),
-              TextField(
-                controller: notes,
-                enabled: !saving,
-                maxLines: 4,
-                maxLength: 10000,
-                decoration: InputDecoration(labelText: l.notes),
-              ),
-              if (error != null)
-                Text(
-                  error!,
-                  style: TextStyle(color: Theme.of(sheet).colorScheme.error),
-                ),
-              FilledButton(
-                onPressed: saving
-                    ? null
-                    : () async {
-                        update(() {
-                          saving = true;
-                          error = null;
-                        });
-                        try {
-                          await store.saveNotes(item, notes.text);
-                          if (sheet.mounted) Navigator.pop(sheet);
-                        } catch (e) {
-                          if (sheet.mounted) {
-                            update(() => error = apiErrorMessage(e, l));
-                          }
-                        } finally {
-                          if (sheet.mounted) update(() => saving = false);
-                        }
-                      },
-                child: Text(l.save),
-              ),
-              TextButton(
-                onPressed: saving ? null : () => Navigator.pop(sheet),
-                child: Text(l.cancel),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-    editing = false;
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    notes.dispose();
+    try {
+      await editCountdownNotes(
+        context,
+        item,
+        (notes) => store.saveNotes(item, notes),
+      );
+    } finally {
+      editing = false;
+    }
   }
 
   Widget activityCard(CountdownActivity item) {
@@ -502,4 +446,76 @@ class _CountdownScreenState extends State<CountdownScreen>
       ),
     ),
   );
+}
+
+Future<void> editCountdownNotes(
+  BuildContext context,
+  CountdownActivity item,
+  Future<void> Function(String) save,
+) async {
+  final l = AppLocalizations.of(context)!;
+  final notes = TextEditingController(text: item.notes);
+  bool saving = false;
+  String? error;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    builder: (sheet) => StatefulBuilder(
+      builder: (sheet, update) => SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          24,
+          12,
+          24,
+          24 + MediaQuery.viewInsetsOf(sheet).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(item.reason, style: Theme.of(sheet).textTheme.titleLarge),
+            TextField(
+              controller: notes,
+              enabled: !saving,
+              maxLines: 4,
+              maxLength: 10000,
+              decoration: InputDecoration(labelText: l.notes),
+            ),
+            if (error != null)
+              Text(
+                error!,
+                style: TextStyle(color: Theme.of(sheet).colorScheme.error),
+              ),
+            FilledButton(
+              onPressed: saving
+                  ? null
+                  : () async {
+                      update(() {
+                        saving = true;
+                        error = null;
+                      });
+                      try {
+                        await save(notes.text);
+                        if (sheet.mounted) Navigator.pop(sheet);
+                      } catch (e) {
+                        if (sheet.mounted) {
+                          update(() => error = apiErrorMessage(e, l));
+                        }
+                      } finally {
+                        if (sheet.mounted) update(() => saving = false);
+                      }
+                    },
+              child: Text(l.save),
+            ),
+            TextButton(
+              onPressed: saving ? null : () => Navigator.pop(sheet),
+              child: Text(l.cancel),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+  await Future<void>.delayed(const Duration(milliseconds: 300));
+  notes.dispose();
 }

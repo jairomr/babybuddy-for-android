@@ -1,6 +1,7 @@
 {
+  "editRecord": "Redigera",
   "@@locale": "sv",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Idag",
   "medications": "Läkemedel",
   "history": "Journal",
@@ -482,5 +483,48 @@
   "noDayEvents": "Inget planerat för denna dag.",
   "childAgeYears": "{count, plural, zero{{count} år} one{{count} år} other{{count} år}}",
   "childAgeMonths": "{count, plural, zero{{count} månader} one{{count} månad} other{{count} månader}}",
-  "childAgeDays": "{count, plural, zero{{count} dagar} one{{count} dag} other{{count} dagar}}"
+  "childAgeDays": "{count, plural, zero{{count} dagar} one{{count} dag} other{{count} dagar}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Anslut med QR eller token",
+  "scanConnectionQr": "Skanna QR-kod",
+  "scanConnectionHint": "Skanna koden i Anslutna appar.",
+  "cameraUnavailable": "Kameran är inte tillgänglig. Tillåt åtkomst eller ange token.",
+  "connectedAppHint": "Skapa en anslutning i Baby Buddy: Anslutna appar.",
+  "connectionToken": "Anslutningstoken",
+  "pairingServerHint": "Kontrollera serveradressen innan du ansluter.",
+  "invalidConnectionQr": "Ogiltig anslutningskod eller token.",
+  "healthIncident": "Incident",
+  "healthIncidents": "Incidenter",
+  "healthMetrics": "Mått",
+  "healthCare": "Vård",
+  "healthWeight": "Vikt",
+  "healthHeight": "Höjd",
+  "healthHead": "Huvudets omkrets",
+  "healthTemperature": "Temperatur",
+  "healthBmi": "BMI",
+  "healthSituation": "Situation",
+  "healthIntensity": "Intensitet (valfritt)",
+  "healthNotes": "Anteckningar (valfritt)",
+  "healthNoSituations": "Inga situationer tillgängliga. Skapa en på plattformen.",
+  "healthDate": "Datum",
+  "healthOptionalTime": "Tid (valfritt)",
+  "healthProfileUnit": "Enhet:{unit}. Definieras av plattformsprofilen.",
+  "healthChecked": "Jag kollade historiken; denna post sparades inte",
+  "healthEvolution": "Evolution",
+  "healthUnconverted": "Vissa poster har ingen erkänd enhet och är inte plottade. De finns kvar i historien.",
+  "healthMetricsHint": "Tryck på ett kort för att se utvecklingen och historien.",
+  "healthRegister": "Spela in",
+  "healthAll": "Alla",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

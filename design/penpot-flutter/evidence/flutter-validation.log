@@ -1,0 +1,128 @@
+Resolving dependencies...
+Downloading packages...
+  characters 1.4.0 (1.4.1 available)
+  clock 1.1.2 (1.1.3 available)
+  matcher 0.12.17 (0.12.20 available)
+  material_color_utilities 0.11.1 (0.13.1 available)
+  meta 1.17.0 (1.19.0 available)
+  stack_trace 1.12.1 (1.12.2 available)
+  test_api 0.7.7 (0.7.15 available)
+  vector_math 2.2.0 (2.4.4 available)
+Got dependencies!
+8 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+Formatted lib/design_text.dart
+Formatted lib/generated/penpot/components/child_card.dart
+Formatted lib/generated/penpot/components/choice_chip.dart
+Formatted lib/generated/penpot/components/input_field.dart
+Formatted lib/generated/penpot/components/list_item.dart
+Formatted lib/generated/penpot/components/primary_button.dart
+Formatted lib/generated/penpot/components/screen_activities.dart
+Formatted lib/generated/penpot/components/screen_activity_active.dart
+Formatted lib/generated/penpot/components/screen_activity_catalog.dart
+Formatted lib/generated/penpot/components/screen_activity_detail.dart
+Formatted lib/generated/penpot/components/screen_activity_finish.dart
+Formatted lib/generated/penpot/components/screen_activity_new.dart
+Formatted lib/generated/penpot/components/screen_area_new.dart
+Formatted lib/generated/penpot/components/screen_attachments.dart
+Formatted lib/generated/penpot/components/screen_bath.dart
+Formatted lib/generated/penpot/components/screen_category_new.dart
+Formatted lib/generated/penpot/components/screen_children.dart
+Formatted lib/generated/penpot/components/screen_countdown_cancel.dart
+Formatted lib/generated/penpot/components/screen_countdown_edit.dart
+Formatted lib/generated/penpot/components/screen_countdown_history.dart
+Formatted lib/generated/penpot/components/screen_countdown_notes.dart
+Formatted lib/generated/penpot/components/screen_countdown_presets.dart
+Formatted lib/generated/penpot/components/screen_countdowns.dart
+Formatted lib/generated/penpot/components/screen_credits.dart
+Formatted lib/generated/penpot/components/screen_delete.dart
+Formatted lib/generated/penpot/components/screen_diaper.dart
+Formatted lib/generated/penpot/components/screen_dose_confirm.dart
+Formatted lib/generated/penpot/components/screen_dose_done.dart
+Formatted lib/generated/penpot/components/screen_dose_skip.dart
+Formatted lib/generated/penpot/components/screen_dose_time.dart
+Formatted lib/generated/penpot/components/screen_empty.dart
+Formatted lib/generated/penpot/components/screen_error.dart
+Formatted lib/generated/penpot/components/screen_event_cancel.dart
+Formatted lib/generated/penpot/components/screen_event_edit.dart
+Formatted lib/generated/penpot/components/screen_event_new.dart
+Formatted lib/generated/penpot/components/screen_events.dart
+Formatted lib/generated/penpot/components/screen_events_month.dart
+Formatted lib/generated/penpot/components/screen_feeding_active.dart
+Formatted lib/generated/penpot/components/screen_feeding_editor.dart
+Formatted lib/generated/penpot/components/screen_food.dart
+Formatted lib/generated/penpot/components/screen_food_new.dart
+Formatted lib/generated/penpot/components/screen_food_portion.dart
+Formatted lib/generated/penpot/components/screen_food_search.dart
+Formatted lib/generated/penpot/components/screen_formula.dart
+Formatted lib/generated/penpot/components/screen_home.dart
+Formatted lib/generated/penpot/components/screen_incident.dart
+Formatted lib/generated/penpot/components/screen_incident_history.dart
+Formatted lib/generated/penpot/components/screen_journal.dart
+Formatted lib/generated/penpot/components/screen_language.dart
+Formatted lib/generated/penpot/components/screen_loading.dart
+Formatted lib/generated/penpot/components/screen_login.dart
+Formatted lib/generated/penpot/components/screen_medications.dart
+Formatted lib/generated/penpot/components/screen_medications_history.dart
+Formatted lib/generated/penpot/components/screen_medications_next.dart
+Formatted lib/generated/penpot/components/screen_menu.dart
+Formatted lib/generated/penpot/components/screen_metric_bmi.dart
+Formatted lib/generated/penpot/components/screen_metric_head.dart
+Formatted lib/generated/penpot/components/screen_metric_height.dart
+Formatted lib/generated/penpot/components/screen_metric_history.dart
+Formatted lib/generated/penpot/components/screen_metric_temperature.dart
+Formatted lib/generated/penpot/components/screen_metric_weight.dart
+Formatted lib/generated/penpot/components/screen_metrics.dart
+Formatted lib/generated/penpot/components/screen_milestone_date.dart
+Formatted lib/generated/penpot/components/screen_milestones.dart
+Formatted lib/generated/penpot/components/screen_milestones_done.dart
+Formatted lib/generated/penpot/components/screen_note.dart
+Formatted lib/generated/penpot/components/screen_note_detail.dart
+Formatted lib/generated/penpot/components/screen_notification_prompt.dart
+Formatted lib/generated/penpot/components/screen_notifications.dart
+Formatted lib/generated/penpot/components/screen_pairing.dart
+Formatted lib/generated/penpot/components/screen_photo.dart
+Formatted lib/generated/penpot/components/screen_platform.dart
+Formatted lib/generated/penpot/components/screen_profile.dart
+Formatted lib/generated/penpot/components/screen_profile7.dart
+Formatted lib/generated/penpot/components/screen_profile9.dart
+Formatted lib/generated/penpot/components/screen_profile_interval.dart
+Formatted lib/generated/penpot/components/screen_profile_off.dart
+Formatted lib/generated/penpot/components/screen_pumping_active.dart
+Formatted lib/generated/penpot/components/screen_pumping_editor.dart
+Formatted lib/generated/penpot/components/screen_record.dart
+Formatted lib/generated/penpot/components/screen_reminders.dart
+Formatted lib/generated/penpot/components/screen_saved.dart
+Formatted lib/generated/penpot/components/screen_scanner.dart
+Formatted lib/generated/penpot/components/screen_settings.dart
+Formatted lib/generated/penpot/components/screen_sleep_active.dart
+Formatted lib/generated/penpot/components/screen_sleep_editor.dart
+Formatted lib/generated/penpot/components/screen_summary.dart
+Formatted lib/generated/penpot/components/screen_system_settings.dart
+Formatted lib/generated/penpot/components/screen_timer_notes.dart
+Formatted lib/generated/penpot/components/screen_tummy_active.dart
+Formatted lib/generated/penpot/components/screen_tummy_editor.dart
+Formatted lib/generated/penpot/components/screen_widgets.dart
+Formatted lib/generated/penpot/components/secondary_button.dart
+Formatted lib/generated/penpot/compositions/selection_design.dart
+Formatted lib/generated/penpot/prototype_destinations.dart
+Formatted 102 files (95 changed) in 0.92 seconds.
+Analyzing gallery...
+No issues found! (ran in 10.3s)
+00:00 +0: loading /work/gallery/test/gallery_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: Every exported screen lays out at 320.0 px
+00:01 +1: Every exported screen lays out at 430.0 px
+00:02 +2: Plus opens drawer and child profile has interval equivalence
+00:03 +3: Resizing a button preserves centered label
+00:03 +4: Render review artifacts from exported widgets
+00:03 +5: (tearDownAll)
+00:03 +5: All tests passed!
+Downloading Web SDK...                                           2,111ms
+Compiling lib/main.dart for the Web...
+Wasm dry run succeeded. Consider building and testing your application with the `--wasm` flag. See docs for more info: https://docs.flutter.dev/platform-integration/web/wasm
+Use --no-wasm-dry-run to disable these warnings.
+Expected to find fonts for (MaterialIcons, packages/cupertino_icons/CupertinoIcons), but found (MaterialIcons). This usually means you are referring to font families in an IconData class but not including them in the assets section of your pubspec.yaml, are missing the package that would include them, or are missing "uses-material-design: true".
+Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 9104 bytes (99.4% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
+Compiling lib/main.dart for the Web...                             27.1s
+✓ Built build/web

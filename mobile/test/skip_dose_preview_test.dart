@@ -1,21 +1,19 @@
+import 'support/test_care_store.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/app/theme.dart';
-import 'package:babybuddy_mobile/features/care/care_store.dart';
 import 'package:babybuddy_mobile/features/medications/dose_card.dart';
 import 'package:babybuddy_mobile/l10n/app_localizations.dart';
 import 'skip_dose_test.dart' show skipFixture, skipNow;
 
-class SkipPreviewCare extends CareStore {
-  SkipPreviewCare() : super(demo: false, clock: () => skipNow) {
+class SkipPreviewCare extends TestCareStore {
+  SkipPreviewCare() : super(seedDoses: false, clock: () => skipNow) {
     childId = '1';
   }
   @override
   Map<String, String> get childNames => {'1': 'Criança de teste'};
-  @override
-  bool get isDemo => false;
 }
 
 void main() {

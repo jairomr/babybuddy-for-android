@@ -1,6 +1,7 @@
 {
+  "editRecord": "Editar",
   "@@locale": "pt",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Hoje",
   "medications": "Remédios",
   "history": "Diário",
@@ -433,5 +434,48 @@
   "noDayEvents": "Nada agendado para este dia.",
   "childAgeYears": "{count, plural, zero{{count} anos} one{{count} ano} other{{count} anos}}",
   "childAgeMonths": "{count, plural, zero{{count} meses} one{{count} mês} other{{count} meses}}",
-  "childAgeDays": "{count, plural, zero{{count} dias} one{{count} dia} other{{count} dias}}"
+  "childAgeDays": "{count, plural, zero{{count} dias} one{{count} dia} other{{count} dias}}",
+  "homeWidgets": "Widgets da tela inicial",
+  "childShortcut": "Adicionar atalho da criança",
+  "widgetFeeding": "Widget de alimentação",
+  "widgetDiaper": "Widget de troca de fralda",
+  "launcherUnavailable": "Seu launcher não permite adicionar este item pelo app. Adicione o widget pela tela inicial do Android.",
+  "widgetUnavailable": "Este atalho pertence a outra conta ou a uma criança indisponível.",
+  "connectWithToken": "Conectar com QR ou token",
+  "scanConnectionQr": "Ler QR code",
+  "scanConnectionHint": "Leia o código exibido em Aplicativos conectados.",
+  "cameraUnavailable": "Câmera indisponível. Permita o acesso ou informe o token manualmente.",
+  "connectedAppHint": "Crie uma conexão em Baby Buddy: Aplicativos conectados.",
+  "connectionToken": "Token da conexão",
+  "pairingServerHint": "Confira o endereço do servidor antes de conectar.",
+  "invalidConnectionQr": "Código de conexão ou token inválido.",
+  "healthIncident": "Intercorrência",
+  "healthIncidents": "Intercorrências",
+  "healthMetrics": "Métricas",
+  "healthCare": "Cuidados",
+  "healthWeight": "Peso",
+  "healthHeight": "Altura",
+  "healthHead": "Perímetro cefálico",
+  "healthTemperature": "Temperatura",
+  "healthBmi": "IMC",
+  "healthSituation": "Situação",
+  "healthIntensity": "Intensidade (opcional)",
+  "healthNotes": "Observações (opcional)",
+  "healthNoSituations": "Nenhuma situação disponível. Cadastre uma na plataforma.",
+  "healthDate": "Data",
+  "healthOptionalTime": "Horário (opcional)",
+  "healthProfileUnit": "Unidade: {unit}. Definida pelo perfil da plataforma.",
+  "healthChecked": "Conferi o histórico; este registro não foi salvo",
+  "healthEvolution": "Evolução",
+  "healthUnconverted": "Alguns registros não têm unidade reconhecida e não aparecem no gráfico. Eles continuam no histórico.",
+  "healthMetricsHint": "Toque no cartão para ver evolução e histórico.",
+  "healthRegister": "Registrar",
+  "healthAll": "Todos",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

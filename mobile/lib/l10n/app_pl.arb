@@ -1,6 +1,7 @@
 {
+  "editRecord": "Edytuj",
   "@@locale": "pl",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Dzisiaj",
   "medications": "Leki",
   "history": "Dziennik",
@@ -482,5 +483,48 @@
   "noDayEvents": "Nic nie zaplanowano na ten dzień.",
   "childAgeYears": "{count, plural, zero{{count} lat} one{{count} rok} other{{count} lat}}",
   "childAgeMonths": "{count, plural, zero{{count} miesięcy} one{{count} miesiąc} other{{count} miesięcy}}",
-  "childAgeDays": "{count, plural, zero{{count} dni} one{{count} dzień} other{{count} dni}}"
+  "childAgeDays": "{count, plural, zero{{count} dni} one{{count} dzień} other{{count} dni}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Połącz kodem QR lub tokenem",
+  "scanConnectionQr": "Zeskanuj kod QR",
+  "scanConnectionHint": "Zeskanuj kod w Połączonych aplikacjach.",
+  "cameraUnavailable": "Aparat niedostępny. Zezwól na dostęp lub wpisz token.",
+  "connectedAppHint": "Utwórz połączenie w Baby Buddy: Połączone aplikacje.",
+  "connectionToken": "Token połączenia",
+  "pairingServerHint": "Sprawdź adres serwera przed połączeniem.",
+  "invalidConnectionQr": "Nieprawidłowy kod połączenia lub token.",
+  "healthIncident": "Incydent",
+  "healthIncidents": "Incydenty",
+  "healthMetrics": "Pomiary",
+  "healthCare": "Opieka",
+  "healthWeight": "Waga",
+  "healthHeight": "Wysokość",
+  "healthHead": "Obwód głowy",
+  "healthTemperature": "Temperatura",
+  "healthBmi": "BMI",
+  "healthSituation": "Sytuacja",
+  "healthIntensity": "Intensywność (opcjonalnie)",
+  "healthNotes": "Notatki (opcjonalnie)",
+  "healthNoSituations": "Brak dostępnych sytuacji. Utwórz taki na platformie.",
+  "healthDate": "Data",
+  "healthOptionalTime": "Czas (opcjonalnie)",
+  "healthProfileUnit": "Jednostka:{unit}. Zdefiniowana przez profil platformy.",
+  "healthChecked": "Sprawdziłem historię; ten rekord nie został zapisany",
+  "healthEvolution": "Ewolucja",
+  "healthUnconverted": "Niektóre rekordy nie mają rozpoznanej jednostki i nie są wykreślane. Pozostają w historii.",
+  "healthMetricsHint": "Kliknij kartę, aby zobaczyć ewolucję i historię.",
+  "healthRegister": "Nagraj",
+  "healthAll": "Wszystko",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

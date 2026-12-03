@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "org.babybuddy.preview" "\0"
-            VALUE "FileDescription", "Maria Morgana" "\0"
+            VALUE "FileDescription", "Baby Buddy" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "babybuddy_mobile" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 org.babybuddy.preview. All rights reserved." "\0"
             VALUE "OriginalFilename", "babybuddy_mobile.exe" "\0"
-            VALUE "ProductName", "Maria Morgana" "\0"
+            VALUE "ProductName", "Baby Buddy" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

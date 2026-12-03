@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,9 +6,7 @@ import 'package:babybuddy_mobile/app/app.dart';
 import 'package:babybuddy_mobile/core/platform_browser.dart';
 import 'package:babybuddy_mobile/features/care/care_store.dart';
 
-class PlatformStore extends CareStore {
-  @override
-  bool get isDemo => false;
+class PlatformStore extends TestCareStore {
   @override
   String get serverAddress => 'https://example.invalid/buddy/';
   @override

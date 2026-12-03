@@ -1,5 +1,5 @@
+import 'support/test_care_store.dart';
 import 'package:babybuddy_mobile/app/app.dart';
-import 'package:babybuddy_mobile/features/care/care_store.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -67,7 +67,7 @@ void main() {
         matchesGoldenFile('previews/bath-${dark ? 'dark' : 'light'}.png'),
       );
       await tester.pumpWidget(const SizedBox());
-      final care = CareStore(clock: () => bathNow);
+      final care = TestCareStore(clock: () => bathNow);
       care.setDiaper(wet: true, rashCream: true);
       await tester.pumpWidget(
         RepaintBoundary(

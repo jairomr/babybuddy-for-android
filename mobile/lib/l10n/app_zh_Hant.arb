@@ -1,6 +1,7 @@
 {
+  "editRecord": "編輯",
   "@@locale": "zh_Hant",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "今天",
   "medications": "藥品",
   "history": "期刊",
@@ -482,5 +483,48 @@
   "noDayEvents": "這一天沒有安排。",
   "childAgeYears": "{count, plural, zero{{count} 年} one{{count} 年} other{{count} 年}}",
   "childAgeMonths": "{count, plural, zero{{count} 個月} one{{count} 個月} other{{count} 個月}}",
-  "childAgeDays": "{count, plural, zero{{count} 天} one{{count} 天} other{{count} 天}}"
+  "childAgeDays": "{count, plural, zero{{count} 天} one{{count} 天} other{{count} 天}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "透過 QR 碼或權杖連線",
+  "scanConnectionQr": "掃描 QR 碼",
+  "scanConnectionHint": "掃描已連線應用程式中顯示的 QR 碼。",
+  "cameraUnavailable": "無法使用相機。請允許存取或手動輸入權杖。",
+  "connectedAppHint": "在 Baby Buddy: 已連線應用程式中建立連線。",
+  "connectionToken": "連線權杖",
+  "pairingServerHint": "連線前請確認伺服器位址。",
+  "invalidConnectionQr": "連線碼或權杖無效。",
+  "healthIncident": "事件",
+  "healthIncidents": "事件",
+  "healthMetrics": "測量值",
+  "healthCare": "護理",
+  "healthWeight": "重量",
+  "healthHeight": "身高",
+  "healthHead": "頭圍",
+  "healthTemperature": "溫度",
+  "healthBmi": "體重指數",
+  "healthSituation": "情況",
+  "healthIntensity": "強度（可選）",
+  "healthNotes": "註釋（可選）",
+  "healthNoSituations": "沒有可用的情況。在平台上創建一個。",
+  "healthDate": "日期",
+  "healthOptionalTime": "時間（可選）",
+  "healthProfileUnit": "單位：{unit}。由平台設定檔定義。",
+  "healthChecked": "我查了一下歷史；該記錄未保存",
+  "healthEvolution": "進化論",
+  "healthUnconverted": "有些記錄沒有可識別的單位，因此不會繪製。他們留在了歷史中。",
+  "healthMetricsHint": "點擊卡片即可查看演變和歷史。",
+  "healthRegister": "記錄",
+  "healthAll": "全部",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

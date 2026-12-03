@@ -1,6 +1,7 @@
 {
+  "editRecord": "编辑",
   "@@locale": "zh",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "今天",
   "medications": "药品",
   "history": "期刊",
@@ -482,5 +483,48 @@
   "noDayEvents": "这一天没有安排。",
   "childAgeYears": "{count, plural, zero{{count} 年} one{{count} 年} other{{count} 年}}",
   "childAgeMonths": "{count, plural, zero{{count} 个月} one{{count} 个月} other{{count} 个月}}",
-  "childAgeDays": "{count, plural, zero{{count} 天} one{{count} 天} other{{count} 天}}"
+  "childAgeDays": "{count, plural, zero{{count} 天} one{{count} 天} other{{count} 天}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "通过二维码或令牌连接",
+  "scanConnectionQr": "扫描二维码",
+  "scanConnectionHint": "扫描已连接应用中显示的二维码。",
+  "cameraUnavailable": "无法使用相机。请允许访问或手动输入令牌。",
+  "connectedAppHint": "在 Baby Buddy: 已连接应用中创建连接。",
+  "connectionToken": "连接令牌",
+  "pairingServerHint": "连接前请检查服务器地址。",
+  "invalidConnectionQr": "连接码或令牌无效。",
+  "healthIncident": "事件",
+  "healthIncidents": "事件",
+  "healthMetrics": "测量值",
+  "healthCare": "护理",
+  "healthWeight": "重量",
+  "healthHeight": "身高",
+  "healthHead": "头围",
+  "healthTemperature": "温度",
+  "healthBmi": "体重指数",
+  "healthSituation": "情况",
+  "healthIntensity": "强度（可选）",
+  "healthNotes": "注释（可选）",
+  "healthNoSituations": "没有可用的情况。在平台上创建一个。",
+  "healthDate": "日期",
+  "healthOptionalTime": "时间（可选）",
+  "healthProfileUnit": "单位：{unit}。由平台配置文件定义。",
+  "healthChecked": "我查了一下历史；该记录未保存",
+  "healthEvolution": "进化论",
+  "healthUnconverted": "有些记录没有可识别的单位，因此不会绘制。他们留在了历史中。",
+  "healthMetricsHint": "点击卡片即可查看演变和历史。",
+  "healthRegister": "记录",
+  "healthAll": "全部",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

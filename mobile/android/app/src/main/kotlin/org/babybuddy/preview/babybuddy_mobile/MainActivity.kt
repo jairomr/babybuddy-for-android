@@ -8,6 +8,27 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private fun captureWidgetStop(intent: Intent?) {
+        val raw = intent?.getStringExtra("target") ?: return
+        try {
+            val target = org.json.JSONObject(raw)
+            if (target.optString("stoppedAt") == "capture") {
+                target.put("stoppedAt", System.currentTimeMillis().toString())
+                intent.putExtra("target", target.toString())
+            }
+        } catch (_: Exception) { }
+    }
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        captureWidgetStop(intent)
+        super.onCreate(savedInstanceState)
+    }
+    private var widgetChannel: MethodChannel? = null
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        captureWidgetStop(intent)
+        setIntent(intent)
+        widgetChannel?.invokeMethod("launch", null)
+    }
     private val noteFiles by lazy { NoteFiles(this) }
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -26,6 +47,26 @@ class MainActivity : FlutterActivity() {
     }
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        widgetChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "org.babybuddy.preview/home-widgets").apply {
+            setMethodCallHandler { call, result ->
+                try {
+                    when (call.method) {
+                        "widgetChildren" -> result.success(CareWidgets.widgetChildren(this@MainActivity))
+                        "records" -> { CareWidgets.records(this@MainActivity, call.arguments as Map<*, *>); result.success(null) }
+                        "sync" -> { CareWidgets.sync(this@MainActivity, call.arguments as Map<*, *>); WidgetSync.start(this@MainActivity); result.success(null) }
+                        "clear" -> { CareWidgets.clear(this@MainActivity); setIntent(Intent()); result.success(null) }
+                        "pin" -> result.success(CareWidgets.pin(this@MainActivity, call.arguments as Map<*, *>))
+                        "ack" -> { setIntent(Intent()); result.success(null) }
+                        "consume" -> {
+                            val target = CareWidgets.target(intent)
+                            result.success(target)
+                        }
+                        else -> result.notImplemented()
+                    }
+                } catch (_: Exception) { result.error("widget_unavailable", "Cannot access home widgets", null) }
+            }
+        }
+
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "org.babybuddy.preview/note-files")
             .setMethodCallHandler { call, result -> noteFiles.handle(call, result) }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "org.babybuddy.preview/reminders")

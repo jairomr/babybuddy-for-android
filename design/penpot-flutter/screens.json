@@ -1,0 +1,3444 @@
+[
+  {
+    "id": "login",
+    "title": "Conectar",
+    "source": "mobile/lib/features/session/session_gate.dart",
+    "content": [
+      [
+        "title",
+        "babybuddy."
+      ],
+      [
+        "field",
+        "Idioma",
+        "Português (Brasil)"
+      ],
+      [
+        "field",
+        "Endereço do servidor",
+        "https://babybuddy.example.org"
+      ],
+      [
+        "field",
+        "Usuário",
+        ""
+      ],
+      [
+        "field",
+        "Senha",
+        "••••••••"
+      ],
+      [
+        "action",
+        "Entrar",
+        "home",
+        true
+      ],
+      [
+        "action",
+        "Conectar com token ou QR",
+        "pairing",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "pairing",
+    "title": "Conectar com token",
+    "source": "mobile/lib/features/session/app_pairing_screen.dart",
+    "content": [
+      [
+        "text",
+        "Use o código gerado na plataforma."
+      ],
+      [
+        "field",
+        "Endereço do servidor",
+        "https://babybuddy.example.org"
+      ],
+      [
+        "field",
+        "Token de conexão",
+        ""
+      ],
+      [
+        "action",
+        "Ler QR code",
+        "scanner",
+        true
+      ],
+      [
+        "action",
+        "Conectar",
+        "home",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "login",
+    "classification": "app"
+  },
+  {
+    "id": "scanner",
+    "title": "Ler QR code",
+    "source": "mobile/lib/features/session/qr_scanner_screen.dart",
+    "content": [
+      [
+        "card",
+        "Área da câmera",
+        "Posicione o QR code de conexão nesta área.",
+        []
+      ],
+      [
+        "text",
+        "Câmera disponível no aplicativo."
+      ],
+      [
+        "action",
+        "Digitar token",
+        "pairing",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "pairing",
+    "classification": "app",
+    "representation": "Interface visual; integração com recurso nativo não executada na galeria."
+  },
+  {
+    "id": "children",
+    "title": "Selecionar criança",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "item",
+        "Criança de teste",
+        "4 meses · selecionada",
+        "home"
+      ],
+      [
+        "item",
+        "Outra criança de teste",
+        "2 anos",
+        "home"
+      ],
+      [
+        "action",
+        "Editar perfil",
+        "profile",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "home",
+    "title": "Hoje",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "text",
+        "Quarta-feira, 2 de dezembro"
+      ],
+      [
+        "card",
+        "Cuidados de hoje",
+        "Alimentação há 2 h 40 min · dose às 14:00",
+        [
+          [
+            "Ver remédios",
+            "medications"
+          ]
+        ]
+      ],
+      [
+        "card",
+        "Amamentação / alimentação",
+        "00:00:00 · No seu tempo",
+        [
+          [
+            "Iniciar",
+            "feeding_active",
+            true
+          ],
+          [
+            "Comida · registro direto",
+            "food"
+          ]
+        ]
+      ],
+      [
+        "card",
+        "Sono",
+        "00:00:00",
+        [
+          [
+            "Iniciar sono",
+            "sleep_active",
+            true
+          ]
+        ]
+      ],
+      [
+        "card",
+        "Tempo de bruços",
+        "00:00:00",
+        [
+          [
+            "Iniciar",
+            "tummy_active",
+            true
+          ]
+        ]
+      ],
+      [
+        "title",
+        "Fralda"
+      ],
+      [
+        "chips",
+        [
+          "Xixi",
+          "Cocô"
+        ],
+        "Xixi",
+        []
+      ],
+      [
+        "title",
+        "Cor"
+      ],
+      [
+        "chips",
+        [
+          "Não informada",
+          "Preto",
+          "Marrom",
+          "Cinza",
+          "Verde",
+          "Laranja",
+          "Vermelho",
+          "Branco",
+          "Amarelo"
+        ],
+        "Amarelo",
+        []
+      ],
+      [
+        "title",
+        "Pomada para assadura"
+      ],
+      [
+        "chips",
+        [
+          "Sim",
+          "Não"
+        ],
+        "Não",
+        []
+      ],
+      [
+        "action",
+        "Notas da fralda",
+        "timer_notes",
+        false
+      ],
+      [
+        "action",
+        "Salvar fralda",
+        "saved",
+        true
+      ],
+      [
+        "card",
+        "Extração",
+        "00:00:00",
+        [
+          [
+            "Iniciar extração",
+            "pumping_active",
+            true
+          ]
+        ]
+      ],
+      [
+        "actions",
+        [
+          [
+            "Anotação",
+            "note"
+          ],
+          [
+            "Banho · há 2 h",
+            "bath"
+          ]
+        ]
+      ],
+      [
+        "action",
+        "Intercorrência",
+        "incident",
+        false
+      ],
+      [
+        "action",
+        "Contagens",
+        "countdowns",
+        false
+      ],
+      [
+        "item",
+        "Marcos",
+        "Veja os marcos pendentes",
+        "milestones"
+      ],
+      [
+        "item",
+        "Cuidados recentes",
+        "Última alimentação às 09:20",
+        "journal"
+      ]
+    ],
+    "main": true,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "feeding_active",
+    "title": "Alimentação em andamento",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "clock",
+        "00:12:35"
+      ],
+      [
+        "text",
+        "Iniciado hoje às 10:24"
+      ],
+      [
+        "action",
+        "Notas do cronômetro",
+        "timer_notes",
+        false
+      ],
+      [
+        "action",
+        "Parar e concluir",
+        "feeding_editor",
+        true
+      ],
+      [
+        "action",
+        "Voltar mantendo cronômetro",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "sleep_active",
+    "title": "Sono em andamento",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "clock",
+        "00:12:35"
+      ],
+      [
+        "text",
+        "Iniciado hoje às 10:24"
+      ],
+      [
+        "action",
+        "Notas do cronômetro",
+        "timer_notes",
+        false
+      ],
+      [
+        "action",
+        "Parar e concluir",
+        "saved",
+        true
+      ],
+      [
+        "action",
+        "Voltar mantendo cronômetro",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "tummy_active",
+    "title": "Tempo de bruços em andamento",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "clock",
+        "00:12:35"
+      ],
+      [
+        "text",
+        "Iniciado hoje às 10:24"
+      ],
+      [
+        "action",
+        "Notas do cronômetro",
+        "timer_notes",
+        false
+      ],
+      [
+        "action",
+        "Parar e concluir",
+        "saved",
+        true
+      ],
+      [
+        "action",
+        "Voltar mantendo cronômetro",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "pumping_active",
+    "title": "Extração em andamento",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "clock",
+        "00:12:35"
+      ],
+      [
+        "text",
+        "Iniciado hoje às 10:24"
+      ],
+      [
+        "action",
+        "Notas do cronômetro",
+        "timer_notes",
+        false
+      ],
+      [
+        "action",
+        "Parar e concluir",
+        "pumping_editor",
+        true
+      ],
+      [
+        "action",
+        "Voltar mantendo cronômetro",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "timer_notes",
+    "title": "Notas do cronômetro",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "text",
+        "Rascunho associado ao cronômetro."
+      ],
+      [
+        "action",
+        "Fechar",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "feeding_editor",
+    "title": "Concluir alimentação",
+    "source": "mobile/lib/features/care/care_editor.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Leite materno",
+          "Fórmula",
+          "Fortificado",
+          "Comida"
+        ],
+        "Leite materno",
+        [
+          "feeding_editor",
+          "formula",
+          "formula",
+          "food"
+        ]
+      ],
+      [
+        "title",
+        "Método"
+      ],
+      [
+        "chips",
+        [
+          "Esquerdo",
+          "Direito",
+          "Ambos"
+        ],
+        "Ambos",
+        []
+      ],
+      [
+        "title",
+        "Último seio (opcional)"
+      ],
+      [
+        "chips",
+        [
+          "Esquerdo",
+          "Direito"
+        ],
+        "Direito",
+        []
+      ],
+      [
+        "field",
+        "Quantidade (opcional)",
+        ""
+      ],
+      [
+        "action",
+        "Sem quantidade",
+        "feeding_editor",
+        false
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Salvar alimentação",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "formula",
+    "title": "Concluir mamadeira",
+    "source": "mobile/lib/features/care/care_editor.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Leite materno",
+          "Fórmula",
+          "Fortificado",
+          "Comida"
+        ],
+        "Fórmula",
+        [
+          "feeding_editor",
+          "formula",
+          "formula",
+          "food"
+        ]
+      ],
+      [
+        "chips",
+        [
+          "Mamadeira"
+        ],
+        "Mamadeira",
+        []
+      ],
+      [
+        "field",
+        "Quantidade",
+        "120"
+      ],
+      [
+        "field",
+        "Unidade",
+        "mL"
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Salvar alimentação",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "food",
+    "title": "Comida",
+    "source": "mobile/lib/features/feeding/food_portions_editor.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Com ajuda",
+          "Sozinho"
+        ],
+        "Com ajuda",
+        []
+      ],
+      [
+        "field",
+        "Buscar alimento",
+        ""
+      ],
+      [
+        "chips",
+        [
+          "Todos",
+          "Favoritos"
+        ],
+        "Favoritos",
+        []
+      ],
+      [
+        "chips",
+        [
+          "Banana",
+          "Maçã"
+        ],
+        "Banana",
+        []
+      ],
+      [
+        "title",
+        "Banana"
+      ],
+      [
+        "field",
+        "Quantidade",
+        "1"
+      ],
+      [
+        "field",
+        "Unidade",
+        "Porção"
+      ],
+      [
+        "text",
+        "Avaliação opcional"
+      ],
+      [
+        "chips",
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "4",
+        []
+      ],
+      [
+        "action",
+        "Adicionar outro alimento",
+        "food_search",
+        false
+      ],
+      [
+        "action",
+        "Novo alimento",
+        "food_new",
+        false
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Salvar refeição",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "food_search",
+    "title": "Escolher alimento",
+    "source": "mobile/lib/features/feeding/food_portions_editor.dart",
+    "content": [
+      [
+        "field",
+        "Buscar alimento",
+        ""
+      ],
+      [
+        "chips",
+        [
+          "Todos",
+          "Favoritos"
+        ],
+        "Todos",
+        []
+      ],
+      [
+        "item",
+        "Banana",
+        "Favorito · fruta",
+        "food_portion"
+      ],
+      [
+        "item",
+        "Maçã",
+        "Fruta",
+        "food_portion"
+      ],
+      [
+        "action",
+        "Novo alimento",
+        "food_new",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "food",
+    "classification": "app"
+  },
+  {
+    "id": "food_portion",
+    "title": "Porção e avaliação",
+    "source": "mobile/lib/features/feeding/food_portions_editor.dart",
+    "content": [
+      [
+        "title",
+        "Banana"
+      ],
+      [
+        "field",
+        "Quantidade",
+        "1"
+      ],
+      [
+        "field",
+        "Unidade",
+        "Porção"
+      ],
+      [
+        "chips",
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "4",
+        []
+      ],
+      [
+        "text",
+        "Avaliação opcional"
+      ],
+      [
+        "action",
+        "Adicionar à refeição",
+        "food",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "food",
+    "classification": "app"
+  },
+  {
+    "id": "food_new",
+    "title": "Novo alimento",
+    "source": "mobile/lib/features/feeding/food_portions_editor.dart",
+    "content": [
+      [
+        "field",
+        "Nome",
+        ""
+      ],
+      [
+        "field",
+        "Quantidade",
+        ""
+      ],
+      [
+        "field",
+        "Unidade",
+        ""
+      ],
+      [
+        "text",
+        "Criado somente ao salvar a refeição."
+      ],
+      [
+        "action",
+        "Usar na refeição",
+        "food",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "food",
+    "classification": "app"
+  },
+  {
+    "id": "sleep_editor",
+    "title": "Concluir sono",
+    "source": "mobile/lib/features/care/care_editor.dart",
+    "content": [
+      [
+        "text",
+        "Duração: 12 min 35 s"
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Salvar registro",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "tummy_editor",
+    "title": "Concluir tempo de bruços",
+    "source": "mobile/lib/features/care/care_editor.dart",
+    "content": [
+      [
+        "text",
+        "Duração: 12 min 35 s"
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Salvar registro",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "pumping_editor",
+    "title": "Concluir extração",
+    "source": "mobile/lib/features/care/care_editor.dart",
+    "content": [
+      [
+        "text",
+        "Duração: 12 min 35 s"
+      ],
+      [
+        "field",
+        "Quantidade (opcional)",
+        "80 mL"
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Salvar registro",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "diaper",
+    "title": "Fralda",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "title",
+        "Fralda"
+      ],
+      [
+        "chips",
+        [
+          "Xixi",
+          "Cocô"
+        ],
+        "Xixi",
+        []
+      ],
+      [
+        "title",
+        "Cor"
+      ],
+      [
+        "chips",
+        [
+          "Não informada",
+          "Preto",
+          "Marrom",
+          "Cinza",
+          "Verde",
+          "Laranja",
+          "Vermelho",
+          "Branco",
+          "Amarelo"
+        ],
+        "Amarelo",
+        []
+      ],
+      [
+        "title",
+        "Pomada para assadura"
+      ],
+      [
+        "chips",
+        [
+          "Sim",
+          "Não"
+        ],
+        "Não",
+        []
+      ],
+      [
+        "action",
+        "Notas da fralda",
+        "timer_notes",
+        false
+      ],
+      [
+        "action",
+        "Salvar fralda",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "note",
+    "title": "Anotação",
+    "source": "mobile/lib/features/notes/notes_screen.dart",
+    "content": [
+      [
+        "field",
+        "Anotação",
+        ""
+      ],
+      [
+        "title",
+        "Tags"
+      ],
+      [
+        "chips",
+        [
+          "Rotina",
+          "Saúde",
+          "Alimentação"
+        ],
+        "Rotina",
+        []
+      ],
+      [
+        "field",
+        "Nova tag",
+        ""
+      ],
+      [
+        "action",
+        "Adicionar anexos",
+        "attachments",
+        false
+      ],
+      [
+        "text",
+        "Até 10 MB por arquivo."
+      ],
+      [
+        "action",
+        "Salvar anotação",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "attachments",
+    "title": "Anexos",
+    "source": "mobile/lib/features/notes/notes_screen.dart",
+    "content": [
+      [
+        "action",
+        "Escolher arquivos",
+        "attachments",
+        false
+      ],
+      [
+        "item",
+        "anotacao-exemplo.pdf",
+        "Documento sintético · 120 KB",
+        "note_detail"
+      ],
+      [
+        "action",
+        "Remover arquivo",
+        "note",
+        false
+      ],
+      [
+        "action",
+        "Concluir",
+        "note",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "note",
+    "classification": "app",
+    "representation": "Interface visual; integração com recurso nativo não executada na galeria."
+  },
+  {
+    "id": "note_detail",
+    "title": "Detalhes da anotação",
+    "source": "mobile/lib/features/notes/notes_screen.dart",
+    "content": [
+      [
+        "text",
+        "02/12/2026 · 09:40"
+      ],
+      [
+        "card",
+        "Anotação",
+        "Acordou tranquila.",
+        []
+      ],
+      [
+        "chips",
+        [
+          "Rotina"
+        ],
+        "Rotina",
+        []
+      ],
+      [
+        "item",
+        "anotacao-exemplo.pdf",
+        "Abrir anexo",
+        "attachments"
+      ],
+      [
+        "action",
+        "Editar",
+        "note",
+        false
+      ],
+      [
+        "action",
+        "Excluir",
+        "delete",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "journal",
+    "classification": "app"
+  },
+  {
+    "id": "bath",
+    "title": "Banho",
+    "source": "mobile/lib/features/baths/bath_screen.dart",
+    "content": [
+      [
+        "text",
+        "Último banho há 2 h"
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Registrar banho agora",
+        "saved",
+        true
+      ],
+      [
+        "title",
+        "Histórico"
+      ],
+      [
+        "item",
+        "Hoje, 08:24",
+        "Banho registrado",
+        "record"
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "medications",
+    "title": "Remédios",
+    "source": "mobile/lib/features/medications/dose_card.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Hoje",
+          "Próximas doses",
+          "Histórico"
+        ],
+        "Hoje",
+        [
+          "medications",
+          "medications_next",
+          "medications_history"
+        ]
+      ],
+      [
+        "card",
+        "Medicamento de teste",
+        "1 mL · 14:00 · pendente",
+        [
+          [
+            "Dei agora",
+            "dose_confirm",
+            true
+          ],
+          [
+            "Já dei antes",
+            "dose_time"
+          ],
+          [
+            "Pular dose",
+            "dose_skip"
+          ]
+        ]
+      ]
+    ],
+    "main": true,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "medications_next",
+    "title": "Próximas doses",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "item",
+        "Medicamento de teste",
+        "Hoje, 20:00 · 1 mL",
+        "dose_confirm"
+      ],
+      [
+        "item",
+        "Medicamento de teste",
+        "Amanhã, 08:00 · 1 mL",
+        "dose_confirm"
+      ]
+    ],
+    "main": false,
+    "back": "medications",
+    "classification": "app"
+  },
+  {
+    "id": "medications_history",
+    "title": "Histórico de doses",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "item",
+        "Medicamento de teste",
+        "Dada hoje às 08:03 · 1 mL",
+        "record"
+      ]
+    ],
+    "main": false,
+    "back": "medications",
+    "classification": "app"
+  },
+  {
+    "id": "dose_confirm",
+    "title": "Confirmar administração",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "title",
+        "Medicamento de teste"
+      ],
+      [
+        "text",
+        "1 mL · dar agora"
+      ],
+      [
+        "action",
+        "Confirmar administração",
+        "dose_done",
+        true
+      ],
+      [
+        "action",
+        "Cancelar",
+        "medications",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "medications",
+    "classification": "app"
+  },
+  {
+    "id": "dose_time",
+    "title": "Já dei antes",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "field",
+        "Data e horário real",
+        "02/12/2026, 13:45"
+      ],
+      [
+        "action",
+        "Continuar",
+        "dose_confirm",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "medications",
+    "classification": "app"
+  },
+  {
+    "id": "dose_skip",
+    "title": "Pular dose",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "text",
+        "Medicamento de teste · 14:00"
+      ],
+      [
+        "field",
+        "Motivo (opcional)",
+        ""
+      ],
+      [
+        "action",
+        "Confirmar dose pulada",
+        "medications_history",
+        true
+      ],
+      [
+        "action",
+        "Cancelar",
+        "medications",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "medications",
+    "classification": "app"
+  },
+  {
+    "id": "dose_done",
+    "title": "Dose confirmada",
+    "source": "mobile/lib/features/medications/dose_card.dart",
+    "content": [
+      [
+        "card",
+        "Dada",
+        "Medicamento de teste · 1 mL · 14:02",
+        []
+      ],
+      [
+        "text",
+        "Estado ilustrativo do protótipo."
+      ],
+      [
+        "action",
+        "Voltar aos remédios",
+        "medications",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "medications",
+    "classification": "app"
+  },
+  {
+    "id": "milestones",
+    "title": "Marcos",
+    "source": "mobile/lib/features/milestones/milestone_screen.dart",
+    "content": [
+      [
+        "actions",
+        [
+          [
+            "‹ Novembro",
+            "milestones"
+          ],
+          [
+            "Dezembro 2026",
+            "milestones"
+          ],
+          [
+            "›",
+            "milestones"
+          ]
+        ]
+      ],
+      [
+        "chips",
+        [
+          "Pendentes",
+          "Atingidos"
+        ],
+        "Pendentes",
+        [
+          "milestones",
+          "milestones_done"
+        ]
+      ],
+      [
+        "card",
+        "Sustentar a cabeça",
+        "Pendente · aplicável ao período",
+        [
+          [
+            "Visto hoje",
+            "saved",
+            true
+          ],
+          [
+            "Visto antes",
+            "milestone_date"
+          ]
+        ]
+      ]
+    ],
+    "main": true,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "milestones_done",
+    "title": "Marcos atingidos",
+    "source": "mobile/lib/features/milestones/milestone_screen.dart",
+    "content": [
+      [
+        "item",
+        "Sorriso social",
+        "Atingido em 01/12/2026",
+        "milestone_date"
+      ]
+    ],
+    "main": false,
+    "back": "milestones",
+    "classification": "app"
+  },
+  {
+    "id": "milestone_date",
+    "title": "Visto antes",
+    "source": "mobile/lib/features/milestones/milestone_screen.dart",
+    "content": [
+      [
+        "title",
+        "Sustentar a cabeça"
+      ],
+      [
+        "field",
+        "Data da conquista",
+        "01/12/2026"
+      ],
+      [
+        "action",
+        "Confirmar conquista",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "milestones",
+    "classification": "app"
+  },
+  {
+    "id": "activities",
+    "title": "Atividades",
+    "source": "mobile/lib/features/custom_activities/activity_screen.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Atividades",
+          "Contagens"
+        ],
+        "Atividades",
+        [
+          "activities",
+          "countdowns"
+        ]
+      ],
+      [
+        "field",
+        "Buscar atividade",
+        ""
+      ],
+      [
+        "chips",
+        [
+          "Todas",
+          "Favoritas"
+        ],
+        "Todas",
+        []
+      ],
+      [
+        "item",
+        "Leitura",
+        "Comunicação · favorita",
+        "activity_detail"
+      ],
+      [
+        "item",
+        "Passeio",
+        "Movimento",
+        "activity_detail"
+      ],
+      [
+        "action",
+        "Nova atividade",
+        "activity_new",
+        false
+      ],
+      [
+        "action",
+        "Categorias e áreas",
+        "activity_catalog",
+        false
+      ]
+    ],
+    "main": true,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "activity_detail",
+    "title": "Detalhes da atividade",
+    "source": "mobile/lib/features/custom_activities/activity_screen.dart",
+    "content": [
+      [
+        "card",
+        "Leitura",
+        "Comunicação · linguagem",
+        []
+      ],
+      [
+        "action",
+        "Iniciar atividade",
+        "activity_active",
+        true
+      ],
+      [
+        "action",
+        "Adicionar aos favoritos",
+        "activities",
+        false
+      ],
+      [
+        "title",
+        "Histórico"
+      ],
+      [
+        "item",
+        "Ontem, 18:00",
+        "15 min · leitura com figuras",
+        "record"
+      ]
+    ],
+    "main": false,
+    "back": "activities",
+    "classification": "app"
+  },
+  {
+    "id": "activity_active",
+    "title": "Atividade em andamento",
+    "source": "mobile/lib/features/custom_activities/activity_screen.dart",
+    "content": [
+      [
+        "title",
+        "Leitura"
+      ],
+      [
+        "clock",
+        "00:08:42"
+      ],
+      [
+        "action",
+        "Concluir",
+        "activity_finish",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "activities",
+    "classification": "app"
+  },
+  {
+    "id": "activity_finish",
+    "title": "Concluir atividade",
+    "source": "mobile/lib/features/custom_activities/finish_activity_screen.dart",
+    "content": [
+      [
+        "title",
+        "Leitura"
+      ],
+      [
+        "field",
+        "Resposta ao campo da atividade",
+        ""
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "text",
+        "Campos adicionais dependem do cadastro."
+      ],
+      [
+        "action",
+        "Salvar",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "activity_active",
+    "classification": "app"
+  },
+  {
+    "id": "activity_new",
+    "title": "Nova atividade",
+    "source": "mobile/lib/features/custom_activities/activity_screen.dart",
+    "content": [
+      [
+        "field",
+        "Nome",
+        ""
+      ],
+      [
+        "chips",
+        [
+          "Comunicação",
+          "Movimento"
+        ],
+        "Comunicação",
+        []
+      ],
+      [
+        "chips",
+        [
+          "Linguagem",
+          "Coordenação"
+        ],
+        "Linguagem",
+        []
+      ],
+      [
+        "action",
+        "Salvar atividade",
+        "activities",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "activities",
+    "classification": "app"
+  },
+  {
+    "id": "activity_catalog",
+    "title": "Categorias e áreas",
+    "source": "mobile/lib/features/custom_activities/activity_screen.dart",
+    "content": [
+      [
+        "item",
+        "Comunicação",
+        "Categoria",
+        "category_new"
+      ],
+      [
+        "item",
+        "Linguagem",
+        "Área",
+        "area_new"
+      ],
+      [
+        "action",
+        "Nova categoria",
+        "category_new",
+        false
+      ],
+      [
+        "action",
+        "Nova área",
+        "area_new",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "activities",
+    "classification": "app"
+  },
+  {
+    "id": "category_new",
+    "title": "Nova categoria",
+    "source": "mobile/lib/features/custom_activities/activity_screen.dart",
+    "content": [
+      [
+        "field",
+        "Nome",
+        ""
+      ],
+      [
+        "action",
+        "Salvar",
+        "activity_catalog",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "activity_catalog",
+    "classification": "app"
+  },
+  {
+    "id": "area_new",
+    "title": "Nova área",
+    "source": "mobile/lib/features/custom_activities/activity_screen.dart",
+    "content": [
+      [
+        "field",
+        "Nome",
+        ""
+      ],
+      [
+        "action",
+        "Salvar",
+        "activity_catalog",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "activity_catalog",
+    "classification": "app"
+  },
+  {
+    "id": "countdowns",
+    "title": "Contagens",
+    "source": "mobile/lib/features/countdowns/countdown_screen.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Em andamento",
+          "Cadastros",
+          "Histórico"
+        ],
+        "Em andamento",
+        [
+          "countdowns",
+          "countdown_presets",
+          "countdown_history"
+        ]
+      ],
+      [
+        "card",
+        "Arroto",
+        "Faltam 04:32 · prazo do servidor",
+        [
+          [
+            "Cancelar",
+            "countdown_cancel"
+          ]
+        ]
+      ],
+      [
+        "text",
+        "Prazo concluído não significa cuidado realizado."
+      ],
+      [
+        "action",
+        "Iniciar contagem",
+        "countdown_presets",
+        false
+      ],
+      [
+        "action",
+        "Notificações",
+        "reminders",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "activities",
+    "classification": "app"
+  },
+  {
+    "id": "countdown_presets",
+    "title": "Cadastros de contagens",
+    "source": "mobile/lib/features/countdowns/countdown_screen.dart",
+    "content": [
+      [
+        "card",
+        "Arroto",
+        "20 minutos",
+        [
+          [
+            "Iniciar",
+            "countdowns",
+            true
+          ],
+          [
+            "Editar",
+            "countdown_edit"
+          ]
+        ]
+      ],
+      [
+        "action",
+        "Novo cadastro",
+        "countdown_edit",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "countdowns",
+    "classification": "app"
+  },
+  {
+    "id": "countdown_edit",
+    "title": "Cadastro de contagem",
+    "source": "mobile/lib/features/countdowns/countdown_screen.dart",
+    "content": [
+      [
+        "field",
+        "Motivo",
+        "Arroto"
+      ],
+      [
+        "field",
+        "Duração em minutos",
+        "20"
+      ],
+      [
+        "chips",
+        [
+          "Ativo",
+          "Inativo"
+        ],
+        "Ativo",
+        []
+      ],
+      [
+        "action",
+        "Salvar cadastro",
+        "countdown_presets",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "countdown_presets",
+    "classification": "app"
+  },
+  {
+    "id": "countdown_history",
+    "title": "Histórico de contagens",
+    "source": "mobile/lib/features/countdowns/countdown_screen.dart",
+    "content": [
+      [
+        "item",
+        "Arroto",
+        "Prazo encerrado hoje às 10:20",
+        "countdown_notes"
+      ]
+    ],
+    "main": false,
+    "back": "countdowns",
+    "classification": "app"
+  },
+  {
+    "id": "countdown_notes",
+    "title": "Notas da contagem",
+    "source": "mobile/lib/features/countdowns/countdown_screen.dart",
+    "content": [
+      [
+        "text",
+        "Arroto · prazo encerrado às 10:20"
+      ],
+      [
+        "field",
+        "Notas posteriores",
+        ""
+      ],
+      [
+        "action",
+        "Salvar notas",
+        "countdown_history",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "countdown_history",
+    "classification": "app"
+  },
+  {
+    "id": "countdown_cancel",
+    "title": "Cancelar contagem",
+    "source": "mobile/lib/features/countdowns/countdown_screen.dart",
+    "content": [
+      [
+        "text",
+        "Cancelar a contagem Arroto em andamento?"
+      ],
+      [
+        "action",
+        "Confirmar cancelamento",
+        "countdowns",
+        true
+      ],
+      [
+        "action",
+        "Manter contagem",
+        "countdowns",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "countdowns",
+    "classification": "app"
+  },
+  {
+    "id": "summary",
+    "title": "Resumo",
+    "source": "mobile/lib/features/summary/summary_panel.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Cuidados",
+          "Métricas"
+        ],
+        "Cuidados",
+        [
+          "summary",
+          "metrics"
+        ]
+      ],
+      [
+        "text",
+        "2 de dezembro · horário deste aparelho"
+      ],
+      [
+        "card",
+        "Mamadas e alimentação",
+        "5 registros · desde o fim: 2 h 40 min",
+        []
+      ],
+      [
+        "card",
+        "Trocas de fralda",
+        "4 registros · última troca há 1 h",
+        []
+      ],
+      [
+        "card",
+        "Sono",
+        "3 registros · 4 h 20 min",
+        []
+      ],
+      [
+        "card",
+        "Extração",
+        "1 registro · 80 mL",
+        []
+      ],
+      [
+        "card",
+        "Tempo de bruços",
+        "2 registros · 18 min",
+        []
+      ],
+      [
+        "card",
+        "Anotações",
+        "2 registros",
+        []
+      ],
+      [
+        "action",
+        "Diário completo",
+        "journal",
+        false
+      ],
+      [
+        "title",
+        "Diário"
+      ],
+      [
+        "item",
+        "Alimentação",
+        "09:20 · 15 min",
+        "record"
+      ],
+      [
+        "item",
+        "Fralda",
+        "10:00 · xixi e cocô",
+        "record"
+      ],
+      [
+        "action",
+        "Abrir plataforma",
+        "platform",
+        false
+      ]
+    ],
+    "main": true,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "journal",
+    "title": "Diário",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "field",
+        "Período",
+        "Hoje"
+      ],
+      [
+        "chips",
+        [
+          "Todos",
+          "Alimentação",
+          "Fralda",
+          "Sono"
+        ],
+        "Todos",
+        []
+      ],
+      [
+        "item",
+        "Alimentação",
+        "09:20 · 15 min",
+        "record"
+      ],
+      [
+        "item",
+        "Fralda",
+        "10:00 · xixi e cocô",
+        "record"
+      ],
+      [
+        "item",
+        "Anotação",
+        "10:10 · Rotina",
+        "note_detail"
+      ],
+      [
+        "action",
+        "Carregar mais",
+        "journal",
+        false
+      ],
+      [
+        "action",
+        "Abrir plataforma",
+        "platform",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "summary",
+    "classification": "app"
+  },
+  {
+    "id": "record",
+    "title": "Detalhes do registro",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "title",
+        "Alimentação"
+      ],
+      [
+        "text",
+        "02/12/2026, 09:20 – 09:35"
+      ],
+      [
+        "text",
+        "Leite materno · ambos · último seio direito"
+      ],
+      [
+        "action",
+        "Editar na plataforma",
+        "platform",
+        false
+      ],
+      [
+        "action",
+        "Excluir registro",
+        "delete",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "journal",
+    "classification": "app"
+  },
+  {
+    "id": "delete",
+    "title": "Excluir registro",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "text",
+        "Confirma a exclusão deste registro?"
+      ],
+      [
+        "action",
+        "Excluir",
+        "journal",
+        true
+      ],
+      [
+        "action",
+        "Cancelar",
+        "record",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "record",
+    "classification": "app"
+  },
+  {
+    "id": "platform",
+    "title": "Abrir plataforma",
+    "source": "mobile/lib/features/../core/platform_browser.dart",
+    "content": [
+      [
+        "text",
+        "Abre o navegador no endereço configurado. O navegador pode pedir login próprio."
+      ],
+      [
+        "action",
+        "Voltar ao Diário",
+        "journal",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "journal",
+    "classification": "app",
+    "representation": "Interface visual; integração com recurso nativo não executada na galeria."
+  },
+  {
+    "id": "events",
+    "title": "Eventos",
+    "source": "mobile/lib/features/events/events_screen.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Semana",
+          "Mês"
+        ],
+        "Semana",
+        [
+          "events",
+          "events_month"
+        ]
+      ],
+      [
+        "text",
+        "‹ 30 nov – 6 dez 2026 ›"
+      ],
+      [
+        "chips",
+        [
+          "Seg 30",
+          "Ter 1",
+          "Qua 2",
+          "Qui 3",
+          "Sex 4",
+          "Sáb 5",
+          "Dom 6"
+        ],
+        "Qua 2",
+        []
+      ],
+      [
+        "item",
+        "Consulta de teste",
+        "Hoje, 15:00 · consultório",
+        "event_edit"
+      ],
+      [
+        "action",
+        "Novo evento",
+        "event_new",
+        true
+      ],
+      [
+        "action",
+        "Lembretes",
+        "reminders",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "events_month",
+    "title": "Calendário mensal",
+    "source": "mobile/lib/features/events/events_screen.dart",
+    "content": [
+      [
+        "text",
+        "‹ Dezembro 2026 ›"
+      ],
+      [
+        "text",
+        "SEG   TER   QUA   QUI   SEX   SÁB   DOM"
+      ],
+      [
+        "text",
+        "          1       2       3       4       5       6\n 7       8       9     10     11     12     13\n14     15     16     17     18     19     20\n21     22     23     24     25     26     27\n28     29     30     31"
+      ],
+      [
+        "item",
+        "Consulta de teste",
+        "2 de dezembro, 15:00",
+        "event_edit"
+      ],
+      [
+        "action",
+        "Novo evento",
+        "event_new",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "events",
+    "classification": "app"
+  },
+  {
+    "id": "event_new",
+    "title": "Novo evento",
+    "source": "mobile/lib/features/events/events_screen.dart",
+    "content": [
+      [
+        "field",
+        "Título",
+        ""
+      ],
+      [
+        "field",
+        "Início",
+        "02/12/2026, 15:00"
+      ],
+      [
+        "field",
+        "Fim (opcional)",
+        "02/12/2026, 16:00"
+      ],
+      [
+        "field",
+        "Local",
+        ""
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Salvar evento",
+        "events",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "events",
+    "classification": "app"
+  },
+  {
+    "id": "event_edit",
+    "title": "Editar evento",
+    "source": "mobile/lib/features/events/events_screen.dart",
+    "content": [
+      [
+        "field",
+        "Título",
+        "Consulta de teste"
+      ],
+      [
+        "field",
+        "Início",
+        "02/12/2026, 15:00"
+      ],
+      [
+        "field",
+        "Fim (opcional)",
+        "02/12/2026, 16:00"
+      ],
+      [
+        "field",
+        "Local",
+        ""
+      ],
+      [
+        "field",
+        "Notas",
+        ""
+      ],
+      [
+        "action",
+        "Salvar evento",
+        "events",
+        true
+      ],
+      [
+        "action",
+        "Cancelar evento",
+        "event_cancel",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "events",
+    "classification": "app"
+  },
+  {
+    "id": "event_cancel",
+    "title": "Cancelar evento",
+    "source": "mobile/lib/features/events/events_screen.dart",
+    "content": [
+      [
+        "text",
+        "Cancelar Consulta de teste?"
+      ],
+      [
+        "action",
+        "Confirmar cancelamento",
+        "events",
+        true
+      ],
+      [
+        "action",
+        "Voltar",
+        "event_edit",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "event_edit",
+    "classification": "app"
+  },
+  {
+    "id": "notifications",
+    "title": "Notificações",
+    "source": "mobile/lib/features/reminders/notification_inbox.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Não lidas",
+          "Todas"
+        ],
+        "Não lidas",
+        []
+      ],
+      [
+        "item",
+        "Contagem encerrada",
+        "Arroto · prazo concluído",
+        "countdown_history"
+      ],
+      [
+        "item",
+        "Dose prevista",
+        "Medicamento de teste · 14:00",
+        "medications"
+      ],
+      [
+        "action",
+        "Marcar todas como lidas",
+        "notifications",
+        false
+      ],
+      [
+        "action",
+        "Preferências",
+        "reminders",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "reminders",
+    "title": "Lembretes",
+    "source": "mobile/lib/features/reminders/care_gap_settings_screen.dart",
+    "content": [
+      [
+        "card",
+        "Notificações neste aparelho",
+        "Permissão: ativada",
+        []
+      ],
+      [
+        "action",
+        "Oferecer permissão",
+        "notification_prompt",
+        false
+      ],
+      [
+        "item",
+        "Alarmes exatos",
+        "Configuração do sistema",
+        "system_settings"
+      ],
+      [
+        "text",
+        "Remédios no horário e eventos 15 minutos antes."
+      ],
+      [
+        "text",
+        "Alterações na plataforma exigem sincronização."
+      ],
+      [
+        "card",
+        "Intervalos do perfil",
+        "Alimentação: 3 h · fralda: meta de 8 trocas/dia",
+        []
+      ],
+      [
+        "action",
+        "Editar perfil",
+        "profile",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "notification_prompt",
+    "title": "Ativar notificações",
+    "source": "mobile/lib/features/reminders/reminder_prompt.dart",
+    "content": [
+      [
+        "text",
+        "Receba avisos de remédios, eventos e contagens neste aparelho."
+      ],
+      [
+        "action",
+        "Ativar",
+        "reminders",
+        true
+      ],
+      [
+        "action",
+        "Agora não",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "system_settings",
+    "title": "Configuração do Android",
+    "source": "mobile/lib/features/reminders/reminder_service.dart",
+    "content": [
+      [
+        "text",
+        "Esta ação abre as configurações de permissão ou alarmes exatos do sistema."
+      ],
+      [
+        "action",
+        "Voltar ao app",
+        "reminders",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app",
+    "representation": "Interface visual; integração com recurso nativo não executada na galeria."
+  },
+  {
+    "id": "settings",
+    "title": "Configurações",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "title",
+        "Aparência"
+      ],
+      [
+        "chips",
+        [
+          "Sistema",
+          "Claro",
+          "Escuro"
+        ],
+        "Sistema",
+        []
+      ],
+      [
+        "item",
+        "Idioma",
+        "Português (Brasil)",
+        "language"
+      ],
+      [
+        "item",
+        "Intervalos e notificações",
+        "Preferências deste aparelho",
+        "reminders"
+      ],
+      [
+        "item",
+        "Créditos",
+        "Licenças e atribuições",
+        "credits"
+      ],
+      [
+        "text",
+        "https://babybuddy.example.org"
+      ],
+      [
+        "action",
+        "Sair da conta",
+        "login",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  },
+  {
+    "id": "language",
+    "title": "Idioma",
+    "source": "mobile/lib/features/../l10n/language_select.dart",
+    "content": [
+      [
+        "field",
+        "Selecionar idioma",
+        "Português (Brasil)"
+      ],
+      [
+        "item",
+        "English",
+        "Inglês",
+        "settings"
+      ],
+      [
+        "item",
+        "Português (Brasil)",
+        "Selecionado",
+        "settings"
+      ],
+      [
+        "item",
+        "Español",
+        "Espanhol",
+        "settings"
+      ],
+      [
+        "text",
+        "O app oferece os idiomas do catálogo da plataforma."
+      ]
+    ],
+    "main": false,
+    "back": "settings",
+    "classification": "app"
+  },
+  {
+    "id": "credits",
+    "title": "Créditos",
+    "source": "mobile/lib/features/care/care_screen.dart",
+    "content": [
+      [
+        "title",
+        "Baby Buddy"
+      ],
+      [
+        "text",
+        "Aplicativo Flutter · bibliotecas e recursos de terceiros"
+      ],
+      [
+        "text",
+        "Licenças completas: assets/credits/credits.txt no app."
+      ],
+      [
+        "action",
+        "Fechar",
+        "settings",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "settings",
+    "classification": "app"
+  },
+  {
+    "id": "menu",
+    "title": "Mais",
+    "source": null,
+    "content": [
+      [
+        "item",
+        "Criança",
+        "Editar perfil",
+        "profile"
+      ],
+      [
+        "item",
+        "Métricas",
+        "Medidas e evolução",
+        "metrics"
+      ],
+      [
+        "item",
+        "Intercorrências",
+        "Registrar situação",
+        "incident"
+      ],
+      [
+        "action",
+        "Fechar",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "proposta"
+  },
+  {
+    "id": "profile",
+    "title": "Criança",
+    "source": null,
+    "content": [
+      [
+        "avatar"
+      ],
+      [
+        "field",
+        "Nome",
+        "Criança de teste"
+      ],
+      [
+        "field",
+        "Data de nascimento",
+        "02/08/2026"
+      ],
+      [
+        "field",
+        "Alimentação · intervalo",
+        "3 h 00 min"
+      ],
+      [
+        "title",
+        "Fraldas"
+      ],
+      [
+        "chips",
+        [
+          "Desativado",
+          "Intervalo",
+          "Meta diária"
+        ],
+        "Meta diária",
+        [
+          "profile_off",
+          "profile_interval",
+          "profile"
+        ]
+      ],
+      [
+        "actions",
+        [
+          [
+            "−",
+            "profile7"
+          ],
+          [
+            "8 trocas/dia",
+            "profile"
+          ],
+          [
+            "+",
+            "profile9"
+          ]
+        ]
+      ],
+      [
+        "text",
+        "3 h entre cada troca"
+      ],
+      [
+        "action",
+        "Salvar alterações",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "menu",
+    "classification": "proposta"
+  },
+  {
+    "id": "profile7",
+    "title": "Criança",
+    "source": null,
+    "content": [
+      [
+        "avatar"
+      ],
+      [
+        "field",
+        "Nome",
+        "Criança de teste"
+      ],
+      [
+        "field",
+        "Data de nascimento",
+        "02/08/2026"
+      ],
+      [
+        "field",
+        "Alimentação · intervalo",
+        "3 h 00 min"
+      ],
+      [
+        "title",
+        "Fraldas"
+      ],
+      [
+        "chips",
+        [
+          "Desativado",
+          "Intervalo",
+          "Meta diária"
+        ],
+        "Meta diária",
+        [
+          "profile_off",
+          "profile_interval",
+          "profile"
+        ]
+      ],
+      [
+        "actions",
+        [
+          [
+            "−",
+            "profile"
+          ],
+          [
+            "7 trocas/dia",
+            "profile7"
+          ],
+          [
+            "+",
+            "profile"
+          ]
+        ]
+      ],
+      [
+        "text",
+        "Aproximadamente 3 h 26 min entre cada troca"
+      ],
+      [
+        "action",
+        "Salvar alterações",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "menu",
+    "classification": "proposta"
+  },
+  {
+    "id": "profile9",
+    "title": "Criança",
+    "source": null,
+    "content": [
+      [
+        "avatar"
+      ],
+      [
+        "field",
+        "Nome",
+        "Criança de teste"
+      ],
+      [
+        "field",
+        "Data de nascimento",
+        "02/08/2026"
+      ],
+      [
+        "field",
+        "Alimentação · intervalo",
+        "3 h 00 min"
+      ],
+      [
+        "title",
+        "Fraldas"
+      ],
+      [
+        "chips",
+        [
+          "Desativado",
+          "Intervalo",
+          "Meta diária"
+        ],
+        "Meta diária",
+        [
+          "profile_off",
+          "profile_interval",
+          "profile"
+        ]
+      ],
+      [
+        "actions",
+        [
+          [
+            "−",
+            "profile"
+          ],
+          [
+            "9 trocas/dia",
+            "profile9"
+          ],
+          [
+            "+",
+            "profile"
+          ]
+        ]
+      ],
+      [
+        "text",
+        "2 h 40 min entre cada troca"
+      ],
+      [
+        "action",
+        "Salvar alterações",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "menu",
+    "classification": "proposta"
+  },
+  {
+    "id": "profile_interval",
+    "title": "Criança",
+    "source": null,
+    "content": [
+      [
+        "avatar"
+      ],
+      [
+        "field",
+        "Nome",
+        "Criança de teste"
+      ],
+      [
+        "field",
+        "Data de nascimento",
+        "02/08/2026"
+      ],
+      [
+        "field",
+        "Alimentação · intervalo",
+        "3 h 00 min"
+      ],
+      [
+        "title",
+        "Fraldas"
+      ],
+      [
+        "chips",
+        [
+          "Desativado",
+          "Intervalo",
+          "Meta diária"
+        ],
+        "Intervalo",
+        [
+          "profile_off",
+          "profile_interval",
+          "profile"
+        ]
+      ],
+      [
+        "field",
+        "Intervalo entre trocas",
+        "2 h 00 min"
+      ],
+      [
+        "action",
+        "Salvar alterações",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "menu",
+    "classification": "proposta"
+  },
+  {
+    "id": "profile_off",
+    "title": "Criança",
+    "source": null,
+    "content": [
+      [
+        "avatar"
+      ],
+      [
+        "field",
+        "Nome",
+        "Criança de teste"
+      ],
+      [
+        "field",
+        "Data de nascimento",
+        "02/08/2026"
+      ],
+      [
+        "field",
+        "Alimentação · intervalo",
+        "3 h 00 min"
+      ],
+      [
+        "title",
+        "Fraldas"
+      ],
+      [
+        "chips",
+        [
+          "Desativado",
+          "Intervalo",
+          "Meta diária"
+        ],
+        "Desativado",
+        [
+          "profile_off",
+          "profile_interval",
+          "profile"
+        ]
+      ],
+      [
+        "text",
+        "Indicador de intervalo desativado."
+      ],
+      [
+        "action",
+        "Salvar alterações",
+        "saved",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "menu",
+    "classification": "proposta"
+  },
+  {
+    "id": "photo",
+    "title": "Foto da criança",
+    "source": null,
+    "content": [
+      [
+        "action",
+        "Escolher foto",
+        "profile",
+        false
+      ],
+      [
+        "action",
+        "Remover foto",
+        "profile",
+        false
+      ],
+      [
+        "action",
+        "Cancelar",
+        "profile",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "profile",
+    "classification": "proposta",
+    "representation": "Interface visual; integração com recurso nativo não executada na galeria."
+  },
+  {
+    "id": "metrics",
+    "title": "Métricas",
+    "source": "mobile/lib/features/health/metrics_panel.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Cuidados",
+          "Métricas"
+        ],
+        "Métricas",
+        [
+          "summary",
+          "metrics"
+        ]
+      ],
+      [
+        "metric",
+        "Peso",
+        "6,2 kg",
+        "metric_weight",
+        "metric_history"
+      ],
+      [
+        "metric",
+        "Altura",
+        "62 cm",
+        "metric_height",
+        "metric_history"
+      ],
+      [
+        "metric",
+        "Perímetro cefálico",
+        "41 cm",
+        "metric_head",
+        "metric_history"
+      ],
+      [
+        "metric",
+        "Temperatura",
+        "36,6 °C",
+        "metric_temperature",
+        "metric_history"
+      ],
+      [
+        "metric",
+        "IMC",
+        "Sem registro",
+        "metric_bmi",
+        "metric_history"
+      ]
+    ],
+    "main": true,
+    "back": "home",
+    "classification": "proposta"
+  },
+  {
+    "id": "metric_weight",
+    "title": "Peso",
+    "source": "mobile/lib/features/health/health_editor.dart",
+    "content": [
+      [
+        "field",
+        "Valor (kg)",
+        ""
+      ],
+      [
+        "field",
+        "Data e horário",
+        "02/12/2026, 10:24"
+      ],
+      [
+        "field",
+        "Notas (opcional)",
+        ""
+      ],
+      [
+        "action",
+        "Salvar medição",
+        "metrics",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "metrics",
+    "classification": "proposta"
+  },
+  {
+    "id": "metric_height",
+    "title": "Altura",
+    "source": "mobile/lib/features/health/health_editor.dart",
+    "content": [
+      [
+        "field",
+        "Valor (cm)",
+        ""
+      ],
+      [
+        "field",
+        "Data e horário",
+        "02/12/2026, 10:24"
+      ],
+      [
+        "field",
+        "Notas (opcional)",
+        ""
+      ],
+      [
+        "action",
+        "Salvar medição",
+        "metrics",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "metrics",
+    "classification": "proposta"
+  },
+  {
+    "id": "metric_head",
+    "title": "Perímetro cefálico",
+    "source": "mobile/lib/features/health/health_editor.dart",
+    "content": [
+      [
+        "field",
+        "Valor (cm)",
+        ""
+      ],
+      [
+        "field",
+        "Data e horário",
+        "02/12/2026, 10:24"
+      ],
+      [
+        "field",
+        "Notas (opcional)",
+        ""
+      ],
+      [
+        "action",
+        "Salvar medição",
+        "metrics",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "metrics",
+    "classification": "proposta"
+  },
+  {
+    "id": "metric_temperature",
+    "title": "Temperatura",
+    "source": "mobile/lib/features/health/health_editor.dart",
+    "content": [
+      [
+        "field",
+        "Valor (°C)",
+        ""
+      ],
+      [
+        "field",
+        "Data e horário",
+        "02/12/2026, 10:24"
+      ],
+      [
+        "field",
+        "Notas (opcional)",
+        ""
+      ],
+      [
+        "action",
+        "Salvar medição",
+        "metrics",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "metrics",
+    "classification": "proposta"
+  },
+  {
+    "id": "metric_bmi",
+    "title": "IMC",
+    "source": "mobile/lib/features/health/health_editor.dart",
+    "content": [
+      [
+        "field",
+        "Valor (kg/m²)",
+        ""
+      ],
+      [
+        "field",
+        "Data e horário",
+        "02/12/2026, 10:24"
+      ],
+      [
+        "field",
+        "Notas (opcional)",
+        ""
+      ],
+      [
+        "action",
+        "Salvar medição",
+        "metrics",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "metrics",
+    "classification": "proposta"
+  },
+  {
+    "id": "metric_history",
+    "title": "Evolução e histórico",
+    "source": "mobile/lib/features/health/health_history.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "7 dias",
+          "30 dias",
+          "90 dias"
+        ],
+        "30 dias",
+        []
+      ],
+      [
+        "card",
+        "Peso",
+        "01 nov: 5,8 kg → 02 dez: 6,2 kg",
+        []
+      ],
+      [
+        "item",
+        "6,2 kg",
+        "02/12/2026, 09:00",
+        "metric_weight"
+      ],
+      [
+        "item",
+        "5,8 kg",
+        "01/11/2026, 09:00",
+        "metric_weight"
+      ],
+      [
+        "action",
+        "Nova medição",
+        "metric_weight",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "metrics",
+    "classification": "proposta"
+  },
+  {
+    "id": "incident",
+    "title": "Intercorrência",
+    "source": "mobile/lib/features/health/health_editor.dart",
+    "content": [
+      [
+        "chips",
+        [
+          "Vômito em jato",
+          "Sangramento",
+          "Febre",
+          "Refluxo",
+          "Tosse forte"
+        ],
+        "Refluxo",
+        []
+      ],
+      [
+        "title",
+        "Intensidade (opcional)"
+      ],
+      [
+        "chips",
+        [
+          "Leve",
+          "Moderada",
+          "Intensa"
+        ],
+        null,
+        []
+      ],
+      [
+        "field",
+        "Data e horário",
+        "02/12/2026, 10:24"
+      ],
+      [
+        "field",
+        "Observações (opcional)",
+        ""
+      ],
+      [
+        "action",
+        "Salvar intercorrência",
+        "saved",
+        true
+      ],
+      [
+        "action",
+        "Ver histórico",
+        "incident_history",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "proposta"
+  },
+  {
+    "id": "incident_history",
+    "title": "Histórico de intercorrências",
+    "source": "mobile/lib/features/health/health_history.dart",
+    "content": [
+      [
+        "item",
+        "Refluxo",
+        "02/12/2026 · leve",
+        "incident"
+      ],
+      [
+        "action",
+        "Registrar intercorrência",
+        "incident",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "incident",
+    "classification": "proposta"
+  },
+  {
+    "id": "saved",
+    "title": "Registro concluído",
+    "source": null,
+    "content": [
+      [
+        "card",
+        "Registro salvo",
+        "Confirmação ilustrativa. Nenhum dado enviado à API.",
+        []
+      ],
+      [
+        "action",
+        "Voltar para Hoje",
+        "home",
+        true
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "estado"
+  },
+  {
+    "id": "empty",
+    "title": "Sem registros",
+    "source": null,
+    "content": [
+      [
+        "card",
+        "Ainda não há registros",
+        "Os registros desta criança aparecerão aqui.",
+        []
+      ],
+      [
+        "action",
+        "Voltar",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "estado"
+  },
+  {
+    "id": "error",
+    "title": "Falha na atualização",
+    "source": null,
+    "content": [
+      [
+        "text",
+        "O conteúdo existente permanece disponível. Confira sua conexão."
+      ],
+      [
+        "action",
+        "Tentar novamente",
+        "home",
+        true
+      ],
+      [
+        "action",
+        "Voltar",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "estado"
+  },
+  {
+    "id": "loading",
+    "title": "Carregando",
+    "source": null,
+    "content": [
+      [
+        "card",
+        "Sincronizando",
+        "Buscando registros desta criança…",
+        []
+      ],
+      [
+        "action",
+        "Ver estado carregado",
+        "home",
+        false
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "estado"
+  },
+  {
+    "id": "widgets",
+    "title": "Widgets Android",
+    "source": "mobile/lib/features/home_widgets/home_widgets.dart",
+    "content": [
+      [
+        "card",
+        "Alimentação",
+        "Último registro há 2 h 40 min",
+        [
+          [
+            "Iniciar",
+            "feeding_active",
+            true
+          ]
+        ]
+      ],
+      [
+        "card",
+        "Fralda",
+        "Última troca há 1 h",
+        [
+          [
+            "Xixi",
+            "saved"
+          ],
+          [
+            "Cocô",
+            "diaper"
+          ]
+        ]
+      ],
+      [
+        "card",
+        "Comida",
+        "Registro direto",
+        [
+          [
+            "Registrar",
+            "food",
+            true
+          ]
+        ]
+      ]
+    ],
+    "main": false,
+    "back": "home",
+    "classification": "app"
+  }
+]

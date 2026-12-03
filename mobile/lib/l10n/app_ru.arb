@@ -1,6 +1,7 @@
 {
+  "editRecord": "Редактировать",
   "@@locale": "ru",
-  "appTitle": "Maria Morgana",
+  "appTitle": "Baby Buddy",
   "today": "Сегодня",
   "medications": "Лекарства",
   "history": "Журнал",
@@ -482,5 +483,48 @@
   "noDayEvents": "На этот день ничего не запланировано.",
   "childAgeYears": "{count, plural, zero{{count} лет} one{{count} год} other{{count} лет}}",
   "childAgeMonths": "{count, plural, zero{{count} месяцев} one{{count} месяц} other{{count} месяцев}}",
-  "childAgeDays": "{count, plural, zero{{count} дней} one{{count} день} other{{count} дней}}"
+  "childAgeDays": "{count, plural, zero{{count} дней} one{{count} день} other{{count} дней}}",
+  "homeWidgets": "Home screen widgets",
+  "childShortcut": "Add child shortcut",
+  "widgetFeeding": "Feeding widget",
+  "widgetDiaper": "Diaper change widget",
+  "launcherUnavailable": "Your launcher does not support adding this item. Add the widget from the Android home screen.",
+  "widgetUnavailable": "This shortcut belongs to another account or an unavailable child.",
+  "connectWithToken": "Подключиться по QR или токену",
+  "scanConnectionQr": "Сканировать QR-код",
+  "scanConnectionHint": "Отсканируйте код в разделе подключённых приложений.",
+  "cameraUnavailable": "Камера недоступна. Разрешите доступ или введите токен.",
+  "connectedAppHint": "Создайте подключение в Baby Buddy: Подключённые приложения.",
+  "connectionToken": "Токен подключения",
+  "pairingServerHint": "Проверьте адрес сервера перед подключением.",
+  "invalidConnectionQr": "Неверный код подключения или токен.",
+  "healthIncident": "Инцидент",
+  "healthIncidents": "Инциденты",
+  "healthMetrics": "Измерения",
+  "healthCare": "Уход",
+  "healthWeight": "Вес",
+  "healthHeight": "Высота",
+  "healthHead": "Окружность головы",
+  "healthTemperature": "Температура",
+  "healthBmi": "ИМТ",
+  "healthSituation": "Ситуация",
+  "healthIntensity": "Интенсивность (необязательно)",
+  "healthNotes": "Примечания (необязательно)",
+  "healthNoSituations": "Нет доступных ситуаций. Создайте его на платформе.",
+  "healthDate": "Дата",
+  "healthOptionalTime": "Время (необязательно)",
+  "healthProfileUnit": "Единица измерения:{unit}. Определяется профилем платформы.",
+  "healthChecked": "Я проверил историю; эта запись не сохранилась",
+  "healthEvolution": "Эволюция",
+  "healthUnconverted": "Некоторые записи не имеют признанной единицы измерения и не наносятся на график. Они остаются в истории.",
+  "healthMetricsHint": "Коснитесь карты, чтобы увидеть эволюцию и историю.",
+  "healthRegister": "Запись",
+  "healthAll": "Все",
+  "@healthProfileUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  }
 }

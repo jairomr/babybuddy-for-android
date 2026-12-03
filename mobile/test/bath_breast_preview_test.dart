@@ -1,3 +1,4 @@
+import 'support/test_care_store.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -45,7 +46,7 @@ void main() {
             home: Scaffold(body: child),
           ),
         );
-        final care = CareStore();
+        final care = TestCareStore();
         addTearDown(care.dispose);
         care.start(CareKind.feeding);
         care.draft(CareKind.feeding)

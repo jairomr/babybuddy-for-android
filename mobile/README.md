@@ -1,7 +1,15 @@
-# Maria Morgana — Flutter Android
+# Baby Buddy — Flutter Android
 
-Aplicativo Flutter Android com visual novo e ícones preservados. A versão 0.6.0+12
-abre no login: informe **endereço do seu servidor, usuário e senha** no app.
+Aplicativo Flutter Android com visual novo e ícones preservados. A versão 3.0.2+30
+abre no login: informe **endereço do seu servidor, usuário e senha**, ou escolha
+**Conectar com QR ou token**. No servidor, crie uma conexão em **Aplicativos
+conectados**; no Android, leia o QR ou cole o token, confira o servidor e toque
+em **Entrar**. A câmera exige permissão; a entrada manual não exige câmera.
+
+O pareamento exige a feature backend 043 Mobile App Pairing. O app armazena a
+sessão no armazenamento seguro, sem guardar o token original. Revogar a conexão
+ou substituir o token invalida suas sessões na próxima chamada, sem afetar os
+outros aplicativos do usuário.
 Usa a API v2 do projeto irmão para crianças, cuidados, timers, diário e doses.
 A entrada normal não oferece dados fictícios.
 
@@ -92,3 +100,18 @@ Reiniciar o celular ou atualizar o APK restaura os alarmes ainda válidos.
 
 Validação em aparelho (app fechado, reboot, som, permissões e economia de bateria)
 é separada da análise, testes Dart e compilação. Ver feature 008 para evidências.
+
+### Widget live updates
+
+Servers advertising `care_events_supported` in the session endpoint provide
+`/api/v2/care-events/`. The app and Android widget service reconnect with the last
+revision and reload authoritative REST data on changes. No care writes are retried.
+
+The widget service displays a synchronization notification and stops after five
+hours or an Android timeout. A persisted JobScheduler request recovers widget data
+approximately every15minutes; Android may delay it. Opening the app starts live
+synchronization again. Logout or removing all widgets cancels background work.
+Old servers use REST recovery until the backend SSE feature is deployed.
+
+See `.spec/features/035-widget-live-updates/` in the repository root. Physical
+launcher, suspension, reboot and notification behavior need device validation.
