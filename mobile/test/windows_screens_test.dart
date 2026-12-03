@@ -6,6 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/app/app.dart';
 import 'package:babybuddy_mobile/app/theme.dart';
 import 'package:babybuddy_mobile/core/care_icon.dart';
+import 'package:babybuddy_mobile/features/baths/bath_screen.dart';
+import 'package:babybuddy_mobile/features/baths/bath_store.dart';
+import 'package:babybuddy_mobile/features/countdowns/countdown_screen.dart';
+import 'package:babybuddy_mobile/features/countdowns/countdown_store.dart';
+import 'package:babybuddy_mobile/features/events/events_screen.dart';
+import 'package:babybuddy_mobile/features/events/events_store.dart';
+import 'package:babybuddy_mobile/features/notes/notes_screen.dart';
+import 'package:babybuddy_mobile/features/notes/notes_store.dart';
+import 'package:babybuddy_mobile/features/reminders/reminder_service.dart';
 import 'package:babybuddy_mobile/features/health/health_editor.dart';
 import 'package:babybuddy_mobile/features/health/health_kind.dart';
 import 'package:babybuddy_mobile/features/health/health_store.dart';
@@ -14,9 +23,13 @@ import 'package:babybuddy_mobile/features/session/session_gate.dart';
 import 'package:babybuddy_mobile/features/session/session_storage.dart';
 import 'package:babybuddy_mobile/l10n/app_localizations.dart';
 import 'support/bath_fakes.dart';
+import 'support/countdown_fakes.dart';
+import 'support/events_fakes.dart';
 import 'support/health_fakes.dart';
 import 'support/navigation_fakes.dart';
+import 'support/notes_fakes.dart';
 import 'support/reminder_channel.dart';
+import 'support/test_care_store.dart';
 
 class WindowsPreviewStorage extends SessionStorage {
   @override
@@ -28,7 +41,9 @@ void main() {
   const enabled = bool.fromEnvironment('WINDOWS_PREVIEW');
   for (final dark in [false, true]) {
     for (final compact in [false, true]) {
-      testWidgets('Windows screens dark=$dark compact=$compact', (tester) async {
+      testWidgets('Windows screens dark=$dark compact=$compact', (
+        tester,
+      ) async {
         expect(Platform.isWindows, isTrue, reason: 'Run on a Windows runner.');
         debugDefaultTargetPlatformOverride = TargetPlatform.windows;
         addTearDown(() => debugDefaultTargetPlatformOverride = null);
@@ -49,15 +64,16 @@ void main() {
           }.entries) {
             final loader = FontLoader(font.key);
             loader.addFont(
-              File('$root/bin/cache/artifacts/material_fonts/${font.value}')
-                  .readAsBytes()
-                  .then((data) => ByteData.sublistView(data)),
+              File(
+                '$root/bin/cache/artifacts/material_fonts/${font.value}',
+              ).readAsBytes().then((data) => ByteData.sublistView(data)),
             );
             await loader.load();
           }
         });
         final mode = dark ? ThemeMode.dark : ThemeMode.light;
-        final suffix = '${dark ? 'dark' : 'light'}-${compact ? 'compact' : 'wide'}';
+        final suffix =
+            '${dark ? 'dark' : 'light'}-${compact ? 'compact' : 'wide'}';
         Widget app(Widget home) => MaterialApp(
           debugShowCheckedModeBanner: false,
           locale: const Locale('pt', 'BR'),
@@ -83,12 +99,16 @@ void main() {
           );
         }
 
-        await mount(app(SessionGate(
-          theme: mode,
-          onTheme: (_) {},
-          onLocale: (_) {},
-          storage: WindowsPreviewStorage(),
-        )));
+        await mount(
+          app(
+            SessionGate(
+              theme: mode,
+              onTheme: (_) {},
+              onLocale: (_) {},
+              storage: WindowsPreviewStorage(),
+            ),
+          ),
+        );
         await capture('login');
         await tester.tap(find.text('Conectar com QR ou token'));
         await tester.pumpAndSettle();
@@ -103,11 +123,13 @@ void main() {
         final care = NavigationCare(api);
         addTearDown(care.dispose);
         await care.initialize();
-        await mount(BabyBuddyApp(
-          store: care,
-          initialLocale: const Locale('pt', 'BR'),
-          initialTheme: mode,
-        ));
+        await mount(
+          BabyBuddyApp(
+            store: care,
+            initialLocale: const Locale('pt', 'BR'),
+            initialTheme: mode,
+          ),
+        );
         await tester.runAsync(() async {
           final context = tester.element(find.byType(Scaffold).first);
           for (final path in CareIcon.paths.values.toSet()) {
@@ -127,28 +149,117 @@ void main() {
           'activities': 'Atividades',
           'summary': 'Resumo',
         }.entries) {
-          await tester.tap(find.descendant(
-            of: find.byType(NavigationRail),
-            matching: find.text(entry.value),
-          ));
+          await tester.tap(
+            find.descendant(
+              of: find.byType(NavigationRail),
+              matching: find.text(entry.value),
+            ),
+          );
           await capture(entry.key);
         }
         await tester.tap(find.text('Métricas').first);
         await capture('metrics');
 
         for (final kind in HealthKind.values) {
-          await mount(app(HealthEditor(
-            store: HealthRecordStore(
-              api,
-              '7',
-              kind,
-              storage: BathMemoryStorage(),
-              clock: () => healthNow,
+          await mount(
+            app(
+              HealthEditor(
+                store: HealthRecordStore(
+                  api,
+                  '7',
+                  kind,
+                  storage: BathMemoryStorage(),
+                  clock: () => healthNow,
+                ),
+                childName: 'Criança de teste',
+              ),
             ),
-            childName: 'Criança de teste',
-          )));
+          );
           await capture('editor-${kind.name}');
         }
+
+        final bathApi = BathFakeApi();
+        addTearDown(bathApi.close);
+        await mount(
+          app(
+            BathScreen(
+              store: BathStore(
+                bathApi,
+                '7',
+                storage: BathMemoryStorage(),
+                clock: () => bathNow,
+              ),
+              childName: 'Criança de teste',
+            ),
+          ),
+        );
+        await capture('bath');
+        final notesApi = NotesFakeApi();
+        addTearDown(notesApi.close);
+        await mount(
+          app(
+            NotesScreen(
+              store: NotesStore(
+                notesApi,
+                '7',
+                storage: NotesMemoryStorage(),
+                files: FakeNoteFiles(),
+                clock: () => healthNow,
+              ),
+              childName: 'Criança de teste',
+            ),
+          ),
+        );
+        await capture('notes');
+        final countdownApi = CountdownFakeApi();
+        addTearDown(countdownApi.close);
+        await mount(
+          app(
+            CountdownScreen(
+              store: CountdownStore(
+                countdownApi,
+                childId: '7',
+                childName: 'Criança de teste',
+                storage: CountdownMemoryStorage(),
+                clock: () => countdownNow,
+              ),
+              initialTab: 1,
+            ),
+          ),
+        );
+        await capture('countdown-presets');
+        final eventsApi = EventsFakeApi();
+        addTearDown(eventsApi.close);
+        await mount(
+          app(
+            EventsScreen(
+              store: EventsStore(eventsApi, '7'),
+              reminders: ReminderService(eventsApi),
+              childName: 'Criança de teste',
+            ),
+          ),
+        );
+        await capture('calendar');
+        await tester.tap(find.text('Novo evento'));
+        await capture('event-editor');
+        final doseCare = TestCareStore(clock: () => healthNow);
+        addTearDown(doseCare.dispose);
+        await mount(
+          BabyBuddyApp(
+            store: doseCare,
+            initialLocale: const Locale('pt', 'BR'),
+            initialTheme: mode,
+          ),
+        );
+        await tester.tap(
+          find.descendant(
+            of: find.byType(NavigationRail),
+            matching: find.text('Remédios'),
+          ),
+        );
+        await capture('medications-populated');
+        await tester.tap(find.text('Dei agora').first);
+        await capture('medication-confirmation');
         await tester.pumpWidget(const SizedBox());
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
