@@ -18,9 +18,13 @@ jobs:
       - working-directory: mobile
         run: |
           flutter pub get --enforce-lockfile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           flutter gen-l10n
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           dart format --output=none --set-exit-if-changed test/windows_screens_test.dart
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           flutter analyze test/windows_screens_test.dart
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           flutter test --update-goldens --dart-define=WINDOWS_PREVIEW=true test/windows_screens_test.dart --reporter expanded
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
