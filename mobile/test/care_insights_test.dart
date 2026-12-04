@@ -42,6 +42,7 @@ Widget app(Widget child, {bool dark = false}) => MaterialApp(
 );
 
 void main() {
+  infographicTests();
   for (final dark in [false, true]) {
     testWidgets('shared narratives render in summaries and reports $dark', (
       tester,
@@ -92,4 +93,100 @@ void main() {
     await tester.pumpAndSettle();
     expect(api.paths.length, count);
   });
+}
+
+// Covers the structured API addition without changing legacy-server fallback.
+void infographicTests() {
+  for (final dark in [false, true]) {
+    testWidgets('infographics render at narrow width with large text $dark', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 1800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final comparison = {
+        'title': 'WHO P3–P97',
+        'status': 'within',
+        'label': 'Within reference',
+        'lower': 'P3 · 3 kg',
+        'upper': 'P97 · 7 kg',
+        'position': 50,
+        'description': 'Descriptive, not a diagnosis',
+        'source_label': 'WHO',
+        'source_url': 'https://www.who.int/tools/child-growth-standards',
+      };
+      final section = {
+        'kind': 'weight',
+        'title': 'Weight',
+        'paragraphs': ['Detailed explanation'],
+        'metrics': [
+          {
+            'label': 'Latest measurement',
+            'value': '5 kg',
+            'detail': '04/12/2026',
+          },
+          {'label': 'Increase', 'value': '1 kg', 'detail': '30 days'},
+        ],
+        'comparison': comparison,
+        'details_label': 'Details',
+      };
+      await tester.pumpWidget(
+        app(
+          MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(1.6)),
+            child: CareInsightSections(sections: [section]),
+          ),
+          dark: dark,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('5 kg'), findsOneWidget);
+      expect(find.text('P97 · 7 kg'), findsOneWidget);
+      expect(find.text('Within reference'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.byType(ExpansionTile));
+      await tester.tap(find.text('Details'));
+      await tester.pumpAndSettle();
+      expect(find.text('Detailed explanation'), findsOneWidget);
+      await tester.pumpWidget(
+        app(
+          CareInsightSections(
+            sections: [
+              {
+                ...section,
+                'kind': 'feeding',
+                'comparison': {
+                  ...comparison,
+                  'status': 'history',
+                  'position': 100,
+                  'source_url': '',
+                },
+              },
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(
+        app(
+          CareInsightSections(
+            sections: [
+              {
+                ...section,
+                'kind': 'height',
+                'metrics': [],
+                'comparison': {...comparison, 'position': null},
+              },
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('P97 · 7 kg'), findsNothing);
+      expect(find.text('Detailed explanation'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }
