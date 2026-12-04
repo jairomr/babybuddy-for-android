@@ -44,3 +44,26 @@ e publicar arquivo versionado mais alias babybuddy.apk, verificando download
 integral. Diretório remoto e container de distribuição confirmados:
 ~/builds/babybuddy-for-android/download-preview e babybuddy-apk-download,
 porta LAN192.168.10.1:18765. Não expandir exposição de rede.
+
+### APK distributed
+
+APK release universal3.1.2+34, SDKmínimo29, ARM64/ARMv7/x86_64, compilado no
+Docker Jatobá em154,8s. Certificado idêntico ao APK3.1.1 anterior:
+6c51ef95bfb598e28ceec1eab2f1b7ee1e4541dd406ceaa7721a67130166a172.
+Novo download http://192.168.10.1:18765/Baby-Buddy-3.1.2.apk respondeu200;
+SHA256 do arquivo baixado integralmente confere com o build:
+2ff81ff28f1450cd83181b6a844506239c939eeb9dc1c954fa8cd4a2abdc543a.
+
+Commitc1f1c406997f6491396038aba6d23448f1b2f0b9 enviado e confirmado na branch
+feature/multiplatform-releases. Commit restrito à feature/versão; branding já
+aprovado e distribuído foi preservado no APK e deixado intacto no checkout.
+Publicação do servidor v3.1.2 em acompanhamento no workflow47345638003.
+
+### Server and default download verified
+
+Servidor v3.1.2 publicado: jobs image/deploy do workflow 47345638003 passaram.
+Site com novo buildId 1011b41b-0c29-4f15-8597-4f16f76e2ae9; health OK;
+OpenAPI e bundle público confirmam integração de análises. Alias
+http://192.168.10.1:18765/babybuddy.apk atualizado para 3.1.2 e verificado por
+leitura integral/SHA256; APK anterior preservado como Baby-Buddy-3.1.1.apk.
+Publicação e download concluídos, sem teste de instalação em aparelho físico.
