@@ -175,6 +175,47 @@ void infographicTests() {
             sections: [
               {
                 ...section,
+                'kind': 'feeding',
+                'metrics': [
+                  {
+                    'label': 'Median · previous 7 days',
+                    'value': '10.5 min',
+                    'detail': 'Latest session excluded',
+                  },
+                  {
+                    'label': 'Central 50% of durations',
+                    'value': '9.2–11.8 min',
+                    'detail': '6 previous sessions',
+                  },
+                ],
+                'comparison': {
+                  ...comparison,
+                  'status': 'history-band',
+                  'position': 35,
+                  'description':
+                      '6 sessions used; 2 outlier durations excluded',
+                  'source_label': 'Statistical method (NIST)',
+                  'source_url':
+                      'https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm',
+                },
+              },
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('10.5 min'), findsOneWidget);
+      expect(
+        find.text('6 sessions used; 2 outlier durations excluded'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(
+        app(
+          CareInsightSections(
+            sections: [
+              {
+                ...section,
                 'kind': 'height',
                 'metrics': [],
                 'comparison': {...comparison, 'position': null},

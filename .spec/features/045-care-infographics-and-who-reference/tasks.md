@@ -29,3 +29,19 @@ certificado SHA256 6c51ef95bfb598e28ceec1eab2f1b7ee1e4541dd406ceaa7721a67130166a
 que a versão 3.1.2. SHA256 do APK local/remoto:
 7d375c6ecc553b863d68de314700033fa28a6c4b4a4f8b74770081ad6010c0d3.
 Backend: 1.085 testes aprovados (1 ignorado), 100% cobertura do escopo novo.
+
+Commit 4920c51 enviado. APK versionado disponível em
+http://192.168.10.1:18765/Baby-Buddy-3.1.3.apk; download integral confirmou SHA256.
+Servidor v3.1.3 em publicação no workflow 47352621673. Alias ainda na versão
+anterior até concluir a implantação. Nenhuma exposição de rede alterada.
+
+## Weekly comparison update
+
+Contrato de7 dias/mediana/faixa central/exclusões testado em320px/fonte1,6x,
+claro/escuro. `flutter analyze` e14 testes direcionados aprovados novamente no
+mesmo Docker Jatobá. Fontes do componente não mudaram, apenas teste e versão;
+LCOV repetido em artifacts/care-infographics/weekly-lcov.info. Nova versão3.1.4+36
+em build. AGENTS.md recebeu regra científica solicitada, preservando branding.
+
+Build final3.1.4+36 concluído em93,3s; análise limpa,14 testes direcionados e
+161/161 linhas do componente cobertas. Sem cálculo replicado no cliente.

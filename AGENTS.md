@@ -754,3 +754,30 @@ APK3.0.3+31 entregue na LAN, assinatura preservada e SHA256 do download conferid
 ajustes finais tiveram13 testes pertinentes e análise repetidos. Backend: sete
 unidades com100% de cobertura e32 regressões/integrações aprovadas. Não confundir
 APK entregue com API implantada ou atualização comprovada no aparelho físico.
+
+## WHO methodology and scientific evidence
+
+- Every calculation, indicator, reference comparison and health interpretation
+  must have a documented scientific basis and follow the applicable WHO
+  methodology and recommendations. Use official WHO publications and datasets
+  as the primary source whenever WHO defines the relevant method.
+- Before implementing or changing a calculation, record its source URL,
+  publication/version, applicable population and age range, units, formula,
+  thresholds, assumptions and limitations in the feature specification. Verify
+  the actual source; do not invent formulas, reference intervals or citations.
+- If WHO does not define a method for the requested calculation, explicitly
+  document that absence. Use an appropriate authoritative statistical or
+  scientific source and identify the result as descriptive analysis, never as
+  a WHO recommendation, clinical target, diagnosis or assessment of adequacy.
+  Product choices such as historical windows must be identified separately
+  from evidence-based clinical rules.
+- Do not infer milk intake or feeding adequacy from breastfeeding duration.
+  Do not present mathematical growth extrapolations as WHO growth predictions.
+  Distinguish percentile display bands from clinical z-score thresholds.
+- Document outlier handling, missing data, minimum sample requirements,
+  corrected age, measurement posture and unit conversion whenever applicable.
+  Statistical exclusions must be visible and must not delete source records or
+  silently hide observations from clinical history.
+- Validate formulas, reference values, boundaries and exceptional cases against
+  the cited methodology with deterministic tests. Share calculations between
+  web, Android and PDF; keep clients consistent with the authoritative service.
