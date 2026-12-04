@@ -43,6 +43,7 @@ Widget app(Widget child, {bool dark = false}) => MaterialApp(
 
 void main() {
   infographicTests();
+  bmiCardTests();
   for (final dark in [false, true]) {
     testWidgets('shared narratives render in summaries and reports $dark', (
       tester,
@@ -229,5 +230,66 @@ void infographicTests() {
       expect(find.text('Detailed explanation'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+  }
+}
+
+void bmiCardTests() {
+  for (final dark in [false, true]) {
+    testWidgets(
+      'BMI card preserves source measurements on a narrow screen $dark',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          app(
+            const CareInsightSections(
+              sections: [
+                ...sections,
+                {
+                  'kind': 'height',
+                  'title': 'Height',
+                  'paragraphs': ['Height history'],
+                },
+                {
+                  'kind': 'bmi',
+                  'title': 'Estimated BMI',
+                  'metrics': [
+                    {
+                      'label': 'Estimated BMI',
+                      'value': '16.00 kg/m²',
+                      'detail': '25/11/2026',
+                    },
+                    {
+                      'label': 'Weight used',
+                      'value': '4 kg',
+                      'detail': '20/11/2026',
+                    },
+                    {
+                      'label': 'Length/height used',
+                      'value': '50 cm',
+                      'detail': '25/11/2026',
+                    },
+                  ],
+                  'paragraphs': [
+                    'BMI = kg / m²',
+                    'Pairing is not a WHO recommendation',
+                  ],
+                  'details_label': 'How to read these numbers',
+                },
+              ],
+            ),
+            dark: dark,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('16.00 kg/m²'), findsOneWidget);
+        expect(find.text('Weight used'), findsOneWidget);
+        expect(find.byIcon(Icons.insights_outlined), findsOneWidget);
+        expect(find.byType(Card), findsNWidgets(4));
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 }
