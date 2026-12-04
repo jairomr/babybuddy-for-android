@@ -68,7 +68,7 @@ void main() {
   ) async {
     final store = await launch(tester);
     store.draft(CareKind.feeding).notes = 'Keep this draft';
-    await tester.tap(find.byIcon(Icons.tune_rounded));
+    await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
     final select = find.byType(DropdownButtonFormField<Locale>);
     expect(select, findsOneWidget);

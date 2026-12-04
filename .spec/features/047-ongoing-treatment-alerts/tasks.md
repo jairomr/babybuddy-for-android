@@ -32,3 +32,16 @@ SHA-256: 3406cf6ff481189a625bfd8e1f18d45b2c3587bbf04639d8fceaaea536b96a3e.
 Requer o backend com a feature 053 e sua migração. Não publicado nem instalado.
 
 Módulos novos + linhas alteradas medidas: 190/196 (96.94%).
+
+## Treatment card spacing — 2026-12-04
+
+Captura enviada pelo usuário mostra botão e cards encostados. Ajuste local:
+16 dp abaixo de Novo tratamento, 12 dp entre cards, 8 dp após título e
+12 dp antes das ações; ações quebradas em linhas recebem 8 dp entre linhas.
+Teste de geometria verifica separação efetiva. Docker/Jatobá: formatação,
+`flutter test test/treatment_management_test.dart` (6 testes aprovados) e
+`flutter build apk --debug --target-platform android-arm64` concluídos.
+APK: http://192.168.10.1:18765/Baby-Buddy-treatment-spacing.apk .
+SHA-256: 8bf78b67f7ca91cf9176d9e71859f8d0ebf5243ce86f40aa78dfcb62df191a5d.
+Captura do usuário inspecionada; aparência após ajuste em aparelho conectado
+continua pendente. Teste geométrico não substitui essa inspeção.

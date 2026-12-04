@@ -84,13 +84,17 @@ class _TreatmentScreenState extends State<TreatmentScreen> {
             TextButton(onPressed: busy ? null : load, child: Text(l.refresh)),
           ],
           if (widget.store.canAdd)
-            FilledButton.icon(
-              onPressed: busy ? null : () => edit(),
-              icon: const Icon(Icons.add),
-              label: Text(l.newTreatment),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: FilledButton.icon(
+                onPressed: busy ? null : () => edit(),
+                icon: const Icon(Icons.add),
+                label: Text(l.newTreatment),
+              ),
             ),
           for (final item in widget.store.items)
             Card(
+              margin: const EdgeInsets.only(bottom: 12),
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
@@ -100,6 +104,7 @@ class _TreatmentScreenState extends State<TreatmentScreen> {
                       item['name'] as String,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
+                    const SizedBox(height: 8),
                     Text(item['detail'] as String),
                     Text(
                       item['active'] == true
@@ -115,8 +120,10 @@ class _TreatmentScreenState extends State<TreatmentScreen> {
                               DateTime.parse(item['end'] as String).toLocal(),
                             ),
                     ),
+                    const SizedBox(height: 12),
                     Wrap(
                       spacing: 8,
+                      runSpacing: 8,
                       children: [
                         if (item['can_change'] == true) ...[
                           OutlinedButton(

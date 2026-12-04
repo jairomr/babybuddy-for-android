@@ -33,7 +33,7 @@ void main() {
   testWidgets('agenda creates event with selected child and UTC timestamp', (
     tester,
   ) async {
-    final api = EventsFakeApi();
+    final api = EventsFakeApi()..calendarEventAt = DateTime.now();
     addTearDown(api.close);
     final store = EventsStore(api, '1');
     await tester.pumpWidget(

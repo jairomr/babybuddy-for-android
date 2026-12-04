@@ -15,6 +15,7 @@ Map<String, dynamic> eventFixture({String id = '12', DateTime? at}) => {
 class EventsFakeApi extends BabyBuddyApi {
   EventsFakeApi() : super('https://example.invalid');
   bool fail = false, loseWrite = false, canAdd = true;
+  DateTime? calendarEventAt;
   final writes = <Map<String, dynamic>>[];
   @override
   Future<Map<String, dynamic>> request(
@@ -41,14 +42,18 @@ class EventsFakeApi extends BabyBuddyApi {
         'days': [
           {
             'in_month': true,
-            'date': '2026-11-29',
-            'events': [eventFixture()],
+            'date': DateTime.now().toIso8601String().split('T').first,
+            'events': [eventFixture(at: calendarEventAt)],
             'doses': [],
           },
           {
             'in_month': true,
-            'date': '2026-11-30',
-            'events': [eventFixture()],
+            'date': DateTime.now()
+                .add(const Duration(days: 1))
+                .toIso8601String()
+                .split('T')
+                .first,
+            'events': [eventFixture(at: calendarEventAt)],
             'doses': [],
           },
         ],

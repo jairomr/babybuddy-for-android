@@ -34,6 +34,13 @@ class PairApi extends BabyBuddyApi {
     Map<String, dynamic>? json,
     Map<String, String>? form,
   }) async {
+    if (path == 'workspace/account/profile/') {
+      return {
+        'fields': [
+          {'name': 'language', 'value': 'pt-br'},
+        ],
+      };
+    }
     if (path == 'dashboard/') return {'children': []};
     throw const ApiException(404);
   }
@@ -53,6 +60,7 @@ void main() {
       (tester) async {
         final storage = FakePairStorage();
         PairApi? api;
+        Locale? selectedLocale;
         await tester.pumpWidget(
           MaterialApp(
             locale: const Locale('en'),
@@ -61,7 +69,7 @@ void main() {
             home: SessionGate(
               theme: ThemeMode.light,
               onTheme: (_) {},
-              onLocale: (_) {},
+              onLocale: (value) => selectedLocale = value,
               storage: storage,
               apiFactory: (address) => api = PairApi(address, fail: fail),
             ),
@@ -87,6 +95,7 @@ void main() {
           expect(storage.values.containsKey('session'), isFalse);
           expect(find.byKey(const Key('pairing-token')), findsOneWidget);
         } else {
+          expect(selectedLocale, const Locale('pt', 'BR'));
           expect(api!.paired, 'a' * 40);
           expect(
             storage.values['session']!['address'],

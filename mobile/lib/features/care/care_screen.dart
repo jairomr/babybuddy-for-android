@@ -1,4 +1,9 @@
+import '../more/child_profile_screen.dart';
+import '../more/diaper_inventory_screen.dart';
+import '../more/pdf_reports_screen.dart';
 import '../health/health_editor.dart';
+import '../app_updates/app_updates.dart';
+import '../app_updates/app_updates_screen.dart';
 import '../health/health_kind.dart';
 import '../health/health_store.dart';
 import '../health/metrics_panel.dart';
@@ -72,13 +77,11 @@ class CareScreen extends StatefulWidget {
 class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
   int selected = 0;
   int days = 1;
-  bool metricsSelected = false;
+  int summarySection = 0;
   bool journalIncidents = false;
   Timer? ticker;
   CareEventWatcher? careEvents;
   final scroll = ScrollController();
-  final journalKey = GlobalKey();
-  bool journalRequested = false;
   bool handlingWidget = false;
   bool widgetLaunchFailed = false;
   String? widgetCatalog;
@@ -122,6 +125,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
         syncWidgets();
         handleWidgetLaunch();
         offerReminders(context, remote.reminders, remote.storage);
+        if (AppUpdateService.supported) checkAppUpdate(remote);
       }
     });
     WidgetsBinding.instance.addObserver(this);
@@ -395,23 +399,15 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     if (mounted) run(store.reload);
   }
 
-  void showJournal({bool loaded = false}) {
-    if (!journalRequested || selected != 4) return;
-    if (loaded || store is! ApiCareStore) journalRequested = false;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || selected != 4) return;
-      final target = journalKey.currentContext;
-      if (target != null) {
-        Scrollable.ensureVisible(
-          target,
-          duration: const Duration(milliseconds: 250),
-        );
-      }
-    });
+  Future<void> openMorePage(Widget page) async {
+    Navigator.pop(context);
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => page));
+    if (mounted) await run(store.reload);
   }
 
   void navigate(int value) {
-    journalRequested = false;
     setState(() => selected = value);
     if (scroll.hasClients) scroll.jumpTo(0);
   }
@@ -533,6 +529,31 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     );
   }
 
+  Future<void> checkAppUpdate(ApiCareStore remote) async {
+    try {
+      final service = AppUpdateService(remote.api);
+      final release = await service.check();
+      if (!mounted || release == null) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('${l.updateAvailable}: ${release['version_name']}'),
+          action: SnackBarAction(
+            label: l.appUpdates,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => AppUpdatesScreen(service: service),
+                ),
+              );
+            },
+          ),
+        ),
+      );
+    } catch (_) {
+      // Older or unreachable servers must not interrupt care logging.
+    }
+  }
+
   Future<void> settings() async {
     await showModalBottomSheet<void>(
       context: context,
@@ -577,14 +598,27 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
               LanguageSelect(
                 onChanged: (value) {
                   widget.onLocale(value);
-                  final remote = store;
-                  if (remote is ApiCareStore) {
-                    remote.api.language = platformLanguageTag(value);
-                  }
                   Navigator.pop(sheetContext);
                 },
               ),
               const Divider(),
+              if (store is ApiCareStore && AppUpdateService.supported)
+                ListTile(
+                  leading: const Icon(Icons.system_update),
+                  title: Text(l.appUpdates),
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => AppUpdatesScreen(
+                          service: AppUpdateService(
+                            (store as ApiCareStore).api,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
               if (store is ApiCareStore && store.childId.isNotEmpty)
                 ListTile(
                   leading: const Icon(Icons.notifications_outlined),
@@ -1197,11 +1231,9 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     heading(
       l.recentCare,
       more: () {
-        metricsSelected = false;
+        summarySection = 2;
         journalIncidents = false;
         navigate(4);
-        journalRequested = true;
-        showJournal();
       },
     ),
     if (store.entries.isEmpty)
@@ -1250,23 +1282,20 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.favorite_outline, color: cs.primary),
-            const SizedBox(width: 8),
-            const Flexible(
-              child: Text(
-                'babybuddy.',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -.6,
-                ),
-              ),
-            ),
-          ],
+        centerTitle: true,
+        leading: Builder(
+          builder: (context) => IconButton(
+            key: const Key('open-more-menu'),
+            tooltip: l.moreMenu,
+            icon: const Icon(Icons.add),
+            onPressed: () => Scaffold.of(context).openDrawer(),
+          ),
+        ),
+        title: const Text(
+          'babybuddy.',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -.6),
         ),
         actions: [
           IconButton(
@@ -1284,11 +1313,83 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
           ),
           IconButton(
             onPressed: settings,
-            icon: const Icon(Icons.tune_rounded),
+            icon: const Icon(Icons.settings_outlined),
             tooltip: l.settings,
           ),
           const SizedBox(width: 8),
         ],
+      ),
+      drawer: Drawer(
+        child: SafeArea(
+          child: ListView(
+            children: [
+              ListTile(
+                title: Text(
+                  l.moreMenu,
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                subtitle: Text(store.childNames[store.childId] ?? l.noChildren),
+                trailing: Builder(
+                  builder: (context) => IconButton(
+                    tooltip: l.cancel,
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close),
+                  ),
+                ),
+              ),
+              const Divider(),
+              if (store case final ApiCareStore care) ...[
+                ListTile(
+                  key: const Key('more-child-profile'),
+                  enabled: care.childId.isNotEmpty,
+                  leading: const Icon(Icons.child_care),
+                  title: Text(l.childProfile),
+                  onTap: () => openMorePage(
+                    ChildProfileScreen(api: care.api, childId: care.childId),
+                  ),
+                ),
+                ListTile(
+                  key: const Key('more-diaper-stock'),
+                  enabled: care.childId.isNotEmpty,
+                  leading: const Icon(Icons.inventory_2_outlined),
+                  title: Text(l.diaperStock),
+                  onTap: () => openMorePage(
+                    DiaperInventoryScreen(api: care.api, childId: care.childId),
+                  ),
+                ),
+                ListTile(
+                  key: const Key('more-pdf-reports'),
+                  enabled: care.childId.isNotEmpty,
+                  leading: const Icon(Icons.picture_as_pdf_outlined),
+                  title: Text(l.pdfReports),
+                  onTap: () => openMorePage(
+                    PdfReportsScreen(api: care.api, childId: care.childId),
+                  ),
+                ),
+              ],
+              ListTile(
+                key: const Key('more-metrics'),
+                leading: const Icon(Icons.monitor_weight_outlined),
+                title: Text(l.healthMetrics),
+                onTap: () {
+                  Navigator.pop(context);
+                  summarySection = 3;
+                  navigate(4);
+                },
+              ),
+              ListTile(
+                key: const Key('more-incidents'),
+                enabled: store is ApiCareStore && store.childId.isNotEmpty,
+                leading: const Icon(Icons.assignment_outlined),
+                title: Text(l.healthIncidents),
+                onTap: () {
+                  Navigator.pop(context);
+                  openIncident();
+                },
+              ),
+            ],
+          ),
+        ),
       ),
       body: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1506,25 +1607,46 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            SegmentedButton<bool>(
-                              key: const Key('summary-sections'),
-                              segments: [
-                                ButtonSegment(
-                                  value: false,
-                                  label: Text(l.healthCare),
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: SegmentedButton<int>(
+                                key: const Key('summary-sections'),
+                                showSelectedIcon: false,
+                                style: SegmentedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
                                 ),
-                                ButtonSegment(
-                                  value: true,
-                                  label: Text(l.healthMetrics),
-                                ),
-                              ],
-                              selected: {metricsSelected},
-                              onSelectionChanged: (values) => setState(
-                                () => metricsSelected = values.single,
+                                segments: [
+                                  ButtonSegment(
+                                    value: 0,
+                                    label: Text(l.healthCare),
+                                  ),
+                                  ButtonSegment(
+                                    value: 1,
+                                    label: Text(l.summaryTitle),
+                                  ),
+                                  ButtonSegment(
+                                    value: 2,
+                                    label: Text(l.history),
+                                  ),
+                                  ButtonSegment(
+                                    value: 3,
+                                    label: Text(l.healthMetrics),
+                                  ),
+                                ],
+                                selected: {summarySection},
+                                onSelectionChanged: (values) {
+                                  setState(
+                                    () => summarySection = values.single,
+                                  );
+                                  if (scroll.hasClients) scroll.jumpTo(0);
+                                },
                               ),
                             ),
                             const SizedBox(height: 16),
-                            if (metricsSelected && store.childNames.isNotEmpty)
+                            if (summarySection == 3 &&
+                                store.childNames.isNotEmpty)
                               if (store case final ApiCareStore care)
                                 MetricsPanel(
                                   key: ValueKey('metrics:${care.childId}'),
@@ -1532,87 +1654,97 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                                 )
                               else
                                 Text(l.featureUnavailable),
-                            if (!metricsSelected && store.childNames.isNotEmpty)
+                            if (summarySection < 2 &&
+                                store.childNames.isNotEmpty)
                               SummaryPanel(
-                                key: ValueKey('summary:${store.childId}'),
+                                key: ValueKey(
+                                  'summary:${store.childId}:$summarySection',
+                                ),
                                 care: store,
-                                onLoaded: () => showJournal(loaded: true),
+                                showInsights: summarySection == 1,
+                                insightsOnly: summarySection == 1,
                               ),
 
-                            SizedBox(key: journalKey, height: 24),
-                            Text(
-                              l.history,
-                              style: Theme.of(context).textTheme.headlineLarge,
-                            ),
-                            const SizedBox(height: 6),
-                            Text(l.journalHint),
-                            if (store.serverAddress.isNotEmpty) ...[
-                              const SizedBox(height: 12),
-                              OutlinedButton.icon(
-                                key: const Key('open-platform'),
-                                onPressed: openPlatform,
-                                icon: const Icon(Icons.open_in_new),
-                                label: Text(l.openPlatform),
+                            if (summarySection == 2) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                l.history,
+                                style: Theme.of(
+                                  context,
+                                ).textTheme.headlineLarge,
                               ),
-                            ],
-                            const SizedBox(height: 20),
-                            if (store is ApiCareStore) ...[
-                              Wrap(
-                                spacing: 8,
-                                children: [
-                                  ChoiceChip(
-                                    label: Text(l.healthAll),
-                                    selected: !journalIncidents,
-                                    onSelected: (_) => setState(
-                                      () => journalIncidents = false,
+                              const SizedBox(height: 6),
+                              Text(l.journalHint),
+                              if (store.serverAddress.isNotEmpty) ...[
+                                const SizedBox(height: 12),
+                                OutlinedButton.icon(
+                                  key: const Key('open-platform'),
+                                  onPressed: openPlatform,
+                                  icon: const Icon(Icons.open_in_new),
+                                  label: Text(l.openPlatform),
+                                ),
+                              ],
+                              const SizedBox(height: 20),
+                              if (store is ApiCareStore) ...[
+                                Wrap(
+                                  spacing: 8,
+                                  children: [
+                                    ChoiceChip(
+                                      label: Text(l.healthAll),
+                                      selected: !journalIncidents,
+                                      onSelected: (_) => setState(
+                                        () => journalIncidents = false,
+                                      ),
                                     ),
+                                    ChoiceChip(
+                                      key: const Key('journal-incidents'),
+                                      label: Text(l.healthIncidents),
+                                      selected: journalIncidents,
+                                      onSelected: (_) => setState(
+                                        () => journalIncidents = true,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: 12),
+                              ],
+                              if (journalIncidents && store is ApiCareStore)
+                                HealthHistoryPanel(
+                                  childName: store.childNames[store.childId],
+                                  onChanged: () => run(store.reload),
+                                  key: ValueKey(
+                                    'incident-history:${store.childId}',
                                   ),
-                                  ChoiceChip(
-                                    key: const Key('journal-incidents'),
-                                    label: Text(l.healthIncidents),
-                                    selected: journalIncidents,
-                                    onSelected: (_) =>
-                                        setState(() => journalIncidents = true),
+                                  store: HealthHistoryStore(
+                                    (store as ApiCareStore).api,
+                                    store.childId,
+                                    HealthKind.incident,
+                                    storage: (store as ApiCareStore).storage,
                                   ),
-                                ],
-                              ),
-                              const SizedBox(height: 12),
+                                )
+                              else if (store case final ApiCareStore care)
+                                JournalCountdowns(
+                                  key: ValueKey(care.childId),
+                                  care: care,
+                                  entryCard: (e) => entryCard(e, journal: true),
+                                  empty: emptyHistory,
+                                )
+                              else if (store.entries.isEmpty)
+                                emptyHistory()
+                              else
+                                ...store.entries.map(entryCard),
+                              if (!journalIncidents &&
+                                  store is ApiCareStore &&
+                                  (store as ApiCareStore).hasMore)
+                                TextButton(
+                                  onPressed: store.busy
+                                      ? null
+                                      : () => run(
+                                          (store as ApiCareStore).loadMore,
+                                        ),
+                                  child: Text(l.loadMore),
+                                ),
                             ],
-                            if (journalIncidents && store is ApiCareStore)
-                              HealthHistoryPanel(
-                                childName: store.childNames[store.childId],
-                                onChanged: () => run(store.reload),
-                                key: ValueKey(
-                                  'incident-history:${store.childId}',
-                                ),
-                                store: HealthHistoryStore(
-                                  (store as ApiCareStore).api,
-                                  store.childId,
-                                  HealthKind.incident,
-                                  storage: (store as ApiCareStore).storage,
-                                ),
-                              )
-                            else if (store case final ApiCareStore care)
-                              JournalCountdowns(
-                                key: ValueKey(care.childId),
-                                care: care,
-                                entryCard: (e) => entryCard(e, journal: true),
-                                empty: emptyHistory,
-                              )
-                            else if (store.entries.isEmpty)
-                              emptyHistory()
-                            else
-                              ...store.entries.map(entryCard),
-                            if (!journalIncidents &&
-                                store is ApiCareStore &&
-                                (store as ApiCareStore).hasMore)
-                              TextButton(
-                                onPressed: store.busy
-                                    ? null
-                                    : () =>
-                                          run((store as ApiCareStore).loadMore),
-                                child: Text(l.loadMore),
-                              ),
                           ],
                         ),
                       const SizedBox(height: 24),

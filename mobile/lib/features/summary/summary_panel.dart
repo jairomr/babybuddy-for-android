@@ -29,7 +29,15 @@ String summaryDuration(Duration value, AppLocalizations l) {
 }
 
 class SummaryPanel extends StatefulWidget {
-  const SummaryPanel({super.key, required this.care, this.onLoaded});
+  const SummaryPanel({
+    super.key,
+    required this.care,
+    this.onLoaded,
+    this.showInsights = true,
+    this.insightsOnly = false,
+  });
+  final bool showInsights;
+  final bool insightsOnly;
   final VoidCallback? onLoaded;
   final CareStore care;
   @override
@@ -128,7 +136,7 @@ class _SummaryPanelState extends State<SummaryPanel>
           children: [
             Expanded(
               child: Text(
-                l.summaryTitle,
+                widget.showInsights ? l.summaryTitle : l.healthCare,
                 style: Theme.of(context).textTheme.headlineSmall,
               ),
             ),
@@ -163,57 +171,59 @@ class _SummaryPanelState extends State<SummaryPanel>
           DateFormat.yMMMMd(locale).format(data?.day ?? now),
           style: Theme.of(context).textTheme.titleMedium,
         ),
-        if (widget.care is ApiCareStore)
+        if (widget.showInsights && widget.care is ApiCareStore)
           CareInsights(
             api: (widget.care as ApiCareStore).api,
             childId: (widget.care as ApiCareStore).childId,
             refreshKey: data ?? widget.care,
           ),
-        const SizedBox(height: 4),
-        Text(l.summaryDayHint, style: Theme.of(context).textTheme.bodySmall),
-        if (remote?.error != null)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text(
-              apiErrorMessage(remote!.error!, l),
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          ),
-        if (data == null && remote?.loading == true)
-          const Padding(
-            padding: EdgeInsets.all(24),
-            child: Center(child: CircularProgressIndicator()),
-          ),
-        if (data != null) ...[
-          if (data.allowed.isEmpty)
+        if (!widget.insightsOnly) ...[
+          const SizedBox(height: 4),
+          Text(l.summaryDayHint, style: Theme.of(context).textTheme.bodySmall),
+          if (remote?.error != null)
             Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(l.summaryNoAccess),
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(
+                apiErrorMessage(remote!.error!, l),
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
-          const SizedBox(height: 16),
-          AdaptiveCards(
-            children: [
-              for (final kind in summaryKinds.where(data.allowed.contains))
-                _SummaryCard(
-                  kind: kind,
-                  title: names[kind]!,
-                  metric: data.metric(kind, now),
-                  now: now,
-                  intervalMinutes: switch (kind) {
-                    'feedings' => intervals['feedingMinutes'] as num?,
-                    'changes' => intervals['diaperMinutes'] as num?,
-                    _ => null,
-                  },
-                  active: data.activities.any(
-                    (row) =>
-                        row['kind'] == 'timers' &&
-                        row['ongoing'] == true &&
-                        timerKind(row['label'] as String? ?? '') ==
-                            summaryCareKinds[kind],
+          if (data == null && remote?.loading == true)
+            const Padding(
+              padding: EdgeInsets.all(24),
+              child: Center(child: CircularProgressIndicator()),
+            ),
+          if (data != null) ...[
+            if (data.allowed.isEmpty)
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(l.summaryNoAccess),
+              ),
+            const SizedBox(height: 16),
+            AdaptiveCards(
+              children: [
+                for (final kind in summaryKinds.where(data.allowed.contains))
+                  _SummaryCard(
+                    kind: kind,
+                    title: names[kind]!,
+                    metric: data.metric(kind, now),
+                    now: now,
+                    intervalMinutes: switch (kind) {
+                      'feedings' => intervals['feedingMinutes'] as num?,
+                      'changes' => intervals['diaperMinutes'] as num?,
+                      _ => null,
+                    },
+                    active: data.activities.any(
+                      (row) =>
+                          row['kind'] == 'timers' &&
+                          row['ongoing'] == true &&
+                          timerKind(row['label'] as String? ?? '') ==
+                              summaryCareKinds[kind],
+                    ),
                   ),
-                ),
-            ],
-          ),
+              ],
+            ),
+          ],
         ],
       ],
     );

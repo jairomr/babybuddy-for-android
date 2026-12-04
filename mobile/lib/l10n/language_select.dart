@@ -63,6 +63,15 @@ String platformLanguageTag(Locale locale) {
   return selected.toLanguageTag();
 }
 
+Locale? localeForPlatformTag(String? tag) {
+  if (tag == null) return null;
+  final normalized = tag.toLowerCase().replaceAll('_', '-');
+  for (final locale in platformLanguages.keys) {
+    if (platformLanguageTag(locale).toLowerCase() == normalized) return locale;
+  }
+  return normalized == 'en' ? const Locale('en', 'US') : null;
+}
+
 class LanguageSelect extends StatelessWidget {
   const LanguageSelect({super.key, required this.onChanged});
   final ValueChanged<Locale> onChanged;

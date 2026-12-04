@@ -66,6 +66,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Resumo').last);
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Diário'));
+      await tester.pumpAndSettle();
       await tester.ensureVisible(find.byKey(const Key('open-platform')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('open-platform')));

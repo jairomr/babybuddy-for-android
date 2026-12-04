@@ -47,6 +47,8 @@ class MainActivity : FlutterActivity() {
     }
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "org.babybuddy.preview/app-updates")
+            .setMethodCallHandler { call, result -> AppUpdates.handle(this, call, result) }
         widgetChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "org.babybuddy.preview/home-widgets").apply {
             setMethodCallHandler { call, result ->
                 try {

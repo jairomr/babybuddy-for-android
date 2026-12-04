@@ -93,8 +93,11 @@ void main() {
       await tester.tap(find.text('Resumo').last);
       await tester.pumpAndSettle();
       expect(find.text('Diário'), findsOneWidget);
+      expect(find.byKey(const Key('open-platform')), findsNothing);
+      await tester.tap(find.text('Diário'));
+      await tester.pumpAndSettle();
       expect(find.byKey(const Key('open-platform')), findsOneWidget);
-      await tester.ensureVisible(find.text('Diário'));
+      await tester.ensureVisible(find.text('Diário').last);
       await tester.pumpAndSettle();
       expect(find.text('Registro de teste'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());

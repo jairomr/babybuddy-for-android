@@ -248,6 +248,56 @@ void main() {
       expect(api.requests.last.$2['scheduled_at'], bathNow.toIso8601String());
     },
   );
+  testWidgets('treatment cards keep clear gaps around content and actions', (
+    tester,
+  ) async {
+    final api = TreatmentApi();
+    addTearDown(api.close);
+    final care = ReloadCare(api)..childId = '7';
+    addTearDown(care.dispose);
+    await tester.pumpWidget(app(TreatmentScreen(store: TreatmentStore(care))));
+    await tester.pumpAndSettle();
+    final cards = find.byType(Card);
+    final first = tester.getRect(
+      find
+          .descendant(
+            of: cards.first,
+            matching: find.byWidgetPredicate(
+              (widget) =>
+                  widget is Padding &&
+                  widget.padding == const EdgeInsets.all(16),
+            ),
+          )
+          .first,
+    );
+    final second = tester.getRect(
+      find
+          .descendant(
+            of: cards.at(1),
+            matching: find.byWidgetPredicate(
+              (widget) =>
+                  widget is Padding &&
+                  widget.padding == const EdgeInsets.all(16),
+            ),
+          )
+          .first,
+    );
+    final create = tester.getRect(
+      find.ancestor(
+        of: find.text('New treatment'),
+        matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+      ),
+    );
+    expect(first.top - create.bottom, greaterThanOrEqualTo(16));
+    expect(second.top - first.bottom, greaterThanOrEqualTo(12));
+    final actions = find.descendant(
+      of: cards.first,
+      matching: find.byType(Wrap),
+    );
+    final end = tester.getRect(find.text('No end date'));
+    expect(tester.getRect(actions).top - end.bottom, greaterThanOrEqualTo(12));
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('treatments load, retry, toggle and open manual recording', (
     tester,
   ) async {

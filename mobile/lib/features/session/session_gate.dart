@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:developer' as developer;
 import '../home_widgets/home_widgets.dart';
 import '../../l10n/language_select.dart';
 import 'package:flutter/material.dart';
@@ -29,13 +31,18 @@ class SessionGate extends StatefulWidget {
   State<SessionGate> createState() => _SessionGateState();
 }
 
-class _SessionGateState extends State<SessionGate> {
+class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
   final address = TextEditingController();
   final user = TextEditingController();
   final password = TextEditingController();
   final formKey = GlobalKey<FormState>();
   ApiCareStore? store;
   BabyBuddyApi? api;
+  Timer? languageTimer;
+  bool languageRead = false;
+  bool languageWrite = false;
+  int languageRevision = 0;
+  Locale? confirmedLanguage;
   bool busy = true;
   bool obscure = true;
   Object? error;
@@ -43,7 +50,71 @@ class _SessionGateState extends State<SessionGate> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    languageTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        unawaited(syncLanguage());
+      }
+    });
     restore();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(syncLanguage());
+  }
+
+  Future<void> syncLanguage({bool connecting = false}) async {
+    final client = api;
+    if (client == null ||
+        (!connecting && store == null) ||
+        languageRead ||
+        languageWrite) {
+      return;
+    }
+    languageRead = true;
+    final revision = languageRevision;
+    try {
+      final locale = localeForPlatformTag(await client.profileLanguage());
+      if (!mounted ||
+          api != client ||
+          revision != languageRevision ||
+          locale == null) {
+        return;
+      }
+      if (confirmedLanguage == locale && !connecting) return;
+      confirmedLanguage = locale;
+      client.language = platformLanguageTag(locale);
+      widget.onLocale(locale);
+    } catch (_) {
+      developer.log('profile_language_sync_failed', name: 'app.localization');
+    } finally {
+      languageRead = false;
+    }
+  }
+
+  Future<void> changeLanguage(Locale? locale) async {
+    final client = api;
+    if (locale == null || client == null || languageWrite) return;
+    languageRevision++;
+    languageWrite = true;
+    try {
+      await client.saveProfileLanguage(platformLanguageTag(locale));
+      if (!mounted || api != client) return;
+      confirmedLanguage = locale;
+      client.language = platformLanguageTag(locale);
+      widget.onLocale(locale);
+      unawaited(store?.reload());
+    } catch (error) {
+      if (!mounted || api != client) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(apiErrorMessage(error, AppLocalizations.of(context)!)),
+        ),
+      );
+    } finally {
+      languageWrite = false;
+    }
   }
 
   Future<void> restore() async {
@@ -73,6 +144,7 @@ class _SessionGateState extends State<SessionGate> {
   }
 
   Future<void> connect() async {
+    await syncLanguage(connecting: true);
     final next = ApiCareStore(api!, storage: widget.storage);
     try {
       await next.initialize();
@@ -112,6 +184,8 @@ class _SessionGateState extends State<SessionGate> {
   }
 
   Future<void> logout() async {
+    languageRevision++;
+    confirmedLanguage = null;
     await store?.persistDrafts();
     await HomeWidgets.clear();
     await ReminderService.clear();
@@ -152,6 +226,8 @@ class _SessionGateState extends State<SessionGate> {
 
   @override
   void dispose() {
+    languageTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
     address.dispose();
     user.dispose();
     password.dispose();
@@ -169,7 +245,7 @@ class _SessionGateState extends State<SessionGate> {
         store: store!,
         theme: widget.theme,
         onTheme: widget.onTheme,
-        onLocale: widget.onLocale,
+        onLocale: changeLanguage,
         onLogout: logout,
       );
     }

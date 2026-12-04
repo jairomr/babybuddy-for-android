@@ -175,10 +175,17 @@ class BabyBuddyApi {
           .timeout(const Duration(seconds: 25));
       if (response.statusCode < 200 || response.statusCode >= 300) {
         final messages = <String>[];
-        if (response.statusCode == 422) {
+        if (response.statusCode == 400 || response.statusCode == 422) {
           try {
             final data = jsonDecode(body);
             final errors = data is Map ? data['errors'] : null;
+            if (data is Map && data['detail'] is String) {
+              messages.add(
+                (data['detail'] as String)
+                    .replaceAll(RegExp(r'<[^>]+>'), '')
+                    .trim(),
+              );
+            }
             if (errors is Map) {
               for (final items in errors.values.whereType<List>()) {
                 messages.addAll(
@@ -262,6 +269,7 @@ class BabyBuddyApi {
     String path, {
     required Map<String, List<String>> fields,
     required List<ApiUpload> files,
+    String fileField = 'attachments',
   }) async {
     if (files.length > 20 ||
         files.fold<int>(0, (total, file) => total + file.size) > 90000000) {
@@ -290,7 +298,7 @@ class BabyBuddyApi {
     var length = prefix.length + ending.length;
     for (final file in files) {
       final header = utf8.encode(
-        '--$boundary\r\nContent-Disposition: form-data; name="attachments"; filename="${safe(file.name)}"\r\nContent-Type: application/octet-stream\r\n\r\n',
+        '--$boundary\r\nContent-Disposition: form-data; name="${safe(fileField)}"; filename="${safe(file.name)}"\r\nContent-Type: application/octet-stream\r\n\r\n',
       );
       headers.add(header);
       length += header.length + file.size + 2;
@@ -348,7 +356,12 @@ class BabyBuddyApi {
     }
   }
 
-  Future<void> downloadAttachment(String path, String destination) async {
+  Future<void> downloadAttachment(
+    String path,
+    String destination, {
+    int maxBytes = 25 * 1024 * 1024,
+    void Function(int)? onProgress,
+  }) async {
     final uri = base.resolve(path);
     if (uri.origin != base.origin ||
         uri.userInfo.isNotEmpty ||
@@ -360,8 +373,7 @@ class BabyBuddyApi {
       final req = await _client.getUrl(uri);
       _authorize(req, uri);
       final response = await req.close().timeout(const Duration(seconds: 30));
-      if (response.statusCode != 200 ||
-          response.contentLength > 25 * 1024 * 1024) {
+      if (response.statusCode != 200 || response.contentLength > maxBytes) {
         await response.listen(null).cancel();
         throw ApiException(
           response.statusCode == 200 ? 413 : response.statusCode,
@@ -374,8 +386,9 @@ class BabyBuddyApi {
           const Duration(seconds: 30),
         )) {
           total += chunk.length;
-          if (total > 25 * 1024 * 1024) throw const ApiException(413);
+          if (total > maxBytes) throw const ApiException(413);
           sink.add(chunk);
+          onProgress?.call(total);
         }
         await sink.flush();
       } finally {
@@ -385,6 +398,29 @@ class BabyBuddyApi {
       if (await file.exists()) await file.delete();
       rethrow;
     }
+  }
+
+  Future<String?> profileLanguage() async {
+    final data = await request('workspace/account/profile/');
+    for (final field in data['fields'] as List) {
+      if (field['name'] == 'language') return field['value'] as String?;
+    }
+    return null;
+  }
+
+  Future<void> saveProfileLanguage(String tag) async {
+    // The profile endpoint accepts a complete form, not a partial update.
+    final data = await request('workspace/account/profile/');
+    final fields = data['fields'] as List;
+    final languageField = fields.firstWhere((f) => f['name'] == 'language');
+    final option = (languageField['options'] as List).firstWhere(
+      (o) => (o['value'] as String).toLowerCase() == tag.toLowerCase(),
+    );
+    final values = <String, dynamic>{
+      for (final field in fields) field['name'] as String: field['value'],
+    };
+    values['language'] = option['value'];
+    await request('workspace/account/profile/', json: {'values': values});
   }
 
   Future<bool> session() async {

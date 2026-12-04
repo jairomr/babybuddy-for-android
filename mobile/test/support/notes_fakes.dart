@@ -89,6 +89,7 @@ class NotesFakeApi extends BabyBuddyApi {
     String path, {
     required Map<String, List<String>> fields,
     required List<ApiUpload> files,
+    String fileField = 'attachments',
   }) async {
     writes.add({
       'path': path,

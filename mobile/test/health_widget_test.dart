@@ -108,6 +108,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Resumo').last);
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Métricas').first);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Métricas').first);
       await tester.pumpAndSettle();
       expect(find.byType(MetricsPanel), findsOneWidget);
@@ -134,6 +136,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('6,4'), findsNothing);
       await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const Key('summary-sections')));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Diário'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Diário'));
       await tester.pumpAndSettle();
       final filter = find.byKey(const Key('journal-incidents'));
       await tester.dragUntilVisible(

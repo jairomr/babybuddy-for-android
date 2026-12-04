@@ -781,3 +781,39 @@ APK entregue com API implantada ou atualização comprovada no aparelho físico.
 - Validate formulas, reference values, boundaries and exceptional cases against
   the cited methodology with deterministic tests. Share calculations between
   web, Android and PDF; keep clients consistent with the authoritative service.
+
+## App Updates — feature 048
+
+Publicação de APKs na API/plataforma do projeto irmão (feature 054), autorizada
+em 04/12/2026. Administradores enviam APK e novidades, revisam rascunho e publicam
+ou retiram. Consulta/download autenticados pelo servidor configurado no app;
+sem cookies na URL ou redirecionamento a outra origem. Atualização opcional,
+consulta ao abrir e em Configurações, download com progresso e instalação
+confirmada pelo Android. Conferir SHA256, pacote, versão crescente e certificado;
+Android verifica a assinatura integral. Preservar assinatura existente e dados.
+A primeira versão com o recurso requer instalação manual. Implementação e testes
+não significam API implantada nem instalação/inspeção visual no aparelho.
+Evidências em `.spec/features/048-app-updates/` e na feature 054 do backend.
+
+## Idioma sincronizado — feature 049
+
+Preferência do perfil compartilhada com a plataforma. App lê ao conectar,
+retomar e a cada 30 segundos em primeiro plano; seleção autenticada grava o
+perfil antes de aplicar. Login mantém idioma local. Endpoint exige formulário
+completo; conservar valores atuais dos outros campos. Página web já aberta
+necessita nova consulta de sessão/recarregamento. Evidências na feature049.
+
+## Abas da área Resumo — feature 050
+
+Ordem Cuidados | Resumo | Diário | Métricas. Cuidados mostra contagens/intervalos;
+Resumo mostra CareInsights; Diário tem histórico e suas ações; Métricas conserva
+medidas. Ver todos dos cuidados recentes abre Diário diretamente. Não alterar
+cálculos. Plano e evidências em `.spec/features/050-summary-section-tabs/`.
+
+## Menu Mais — feature 051
+
+Botão + superior abre menu lateral, nome centralizado e engrenagem em configurações.
+Itens confirmados: Perfil da criança, Estoque de fraldas, Relatórios PDF, Métricas
+ e Intercorrências. Complementa os acessos atuais, sem remover atalhos Hoje/Resumo.
+Perfil, estoque e PDF usam os contratos existentes com permissões da sessão;
+sem reenvio automático de escritas incertas. Plano/evidências na feature051.
