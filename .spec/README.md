@@ -69,3 +69,5 @@ feature; a ordem de execução segue as dependências e o plano geral.
 - [040 — Edição de intercorrências e métricas](features/040-health-record-editing/spec.md)
 
 - [041 — Edição de cuidados dentro do aplicativo](features/041-native-journal-editing/spec.md)
+
+- [044 — Growth and Feeding Analysis](features/044-growth-and-feeding-analysis/spec.md): shared growth and breastfeeding narratives; validation in progress.

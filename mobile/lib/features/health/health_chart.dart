@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../summary/care_insights.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../l10n/app_localizations.dart';
@@ -38,6 +39,7 @@ class HealthChart extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l.healthEvolution, style: Theme.of(context).textTheme.titleLarge),
+        CareInsightSections(sections: figure['insights'] as List? ?? []),
         if (traces.isEmpty) Text(l.summaryNoRecord),
         for (final trace in traces)
           Builder(

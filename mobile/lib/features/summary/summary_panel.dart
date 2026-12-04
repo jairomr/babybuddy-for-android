@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../care/api_care_store.dart';
 import '../care/care_store.dart';
 import 'summary_store.dart';
+import 'care_insights.dart';
 import 'summary_interval.dart';
 import '../reminders/care_gap_settings_screen.dart';
 
@@ -162,6 +163,12 @@ class _SummaryPanelState extends State<SummaryPanel>
           DateFormat.yMMMMd(locale).format(data?.day ?? now),
           style: Theme.of(context).textTheme.titleMedium,
         ),
+        if (widget.care is ApiCareStore)
+          CareInsights(
+            api: (widget.care as ApiCareStore).api,
+            childId: (widget.care as ApiCareStore).childId,
+            refreshKey: data ?? widget.care,
+          ),
         const SizedBox(height: 4),
         Text(l.summaryDayHint, style: Theme.of(context).textTheme.bodySmall),
         if (remote?.error != null)
