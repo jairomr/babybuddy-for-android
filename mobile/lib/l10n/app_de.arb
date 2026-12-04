@@ -1,7 +1,7 @@
 {
   "editRecord": "Bearbeiten",
   "@@locale": "de",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "heute",
   "medications": "Medikamente",
   "history": "Tagebuch",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Tags suchen",
+  "noMatchingTags": "Keine passenden Tags",
+  "treatments": "Behandlungen",
+  "newTreatment": "Neue Behandlung",
+  "activateTreatment": "Aktivieren",
+  "deactivateTreatment": "Deaktivieren",
+  "noEndDate": "Kein Enddatum",
+  "asNeededReminder": "Erinnerung: nur bei Bedarf",
+  "recordOnlyTreatment": "Nur erfassen, ohne Erinnerungen",
+  "activeTreatment": "Aktiv",
+  "inactiveTreatment": "Inaktiv"
 }

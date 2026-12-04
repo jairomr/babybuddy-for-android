@@ -17,6 +17,7 @@ import '../../core/network/babybuddy_api.dart';
 import '../../l10n/app_localizations.dart';
 import '../feeding/feeding_options.dart';
 import '../feeding/food_portions_editor.dart';
+import '../medications/treatment_fields.dart';
 
 class JournalRecordEditor extends StatefulWidget {
   const JournalRecordEditor({
@@ -29,7 +30,7 @@ class JournalRecordEditor extends StatefulWidget {
   });
   final BabyBuddyApi api;
   final String resource, child, title;
-  final int id;
+  final int? id;
   @override
   State<JournalRecordEditor> createState() => _JournalRecordEditorState();
 }
@@ -44,6 +45,11 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
   int revision = 0;
   final amountRevision = <String, int>{};
   String get path => 'workspace/resources/${widget.resource}/${widget.id}/';
+  String get formPath => widget.id == null
+      ? 'workspace/forms/${widget.resource}/?child_id=${widget.child}'
+      : path;
+  String get savePath =>
+      widget.id == null ? 'workspace/resources/${widget.resource}/' : path;
   @override
   void initState() {
     super.initState();
@@ -51,7 +57,7 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
   }
 
   Future<List<Map<String, dynamic>>> read() async {
-    final data = await widget.api.request(path);
+    final data = await widget.api.request(formPath);
     final result = (data['fields'] as List).cast<Map<String, dynamic>>();
     if (data['id'] != widget.id ||
         data['kind'] != widget.resource ||
@@ -97,7 +103,7 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
   }
 
   Future<void> save() async {
-    if (saving || uncertain || changes.isEmpty) return;
+    if (saving || uncertain || (changes.isEmpty && widget.id != null)) return;
     setState(() {
       saving = true;
       error = null;
@@ -122,7 +128,7 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
             !changes.containsKey(f['name']) &&
             (f['value'] ?? '') != '',
       );
-      if (dateFields.isNotEmpty) {
+      if (dateFields.isNotEmpty && widget.resource != 'treatments') {
         final day = careDate(
           DateTime.parse(
             (current.where((f) => f['name'] == 'start').firstOrNull ??
@@ -148,7 +154,8 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
         throw const ApiException(409);
       }
       normalizeJournalValues(values);
-      await widget.api.request(path, form: {'values': jsonEncode(values)});
+      if (widget.resource == 'treatments') normalizeTreatmentValues(values);
+      await widget.api.request(savePath, form: {'values': jsonEncode(values)});
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (mounted) {
@@ -404,12 +411,20 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
                         .where((e) => e.value == widget.resource)
                         .firstOrNull
                         ?.key ??
-                    CareKind.note,
+                    (widget.resource == 'treatments'
+                        ? CareKind.medication
+                        : CareKind.note),
                 resource: widget.resource,
                 size: 24,
               ),
               const SizedBox(width: 8),
-              Flexible(child: Text('${l.editRecord} · ${widget.title}')),
+              Flexible(
+                child: Text(
+                  widget.id == null
+                      ? widget.title
+                      : '${l.editRecord} · ${widget.title}',
+                ),
+              ),
             ],
           ),
         ),
@@ -433,6 +448,11 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
                           f['name'] as String,
                           currentValues,
                         ) &&
+                        (widget.resource != 'treatments' ||
+                            treatmentFieldVisible(
+                              f['name'] as String,
+                              currentValues,
+                            )) &&
                         !(widget.resource == 'changes' &&
                             f['name'] == 'solid' &&
                             fields!.any(
@@ -473,7 +493,10 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
                     ),
                   FilledButton(
                     key: const Key('journal-save-edit'),
-                    onPressed: saving || uncertain || changes.isEmpty
+                    onPressed:
+                        saving ||
+                            uncertain ||
+                            (changes.isEmpty && widget.id != null)
                         ? null
                         : () {
                             if (formKey.currentState!.validate()) save();

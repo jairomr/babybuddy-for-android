@@ -1,7 +1,7 @@
 {
   "editRecord": "Bewerken",
   "@@locale": "nl",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Vandaag",
   "medications": "Geneesmiddelen",
   "history": "Journaal",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Tags zoeken",
+  "noMatchingTags": "Geen overeenkomende tags",
+  "treatments": "Behandelingen",
+  "newTreatment": "Nieuwe behandeling",
+  "activateTreatment": "Activeren",
+  "deactivateTreatment": "Deactiveren",
+  "noEndDate": "Geen einddatum",
+  "asNeededReminder": "Herinnering: alleen indien nodig",
+  "recordOnlyTreatment": "Alleen registreren, zonder herinneringen",
+  "activeTreatment": "Actief",
+  "inactiveTreatment": "Inactief"
 }

@@ -1,0 +1,39 @@
+{
+  "lib/features/care/care_store.dart": {
+    "covered": 1,
+    "total": 1,
+    "missing": []
+  },
+  "lib/features/care/api_care_store.dart": {
+    "covered": 19,
+    "total": 19,
+    "missing": []
+  },
+  "lib/features/care/care_screen.dart": {
+    "covered": 2,
+    "total": 8,
+    "missing": [
+      1448,
+      1449,
+      1451,
+      1452,
+      1453,
+      1458
+    ]
+  },
+  "lib/features/care/journal_record_editor.dart": {
+    "covered": 23,
+    "total": 23,
+    "missing": []
+  },
+  "lib/features/medications/dose_card.dart": {
+    "covered": 12,
+    "total": 12,
+    "missing": []
+  },
+  "lib/features/alerts/today_alerts_store.dart": {
+    "covered": 6,
+    "total": 6,
+    "missing": []
+  }
+}

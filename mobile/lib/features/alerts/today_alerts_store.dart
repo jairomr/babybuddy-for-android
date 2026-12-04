@@ -1,3 +1,4 @@
+import '../reminders/diaper_stock_alerts.dart';
 import '../events/events_store.dart';
 import 'package:flutter/foundation.dart';
 import '../../core/network/babybuddy_api.dart';
@@ -25,6 +26,7 @@ class TodayAlertsStore extends ChangeNotifier {
   final BabyBuddyApi api;
   final String childId;
   final DateTime Function() clock;
+  List<Map<String, dynamic>> diaperAlerts = [];
   List<ScheduledDose> doses = [];
   List<CalendarEntry> events = [];
   Map<String, dynamic> intervals = {};
@@ -96,6 +98,8 @@ class TodayAlertsStore extends ChangeNotifier {
             signature: row['signature'] as String,
             canConfirm: row['can_confirm'] == true,
             canSkip: row['can_skip'] == true,
+            asNeeded: row['as_needed'] == true,
+            unscheduled: row['unscheduled'] == true,
             skippedAt: row['skipped_at'] == null
                 ? null
                 : DateTime.parse(row['skipped_at'] as String).toLocal(),
@@ -165,9 +169,13 @@ class TodayAlertsStore extends ChangeNotifier {
           if (e.status != 403) rethrow;
         }
       }
+      final nextDiapers = await readDiaperAlerts(api);
       final nextDoses = await readDoses(at, revision);
       final nextEvents = await readEvents(at);
       if (disposed || revision != generation) return;
+      diaperAlerts = nextDiapers
+          .where((row) => "${row['child_id']}" == childId)
+          .toList();
       intervals = nextIntervals;
       latest = nextLatest;
       doses = nextDoses;

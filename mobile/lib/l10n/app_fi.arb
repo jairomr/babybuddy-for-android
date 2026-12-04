@@ -1,7 +1,7 @@
 {
   "editRecord": "Muokkaa",
   "@@locale": "fi",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "tänään",
   "medications": "Lääkkeet",
   "history": "Journal",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Hae tunnisteita",
+  "noMatchingTags": "Ei vastaavia tunnisteita",
+  "treatments": "Hoidot",
+  "newTreatment": "Uusi hoito",
+  "activateTreatment": "Aktivoi",
+  "deactivateTreatment": "Poista käytöstä",
+  "noEndDate": "Ei päättymispäivää",
+  "asNeededReminder": "Muistutus: vain tarvittaessa",
+  "recordOnlyTreatment": "Vain kirjaus, ei muistutuksia",
+  "activeTreatment": "Aktiivinen",
+  "inactiveTreatment": "Ei aktiivinen"
 }

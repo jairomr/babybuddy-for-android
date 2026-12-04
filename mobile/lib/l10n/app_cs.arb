@@ -1,7 +1,7 @@
 {
   "editRecord": "Upravit",
   "@@locale": "cs",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Dnes",
   "medications": "Léky",
   "history": "Deník",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Hledat štítky",
+  "noMatchingTags": "Nenalezeny žádné štítky",
+  "treatments": "Léčby",
+  "newTreatment": "Nová léčba",
+  "activateTreatment": "Aktivovat",
+  "deactivateTreatment": "Deaktivovat",
+  "noEndDate": "Bez data ukončení",
+  "asNeededReminder": "Připomínka: pouze podle potřeby",
+  "recordOnlyTreatment": "Pouze záznam, bez připomínek",
+  "activeTreatment": "Aktivní",
+  "inactiveTreatment": "Neaktivní"
 }

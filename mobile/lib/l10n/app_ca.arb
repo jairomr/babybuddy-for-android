@@ -1,7 +1,7 @@
 {
   "editRecord": "Edita",
   "@@locale": "ca",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Avui",
   "medications": "Medicaments",
   "history": "Diari",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Cerca etiquetes",
+  "noMatchingTags": "No s’han trobat etiquetes",
+  "treatments": "Tractaments",
+  "newTreatment": "Nou tractament",
+  "activateTreatment": "Activa",
+  "deactivateTreatment": "Desactiva",
+  "noEndDate": "Sense data de finalització",
+  "asNeededReminder": "Recordatori: només si cal",
+  "recordOnlyTreatment": "Només registre, sense recordatoris",
+  "activeTreatment": "Actiu",
+  "inactiveTreatment": "Inactiu"
 }

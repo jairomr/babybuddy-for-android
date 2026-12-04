@@ -1,7 +1,7 @@
 {
   "editRecord": "עריכה",
   "@@locale": "he",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "היום",
   "medications": "תרופות",
   "history": "יומן",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "חיפוש תגיות",
+  "noMatchingTags": "לא נמצאו תגיות מתאימות",
+  "treatments": "טיפולים",
+  "newTreatment": "טיפול חדש",
+  "activateTreatment": "הפעלה",
+  "deactivateTreatment": "השבתה",
+  "noEndDate": "ללא תאריך סיום",
+  "asNeededReminder": "תזכורת: רק לפי הצורך",
+  "recordOnlyTreatment": "תיעוד בלבד, ללא תזכורות",
+  "activeTreatment": "פעיל",
+  "inactiveTreatment": "לא פעיל"
 }

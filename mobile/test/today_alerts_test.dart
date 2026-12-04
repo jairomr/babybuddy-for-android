@@ -1,3 +1,6 @@
+import 'package:babybuddy_mobile/features/care/api_care_store.dart';
+import 'package:babybuddy_mobile/features/alerts/today_alerts_panel.dart';
+import 'package:babybuddy_mobile/l10n/app_localizations.dart';
 import 'support/test_care_store.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +11,7 @@ import 'package:babybuddy_mobile/features/alerts/today_alerts_store.dart';
 import 'support/summary_fakes.dart';
 
 class AlertsApi extends SummaryFakeApi {
+  List<Map<String, dynamic>> diaperRows = [];
   bool taken = false;
   final months = <int>[];
   @override
@@ -17,6 +21,7 @@ class AlertsApi extends SummaryFakeApi {
     Map<String, String>? form,
   }) async {
     if (this.fail) throw const ApiException(0);
+    if (path == 'diaper-inventory/alerts/') return {'alerts': diaperRows};
     if (path == 'dashboard/') {
       return {
         'children': [
@@ -139,6 +144,64 @@ void main() {
       api.taken = true;
       await store.refresh();
       expect(store.doses, isEmpty);
+    },
+  );
+  test(
+    'diaper alerts remain through refresh and failures until the server resolves the episode',
+    () async {
+      final api = AlertsApi();
+      final store = TodayAlertsStore(api, '7', clock: () => summaryNow);
+      api.diaperRows = [
+        {'key': 'diaper:7:1', 'child_id': 7, 'title': 'Stock', 'body': 'Low'},
+        {'key': 'diaper:8:1', 'child_id': 8, 'title': 'Other', 'body': 'Low'},
+      ];
+      await store.refresh();
+      expect(store.diaperAlerts, hasLength(1));
+      await store.refresh();
+      expect(store.diaperAlerts.single['key'], 'diaper:7:1');
+      api.fail = true;
+      await store.refresh();
+      expect(store.diaperAlerts, hasLength(1));
+      api.fail = false;
+      api.diaperRows = [];
+      await store.refresh();
+      expect(store.diaperAlerts, isEmpty);
+      store.dispose();
+      api.close();
+    },
+  );
+  testWidgets(
+    'Today displays the current child stock episode and removes it after replenishment',
+    (tester) async {
+      final api = AlertsApi()
+        ..diaperRows = [
+          {
+            'key': 'diaper:7:1',
+            'child_id': 7,
+            'title': 'Diaper inventory',
+            'body': 'Size P: three days',
+          },
+        ];
+      final care = ApiCareStore(api, deviceClock: () => summaryNow)
+        ..childId = '7';
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(child: TodayAlertsPanel(care: care)),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Size P: three days'), findsOneWidget);
+      api.diaperRows = [];
+      await tester.tap(find.byIcon(Icons.refresh).first);
+      await tester.pumpAndSettle();
+      expect(find.text('Size P: three days'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      care.dispose();
+      api.close();
     },
   );
   testWidgets(

@@ -1,7 +1,7 @@
 {
   "editRecord": "編輯",
   "@@locale": "zh_Hant_TW",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "今天",
   "medications": "藥品",
   "history": "期刊",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "搜尋標籤",
+  "noMatchingTags": "沒有相符的標籤",
+  "treatments": "治療",
+  "newTreatment": "新治療",
+  "activateTreatment": "啟用",
+  "deactivateTreatment": "停用",
+  "noEndDate": "無結束日期",
+  "asNeededReminder": "提醒：僅在需要時",
+  "recordOnlyTreatment": "僅記錄，不提醒",
+  "activeTreatment": "已啟用",
+  "inactiveTreatment": "已停用"
 }

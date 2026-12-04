@@ -1,7 +1,7 @@
 {
   "editRecord": "Редагувати",
   "@@locale": "uk",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Сьогодні",
   "medications": "ліки",
   "history": "журнал",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Пошук тегів",
+  "noMatchingTags": "Відповідних тегів не знайдено",
+  "treatments": "Лікування",
+  "newTreatment": "Нове лікування",
+  "activateTreatment": "Увімкнути",
+  "deactivateTreatment": "Вимкнути",
+  "noEndDate": "Без дати завершення",
+  "asNeededReminder": "Нагадування: лише за потреби",
+  "recordOnlyTreatment": "Лише запис, без нагадувань",
+  "activeTreatment": "Активне",
+  "inactiveTreatment": "Неактивне"
 }

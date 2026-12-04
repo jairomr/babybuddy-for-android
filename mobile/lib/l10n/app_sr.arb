@@ -1,7 +1,7 @@
 {
   "editRecord": "Уреди",
   "@@locale": "sr",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Данас",
   "medications": "Лекови",
   "history": "Јоурнал",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Претрага ознака",
+  "noMatchingTags": "Нема одговарајућих ознака",
+  "treatments": "Терапије",
+  "newTreatment": "Нова терапија",
+  "activateTreatment": "Активирај",
+  "deactivateTreatment": "Деактивирај",
+  "noEndDate": "Без датума завршетка",
+  "asNeededReminder": "Подсетник: само по потреби",
+  "recordOnlyTreatment": "Само запис, без подсетника",
+  "activeTreatment": "Активно",
+  "inactiveTreatment": "Неактивно"
 }

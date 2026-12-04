@@ -1,7 +1,7 @@
 {
   "editRecord": "Szerkesztés",
   "@@locale": "hu",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Ma",
   "medications": "Gyógyszerek",
   "history": "Journal",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Címkék keresése",
+  "noMatchingTags": "Nincs megfelelő címke",
+  "treatments": "Kezelések",
+  "newTreatment": "Új kezelés",
+  "activateTreatment": "Aktiválás",
+  "deactivateTreatment": "Kikapcsolás",
+  "noEndDate": "Nincs befejezési dátum",
+  "asNeededReminder": "Emlékeztető: csak szükség esetén",
+  "recordOnlyTreatment": "Csak rögzítés, emlékeztetők nélkül",
+  "activeTreatment": "Aktív",
+  "inactiveTreatment": "Inaktív"
 }

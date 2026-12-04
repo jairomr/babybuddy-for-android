@@ -57,7 +57,9 @@ class _DoseCardState extends State<DoseCard> {
       shape: widget.alert
           ? RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
-              side: BorderSide(color: future ? cs.tertiary : cs.error),
+              side: BorderSide(
+                color: future || dose.asNeeded ? cs.tertiary : cs.error,
+              ),
             )
           : null,
       child: Padding(
@@ -69,9 +71,13 @@ class _DoseCardState extends State<DoseCard> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Text(
-                  future ? l.todayDoseSoon : l.todayDoseOverdue,
+                  dose.asNeeded
+                      ? l.asNeededReminder
+                      : future
+                      ? l.todayDoseSoon
+                      : l.todayDoseOverdue,
                   style: TextStyle(
-                    color: future ? cs.tertiary : cs.error,
+                    color: future || dose.asNeeded ? cs.tertiary : cs.error,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -111,7 +117,11 @@ class _DoseCardState extends State<DoseCard> {
             ),
             const SizedBox(height: 14),
             Text(
-              l.scheduledAt(date.format(dose.scheduledAt)),
+              dose.unscheduled
+                  ? l.recordOnlyTreatment
+                  : dose.asNeeded
+                  ? l.asNeededReminder
+                  : l.scheduledAt(date.format(dose.scheduledAt)),
               style: Theme.of(context).textTheme.labelLarge,
             ),
             const SizedBox(height: 4),

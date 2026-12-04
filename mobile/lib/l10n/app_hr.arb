@@ -1,7 +1,7 @@
 {
   "editRecord": "Uredi",
   "@@locale": "hr",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Danas",
   "medications": "Lijekovi",
   "history": "Časopis",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Pretraži oznake",
+  "noMatchingTags": "Nema odgovarajućih oznaka",
+  "treatments": "Terapije",
+  "newTreatment": "Nova terapija",
+  "activateTreatment": "Aktiviraj",
+  "deactivateTreatment": "Deaktiviraj",
+  "noEndDate": "Bez datuma završetka",
+  "asNeededReminder": "Podsjetnik: samo po potrebi",
+  "recordOnlyTreatment": "Samo zapis, bez podsjetnika",
+  "activeTreatment": "Aktivno",
+  "inactiveTreatment": "Neaktivno"
 }

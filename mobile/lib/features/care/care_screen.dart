@@ -31,6 +31,8 @@ import 'package:intl/intl.dart';
 import '../../core/care_icon.dart';
 import '../../l10n/app_localizations.dart';
 import '../medications/dose_card.dart';
+import '../medications/treatment_screen.dart';
+import '../medications/treatment_store.dart';
 import 'care_editor.dart';
 import 'care_store.dart';
 import 'quick_care_card.dart';
@@ -41,6 +43,7 @@ import 'child_avatar.dart';
 import 'labels.dart';
 import 'diaper_colors.dart';
 import 'diaper_choices.dart';
+import 'quick_diaper_tags.dart';
 import 'api_care_store.dart';
 import '../countdowns/countdown_store.dart';
 import '../countdowns/countdown_screen.dart';
@@ -860,6 +863,8 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                   ),
               ],
             ),
+            const SizedBox(height: 12),
+            QuickDiaperTags(key: ObjectKey(draft), store: store),
             if (draft.wet || draft.solid) ...[
               const SizedBox(height: 12),
               SizedBox(
@@ -1439,6 +1444,19 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                         ),
                         const SizedBox(height: 6),
                         Text(l.medicationHint),
+                        if (store case final ApiCareStore care)
+                          OutlinedButton.icon(
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => TreatmentScreen(
+                                  store: TreatmentStore(care),
+                                ),
+                              ),
+                            ),
+                            icon: const Icon(Icons.medication_outlined),
+                            label: Text(l.treatments),
+                          ),
                         const SizedBox(height: 20),
                         Wrap(
                           spacing: 8,

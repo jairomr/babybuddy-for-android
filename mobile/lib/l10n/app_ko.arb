@@ -1,7 +1,7 @@
 {
   "editRecord": "편집",
   "@@locale": "ko",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "오늘",
   "medications": "의약품",
   "history": "저널",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "태그 검색",
+  "noMatchingTags": "일치하는 태그가 없습니다",
+  "treatments": "치료",
+  "newTreatment": "새 치료",
+  "activateTreatment": "활성화",
+  "deactivateTreatment": "비활성화",
+  "noEndDate": "종료일 없음",
+  "asNeededReminder": "알림: 필요한 경우에만",
+  "recordOnlyTreatment": "기록만, 알림 없음",
+  "activeTreatment": "활성",
+  "inactiveTreatment": "비활성"
 }

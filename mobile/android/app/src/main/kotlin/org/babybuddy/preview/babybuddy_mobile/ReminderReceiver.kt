@@ -38,7 +38,10 @@ object Reminders {
         "syncedAt" to prefs(c).getLong("syncedAt", 0),
         "count" to items(c).length())
     fun enable(c: Context, value: Boolean) {
-        if (!value) clear(c, clearHistory = false) else prefs(c).edit().putBoolean("enabled", true).apply()
+        if (!value) clear(c, clearHistory = false) else {
+            prefs(c).edit().putBoolean("enabled", true).apply()
+            DiaperStockSync.schedule(c)
+        }
     }
     private fun items(c: Context) = JSONArray(prefs(c).getString("items", "[]"))
     private fun pending(c: Context, key: String): PendingIntent = PendingIntent.getBroadcast(c, 0,
@@ -93,7 +96,18 @@ object Reminders {
         replace(c, mapOf("items" to next, "until" to prefs(c).getLong("until", 0),
             "syncedAt" to prefs(c).getLong("syncedAt", 0)))
     }
+    fun replaceDiaperStock(c: Context, data: Map<*, *>) {
+        val previous = items(c)
+        val next = (0 until previous.length()).map { previous.getJSONObject(it) }
+            .filter { it.getString("kind") != "diaper_stock" }.map { item ->
+                item.keys().asSequence().associateWith { item.get(it) as Any? }
+            }.toMutableList()
+        for (row in data["items"] as List<*>) next.add((row as Map<*, *>).entries.associate { it.key.toString() to it.value })
+        replace(c, mapOf("items" to next, "until" to prefs(c).getLong("until", 0),
+            "syncedAt" to prefs(c).getLong("syncedAt", 0)))
+    }
     fun restore(c: Context) {
+        DiaperStockSync.schedule(c)
         if (!prefs(c).getBoolean("enabled", false) || !allowed(c)) return
         val rows = items(c)
         val delivered = prefs(c).getStringSet("delivered", emptySet())!!
@@ -129,19 +143,21 @@ object Reminders {
             "countdowns" -> R.string.reminder_countdown
             else -> R.string.reminder_event
         })
+        val title = if (row.getString("kind") == "diaper_stock") row.getString("title") else "$label: ${row.getString("title")}"
         val notification = Notification.Builder(c, CHANNEL)
-            .setSmallIcon(R.drawable.ic_reminder).setContentTitle("$label: ${row.getString("title")}")
+            .setSmallIcon(R.drawable.ic_reminder).setContentTitle(title)
             .setContentText(row.getString("body")).setStyle(Notification.BigTextStyle().bigText(row.getString("body")))
             .setContentIntent(open).setAutoCancel(true).setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE).setCategory(Notification.CATEGORY_REMINDER).build()
         try {
             manager(c).notify(key, 0, notification)
-            NotificationHistory.record(c, key, "$label: ${row.getString("title")}", row.getString("body"))
+            NotificationHistory.record(c, key, title, row.getString("body"))
             delivered.add(key)
             prefs(c).edit().putStringSet("delivered", delivered).apply()
         } catch (_: SecurityException) { /* Permission can be revoked between checks. */ }
     }
     fun clear(c: Context, clearHistory: Boolean = true) {
+        DiaperStockSync.cancel(c)
         if (clearHistory) NotificationHistory.clear(c)
         val rows = items(c)
         for (i in 0 until rows.length()) {

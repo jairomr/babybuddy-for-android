@@ -1,7 +1,7 @@
 {
   "editRecord": "Redigera",
   "@@locale": "sv",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Idag",
   "medications": "Läkemedel",
   "history": "Journal",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Sök taggar",
+  "noMatchingTags": "Inga matchande taggar",
+  "treatments": "Behandlingar",
+  "newTreatment": "Ny behandling",
+  "activateTreatment": "Aktivera",
+  "deactivateTreatment": "Inaktivera",
+  "noEndDate": "Inget slutdatum",
+  "asNeededReminder": "Påminnelse: endast vid behov",
+  "recordOnlyTreatment": "Endast registrering, utan påminnelser",
+  "activeTreatment": "Aktiv",
+  "inactiveTreatment": "Inaktiv"
 }

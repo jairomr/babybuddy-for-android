@@ -12,6 +12,7 @@ class CareDraft {
   DateTime? stoppedAt;
   DateTime? stoppedTimerStart;
   String notes = '';
+  String tags = '';
   String amount = '';
   String? amountUnit;
   final List<FoodPortion> portions = [];
@@ -83,6 +84,8 @@ class ScheduledDose {
     this.takenAt,
     this.skippedAt,
     this.canSkip = false,
+    this.asNeeded = false,
+    this.unscheduled = false,
   });
   final String id;
   final String childId;
@@ -90,6 +93,7 @@ class ScheduledDose {
   DateTime? takenAt;
   DateTime? skippedAt;
   final bool canSkip;
+  final bool asNeeded, unscheduled;
   bool get resolved => takenAt != null || skippedAt != null;
   final String? title;
   final String? detail;
@@ -107,6 +111,7 @@ abstract class CareStore extends ChangeNotifier {
   bool get busy => false;
   String get serverAddress => '';
   Future<void> reload() async {}
+  Future<List<Map>> diaperTags() async => [];
   Future<FeedingOptions> feedingOptions() async => const FeedingOptions(
     supported: true,
     units: {'ml': 'mL', 'l': 'L', 'g': 'g', 'kg': 'kg'},

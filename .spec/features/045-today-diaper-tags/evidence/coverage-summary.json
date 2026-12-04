@@ -1,0 +1,30 @@
+{
+  "lib/features/care/quick_diaper_tags.dart": {
+    "scope": "entire new file",
+    "covered": 57,
+    "total": 57,
+    "percent": 100,
+    "missing": []
+  },
+  "lib/features/care/care_store.dart": {
+    "scope": "changed executable lines",
+    "covered": 1,
+    "total": 1,
+    "percent": 100,
+    "missing": []
+  },
+  "lib/features/care/api_care_store.dart": {
+    "scope": "changed executable lines",
+    "covered": 13,
+    "total": 13,
+    "percent": 100,
+    "missing": []
+  },
+  "lib/features/care/care_screen.dart": {
+    "scope": "changed executable lines",
+    "covered": 1,
+    "total": 1,
+    "percent": 100,
+    "missing": []
+  }
+}

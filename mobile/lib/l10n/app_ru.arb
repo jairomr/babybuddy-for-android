@@ -1,7 +1,7 @@
 {
   "editRecord": "Редактировать",
   "@@locale": "ru",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "Сегодня",
   "medications": "Лекарства",
   "history": "Журнал",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Поиск тегов",
+  "noMatchingTags": "Подходящие теги не найдены",
+  "treatments": "Лечение",
+  "newTreatment": "Новое лечение",
+  "activateTreatment": "Включить",
+  "deactivateTreatment": "Отключить",
+  "noEndDate": "Без даты окончания",
+  "asNeededReminder": "Напоминание: только при необходимости",
+  "recordOnlyTreatment": "Только запись, без напоминаний",
+  "activeTreatment": "Активно",
+  "inactiveTreatment": "Неактивно"
 }

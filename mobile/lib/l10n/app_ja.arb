@@ -1,7 +1,7 @@
 {
   "editRecord": "編集",
   "@@locale": "ja",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "今日",
   "medications": "薬",
   "history": "日記",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "タグを検索",
+  "noMatchingTags": "一致するタグがありません",
+  "treatments": "治療",
+  "newTreatment": "新しい治療",
+  "activateTreatment": "有効にする",
+  "deactivateTreatment": "無効にする",
+  "noEndDate": "終了日なし",
+  "asNeededReminder": "リマインダー：必要な場合のみ",
+  "recordOnlyTreatment": "記録のみ、リマインダーなし",
+  "activeTreatment": "有効",
+  "inactiveTreatment": "無効"
 }

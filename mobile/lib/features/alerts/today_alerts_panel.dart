@@ -163,6 +163,15 @@ class _TodayAlertsPanelState extends State<TodayAlertsPanel>
             ),
           ],
         ),
+        for (final row in alerts?.diaperAlerts ?? <Map<String, dynamic>>[])
+          alertCard(
+            ListTile(
+              leading: const CareIcon(CareKind.diaper, size: 28),
+              title: Text(row['title'] as String),
+              subtitle: Text(row['body'] as String),
+            ),
+            row['key'] as String,
+          ),
         if (loading) const LinearProgressIndicator(),
         if (failure != null)
           Text(
@@ -171,6 +180,7 @@ class _TodayAlertsPanelState extends State<TodayAlertsPanel>
           ),
         if (!loading &&
             failure == null &&
+            (alerts?.diaperAlerts.isEmpty ?? true) &&
             events.isEmpty &&
             doses.isEmpty &&
             pending.isEmpty &&

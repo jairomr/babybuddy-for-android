@@ -1,5 +1,9 @@
 # Flutter migration specifications
 
+- [047 — Ongoing Treatment Alerts](features/047-ongoing-treatment-alerts/spec.md): in progress; recurring alerts while active and manual treatments without a schedule.
+
+- [045 — Today Diaper Tags](features/045-today-diaper-tags/spec.md): implemented locally; tests and APK passed, connected visual verification pending.
+
 - [042 — Windows Screen Validation](features/042-windows-screen-validation/spec.md): validação visual no runner Windows, claro/escuro e duas dimensões de janela.
 
 Planejamento e acompanhamento do aplicativo Android Flutter. Regras gerais e
@@ -71,3 +75,5 @@ feature; a ordem de execução segue as dependências e o plano geral.
 - [041 — Edição de cuidados dentro do aplicativo](features/041-native-journal-editing/spec.md)
 
 - [044 — Growth and Feeding Analysis](features/044-growth-and-feeding-analysis/spec.md): shared growth and breastfeeding narratives; validation in progress.
+
+- [044 — Diaper Stock Alerts](features/044-diaper-stock-alerts/spec.md): implemented locally; connected/device validation pending.

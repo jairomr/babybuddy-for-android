@@ -1,7 +1,7 @@
 {
   "editRecord": "Düzenle",
   "@@locale": "tr",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "bugün",
   "medications": "İlaçlar",
   "history": "Günlük",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "Etiket ara",
+  "noMatchingTags": "Eşleşen etiket yok",
+  "treatments": "Tedaviler",
+  "newTreatment": "Yeni tedavi",
+  "activateTreatment": "Etkinleştir",
+  "deactivateTreatment": "Devre dışı bırak",
+  "noEndDate": "Bitiş tarihi yok",
+  "asNeededReminder": "Hatırlatma: yalnızca gerektiğinde",
+  "recordOnlyTreatment": "Yalnızca kayıt, hatırlatma yok",
+  "activeTreatment": "Etkin",
+  "inactiveTreatment": "Devre dışı"
 }

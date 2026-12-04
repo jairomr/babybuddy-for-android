@@ -1,7 +1,7 @@
 {
   "editRecord": "编辑",
   "@@locale": "zh",
-  "appTitle": "Baby Buddy",
+  "appTitle": "babybuddy",
   "today": "今天",
   "medications": "药品",
   "history": "期刊",
@@ -526,5 +526,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "searchTags": "搜索标签",
+  "noMatchingTags": "没有匹配的标签",
+  "treatments": "治疗",
+  "newTreatment": "新治疗",
+  "activateTreatment": "启用",
+  "deactivateTreatment": "停用",
+  "noEndDate": "无结束日期",
+  "asNeededReminder": "提醒：仅在需要时",
+  "recordOnlyTreatment": "仅记录，不提醒",
+  "activeTreatment": "已启用",
+  "inactiveTreatment": "已停用"
 }

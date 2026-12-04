@@ -1,0 +1,20 @@
+{
+  "lib/features/medications/treatment_screen.dart": {
+    "total": 92,
+    "covered": 92,
+    "missing": [],
+    "percent": 100
+  },
+  "lib/features/medications/treatment_store.dart": {
+    "total": 23,
+    "covered": 23,
+    "missing": [],
+    "percent": 100
+  },
+  "lib/features/medications/treatment_fields.dart": {
+    "total": 12,
+    "covered": 12,
+    "missing": [],
+    "percent": 100
+  }
+}

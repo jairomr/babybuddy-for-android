@@ -1,3 +1,4 @@
+import 'diaper_stock_alerts.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import '../../core/network/babybuddy_api.dart';
@@ -161,6 +162,13 @@ class ReminderService {
           items.add(item);
         }
       }
+      items.addAll(
+        diaperReminderPlan(
+          await readDiaperAlerts(api),
+          scope: gaps.scope,
+          deviceNow: now,
+        ),
+      );
       await _refreshGaps(serverNow, generation);
       if (generation != _generation) return;
       items.addAll(

@@ -162,6 +162,7 @@ class ApiCareStore extends CareStore {
             data['stoppedTimerStart'] as String? ?? '',
           );
           value.notes = data['notes'] as String? ?? '';
+          value.tags = data['tags'] as String? ?? '';
           value.amount = data['amount'] as String? ?? '';
           value.amountUnit = data['amount_unit'] as String?;
           value.lastBreast = data['last_breast'] as String?;
@@ -211,6 +212,7 @@ class ApiCareStore extends CareStore {
           'stoppedAt': value.stoppedAt?.toIso8601String(),
           'stoppedTimerStart': value.stoppedTimerStart?.toIso8601String(),
           'notes': value.notes,
+          'tags': value.tags,
           'amount': value.amount,
           'amount_unit': value.amountUnit,
           'food_entries': value.portions.map((p) => p.toJson()).toList(),
@@ -309,6 +311,8 @@ class ApiCareStore extends CareStore {
             signature: d['signature'] as String,
             canConfirm: d['can_confirm'] == true,
             canSkip: d['can_skip'] == true,
+            asNeeded: d['as_needed'] == true,
+            unscheduled: d['unscheduled'] == true,
             skippedAt: d['skipped_at'] == null
                 ? null
                 : DateTime.parse(d['skipped_at'] as String).toLocal(),
@@ -398,6 +402,18 @@ class ApiCareStore extends CareStore {
   Future<FeedingOptions> feedingOptions() async => FeedingOptions.fromForm(
     await api.request('workspace/forms/feedings/?child_id=$childId'),
   );
+
+  @override
+  Future<List<Map>> diaperTags() async {
+    final form = await api.request(
+      'workspace/forms/changes/?child_id=$childId',
+    );
+    final field = (form['fields'] as List)
+        .cast<Map>()
+        .where((field) => field['name'] == 'tags' && field['disabled'] != true)
+        .firstOrNull;
+    return (field?['suggestions'] as List? ?? []).cast<Map>();
+  }
 
   @override
   Future<void> save(CareKind kind) => _save(kind);
@@ -524,6 +540,11 @@ class ApiCareStore extends CareStore {
       }
     }
     if (kind == CareKind.diaper) {
+      if (values.containsKey('tags')) {
+        values['tags'] = value.tags;
+      } else if (value.tags.isNotEmpty) {
+        throw const ApiException(501);
+      }
       if (values.containsKey('rash_cream')) {
         values['rash_cream'] = value.rashCream;
       } else if (value.rashCream) {
@@ -592,12 +613,13 @@ class ApiCareStore extends CareStore {
     final payload = _confirmations.putIfAbsent(
       dose.id,
       () => {
-        'scheduled_at': dose.scheduledAt.toUtc().toIso8601String(),
+        if (!dose.unscheduled)
+          'scheduled_at': dose.scheduledAt.toUtc().toIso8601String(),
         'expected_signature': dose.signature,
         'request_key': _uuid(),
         'time_mode': actualTime == null ? 'now' : 'explicit',
         'taken_at': actualTime?.toUtc().toIso8601String(),
-        'confirm_early': allowEarly,
+        if (!dose.unscheduled) 'confirm_early': allowEarly,
       },
     );
     // Persist before sending so a retry after process death replays exactly
@@ -606,7 +628,7 @@ class ApiCareStore extends CareStore {
     Map<String, dynamic> result;
     try {
       result = await api.request(
-        'treatments/${dose.treatmentId}/confirm/',
+        'treatments/${dose.treatmentId}/${dose.unscheduled ? 'record' : 'confirm'}/',
         json: payload,
       );
     } on ApiException catch (error) {
