@@ -893,4 +893,5 @@ Por solicitação de 05/12/2026, mostrar somente a nuvem junto dos controles do
 topo enquanto houver operações pendentes. Remover a faixa permanente de dados
 locais; consultas em cache não mantêm o indicador visível. Ao sincronizar todas
 as operações, a nuvem desaparece. Preservar painel de pendências e correções.
-Plano e evidências em .spec/features/058-pending-sync-icon/.
+O usuário esclareceu: nuvem ao lado do botão “+”, à esquerda, preservando o
+nome no centro. Plano e evidências em .spec/features/058-pending-sync-icon/.

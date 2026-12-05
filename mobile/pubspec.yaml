@@ -1,7 +1,7 @@
 name: babybuddy_mobile
 description: Baby Buddy care logging for Android, iOS and Windows.
 publish_to: none
-version: 3.5.1+46
+version: 3.5.2+47
 environment:
   sdk: '>=3.10.0 <4.0.0'
 dependencies:

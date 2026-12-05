@@ -1320,13 +1320,45 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         centerTitle: true,
-        leading: Builder(
-          builder: (context) => IconButton(
-            key: const Key('open-more-menu'),
-            tooltip: l.moreMenu,
-            icon: const Icon(Icons.add),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
+        leadingWidth: 104,
+        leading: Row(
+          children: [
+            SizedBox(
+              width: 56,
+              child: Builder(
+                builder: (context) => IconButton(
+                  key: const Key('open-more-menu'),
+                  tooltip: l.moreMenu,
+                  icon: const Icon(Icons.add),
+                  onPressed: () => Scaffold.of(context).openDrawer(),
+                ),
+              ),
+            ),
+            if (store is ApiCareStore &&
+                (store as ApiCareStore).api.offline != null)
+              OfflineStatus(
+                client: (store as ApiCareStore).api.offline!,
+                onSync: syncOffline,
+                onEdit: (operation) async {
+                  final path = operation['path'] as String;
+                  final parts = path.split('/');
+                  final values = operationValues(operation);
+                  await Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => JournalRecordEditor(
+                        api: (store as ApiCareStore).api,
+                        resource: parts[2],
+                        id: int.tryParse(parts[3]),
+                        child: '${values['child'] ?? store.childId}',
+                        title: offlineOperationTitle(path, l),
+                        offlineOperationId: operation['id'] as int,
+                      ),
+                    ),
+                  );
+                  if (mounted) await run(store.reload);
+                },
+              ),
+          ],
         ),
         title: const Text(
           'babybuddy.',
@@ -1335,30 +1367,6 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
           style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -.6),
         ),
         actions: [
-          if (store is ApiCareStore &&
-              (store as ApiCareStore).api.offline != null)
-            OfflineStatus(
-              client: (store as ApiCareStore).api.offline!,
-              onSync: syncOffline,
-              onEdit: (operation) async {
-                final path = operation['path'] as String;
-                final parts = path.split('/');
-                final values = operationValues(operation);
-                await Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => JournalRecordEditor(
-                      api: (store as ApiCareStore).api,
-                      resource: parts[2],
-                      id: int.tryParse(parts[3]),
-                      child: '${values['child'] ?? store.childId}',
-                      title: offlineOperationTitle(path, l),
-                      offlineOperationId: operation['id'] as int,
-                    ),
-                  ),
-                );
-                if (mounted) await run(store.reload);
-              },
-            ),
           IconButton(
             key: const Key('open-calendar'),
             tooltip: l.calendarTitle,

@@ -44,3 +44,22 @@ Oferta de atualização confirmada para a versão anterior, código 45.
 Endpoint de download: /api/v2/app-releases/7/download/.
 Evidências: platform-published.json e platform-update-check.json na pasta
 artifacts/pending-sync-icon/. Nenhuma mudança ou implantação da API necessária.
+
+## Correção de posição — 3.5.2+47
+
+O usuário esclareceu e confirmou que a nuvem deve ficar ao lado do “+”, à
+esquerda, mantendo o nome no centro. OfflineStatus foi movido para o grupo
+leading; largura fixa de 104dp conserva 56dp do menu e 48dp para a nuvem.
+centerTitle permanece habilitado e o grupo não muda de largura ao sincronizar.
+Calendário, sino e configurações mantêm suas posições relativas à direita.
+
+Validação em andamento no diretório remoto exclusivo
+/home/jairomr/builds/babybuddy-for-android/left-sync-icon.v3u6Bk,
+com a mesma imagem fixada e limites de 4 CPU/8 GiB. A primeira análise apontou
+ícones legados ausentes no novo diretório; fetch-icons e flutter clean foram
+executados no Docker antes de repetir os checks. Artefatos em
+artifacts/left-sync-icon/. API não alterada.
+
+Formatação aprovada, flutter analyze sem problemas e 16 testes existentes de
+widget/tablet_layout/layout_spacing aprovados após recompor os assets.
+A condição de visibilidade da fila não foi alterada nesta correção.
