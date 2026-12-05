@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:babybuddy_mobile/app/app.dart';
 import 'package:babybuddy_mobile/app/theme.dart';
 import 'package:babybuddy_mobile/features/health/health_editor.dart';
+import 'package:babybuddy_mobile/features/health/health_history.dart';
 import 'package:babybuddy_mobile/features/health/health_kind.dart';
 import 'package:babybuddy_mobile/features/health/health_store.dart';
 import 'package:babybuddy_mobile/features/health/metrics_panel.dart';
@@ -31,6 +32,34 @@ Widget healthApp(Widget home, {bool dark = false, double scale = 1}) =>
 void main() {
   mockReminderChannel();
   for (final dark in [false, true]) {
+    testWidgets(
+      'weight history displays the estimate beside measured weight $dark',
+      (tester) async {
+        final api = HealthFakeApi()..showWeightEstimate = true;
+        addTearDown(api.close);
+        await tester.pumpWidget(
+          healthApp(
+            HealthHistoryScreen(
+              store: HealthHistoryStore(api, '7', HealthKind.weight),
+              childName: 'Criança de teste',
+            ),
+            dark: dark,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Peso estimado'), findsOneWidget);
+        expect(find.text('3,53 kg'), findsOneWidget);
+        expect(find.text('Última medição'), findsOneWidget);
+        expect(find.text('3,45 kg'), findsOneWidget);
+        expect(api.healthWrites, isEmpty);
+        expect(
+          api.healthReads.where((path) => path.contains('diaper-inventory')),
+          isEmpty,
+        );
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
     testWidgets(
       'incident direct choices persist and save without required intensity $dark',
       (tester) async {

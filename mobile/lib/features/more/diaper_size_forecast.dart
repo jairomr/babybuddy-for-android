@@ -78,10 +78,6 @@ class DiaperSizeForecast extends StatelessWidget {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ],
-        if (data['estimated_weight_kg'] != null)
-          Text(
-            '${l.diaperEstimatedWeight}: ${n(data['estimated_weight_kg'])} kg',
-          ),
         const SizedBox(height: 4),
         Text(
           l.diaperSizeEstimateNote,

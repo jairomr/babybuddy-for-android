@@ -120,6 +120,7 @@ void main() {
           findsOneWidget,
         );
         expect(find.textContaining('limitada a 30 dias'), findsNothing);
+        expect(find.textContaining('Peso estimado'), findsNothing);
         expect(find.textContaining('03/12/2026'), findsNothing);
         expect(find.textContaining('05/12/2026'), findsNothing);
         expect(tester.takeException(), isNull);

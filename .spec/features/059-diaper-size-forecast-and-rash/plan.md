@@ -28,3 +28,9 @@ retirar as datas intermediárias de pesagem. Recalcular com novos pesos.
 Manter o consumo do estoque como saldo dividido pela média diária existente.
 Regressão unitária, HTTP e widget para P → M em 84 dias; publicar a correção
 como API 3.5.1 e app 3.6.1+49 após os checks no Docker Jatobá.
+
+Para a mudança de local, compartilhar estimate_on entre relatório de Peso e
+previsão de tamanho. Acrescentar métrica localizada ao contrato existente de
+insights; o renderer de Peso já consome esse contrato. Remover apenas a linha
+de peso estimado das fraldas. Testar valor medido/estimado separados, unidades,
+permissão exclusiva de peso e ausência de gravação.

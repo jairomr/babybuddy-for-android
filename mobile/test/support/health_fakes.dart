@@ -9,6 +9,7 @@ final healthNow = DateTime.utc(2026, 12, 2, 12);
 class HealthFakeApi extends NavigationApi {
   bool healthAdd = true, healthView = true, healthSupported = true;
   bool emptyHealth = false;
+  bool showWeightEstimate = false;
   String healthUnit = 'kg';
   Object? healthFailure, writeFailure;
   Completer<void>? healthPending;
@@ -157,6 +158,26 @@ class HealthFakeApi extends NavigationApi {
     }
     if (path.startsWith('reports/')) {
       return {
+        if (showWeightEstimate && path.startsWith('reports/weight/'))
+          'insights': [
+            {
+              'kind': 'weight',
+              'title': 'Peso',
+              'paragraphs': <String>[],
+              'metrics': [
+                {
+                  'label': 'Última medição',
+                  'value': '3,45 kg',
+                  'detail': '03/12/2026',
+                },
+                {
+                  'label': 'Peso estimado',
+                  'value': '3,53 kg',
+                  'detail': '05/12/2026',
+                },
+              ],
+            },
+          ],
         'data': [
           {
             'name': 'Peso (kg)',

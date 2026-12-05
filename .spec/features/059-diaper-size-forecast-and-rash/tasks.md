@@ -180,3 +180,30 @@ app-updates oferece release 10 ao app versão 48 com o certificado existente.
 Evidências: api-live-verification.json, platform-published.json e
 platform-update-check.json em artifacts/diaper-forecast-fix/.
 Validação física no Android permanece pendente.
+
+## Peso estimado na área de Peso — 05/12/2026
+
+Pedido explícito do usuário: apresentar peso estimado em Peso. Removida a linha
+de valor do card de fraldas; prazo/data da troca preservados. O relatório de
+Peso inclui a métrica localizada ao lado da última medição real, sem gravar uma
+pesagem ou inserir ponto calculado na série medida. O renderer existente de
+Peso já usa os insights da API; não consulta estoque para obter a estimativa.
+
+Execução no Docker Jatobá, destino exclusivo
+`/home/jairomr/builds/babybuddy-for-android/weight-estimate-view.HnyITR`.
+Mesmas imagens/digests registrados acima; backend 4 CPU/6 GiB, Flutter 4 CPU/8 GiB.
+28 unitários backend aprovados: 194 linhas dos quatro módulos envolvidos com
+100% de cobertura. Suíte completa: 1.203 testes, cinco condicionais ignorados e
+um teste isolado aprovado. Lint e dependências frozen aprovados.
+
+Flutter analyze sem problemas, formatação aprovada, 305 testes aprovados e 63
+condicionais ignorados. Widgets verificam Peso com medido/estimado separados nos
+dois temas e ausência de peso estimado nas fraldas. Três contratos HTTP reais
+aprovados em backend descartável, incluindo relatório Peso 3,53 kg, última medição
+3,45 kg e previsão de tamanho de 84 dias preservada. Sem cuidados de teste na
+instalação da família; nenhuma alteração na mecânica de registro.
+
+API 3.5.2: commit d05fb04cafd7a5175509ea0e66878136037e4eee e tag v3.5.2.
+Pipelines 47582108882 (CI) e 47582112804 (Container Release) em acompanhamento.
+App 3.6.2+50; build/publicação registrados abaixo após confirmação.
+Validação física da tela conectada continua pendente.

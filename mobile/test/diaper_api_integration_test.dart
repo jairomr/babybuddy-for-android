@@ -34,6 +34,16 @@ void main() {
         84,
       );
       expect(forecast['next_size'], 'size_04');
+      final weightReport = await api.request(
+        'reports/weight/?child_id=$child&reference=off',
+      );
+      final metrics =
+          (weightReport['insights'] as List).single['metrics'] as List;
+      final estimated = metrics.singleWhere(
+        (m) => m['label'] == 'Peso estimado',
+      );
+      expect(estimated['value'], '3,53 kg');
+      expect(metrics.first['value'], '3,45 kg');
       store.setDiaper(wet: true, rashSeverity: 'severe');
       store.draft(CareKind.diaper).notes = 'rash size contract';
       await store.save(CareKind.diaper);
