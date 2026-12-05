@@ -55,6 +55,7 @@ class _FoodPortionsEditorState extends State<FoodPortionsEditor> {
         Text(l.foodCatalog, style: Theme.of(context).textTheme.titleMedium),
         Text(l.foodCatalogHint),
         Wrap(
+          runSpacing: 8,
           spacing: 8,
           children: widget.options.quickFoods
               .where((n) => !selected(n))
@@ -99,6 +100,7 @@ class _FoodPortionsEditorState extends State<FoodPortionsEditor> {
           ),
         for (final portion in widget.portions)
           Card(
+            margin: const EdgeInsets.only(bottom: 12),
             key: ObjectKey(portion),
             child: Padding(
               padding: const EdgeInsets.all(12),
@@ -179,6 +181,7 @@ class _FoodPortionsEditorState extends State<FoodPortionsEditor> {
                     child: Text(l.foodRating),
                   ),
                   Wrap(
+                    runSpacing: 8,
                     spacing: 4,
                     children: [
                       for (var i = 1; i <= 5; i++)

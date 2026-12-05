@@ -1,3 +1,4 @@
+import '../more/diaper_stock_card.dart';
 import '../../core/adaptive_layout.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -176,6 +177,12 @@ class _SummaryPanelState extends State<SummaryPanel>
             api: (widget.care as ApiCareStore).api,
             childId: (widget.care as ApiCareStore).childId,
             refreshKey: data ?? widget.care,
+          ),
+        if (widget.care is ApiCareStore)
+          DiaperStockCard(
+            api: (widget.care as ApiCareStore).api,
+            childId: (widget.care as ApiCareStore).childId,
+            refreshKey: data,
           ),
         if (!widget.insightsOnly) ...[
           const SizedBox(height: 4),

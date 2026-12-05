@@ -78,6 +78,7 @@ class HealthChart extends StatelessWidget {
                       ),
                       Text(number.format(min), textAlign: TextAlign.end),
                       Wrap(
+                        runSpacing: 8,
                         alignment: WrapAlignment.spaceBetween,
                         spacing: 16,
                         children: [

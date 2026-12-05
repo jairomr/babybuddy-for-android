@@ -11,4 +11,7 @@
 
 - [051 — More menu](051-more-menu/spec.md): menu lateral + com perfil, estoque de fraldas, relatórios PDF, métricas e intercorrências.
 
+- [052 — Care Diaper Stock](052-care-diaper-stock/spec.md): cards em Cuidados e
   Resumo com saldo e previsão da API; validação remota, dispositivo pendente.
+
+- [053 — Revisão de espaçamento](053-layout-spacing-review/spec.md)

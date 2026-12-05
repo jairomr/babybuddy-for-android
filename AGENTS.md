@@ -817,3 +817,31 @@ Itens confirmados: Perfil da criança, Estoque de fraldas, Relatórios PDF, Mét
  e Intercorrências. Complementa os acessos atuais, sem remover atalhos Hoje/Resumo.
 Perfil, estoque e PDF usam os contratos existentes com permissões da sessão;
 sem reenvio automático de escritas incertas. Plano/evidências na feature051.
+
+## Estoque nos cuidados e resumo — feature052
+
+Card de estoque nas abas Cuidados e Resumo, com ícone original e estilo dos cards,
+saldo do tamanho atual, média e duração estimada do servidor. A média pertence à
+criança e independe do tamanho: P→M troca saldo sem reiniciar histórico. Backend
+feature055 usa até7dias disponíveis, desde a primeira troca, sem mínimo de7dias.
+Cada nova troca confirmada desconta uma unidade do tamanho ativo; editar não baixa
+novamente. Correção autorizada do perfil real selecionouP preservandoP47/M106;
+sem baixa retroativa. Implantação da fórmula e teste Android conectado são estados
+separados, registrados nas respectivas tasks.
+
+Feature052: APK3.3.1+41 ARM64 compilado e entregue na LAN, assinatura preservada;
+análise e8testes pertinentes aprovados. Backend3.2.2 publicado e verificado:38trocas
+em7dias, P47/M106 preservados, autonomia8,65789dias. Sem dispositivoADB; fluxo
+Android conectado e inspeção visual física permanecem pendentes.
+
+## Revisão de espaçamento — feature053
+
+Revisar margens entre ações/campos/cartões e runSpacing nas escolhas que quebram
+linha. Preservar atalhos, ordem e mecânica dos cuidados. Não aplicar margem global
+que duplique AdaptiveCards. Plano/evidências em `.spec/features/053-layout-spacing-review/`.
+Usuário autorizou commit de todas as mudanças e lançamento após validação.
+
+Feature053 entregue no APK3.3.2+42: análise sem problemas,267 testes aprovados e
+59 condicionais ignorados no Docker Jatobá. Assinatura preservada; publicação
+AppRelease3 e download autenticado verificados. Commit inclui também feature052.
+Inspeção visual do app Android conectado permanece pendente.

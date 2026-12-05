@@ -175,6 +175,7 @@ class _BathScreenState extends State<BathScreen> with WidgetsBindingObserver {
               ),
               for (final row in store.rows)
                 Card(
+                  margin: const EdgeInsets.only(bottom: 12),
                   child: ListTile(
                     leading: const Icon(Icons.bathtub_outlined),
                     title: Text(date(DateTime.parse(row['at'] as String))),

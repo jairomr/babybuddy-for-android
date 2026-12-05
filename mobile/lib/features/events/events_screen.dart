@@ -269,6 +269,7 @@ class _EventsScreenState extends State<EventsScreen>
               ),
               const SizedBox(height: 16),
               Wrap(
+                runSpacing: 8,
                 spacing: 8,
                 children: [
                   ChoiceChip(
@@ -301,6 +302,7 @@ class _EventsScreenState extends State<EventsScreen>
                 ),
               for (final row in rows)
                 Card(
+                  margin: const EdgeInsets.only(bottom: 12),
                   child: ListTile(
                     leading: Icon(
                       row.medication
@@ -338,6 +340,7 @@ class _EventsScreenState extends State<EventsScreen>
                 title: Text(l.careReminders),
                 children: [
                   Card(
+                    margin: const EdgeInsets.only(bottom: 12),
                     child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Column(
@@ -610,6 +613,7 @@ class _EventEditorState extends State<EventEditor> {
                   onPressed: enabled ? save : null,
                   child: Text(l.saveEvent),
                 ),
+              const SizedBox(height: 12),
               TextButton(
                 onPressed: busy
                     ? null

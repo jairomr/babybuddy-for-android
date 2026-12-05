@@ -82,6 +82,7 @@ class _CountdownReminderStatusState extends State<CountdownReminderStatus>
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
           children: [
             Text(
               enabled && allowed

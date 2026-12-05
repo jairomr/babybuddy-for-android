@@ -254,6 +254,7 @@ class _TodayAlertsPanelState extends State<TodayAlertsPanel>
                   ),
                 ),
                 Wrap(
+                  runSpacing: 8,
                   spacing: 8,
                   children: [
                     FilledButton.icon(

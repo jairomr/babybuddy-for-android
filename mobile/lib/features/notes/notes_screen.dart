@@ -356,6 +356,7 @@ class _NotesScreenState extends State<NotesScreen> with WidgetsBindingObserver {
                             final confirmed = await showDialog<bool>(
                               context: context,
                               builder: (context) => AlertDialog(
+                                actionsOverflowButtonSpacing: 8,
                                 title: Text(l.noteRetryTitle),
                                 content: Text(l.noteUncertain),
                                 actions: [

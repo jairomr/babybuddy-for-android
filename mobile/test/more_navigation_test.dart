@@ -88,6 +88,15 @@ void main() {
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
       }
+      await tester.tap(find.text('Resumo').last);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('care-diaper-stock')), findsOneWidget);
+      final sections = find.byKey(const Key('summary-sections'));
+      await tester.tap(
+        find.descendant(of: sections, matching: find.text('Resumo')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('care-diaper-stock')), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     },
   );

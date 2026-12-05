@@ -577,6 +577,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
               ),
               const SizedBox(height: 8),
               Wrap(
+                runSpacing: 8,
                 spacing: 8,
                 children: [
                   for (final mode in ThemeMode.values)
@@ -652,6 +653,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                   showDialog<void>(
                     context: sheetContext,
                     builder: (dialogContext) => AlertDialog(
+                      actionsOverflowButtonSpacing: 8,
                       title: Text(l.credits),
                       content: SingleChildScrollView(
                         child: SelectableText(credits),
@@ -884,6 +886,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
             const SizedBox(height: 12),
             Text(l.rashCream, style: Theme.of(context).textTheme.labelLarge),
             Wrap(
+              runSpacing: 8,
               spacing: 8,
               children: [
                 for (final value in [true, false])
@@ -969,6 +972,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                     if (entry.notes.isNotEmpty) Text(entry.notes),
                     if (entry.tags.isNotEmpty)
                       Wrap(
+                        runSpacing: 8,
                         spacing: 6,
                         children: [
                           for (final tag in entry.tags) Chip(label: Text(tag)),
@@ -981,6 +985,8 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                         label: Text(l.noteOpen),
                       ),
                     Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
                         if (journal && entry.editPath != null)
                           TextButton(
@@ -1560,6 +1566,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                           ),
                         const SizedBox(height: 20),
                         Wrap(
+                          runSpacing: 8,
                           spacing: 8,
                           children: [
                             ChoiceChip(
@@ -1687,6 +1694,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                               const SizedBox(height: 20),
                               if (store is ApiCareStore) ...[
                                 Wrap(
+                                  runSpacing: 8,
                                   spacing: 8,
                                   children: [
                                     ChoiceChip(

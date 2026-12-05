@@ -215,6 +215,7 @@ class _HealthEditorState extends State<HealthEditor> {
                 if (store.fields.containsKey('measured_time')) ...[
                   const SizedBox(height: 8),
                   Wrap(
+                    runSpacing: 8,
                     spacing: 8,
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [

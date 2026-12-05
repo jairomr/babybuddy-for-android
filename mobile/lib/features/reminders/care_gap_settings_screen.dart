@@ -59,6 +59,7 @@ class _CareGapSettingsScreenState extends State<CareGapSettingsScreen> {
     }
 
     Widget setting(String title, String value, String hint) => Card(
+      margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -97,6 +98,7 @@ class _CareGapSettingsScreenState extends State<CareGapSettingsScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(l.gapHint),
+                  const SizedBox(height: 12),
                   if (failed)
                     Text(
                       l.gapFailed,

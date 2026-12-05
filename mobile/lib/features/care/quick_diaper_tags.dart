@@ -41,6 +41,7 @@ class _QuickDiaperTagsState extends State<QuickDiaperTags> {
       children: [
         Text(l.noteTags, style: Theme.of(context).textTheme.labelLarge),
         Wrap(
+          runSpacing: 8,
           spacing: 6,
           children: [
             for (final name in selected)
@@ -91,6 +92,7 @@ class _QuickDiaperTagsState extends State<QuickDiaperTags> {
                   );
             if (visible.isEmpty) return Text(l.noMatchingTags);
             return Wrap(
+              runSpacing: 8,
               spacing: 6,
               children: [
                 for (final tag in visible)

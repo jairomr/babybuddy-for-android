@@ -57,12 +57,14 @@ class _DiaperInventoryScreenState extends State<DiaperInventoryScreen> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialog) => AlertDialog(
+          actionsOverflowButtonSpacing: 8,
           title: Text(profile ? l.inventorySettings : l.adjustStock),
           content: SingleChildScrollView(
             child: Form(
               key: form,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                spacing: 12,
                 children: [
                   DropdownButtonFormField<String>(
                     initialValue: size,
@@ -80,6 +82,7 @@ class _DiaperInventoryScreenState extends State<DiaperInventoryScreen> {
                   if (!profile)
                     DropdownButtonFormField<String>(
                       initialValue: operation,
+                      isExpanded: true,
                       items: [
                         DropdownMenuItem(value: 'add', child: Text(l.addStock)),
                         DropdownMenuItem(value: 'set', child: Text(l.setStock)),
@@ -205,6 +208,8 @@ class _DiaperInventoryScreenState extends State<DiaperInventoryScreen> {
                 icon: const Icon(Icons.inventory_2_outlined),
                 label: Text(l.adjustStock),
               ),
+            if (d['can_adjust'] == true && d['can_configure'] == true)
+              const SizedBox(height: 12),
             if (d['can_configure'] == true)
               OutlinedButton(
                 onPressed: store.busy || store.uncertain

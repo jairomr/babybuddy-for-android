@@ -91,6 +91,7 @@ class _ActivityScreenState extends State<ActivityScreen>
     final value = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
+        actionsOverflowButtonSpacing: 8,
         title: Text(kind == 'categories' ? l.newCategory : l.newArea),
         content: TextField(
           onChanged: (value) => name = value,
@@ -143,6 +144,7 @@ class _ActivityScreenState extends State<ActivityScreen>
               key: form,
               child: Column(
                 mainAxisSize: MainAxisSize.min,
+                spacing: 12,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
@@ -158,6 +160,7 @@ class _ActivityScreenState extends State<ActivityScreen>
                   ),
                   Text(l.activityCategory),
                   Wrap(
+                    runSpacing: 8,
                     spacing: 8,
                     children: [
                       for (final row in activityRows(
@@ -173,6 +176,7 @@ class _ActivityScreenState extends State<ActivityScreen>
                   ),
                   Text(l.activityAreas),
                   Wrap(
+                    runSpacing: 8,
                     spacing: 8,
                     children: [
                       for (final row in activityRows(
@@ -228,6 +232,7 @@ class _ActivityScreenState extends State<ActivityScreen>
         .clamp(0, 99999999);
     final locale = Localizations.localeOf(context).toLanguageTag();
     return Card(
+      margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -250,6 +255,7 @@ class _ActivityScreenState extends State<ActivityScreen>
                 Text(
                   '${field['label']}: ${answerLabel(field, (row['answers'] as Map)[field['id']], l)}',
                 ),
+            const SizedBox(height: 12),
             if (ended == null && store.can('entries', 'change'))
               FilledButton.icon(
                 onPressed: store.busy ? null : () => action(() => finish(row)),
@@ -317,6 +323,7 @@ class _ActivityScreenState extends State<ActivityScreen>
       (r) => '${r['name']}'.toLowerCase().contains(search),
     ))
       Card(
+        margin: const EdgeInsets.only(bottom: 12),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -349,6 +356,7 @@ class _ActivityScreenState extends State<ActivityScreen>
                         ),
                   ],
                 ),
+              const SizedBox(height: 12),
               if (!widget.embedded && store.can('entries', 'add'))
                 FilledButton.icon(
                   onPressed: store.busy
@@ -370,6 +378,7 @@ class _ActivityScreenState extends State<ActivityScreen>
     if (!widget.embedded)
       Text(widget.childName, style: Theme.of(context).textTheme.titleMedium),
     Wrap(
+      runSpacing: 8,
       spacing: 8,
       children: [
         for (final item in [
@@ -400,6 +409,7 @@ class _ActivityScreenState extends State<ActivityScreen>
         onChanged: (v) => setState(() => search = v.toLowerCase()),
       ),
       Wrap(
+        runSpacing: 8,
         spacing: 8,
         children: [
           if (store.can('definitions', 'add'))

@@ -19,6 +19,7 @@ Future<void> offerReminders(
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
+        actionsOverflowButtonSpacing: 8,
         title: Text(l.enableReminderTitle),
         content: Text('${l.reminderTiming}\n\n${l.reminderSyncHint}'),
         actions: [

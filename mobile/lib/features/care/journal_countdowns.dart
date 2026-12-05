@@ -113,6 +113,8 @@ class _JournalCountdownsState extends State<JournalCountdowns> {
                     ),
                   if (a.notes.isNotEmpty) Text(a.notes),
                   Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
                     children: [
                       if (editable)
                         TextButton(

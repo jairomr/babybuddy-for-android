@@ -50,6 +50,7 @@ class _JournalTagsState extends State<JournalTags> {
       children: [
         Text(widget.label, style: Theme.of(context).textTheme.titleMedium),
         Wrap(
+          runSpacing: 8,
           spacing: 6,
           children: [
             for (final name in names)
@@ -68,6 +69,7 @@ class _JournalTagsState extends State<JournalTags> {
                 : group.first['category'] as String,
           ),
           Wrap(
+            runSpacing: 8,
             spacing: 6,
             children: [
               for (final s in group)

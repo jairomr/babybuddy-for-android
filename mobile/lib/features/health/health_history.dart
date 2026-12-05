@@ -144,6 +144,8 @@ class _HealthHistoryPanelState extends State<HealthHistoryPanel>
                     if ('${row['notes'] ?? ''}'.isNotEmpty)
                       Text('${row['notes']}'),
                     Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
                       children: [
                         if (row['can_change'] == true)
                           TextButton(
@@ -204,6 +206,7 @@ class _HealthHistoryPanelState extends State<HealthHistoryPanel>
             ),
           ),
         Wrap(
+          runSpacing: 8,
           alignment: WrapAlignment.spaceBetween,
           spacing: 16,
           children: [

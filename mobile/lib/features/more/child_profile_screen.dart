@@ -98,6 +98,7 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
       }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 12,
         children: [
           if (photo != null)
             FutureBuilder<Uint8List?>(

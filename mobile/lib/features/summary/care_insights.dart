@@ -35,6 +35,7 @@ class _InsightCard extends StatelessWidget {
         ),
     ];
     return Card(
+      margin: const EdgeInsets.only(bottom: 12),
       clipBehavior: Clip.antiAlias,
       child: Container(
         decoration: BoxDecoration(

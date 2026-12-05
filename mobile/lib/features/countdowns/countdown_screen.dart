@@ -226,6 +226,7 @@ class _CountdownScreenState extends State<CountdownScreen>
       Localizations.localeOf(context).toLanguageTag(),
     ).add_Hm();
     return Card(
+      margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -314,6 +315,7 @@ class _CountdownScreenState extends State<CountdownScreen>
             CountdownReminderStatus(service: widget.reminders!),
           const SizedBox(height: 16),
           Wrap(
+            runSpacing: 8,
             spacing: 8,
             children: [
               for (final entry in [
@@ -351,11 +353,13 @@ class _CountdownScreenState extends State<CountdownScreen>
                 icon: const Icon(Icons.add),
                 label: Text(l.newCountdownPreset),
               ),
+            const SizedBox(height: 12),
             if (store.presets.isEmpty) Text(l.noCountdownPresets),
             for (final preset in store.presets.where(
               (p) => tab == 1 || p.active,
             ))
               Card(
+                margin: const EdgeInsets.only(bottom: 12),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Column(
@@ -367,7 +371,9 @@ class _CountdownScreenState extends State<CountdownScreen>
                       ),
                       Text(l.countdownDuration(preset.minutes)),
                       if (!preset.active) Text(l.countdownArchived),
+                      const SizedBox(height: 12),
                       Wrap(
+                        runSpacing: 8,
                         spacing: 8,
                         children: [
                           if (store.canStart && preset.active)
@@ -419,6 +425,7 @@ class _CountdownScreenState extends State<CountdownScreen>
               ),
             if (store.page > 1 || store.page * 20 < store.total)
               Wrap(
+                runSpacing: 8,
                 spacing: 8,
                 children: [
                   if (store.page > 1)
@@ -471,6 +478,7 @@ Future<void> editCountdownNotes(
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          spacing: 12,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(item.reason, style: Theme.of(sheet).textTheme.titleLarge),

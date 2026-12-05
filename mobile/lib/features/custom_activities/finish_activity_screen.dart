@@ -152,6 +152,7 @@ class _FinishActivityScreenState extends State<FinishActivityScreen> {
                     if (['boolean', 'choice'].contains(field['kind'])) ...[
                       Text(field['label'] as String),
                       Wrap(
+                        runSpacing: 8,
                         spacing: 8,
                         children: [
                           for (final option

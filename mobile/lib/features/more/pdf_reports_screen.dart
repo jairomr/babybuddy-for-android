@@ -121,6 +121,7 @@ class _PdfReportsScreenState extends State<PdfReportsScreen>
             AbsorbPointer(
               absorbing: store.busy || store.uncertain,
               child: Column(
+                spacing: 12,
                 children: [
                   DropdownButtonFormField<int>(
                     initialValue: days,
@@ -187,6 +188,7 @@ class _PdfReportsScreenState extends State<PdfReportsScreen>
             if ((d['reports'] as List).isEmpty) Text(l.noPdfReports),
             for (final r in d['reports'] as List)
               Card(
+                margin: const EdgeInsets.only(bottom: 12),
                 child: ListTile(
                   title: Text(
                     '${l.reportDays(r['days'] as int)} · ${DateFormat.yMd(locale).format(DateTime.parse(r['end_date']))}',
