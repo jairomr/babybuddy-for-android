@@ -4,8 +4,8 @@
 - [x] Remover faixa e condicionar ícone à fila de operações.
 - [x] Preservar painel, acessibilidade e controles existentes.
 - [x] Validar formatação, análise e regressões no Docker do Jatobá.
-- [ ] Compilar APK.
-- [ ] Publicar e verificar assinatura, checksum e oferta no atualizador.
+- [x] Compilar APK.
+- [x] Publicar e verificar assinatura, checksum e oferta no atualizador.
 - [ ] Conferir visualmente no fluxo normal em Android conectado.
 
 Alteração documental preexistente na feature054 preservada fora desta entrega.
@@ -25,3 +25,22 @@ Container limitado a 4 CPU/8 GiB; caches e chave persistente existentes.
 - Log: artifacts/pending-sync-icon/check.log.
 - Nenhuma jornada visual em Android conectado foi executada nesta validação;
   testes de widgets não substituem essa conferência.
+
+## APK
+
+Build release ARM64 3.5.1+46 aprovado em 152,4s. ApplicationId preservado:
+org.babybuddy.preview.babybuddy_mobile. Certificado SHA256 confirmado:
+6c51ef95bfb598e28ceec1eab2f1b7ee1e4541dd406ceaa7721a67130166a172.
+APK local: artifacts/pending-sync-icon/babybuddy-3.5.1.apk.
+SHA256 igual no Jatobá e após transferência:
+1f5673c8073093674d542177a6e2ba9a903b8eb6998f3361f842657857d56254.
+Fontes publicados em main, commit 1541830.
+
+## Publicação
+
+AppRelease 7 publicado em https://babybuddy.gcl.app.br/, versão 3.5.1+46.
+Download autenticado integral com checksum correspondente ao APK validado.
+Oferta de atualização confirmada para a versão anterior, código 45.
+Endpoint de download: /api/v2/app-releases/7/download/.
+Evidências: platform-published.json e platform-update-check.json na pasta
+artifacts/pending-sync-icon/. Nenhuma mudança ou implantação da API necessária.
