@@ -1527,7 +1527,6 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                         ),
                       ),
                       const SizedBox(height: 24),
-                      if (store.busy) const LinearProgressIndicator(),
                       if (selected == 0 && store.childNames.isNotEmpty)
                         ...home(),
                       if (selected == 2 && store.childNames.isNotEmpty)
@@ -1570,7 +1569,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                           spacing: 8,
                           children: [
                             ChoiceChip(
-                              label: Text(l.todayFilter),
+                              label: Text(l.next30Hours),
                               selected: days == 1,
                               onSelected: (_) => setState(() => days = 1),
                             ),
@@ -1582,11 +1581,17 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                           ],
                         ),
                         const SizedBox(height: 16),
-                        if (store.dosesForDays(days).isEmpty)
+                        if ((days == 1
+                                ? store.medicationForecast()
+                                : store.dosesForDays(days))
+                            .isEmpty)
                           Text(l.noneScheduled),
                         AdaptiveCards(
                           children: [
-                            for (final dose in store.dosesForDays(days))
+                            for (final dose
+                                in (days == 1
+                                    ? store.medicationForecast()
+                                    : store.dosesForDays(days)))
                               DoseCard(
                                 key: ValueKey(dose.id),
                                 dose: dose,

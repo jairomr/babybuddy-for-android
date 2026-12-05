@@ -45,6 +45,22 @@ class NotificationHistoryTest {
         Reminders.clear(app)
         assertTrue(NotificationHistory.list(app, "server|user").isEmpty())
     }
+    @Test fun expiresReadAndUnreadAt72HoursAndPersistsCleanup() {
+        val now = System.currentTimeMillis()
+        val retention = 72L * 60 * 60 * 1000
+        val items = org.json.JSONArray()
+        for ((key, age, read) in listOf(Triple("old", retention + 1, false),
+            Triple("boundary", retention, true), Triple("recent", retention - 60000, false))) {
+            items.put(org.json.JSONObject().put("key", "server|user|$key")
+                .put("title", key).put("body", "Body").put("at", now - age).put("read", read))
+        }
+        val prefs = app.getSharedPreferences("notification_history", 0)
+        prefs.edit().putString("items", items.toString()).commit()
+        assertEquals(listOf("recent"), NotificationHistory.list(app, "server|user").map { it["title"] })
+        assertEquals(1, org.json.JSONArray(prefs.getString("items", "[]")).length())
+        NotificationHistory.record(app, "server|user|new", "new", "Body")
+        assertEquals(2, NotificationHistory.list(app, "server|user").size)
+    }
     @Test fun historyIsBoundedNewestFirstAndScoped() {
         for (i in 1..105) NotificationHistory.record(app, "server|user|$i", "Title $i", "Body")
         val rows = NotificationHistory.list(app, "server|user")

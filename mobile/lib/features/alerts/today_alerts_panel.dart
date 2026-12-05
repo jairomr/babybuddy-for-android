@@ -26,6 +26,7 @@ class _TodayAlertsPanelState extends State<TodayAlertsPanel>
   Timer? timer;
   bool active = true;
   bool wasBusy = false;
+  int dataRevision = 0;
   @override
   void initState() {
     super.initState();
@@ -34,6 +35,7 @@ class _TodayAlertsPanelState extends State<TodayAlertsPanel>
     widget.care.addListener(careChanged);
     final care = widget.care;
     if (care is ApiCareStore) {
+      dataRevision = care.dataRevision;
       alerts = TodayAlertsStore(
         care.api,
         care.childId,
@@ -60,7 +62,12 @@ class _TodayAlertsPanelState extends State<TodayAlertsPanel>
   void careChanged() {
     final busy = widget.care.busy;
     if (busy) alerts?.invalidate();
-    if (wasBusy && !busy) refresh();
+    final care = widget.care;
+    final nextRevision = care is ApiCareStore
+        ? care.dataRevision
+        : dataRevision;
+    if ((wasBusy && !busy) || nextRevision != dataRevision) refresh();
+    dataRevision = nextRevision;
     wasBusy = busy;
     changed();
   }
@@ -172,7 +179,6 @@ class _TodayAlertsPanelState extends State<TodayAlertsPanel>
             ),
             row['key'] as String,
           ),
-        if (loading) const LinearProgressIndicator(),
         if (failure != null)
           Text(
             apiErrorMessage(failure, l),

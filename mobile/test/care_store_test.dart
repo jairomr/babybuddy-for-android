@@ -11,6 +11,32 @@ void main() {
     store = TestCareStore(clock: () => now);
   });
   tearDown(() => store.dispose());
+  test(
+    'forecast crosses midnight and includes 30 hours ahead, scoped to child',
+    () {
+      now = DateTime.utc(2026, 12, 5, 23, 30);
+      store.doses.clear();
+      for (final hours in [0, 24, 29, 30, 31]) {
+        store.doses.add(
+          ScheduledDose(
+            id: '$hours',
+            childId: store.childId,
+            scheduledAt: now.add(Duration(hours: hours)),
+          ),
+        );
+      }
+      store.doses.add(
+        ScheduledDose(id: 'other', childId: 'other', scheduledAt: now),
+      );
+      expect(store.medicationForecast().map((dose) => dose.id), [
+        '0',
+        '24',
+        '29',
+      ]);
+      now = now.add(const Duration(hours: 1));
+      expect(store.medicationForecast().map((dose) => dose.id), contains('30'));
+    },
+  );
   test('repeated starts preserve the original timer', () {
     store.start(CareKind.feeding);
     final start = store.startedAt(CareKind.feeding);

@@ -6,10 +6,15 @@ import org.json.JSONObject
 
 /** Only notifications actually posted by this app; never scheduled future care. */
 object NotificationHistory {
+    private const val RETENTION_MS = 72L * 60 * 60 * 1000
     private fun prefs(c: Context) = c.getSharedPreferences("notification_history", Context.MODE_PRIVATE)
     private fun rows(c: Context): List<JSONObject> {
         val data = JSONArray(prefs(c).getString("items", "[]"))
-        return (0 until data.length()).map { data.getJSONObject(it) }
+        val cutoff = System.currentTimeMillis() - RETENTION_MS
+        val all = (0 until data.length()).map { data.getJSONObject(it) }
+        val retained = all.filter { it.getLong("at") > cutoff }
+        if (retained.size != all.size) save(c, retained)
+        return retained
     }
     private fun save(c: Context, rows: List<JSONObject>) {
         prefs(c).edit().putString("items", JSONArray(rows).toString()).apply()

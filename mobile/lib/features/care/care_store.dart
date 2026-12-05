@@ -136,6 +136,23 @@ abstract class CareStore extends ChangeNotifier {
   String _key(CareKind kind) => '$childId-${kind.name}';
   List<CareEntry> get entries;
   List<ScheduledDose> dosesForDays(int days);
+  List<ScheduledDose> medicationForecast() {
+    final now = clock();
+    final until = now.add(const Duration(hours: 30));
+    // Keep today's records and pending doses visible while extending the forecast.
+    final todayIds = dosesForDays(1).map((dose) => dose.id).toSet();
+    return doses
+        .where(
+          (dose) =>
+              dose.childId == childId &&
+              (todayIds.contains(dose.id) ||
+                  (!dose.scheduledAt.isBefore(now) &&
+                      dose.scheduledAt.isBefore(until))),
+        )
+        .toList()
+      ..sort((a, b) => a.scheduledAt.compareTo(b.scheduledAt));
+  }
+
   FutureOr<void> selectChild(String id);
   CareDraft draft(CareKind kind) =>
       _drafts.putIfAbsent(_key(kind), CareDraft.new);

@@ -77,8 +77,12 @@ class ApiCareStore extends CareStore {
     return _photoRequests.putIfAbsent(id, () => api.picture(path));
   }
 
-  Future<void> _readChildren(Map<String, dynamic> dashboard) async {
+  Future<void> _readChildren(
+    Map<String, dynamic> dashboard, {
+    bool Function()? current,
+  }) async {
     await reminders.updateProfiles(dashboard['children'] as List);
+    if (current != null && !current()) return;
     _children.clear();
     _pictures.clear();
     _birthDates.clear();
@@ -94,6 +98,8 @@ class ApiCareStore extends CareStore {
 
   final Map<CareKind, ({int id, DateTime start})> _active = {};
   bool _busy = false;
+  int _generation = 0;
+  Future<void>? _refresh;
   bool hasMore = false;
   int _page = 1;
   int dataRevision = 0;
@@ -126,6 +132,7 @@ class ApiCareStore extends CareStore {
 
   Future<T> _operation<T>(Future<T> Function() action) async {
     if (_busy) throw const ApiException(429);
+    _generation++;
     _busy = true;
     notifyListeners();
     try {
@@ -244,35 +251,48 @@ class ApiCareStore extends CareStore {
   }
 
   @override
-  Future<void> reload() => _operation(_load);
+  Future<void> reload() {
+    if (_busy) return Future.error(const ApiException(429));
+    return _refresh ??= _load().whenComplete(() {
+      _refresh = null;
+      notifyListeners();
+    });
+  }
+
   Future<void> _load() async {
-    await _readChildren(await api.request('dashboard/'));
-    if (!_children.containsKey(childId)) {
-      childId = _children.keys.firstOrNull ?? '';
-    }
-    if (childId.isEmpty) {
+    final generation = _generation;
+    bool current() => generation == _generation;
+    final dashboard = await api.request('dashboard/');
+    if (!current()) return;
+    final ids = (dashboard['children'] as List).map((row) => '${row['id']}');
+    final selected = ids.contains(childId) ? childId : (ids.firstOrNull ?? '');
+    if (selected.isEmpty) {
+      await _readChildren(dashboard, current: current);
+      if (!current()) return;
+      childId = selected;
       _records.clear();
       doses.clear();
       _active.clear();
+      dataRevision++;
       await reminders.syncQuietly();
       return;
     }
     final history = await api.request(
-      'workspace/history/?child_id=$childId&page=1',
+      'workspace/history/?child_id=$selected&page=1',
     );
     final upcoming = await api.request(
-      'upcoming/?child_id=$childId&dose_days=3',
+      'upcoming/?child_id=$selected&dose_days=3',
     );
     // Sample before subsequent requests: their latency is not clock skew.
     final serverOffset = DateTime.parse(
       upcoming['server_now'] as String,
     ).difference(_deviceClock());
-    final today = await api.request('upcoming/?child_id=$childId&dose_days=1');
+    final today = await api.request('upcoming/?child_id=$selected&dose_days=1');
     final active = <CareKind, ({int id, DateTime start})>{};
     var page = 1;
     while (true) {
       final timers = await api.request(
-        'workspace/resources/timers/?child_id=$childId&page=$page',
+        'workspace/resources/timers/?child_id=$selected&page=$page',
       );
       for (final row in timers['rows'] as List) {
         if (row['active'] != true) continue;
@@ -292,6 +312,10 @@ class ApiCareStore extends CareStore {
       }
       page++;
     }
+    if (!current()) return;
+    await _readChildren(dashboard, current: current);
+    if (!current()) return;
+    childId = selected;
     _todayDoseIds
       ..clear()
       ..addAll((today['doses'] as List).map((d) => d['id'] as String));

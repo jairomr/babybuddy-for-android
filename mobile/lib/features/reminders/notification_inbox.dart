@@ -208,6 +208,7 @@ class NotificationInboxScreen extends StatelessWidget {
                   for (final row in store.items)
                     Card(
                       key: ValueKey(row['key']),
+                      margin: const EdgeInsets.only(bottom: 12),
                       color: row['read'] == true
                           ? null
                           : Theme.of(context).colorScheme.primaryContainer,

@@ -857,3 +857,20 @@ automático. Cliente antigo/sem permissão não pode descartar uma escolha expl�
 Em Ambos, o lado extraído é escolhido; na mamada unilateral, deve ser o oposto.
 Plano/evidências na feature054. Implantação da API e teste no aparelho são estados
 separados da implementação, testes HTTP e compilação do APK.
+
+## Histórico de notificações e previsão — feature055
+
+Histórico local Android conserva notificações por menos de72h desde a emissão,
+lidas ou não; limpeza persistida ao consultar/gravar, com contador correspondente.
+Cartões separados por12dp. Remédios usa Próximas30horas pelo relógio do servidor,
+preservando também registros do dia e filtro de três dias, sem alterar alarmes,
+API ou confirmação de doses. Plano/evidências na feature055; validação visual
+no fluxo Android conectado deve ser registrada separadamente dos testes/build.
+
+## Sincronização silenciosa — feature056
+
+Remover as barras da tela Hoje e não bloquear controles durante reload por eventos.
+API/app já usam SSE em care-events; não foi implementado WebSocket. Leituras são
+agrupadas e resultados antigos descartados após ação/troca de criança. Gravações
+mantêm busy para impedir duplicação. Alertas acompanham dataRevision. Evidências
+em .spec/features/056-quiet-live-sync/; teste físico continua separado.
