@@ -7,7 +7,9 @@ assadura opcional leve, moderada ou intensa em cada troca.
 Estado: implementação autorizada em 05/12/2026, incluindo a API no projeto irmão
 (feature058 do backend). Referência definida pelo usuário: média dos mínimos e média
 dos máximos das tabelas consultadas, por tamanho. Implementado e validado automaticamente; APK de homologação 3.6.0+48.
-Publicação, implantação e validação física permanecem pendentes.
+API 3.5.0 implantada e APK 3.6.0+48 publicado no atualizador em 05/12/2026;
+contrato ativo, leitura do banco, download e oferta de atualização conferidos.
+Validação física permanece pendente.
 
 ## Resumo
 

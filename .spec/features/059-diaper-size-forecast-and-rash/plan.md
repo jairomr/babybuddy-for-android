@@ -16,4 +16,6 @@
 
 Método, tabela consolidada e fontes em
 [backend feature058](../../../../babybuddy/.spec/features/058-diaper-size-forecast-and-rash/spec.md).
-Publicação e implantação não integram esta implementação.
+Publicação e implantação foram autorizadas posteriormente em 05/12/2026:
+implantar API 3.5.0 e conferir o contrato antes de publicar APK 3.6.0+48
+no atualizador da plataforma. Verificar assinatura, download e oferta da atualização.

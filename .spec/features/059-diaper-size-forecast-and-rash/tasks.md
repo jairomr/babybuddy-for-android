@@ -82,12 +82,44 @@ nativos em native-tests/. Containers e redes de teste removidos após a execuç�
 
 Fonte base Android b03d78ae64de64c307a4c1ef6bead4572fade238 e backend
 8b61000ddd2a900242d51e66361bacfd0392190c, acrescidos do diff desta implementação.
-Alterações preexistentes de documentação preservadas. Nenhum commit, publicação,
-implantação ou gravação no banco da família nesta entrega. Para usar os campos
-novos, implantar a API com a migração core.0062 antes de distribuir o APK.
+Alterações preexistentes de documentação preservadas. Na homologação inicial,
+ainda não havia commit, publicação ou implantação; nenhuma gravação de cuidados
+foi feita no banco da família. A publicação posterior está registrada abaixo.
 
 Comandos reproduzíveis e logs estão em artifacts/diaper-size-rash/:
 backend-check.sh, android-check.sh, contract-build.sh, backend-final.log,
 android-final.log e contract-build.log. android-final.log contém a suíte completa
 aprovada e uma primeira falha de expectativa de idioma no contrato; os três
 contratos finais aprovados e a compilação estão em contract-build.log.
+
+## Publicação autorizada — 05/12/2026
+
+- Android em main: `77daff89eb352e2d408b3a50da045bd4faf3be72`.
+- API em master/tag v3.5.0: `9b9d0cd6107c5620a9f43f8584a6c2fa3da14d3f`.
+- Suíte completa backend no Docker Jatobá: lint aprovado, 1.198 testes com cinco
+  condicionais ignorados e um teste isolado aprovado. Log: api-release-check.log.
+- Container Release [47574690360](https://github.com/jairomr/babybuddy/actions/runs/47574690360)
+  concluiu image/deploy com sucesso. Imagem ghcr.io/jairomr/babybuddy:3.5.0,
+  digest `sha256:2a8c9147bd96d1ab8c73ffc84632d1a4aa120974eb7d6845e14f8f0058887747`.
+- Após um 502 transitório durante a troca, servidor respondeu health ok, opções
+  vazio/mild/moderate/severe, size_forecast e leitura do histórico de fraldas.
+  Verificação somente leitura dos cuidados; migração core.0062 compatível com o banco.
+- APK 3.6.0+48 publicado como release 9 às 22:07:43 UTC (19:07:43 em Brasília).
+  Download autenticado `/api/v2/app-releases/9/download/`, 45.783.875 bytes,
+  SHA256 idêntico ao APK homologado e certificado preservado.
+- `/api/v2/app-updates/` consultado como versão 47 e certificado existente
+  oferece release 9. Respostas em platform-published.json, platform-update-check.json
+  e api-live-verification.json dentro de artifacts/diaper-size-rash/.
+- GitHub Flutter Releases 47574284059: validate/Windows/iOS aprovados. Build
+  Android adicional falhou por ausência de ANDROID_KEYSTORE_BASE64; o artefato
+  publicado é o APK assinado e validado no Jatobá. Nenhuma chave foi substituída.
+- CI legado 47574284089 falhou ao instalar o pacote SDK obsoleto `tools`.
+  Esse pipeline não produziu o APK Flutter publicado.
+- CI inicial backend apontou apenas formatação de um teste no Python 3.14;
+  commit `852d6bf0` corrigiu os mocks, sem alterar código de produção/tag.
+
+Publicação concluída; validação física no fluxo Android conectado segue pendente.
+
+Matriz corrigida [47574890082](https://github.com/jairomr/babybuddy/actions/runs/47574890082):
+testes, lint e envio de cobertura aprovados em Python 3.11, 3.12, 3.13 e 3.14,
+no commit `852d6bf0242733a7a7fa6de6e87f5648a272119e`.

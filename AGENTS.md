@@ -908,6 +908,8 @@ por tamanho. Não alterar automaticamente tamanho ativo ou estoque.
 Implementado no app e na API (backend feature058, migração core.0062).
 APK 3.6.0+48 ARM64 compilado com assinatura preservada no Docker Jatobá:
 303 testes Flutter, 32 nativos e 3 contratos HTTP aprovados; backend validado em
-SQLite/PostgreSQL, cobertura unitária 100% no escopo alterado. Sem publicação
-ou implantação nesta entrega. Validação física conectada permanece pendente.
+SQLite/PostgreSQL, cobertura unitária 100% no escopo alterado. API 3.5.0 implantada
+e APK 3.6.0+48 publicado no atualizador em 05/12/2026 (release 9). Contrato ativo,
+leitura do banco, download com hash idêntico e oferta de atualização conferidos.
+Validação física conectada permanece pendente.
 Evidências na feature059 do app e feature058 do backend.
