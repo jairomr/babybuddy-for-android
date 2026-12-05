@@ -13,7 +13,10 @@ class WidgetAction {
   final DateTime Function() _deviceClock;
   DateTime? savedAt;
   Future<Map<String, dynamic>> execute(Map<String, dynamic> target) async {
-    if (!await api.session() ||
+    await api.enableOffline();
+    final local = api.offline;
+    if (local != null) await local.synchronize(probe: true);
+    if ((local == null ? !await api.session() : local.authenticationRequired) ||
         '${api.base}|${api.username}' != target['scope']) {
       throw const ApiException(401);
     }
@@ -28,6 +31,24 @@ class WidgetAction {
     );
     final action = target['operation'];
     Map<String, dynamic>? records;
+    final pendingKey = target['pendingOperationKey'] as String?;
+    final pendingOperation = pendingKey == null
+        ? null
+        : await local?.database.findOperation(pendingKey);
+    final delivery = <String, dynamic>{};
+    if (pendingOperation != null) {
+      if ([
+        'failed',
+        'conflict',
+        'authentication',
+      ].contains(pendingOperation['state'])) {
+        throw ApiException(pendingOperation['error'] as int? ?? 409);
+      }
+      delivery['pending'] = pendingOperation['state'] != 'confirmed';
+      if (target['action'] == 'diaper') {
+        delivery['saved'] = pendingOperation['state'] == 'confirmed';
+      }
+    }
     if (action == 'refresh') {
       final upcoming = await api.request(
         'upcoming/?child_id=$child&dose_days=1',
@@ -38,7 +59,9 @@ class WidgetAction {
         DateTime.parse(upcoming['server_now'] as String),
         profile,
       );
-      if (target['action'] == 'diaper') return {'records': records};
+      if (target['action'] == 'diaper') {
+        return {'records': records, ...delivery};
+      }
     }
     if (action == 'start' || action == 'refresh') {
       var page = 1;
@@ -57,6 +80,7 @@ class WidgetAction {
                 'startedAt': status['start_at'],
                 'timerId': row['id'],
                 'records': records,
+                ...delivery,
               };
             }
           }
@@ -66,12 +90,15 @@ class WidgetAction {
         }
         page++;
       }
-      if (action == 'refresh') return {'startedAt': null, 'records': records};
+      if (action == 'refresh') {
+        return {'startedAt': null, 'records': records, ...delivery};
+      }
       final upcoming = await api.request(
         'upcoming/?child_id=$child&dose_days=1',
       );
-      final result = await api.request(
+      final result = await api.saveOperation(
         'workspace/resources/timers/',
+        target['operationKey'] as String?,
         form: {
           'values': jsonEncode({
             'child': int.parse(child),
@@ -81,7 +108,11 @@ class WidgetAction {
         },
       );
       // The create response confirms the write; no retry if the later read fails.
-      return {'startedAt': upcoming['server_now'], 'timerId': result['id']};
+      return {
+        'startedAt': upcoming['server_now'],
+        'timerId': result['id'],
+        'pending': result['_pending'] == true,
+      };
     }
     if (action != 'saveDiaper') throw ArgumentError.value(action);
     final wet = target['wet'] == true;
@@ -125,13 +156,15 @@ class WidgetAction {
       if (values.containsKey('rash_cream'))
         'rash_cream': target['rashCream'] == true,
     });
-    await api.request(
+    final saved = await api.saveOperation(
       'workspace/resources/changes/',
+      target['operationKey'] as String?,
       form: {'values': jsonEncode(values)},
     );
     savedAt = DateTime.parse(values['time'] as String);
     return {
       'saved': true,
+      'pending': saved['_pending'] == true,
       'records': {
         'observedAt': savedAt!.millisecondsSinceEpoch,
         'diaperLast': savedAt!.millisecondsSinceEpoch,

@@ -130,7 +130,9 @@ class _DoseCardState extends State<DoseCard> {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             const SizedBox(height: 16),
-            if (dose.skippedAt != null)
+            if (dose.pending)
+              Text(l.offlinePending)
+            else if (dose.skippedAt != null)
               Text(
                 l.doseNotGiven,
                 style: Theme.of(context).textTheme.titleSmall,

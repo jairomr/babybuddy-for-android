@@ -309,7 +309,11 @@ class _EventsScreenState extends State<EventsScreen>
                           ? Icons.medication_outlined
                           : Icons.event_outlined,
                     ),
-                    title: Text(row.title),
+                    title: Text(
+                      row.pending
+                          ? '${row.title} · ${l.offlinePending}'
+                          : row.title,
+                    ),
                     subtitle: Text(
                       '${DateFormat.MMMEd(locale).add_Hm().format(row.at)}${row.end == null ? '' : ' — ${DateFormat.MMMd(locale).add_Hm().format(row.end!)}'}\n${row.detail}${row.skipped
                           ? '\n${l.doseNotGiven}'

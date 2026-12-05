@@ -3,6 +3,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+import '../offline/offline_client.dart';
+import '../offline/offline_database.dart';
 
 class ApiUpload {
   const ApiUpload({required this.path, required this.name, required this.size});
@@ -43,6 +45,10 @@ class BabyBuddyApi {
   String csrf = '';
   String language = 'pt-br';
   String? username;
+  int? userId;
+  int offlineSyncVersion = 0;
+  bool _sessionValidated = false;
+  OfflineClient? offline;
   bool supportsCareEvents = false;
 
   static Uri normalizeAddress(String address) {
@@ -61,9 +67,15 @@ class BabyBuddyApi {
 
   Map<String, dynamic> exportSession() => {
     'address': base.toString(),
+    'username': username,
+    'user_id': userId,
+    'offline_sync_version': offlineSyncVersion,
     'cookies': _cookies.values.map((c) => c.toString()).toList(),
   };
   void importSession(Map<String, dynamic> value) {
+    username = value['username'] as String?;
+    userId = value['user_id'] as int?;
+    offlineSyncVersion = value['offline_sync_version'] as int? ?? 0;
     for (final raw in (value['cookies'] as List? ?? [])) {
       final cookie = Cookie.fromSetCookieValue(raw as String);
       _cookies[cookie.name] = cookie;
@@ -71,6 +83,27 @@ class BabyBuddyApi {
   }
 
   Future<Uint8List?> picture(String path) async {
+    final local = offline;
+    if (local?.authenticationRequired == true) return null;
+    if (local?.disconnected == true) {
+      return (await local!.cachedFile(path))?.readAsBytes();
+    }
+    final bytes = await _pictureDirect(path);
+    if (bytes != null && local != null) {
+      final temporary = File(
+        '${local.database.db.path}.${operationKey()}.image',
+      );
+      try {
+        await temporary.writeAsBytes(bytes, flush: true);
+        await local.cacheFile(path, temporary);
+      } finally {
+        if (await temporary.exists()) await temporary.delete();
+      }
+    }
+    return bytes;
+  }
+
+  Future<Uint8List?> _pictureDirect(String path) async {
     try {
       final uri = base.resolve(path);
       final sameOrigin = uri.origin == base.origin;
@@ -117,6 +150,64 @@ class BabyBuddyApi {
     Map<String, dynamic>? json,
     Map<String, String>? form,
   }) async {
+    final local = offline;
+    if (local == null ||
+        path.startsWith('session/') ||
+        path.startsWith('offline/')) {
+      return requestDirect(path, json: json, form: form);
+    }
+    return json == null && form == null
+        ? local.read(path)
+        : local.write(path, json: json, form: form);
+  }
+
+  Future<void> enableOffline({
+    bool disconnected = false,
+    String? databasePath,
+  }) async {
+    if (offline != null || userId == null || offlineSyncVersion < 1) return;
+    final database = await OfflineDatabase.open(
+      '${base.toString()}|$userId',
+      path: databasePath,
+    );
+    final local = OfflineClient(this, database)..disconnected = disconnected;
+    await local.initialize();
+    if (_sessionValidated && !disconnected) await local.authenticated();
+    offline = local;
+  }
+
+  Future<Map<String, dynamic>> saveOperation(
+    String path,
+    String? intentKey, {
+    Map<String, dynamic>? json,
+    Map<String, String>? form,
+  }) => offline == null
+      ? request(path, json: json, form: form)
+      : offline!.write(path, json: json, form: form, intentKey: intentKey);
+
+  Future<Map<String, dynamic>> saveMultipartOperation(
+    String path,
+    String? intentKey, {
+    required Map<String, List<String>> fields,
+    required List<ApiUpload> files,
+    String fileField = 'attachments',
+  }) => offline == null
+      ? multipart(path, fields: fields, files: files, fileField: fileField)
+      : offline!.write(
+          path,
+          fields: fields,
+          files: files,
+          fileField: fileField,
+          intentKey: intentKey,
+        );
+
+  Future<Map<String, dynamic>> requestDirect(
+    String path, {
+    Map<String, dynamic>? json,
+    Map<String, String>? form,
+    String? operationKey,
+    String? baseRevision,
+  }) async {
     final write = json != null || form != null;
     try {
       final uri = base.resolve('api/v2/$path');
@@ -127,6 +218,12 @@ class BabyBuddyApi {
       req.followRedirects = false;
       req.headers.set(HttpHeaders.acceptHeader, 'application/json');
       req.headers.set(HttpHeaders.acceptLanguageHeader, language);
+      if (operationKey != null) {
+        req.headers.set('X-Operation-Key', operationKey);
+      }
+      if (baseRevision != null) {
+        req.headers.set('X-Base-Revision', baseRevision);
+      }
       for (final cookie in _cookies.values) {
         if ((!cookie.secure || uri.scheme == 'https') &&
             (cookie.expires == null ||
@@ -271,6 +368,25 @@ class BabyBuddyApi {
     required List<ApiUpload> files,
     String fileField = 'attachments',
   }) async {
+    final local = offline;
+    return local == null
+        ? multipartDirect(
+            path,
+            fields: fields,
+            files: files,
+            fileField: fileField,
+          )
+        : local.write(path, fields: fields, files: files, fileField: fileField);
+  }
+
+  Future<Map<String, dynamic>> multipartDirect(
+    String path, {
+    required Map<String, List<String>> fields,
+    required List<ApiUpload> files,
+    String fileField = 'attachments',
+    String? operationKey,
+    String? baseRevision,
+  }) async {
     if (files.length > 20 ||
         files.fold<int>(0, (total, file) => total + file.size) > 90000000) {
       throw const ApiException(422);
@@ -311,6 +427,12 @@ class BabyBuddyApi {
       }
       req = await _client.postUrl(uri);
       _authorize(req, uri);
+      if (operationKey != null) {
+        req.headers.set('X-Operation-Key', operationKey);
+      }
+      if (baseRevision != null) {
+        req.headers.set('X-Base-Revision', baseRevision);
+      }
       req.headers.set('X-CSRFToken', csrf);
       req.headers.set('Origin', base.origin);
       req.headers.set('Referer', base.toString());
@@ -360,6 +482,50 @@ class BabyBuddyApi {
     String path,
     String destination, {
     int maxBytes = 25 * 1024 * 1024,
+    void Function(int)? onProgress,
+  }) async {
+    final local = offline;
+    // Installers can exceed the attachment limit and have their own checksum flow.
+    final cacheable = local != null && maxBytes <= 25 * 1024 * 1024;
+    if (local?.authenticationRequired == true) throw const ApiException(401);
+    if (cacheable && (local.disconnected || path.startsWith('/offline/'))) {
+      final cached = await local.cachedFile(path);
+      if (cached == null) throw const ApiException(460);
+      if (await cached.length() > maxBytes) throw const ApiException(413);
+      await cached.copy(destination);
+      return;
+    }
+    try {
+      await _downloadAttachmentDirect(
+        path,
+        destination,
+        maxBytes: maxBytes,
+        onProgress: onProgress,
+      );
+      if (cacheable) await local.cacheFile(path, File(destination));
+    } on HandshakeException {
+      throw const ApiException(495);
+    } catch (error) {
+      if (cacheable &&
+          (error is SocketException ||
+              error is TimeoutException ||
+              (error is ApiException && OfflineClient.transient(error)))) {
+        local.disconnected = true;
+        local.changed();
+        final cached = await local.cachedFile(path);
+        if (cached != null && await cached.length() <= maxBytes) {
+          await cached.copy(destination);
+          return;
+        }
+      }
+      rethrow;
+    }
+  }
+
+  Future<void> _downloadAttachmentDirect(
+    String path,
+    String destination, {
+    required int maxBytes,
     void Function(int)? onProgress,
   }) async {
     final uri = base.resolve(path);
@@ -428,6 +594,9 @@ class BabyBuddyApi {
     supportsCareEvents = data['care_events_supported'] == true;
     csrf = data['csrf_token'] as String;
     username = data['username'] as String?;
+    userId = data['user_id'] as int?;
+    offlineSyncVersion = data['offline_sync_version'] as int? ?? 0;
+    _sessionValidated = username != null;
     return username != null;
   }
 
@@ -467,6 +636,9 @@ class BabyBuddyApi {
   }
 
   void close() {
+    final local = offline;
+    offline = null;
+    if (local != null) unawaited(local.shutdown());
     for (final client in _eventClients) {
       client.close(force: true);
     }

@@ -848,7 +848,7 @@ Inspeção visual do app Android conectado permanece pendente.
 
 ## Extração durante a amamentação — feature054
 
-Usuário autorizou em05/12/2026 implementar no app e no projeto irmão (backend
+Usuário autorizou em 05/12/2026 implementar no app e no projeto irmão (backend
 feature056). Opção Extração no outro peito: lado, ativa/passiva e quantidade mL,
 sem somar à ingestão. API salva mamada/extração/tags/consumo de timer atomicamente.
 Sem timer específico de extração, registrar quantidade no fim da mamada, sem
@@ -874,3 +874,14 @@ API/app já usam SSE em care-events; não foi implementado WebSocket. Leituras s
 agrupadas e resultados antigos descartados após ação/troca de criança. Gravações
 mantêm busy para impedir duplicação. Alertas acompanham dataRevision. Evidências
 em .spec/features/056-quiet-live-sync/; teste físico continua separado.
+
+## Consulta e registro offline — feature057
+
+Usuário confirmou consulta e registro offline em 05/12/2026 e autorizou incluir
+as alterações necessárias na API do projeto irmão. Depois, autorizou publicar
+a nova API e o app em 05/12/2026.
+Persistir registros no aparelho e sincronizar com identificação durável para
+impedir duplicação; preservar horários, contas, crianças e mecânica dos cuidados.
+Estado local pendente não equivale à confirmação do servidor. Plano e evidências
+em .spec/features/057-offline-care/. Implementação app/API e homologação
+automatizada registradas; implantação da API e validação física permanecem pendentes.

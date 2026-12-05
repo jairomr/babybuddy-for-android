@@ -61,6 +61,30 @@ class CareWidgetsTest {
         CareWidgets.click(app, id, "saveDiaper")
         assertNull(shadowOf(app).nextStartedService)
     }
+    @Test fun pendingOfflineSaveKeepsOneIntentAndPreventsAnotherSubmission() {
+        val id = shadowOf(android.appwidget.AppWidgetManager.getInstance(app)).createWidget(CareWidgetProvider::class.java, R.layout.care_widget)
+        saveWidget(id)
+        CareWidgets.click(app, id, "wet")
+        CareWidgets.click(app, id, "saveDiaper")
+        val work = JSONObject(shadowOf(app).nextStartedService.getStringExtra("target")!!)
+        assertNotNull(java.util.UUID.fromString(work.getString("operationKey")))
+        CareWidgets.complete(app, work, JSONObject().put("saved", true).put("pending", true), false, false)
+        CareWidgets.click(app, id, "saveDiaper")
+        assertNull(shadowOf(app).nextStartedService)
+        val root = shadowOf(android.appwidget.AppWidgetManager.getInstance(app)).getViewFor(id)
+        assertEquals(app.getString(R.string.widget_pending), root.findViewById<android.widget.TextView>(R.id.widget_status).text.toString())
+    }
+    @Test fun pendingFeedingStartKeepsTheStopShortcutEnabled() {
+        val manager = shadowOf(android.appwidget.AppWidgetManager.getInstance(app))
+        val id = manager.createWidget(CareWidgetProvider::class.java, R.layout.care_widget)
+        CareWidgets.save(app, id, target().put("action", "feeding"))
+        shadowOf(app).nextStartedService
+        val work = target().put("action", "feeding").put("widgetId", id)
+        CareWidgets.complete(app, work, JSONObject().put("startedAt", "2026-12-05T12:00:00Z").put("pending", true), false, false)
+        val root = manager.getViewFor(id)
+        assertTrue(root.findViewById<android.widget.Button>(R.id.widget_submit).isEnabled)
+        assertEquals(android.view.View.VISIBLE, root.findViewById<android.view.View>(R.id.widget_submit_wrap).visibility)
+    }
     @Test fun unknownResultDoesNotAutomaticallyRetry() {
         val id = shadowOf(android.appwidget.AppWidgetManager.getInstance(app)).createWidget(CareWidgetProvider::class.java, R.layout.care_widget)
         saveWidget(id)

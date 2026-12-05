@@ -149,8 +149,9 @@ class ActivityStore extends ChangeNotifier {
             'started_at': now.toUtc().toIso8601String(),
           };
       await storage.write(key, payload);
-      final saved = await api.request(
+      final saved = await api.saveOperation(
         'custom-activities/start/',
+        payload['request_id'] as String,
         json: payload,
       );
       await _clear(key);

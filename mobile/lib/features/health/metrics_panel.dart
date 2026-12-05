@@ -64,7 +64,13 @@ class _MetricsPanelState extends State<MetricsPanel>
     );
     if (saved == true && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.savedOnServer)),
+        SnackBar(
+          content: Text(
+            care.hasPendingWrites
+                ? AppLocalizations.of(context)!.offlineSaved
+                : AppLocalizations.of(context)!.savedOnServer,
+          ),
+        ),
       );
       await store.reload();
       try {

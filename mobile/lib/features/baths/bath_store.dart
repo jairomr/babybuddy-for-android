@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../core/offline/offline_database.dart';
 import 'package:flutter/foundation.dart';
 import '../../core/network/babybuddy_api.dart';
 import '../session/session_storage.dart';
@@ -16,6 +17,7 @@ class BathStore extends ChangeNotifier {
   final DateTime Function() clock;
   String get draftKey => 'bath:${api.base}:${api.username}:$childId';
   String notes = '';
+  String? intentKey;
   DateTime? occurredAt, latestAt;
   Duration offset = Duration.zero;
   DateTime get now => clock().add(offset);
@@ -52,6 +54,7 @@ class BathStore extends ChangeNotifier {
       canAdd = bath?['can_add'] == true;
       canView = bath?['can_view'] == true;
       final saved = await storage.read(draftKey);
+      intentKey = saved?['operation_key'] as String?;
       notes = saved?['notes'] as String? ?? '';
       occurredAt = DateTime.tryParse(saved?['time'] as String? ?? '');
       uncertain = saved?['uncertain'] == true;
@@ -100,6 +103,7 @@ class BathStore extends ChangeNotifier {
 
   Future<void> persist() {
     final snapshot = {
+      'operation_key': intentKey,
       'notes': notes,
       'time': occurredAt?.toUtc().toIso8601String(),
       'uncertain': uncertain,
@@ -136,11 +140,13 @@ class BathStore extends ChangeNotifier {
         throw const ApiException(422);
       }
       await _writes;
+      if (api.offline != null) intentKey ??= operationKey();
       // Persist the uncertain marker before sending: app termination must not invite a duplicate.
       uncertain = true;
       await persist();
-      await api.request(
+      await api.saveOperation(
         'workspace/resources/baths/',
+        intentKey,
         form: {
           'values': jsonEncode({
             'child': int.parse(childId),
@@ -150,6 +156,7 @@ class BathStore extends ChangeNotifier {
         },
       );
       notes = '';
+      intentKey = null;
       occurredAt = now;
       uncertain = false;
       try {

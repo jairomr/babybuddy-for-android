@@ -18,7 +18,11 @@ List<Map<String, dynamic>> reminderPlan(
   for (final kind in ['events', 'doses']) {
     for (final raw in agenda[kind] as List) {
       final row = raw as Map<String, dynamic>;
-      if (row['taken_at'] != null || row['status'] == 'skipped') continue;
+      if (row['taken_at'] != null ||
+          row['status'] == 'skipped' ||
+          (kind == 'doses' && row['_pending'] == true)) {
+        continue;
+      }
       final at = DateTime.parse(row['at'] as String);
       if (!at.isAfter(serverNow)) continue;
       final due = at.subtract(Duration(minutes: kind == 'events' ? 15 : 0));

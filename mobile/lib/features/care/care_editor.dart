@@ -382,7 +382,13 @@ class _CareEditorState extends State<CareEditor> {
                           if (!context.mounted) return;
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text(l.savedOnServer)),
+                            SnackBar(
+                              content: Text(
+                                widget.store.hasPendingWrites
+                                    ? l.offlineSaved
+                                    : l.savedOnServer,
+                              ),
+                            ),
                           );
                         } catch (e) {
                           if (mounted) {

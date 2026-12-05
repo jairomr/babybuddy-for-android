@@ -180,6 +180,7 @@ void main() {
             'taken_at': now.toIso8601String(),
           },
           eventFixture(id: 'past', at: now),
+          {...eventFixture(id: 'offline', at: later), '_pending': true},
         ],
       };
       final plan = reminderPlan(

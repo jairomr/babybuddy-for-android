@@ -1,4 +1,6 @@
 import '../more/child_profile_screen.dart';
+import '../../core/offline/offline_status.dart';
+import '../../core/offline/offline_projection.dart';
 import '../more/diaper_inventory_screen.dart';
 import '../more/pdf_reports_screen.dart';
 import '../health/health_editor.dart';
@@ -138,6 +140,12 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
         final remote = store;
         if (remote is ApiCareStore) remote.reminders.syncQuietly();
       }
+      if (ticker!.tick % 30 == 0 &&
+          mounted &&
+          !store.busy &&
+          WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+        unawaited(syncOffline());
+      }
     });
   }
 
@@ -155,6 +163,21 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     if (mounted) {
       setState(() {});
       syncWidgets();
+    }
+  }
+
+  Future<void> syncOffline() async {
+    final care = store;
+    if (care is! ApiCareStore || care.api.offline == null || care.busy) return;
+    try {
+      await care.api.offline!.synchronize(probe: true);
+      if (mounted &&
+          !care.api.offline!.disconnected &&
+          !care.api.offline!.authenticationRequired) {
+        await care.reload();
+      }
+    } on ApiException {
+      /* The persistent status exposes connection failures. */
     }
   }
 
@@ -321,6 +344,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     }
     if (state == AppLifecycleState.resumed && !store.busy) {
       widgetLaunchFailed = false;
+      unawaited(syncOffline());
       run(store.reload);
       handleWidgetLaunch();
     } else if (state == AppLifecycleState.inactive) {
@@ -335,9 +359,13 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     try {
       await action();
       if (saved && mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l.savedOnServer)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              store.hasPendingWrites ? l.offlineSaved : l.savedOnServer,
+            ),
+          ),
+        );
       }
     } catch (error) {
       if (mounted) {
@@ -970,6 +998,7 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                     ),
                     if (details.isNotEmpty) Text(details.join(' · ')),
                     if (entry.notes.isNotEmpty) Text(entry.notes),
+                    if (entry.pending) Text(l.offlinePending),
                     if (entry.tags.isNotEmpty)
                       Wrap(
                         runSpacing: 8,
@@ -1049,7 +1078,9 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
                             },
                             child: Text(l.editRecord),
                           ),
-                        if (entry.webRecordId != null)
+                        if (entry.webRecordId != null &&
+                            !entry.pending &&
+                            !entry.webRecordId!.contains(':-'))
                           TextButton.icon(
                             onPressed: () =>
                                 openPlatform(recordId: entry.webRecordId),
@@ -1287,6 +1318,34 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
     ];
     return Scaffold(
       appBar: AppBar(
+        bottom:
+            store is ApiCareStore && (store as ApiCareStore).api.offline != null
+            ? PreferredSize(
+                preferredSize: const Size.fromHeight(48),
+                child: OfflineStatus(
+                  client: (store as ApiCareStore).api.offline!,
+                  onSync: syncOffline,
+                  onEdit: (operation) async {
+                    final path = operation['path'] as String;
+                    final parts = path.split('/');
+                    final values = operationValues(operation);
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => JournalRecordEditor(
+                          api: (store as ApiCareStore).api,
+                          resource: parts[2],
+                          id: int.tryParse(parts[3]),
+                          child: '${values['child'] ?? store.childId}',
+                          title: offlineOperationTitle(path, l),
+                          offlineOperationId: operation['id'] as int,
+                        ),
+                      ),
+                    );
+                    if (mounted) await run(store.reload);
+                  },
+                ),
+              )
+            : null,
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         centerTitle: true,
         leading: Builder(

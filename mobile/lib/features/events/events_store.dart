@@ -11,11 +11,12 @@ class CalendarEntry {
           ? null
           : DateTime.parse(row['end'] as String).toLocal(),
       taken = row['taken_at'] != null,
-      skipped = row['status'] == 'skipped';
+      skipped = row['status'] == 'skipped',
+      pending = row['_pending'] == true;
   final String id, title, detail;
   final DateTime at;
   final DateTime? end;
-  final bool medication, taken, skipped;
+  final bool medication, taken, skipped, pending;
 }
 
 class EventsStore {

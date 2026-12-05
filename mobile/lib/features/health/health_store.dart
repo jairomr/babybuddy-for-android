@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../core/offline/offline_database.dart';
 import 'package:flutter/foundation.dart';
 import '../../core/network/babybuddy_api.dart';
 import '../../core/network/care_records.dart';
@@ -71,6 +72,7 @@ class HealthCatalog extends ChangeNotifier {
 
 /// New records and individual edits keep independent drafts.
 class HealthRecordStore extends ChangeNotifier {
+  String? intentKey;
   HealthRecordStore(
     this.api,
     this.childId,
@@ -159,6 +161,7 @@ class HealthRecordStore extends ChangeNotifier {
         }
         final saved = await storage.read(draftKey);
         if (saved != null) {
+          intentKey = saved['operation_key'] as String?;
           final draft = Map<String, dynamic>.from(
             saved['values'] as Map? ?? {},
           );
@@ -187,6 +190,7 @@ class HealthRecordStore extends ChangeNotifier {
 
   Future<void> persist() {
     final snapshot = {
+      'operation_key': intentKey,
       'values': Map<String, dynamic>.from(recordId == null ? values : changes),
       'uncertain': uncertain,
       if (recordId != null)
@@ -322,7 +326,15 @@ class HealthRecordStore extends ChangeNotifier {
       }
       payload['child'] = int.parse(childId);
       sent = true;
-      await api.request(recordPath, form: {'values': jsonEncode(payload)});
+      if (api.offline != null) {
+        intentKey ??= operationKey();
+        await persist();
+      }
+      await api.saveOperation(
+        recordPath,
+        intentKey,
+        form: {'values': jsonEncode(payload)},
+      );
       // Keep pending on disk if deletion fails: never resurrect a confirmed draft as retryable.
       try {
         await storage.delete(draftKey);

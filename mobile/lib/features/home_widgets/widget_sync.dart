@@ -18,6 +18,8 @@ Future<void> runWidgetSync() async {
       ..importSession(saved);
     api = client;
     if (!await client.session()) throw const CareSessionExpired();
+    await client.enableOffline();
+    await client.offline?.synchronize(probe: true);
     Future<void> refresh() async {
       final config = await channel.invokeMapMethod<String, dynamic>('targets');
       if (config == null) throw const CareSessionExpired();

@@ -98,6 +98,7 @@ class TodayAlertsStore extends ChangeNotifier {
             signature: row['signature'] as String,
             canConfirm: row['can_confirm'] == true,
             canSkip: row['can_skip'] == true,
+            pending: row['_pending'] == true,
             asNeeded: row['as_needed'] == true,
             unscheduled: row['unscheduled'] == true,
             skippedAt: row['skipped_at'] == null

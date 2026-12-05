@@ -144,10 +144,12 @@ object CareWidgets {
         }.distinct()
     }
     private fun timerKey(target: JSONObject) = "timer:" + target.optString("scope") + ":" + target.optString("child")
-    fun setBusy(context: Context, target: JSONObject, busy: Boolean) {
+    fun setBusy(context: Context, target: JSONObject, busy: Boolean): Boolean {
         advance(context)
-        prefs(context).edit().putLong("busy", if (busy) System.currentTimeMillis() else 0).putString("activeWork", if (busy) target.toString() else "{}").apply()
+        // Persist the operation key before starting a background writer.
+        val persisted = prefs(context).edit().putLong("busy", if (busy) System.currentTimeMillis() else 0).putString("activeWork", if (busy) target.toString() else "{}").commit()
         updateAll(context)
+        return persisted
     }
     fun complete(context: Context, target: JSONObject, result: JSONObject?, uncertain: Boolean, login: Boolean) {
         if (!allowed(context, target)) {
@@ -161,7 +163,9 @@ object CareWidgets {
         val state = state(context, id)
         if (result != null) {
             result.optJSONObject("records")?.let { mergeRecords(context, target, it) }
-            state.put("status", if (result.optBoolean("saved")) "saved" else "")
+            if (result.optBoolean("pending")) state.put("pendingOperationKey", target.optString("pendingOperationKey", target.optString("operationKey")))
+            else state.remove("pendingOperationKey")
+            state.put("status", if (result.optBoolean("pending")) "pending" else if (result.optBoolean("saved")) "saved" else "")
             if (result.has("startedAt")) {
                 val next = result.optString("startedAt", "").takeUnless { it == "null" } ?: ""
                 val before = prefs(context).getString(timerKey(target), "") ?: ""
@@ -197,10 +201,15 @@ object CareWidgets {
             }
             "reset" -> { state.remove("status"); state.put("wet", false).put("solid", false).put("color", "").put("rashCream", false) }
             "start", "saveDiaper", "refresh" -> {
-                if (operation != "refresh" && state.optString("status") in listOf("saved", "uncertain", "login")) return
+                if (operation != "refresh" && state.optString("status") in listOf("saved", "pending", "uncertain", "login")) return
                 if (operation == "saveDiaper" && !state.optBoolean("wet") && !state.optBoolean("solid")) return
                 target.put("operation", operation).put("widgetId", id).put("wet", state.optBoolean("wet")).put("solid", state.optBoolean("solid")).put("color", state.optString("color")).put("rashCream", state.optBoolean("rashCream")).put("language", catalog(context).optString("language", "en"))
-                setBusy(context, target, true)
+                target.put("operationKey", java.util.UUID.randomUUID().toString())
+                if (operation == "refresh" && state.has("pendingOperationKey")) target.put("pendingOperationKey", state.getString("pendingOperationKey"))
+                if (!setBusy(context, target, true)) {
+                    complete(context, target, null, false, false)
+                    return
+                }
                 try { context.startForegroundService(Intent(context, WidgetActionService::class.java).putExtra("target", target.toString())) }
                 catch (_: Exception) { complete(context, target, null, false, false) }
                 return
@@ -248,6 +257,7 @@ object CareWidgets {
         val statusResource = when {
             busy -> R.string.widget_saving
             status == "saved" -> R.string.widget_saved
+            status == "pending" -> R.string.widget_pending
             status == "uncertain" -> R.string.widget_uncertain
             status == "login" -> R.string.widget_login
             status == "error" -> R.string.widget_error
@@ -255,8 +265,8 @@ object CareWidgets {
         }
         views.setViewVisibility(R.id.widget_status, if (busy || status.isNotEmpty()) View.VISIBLE else View.GONE)
         views.setTextViewText(R.id.widget_status, text(context, statusResource))
-        views.setViewVisibility(R.id.widget_submit_wrap, if (valid && status in listOf("saved", "uncertain")) View.GONE else View.VISIBLE)
-        views.setViewVisibility(R.id.widget_diaper_controls, if (valid && action == "diaper" && status !in listOf("saved", "uncertain", "login")) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.widget_submit_wrap, if (valid && (status in listOf("saved", "uncertain") || (status == "pending" && action == "diaper"))) View.GONE else View.VISIBLE)
+        views.setViewVisibility(R.id.widget_diaper_controls, if (valid && action == "diaper" && status !in listOf("saved", "pending", "uncertain", "login")) View.VISIBLE else View.GONE)
         fun command(viewId: Int, operation: String) {
             val click = Intent(context, CareWidgetProvider::class.java).setAction("org.babybuddy.preview.WIDGET_CLICK")
                 .setData(Uri.parse("babybuddy-care://widget/$id/$operation")).putExtra("widgetId", id).putExtra("operation", operation)
@@ -287,7 +297,7 @@ object CareWidgets {
         command(R.id.widget_reset, "reset"); command(R.id.widget_refresh, "refresh")
         views.setContentDescription(R.id.widget_refresh, text(context, R.string.widget_refresh))
         views.setTextViewText(R.id.widget_reset, text(context, R.string.widget_new))
-        views.setViewVisibility(R.id.widget_reset_wrap, if (valid && status in listOf("saved", "uncertain")) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.widget_reset_wrap, if (valid && (status in listOf("saved", "uncertain") || (status == "pending" && action == "diaper"))) View.VISIBLE else View.GONE)
         tint(R.id.widget_reset_bg, outline); views.setTextColor(R.id.widget_reset, primary)
         views.setViewVisibility(R.id.widget_refresh, if (valid && action != "food") View.VISIBLE else View.GONE)
         views.setViewVisibility(R.id.widget_timer, if (valid && action == "feeding") View.VISIBLE else View.GONE)
@@ -328,7 +338,7 @@ object CareWidgets {
         views.setTextViewText(R.id.widget_submit, label)
         views.setImageViewResource(R.id.widget_submit_bg, R.drawable.widget_button)
         tint(R.id.widget_submit_bg, primary); views.setTextColor(R.id.widget_submit, color("onPrimary", 0xffffffff, 0xff00382e))
-        val enabled = !valid || (!busy && (action != "diaper" || (state.optBoolean("wet") || state.optBoolean("solid"))) && status !in listOf("saved", "uncertain", "login"))
+        val enabled = !valid || (!busy && (action != "diaper" || (state.optBoolean("wet") || state.optBoolean("solid"))) && status !in listOf("saved", "uncertain", "login") && (status != "pending" || (action == "feeding" && started.isNotEmpty())))
         views.setBoolean(R.id.widget_submit, "setEnabled", enabled)
         if (!enabled) { tint(R.id.widget_submit_bg, outline); views.setTextColor(R.id.widget_submit, foreground) }
         if (!valid || action == "food" || (action == "feeding" && started.isNotEmpty())) {

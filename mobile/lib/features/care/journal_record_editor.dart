@@ -27,10 +27,12 @@ class JournalRecordEditor extends StatefulWidget {
     required this.id,
     required this.child,
     required this.title,
+    this.offlineOperationId,
   });
   final BabyBuddyApi api;
   final String resource, child, title;
   final int? id;
+  final int? offlineOperationId;
   @override
   State<JournalRecordEditor> createState() => _JournalRecordEditorState();
 }
@@ -43,6 +45,8 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
   Object? error;
   bool saving = false, uncertain = false;
   int revision = 0;
+  String? offlineServerRevision;
+  Map<String, dynamic> instants = {};
   final amountRevision = <String, int>{};
   String get path => 'workspace/resources/${widget.resource}/${widget.id}/';
   String get formPath => widget.id == null
@@ -57,8 +61,25 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
   }
 
   Future<List<Map<String, dynamic>>> read() async {
-    final data = await widget.api.request(formPath);
+    final data = widget.offlineOperationId == null
+        ? await widget.api.request(formPath)
+        : await widget.api.offline!.pendingForm(widget.offlineOperationId!);
+    instants = Map<String, dynamic>.from(data['instants'] as Map? ?? {});
     final result = (data['fields'] as List).cast<Map<String, dynamic>>();
+    if (widget.offlineOperationId != null) {
+      if (fields != null && offlineServerRevision != data['revision']) {
+        throw const ApiException(409);
+      }
+      offlineServerRevision = data['revision'] as String?;
+      if (data['_offline_conflict'] == true) {
+        if (!mounted) return result;
+        final l = AppLocalizations.of(context)!;
+        for (final field in result) {
+          field['help'] =
+              '${field['help'] ?? ''}\n${l.offlineServerValue}: ${field['_offline_server_value'] ?? ''}';
+        }
+      }
+    }
     if (data['id'] != widget.id ||
         data['kind'] != widget.resource ||
         !result.any(
@@ -128,7 +149,13 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
             !changes.containsKey(f['name']) &&
             (f['value'] ?? '') != '',
       );
-      if (dateFields.isNotEmpty && widget.resource != 'treatments') {
+      for (final field in dateFields) {
+        if (instants[field['name']] != null) {
+          values[field['name'] as String] = instants[field['name']];
+        }
+      }
+      if (dateFields.any((field) => instants[field['name']] == null) &&
+          widget.resource != 'treatments') {
         final day = careDate(
           DateTime.parse(
             (current.where((f) => f['name'] == 'start').firstOrNull ??
@@ -155,7 +182,18 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
       }
       normalizeJournalValues(values);
       if (widget.resource == 'treatments') normalizeTreatmentValues(values);
-      await widget.api.request(savePath, form: {'values': jsonEncode(values)});
+      if (widget.offlineOperationId != null) {
+        await widget.api.offline!.reviseRejected(
+          widget.offlineOperationId!,
+          values,
+          expectedRevision: offlineServerRevision,
+        );
+      } else {
+        await widget.api.request(
+          savePath,
+          form: {'values': jsonEncode(values)},
+        );
+      }
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (mounted) {

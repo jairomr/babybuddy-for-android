@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../../core/offline/offline_database.dart';
 import 'package:flutter/foundation.dart';
 import '../../core/network/babybuddy_api.dart';
 import '../session/session_storage.dart';
@@ -40,6 +41,7 @@ class NotesStore extends ChangeNotifier {
   List<ApiUpload> pending = [];
   Set<int> removed = {};
   String text = '';
+  String? intentKey;
   bool loading = true,
       saving = false,
       canChange = false,
@@ -99,6 +101,7 @@ class NotesStore extends ChangeNotifier {
       tags = noteTagNames(tagField?['value'] as String? ?? '');
       final draft = await storage.read(draftKey);
       if (draft != null && canChange) {
+        intentKey = draft['operation_key'] as String?;
         if (id != null &&
             values.containsKey('time') &&
             draft['editedTime'] is String) {
@@ -126,6 +129,7 @@ class NotesStore extends ChangeNotifier {
 
   Future<void> persist() {
     final snapshot = {
+      'operation_key': intentKey,
       if (editedTime != null) 'editedTime': editedTime,
       'text': text,
       'tags': List<String>.from(tags),
@@ -216,6 +220,7 @@ class NotesStore extends ChangeNotifier {
     error = null;
     changed();
     try {
+      if (api.offline != null) intentKey ??= operationKey();
       await persist();
       final payload = {...values, 'note': text};
       if (tagsEnabled) payload['tags'] = noteTagValue(tags);
@@ -223,8 +228,9 @@ class NotesStore extends ChangeNotifier {
         payload['child'] = int.parse(childId);
         payload['time'] = clock().toUtc().toIso8601String();
       }
-      await api.multipart(
+      await api.saveMultipartOperation(
         'workspace/resources/notes/${id == null ? '' : '$id/'}',
+        intentKey,
         fields: {
           'values': [jsonEncode(payload)],
           if (removed.isNotEmpty)

@@ -9,6 +9,7 @@ enum Food { breastMilk, formula, fortifiedMilk, solidFood }
 enum FeedingMethod { left, right, both, bottle, parentFed, selfFed }
 
 class CareDraft {
+  String? operationKey;
   DateTime? stoppedAt;
   DateTime? stoppedTimerStart;
   String notes = '';
@@ -59,6 +60,7 @@ class CareEntry {
     this.solid = false,
     this.rashCream,
     this.resource,
+    this.pending = false,
   });
   final String childId;
   final CareKind kind;
@@ -80,6 +82,7 @@ class CareEntry {
   final bool solid;
   final bool? rashCream;
   final String? resource;
+  final bool pending;
 }
 
 class ScheduledDose {
@@ -97,15 +100,17 @@ class ScheduledDose {
     this.canSkip = false,
     this.asNeeded = false,
     this.unscheduled = false,
+    this.pending = false,
   });
   final String id;
   final String childId;
   final DateTime scheduledAt;
   DateTime? takenAt;
   DateTime? skippedAt;
+  bool pending;
   final bool canSkip;
   final bool asNeeded, unscheduled;
-  bool get resolved => takenAt != null || skippedAt != null;
+  bool get resolved => takenAt != null || skippedAt != null || pending;
   final String? title;
   final String? detail;
   final int? treatmentId;
@@ -120,6 +125,7 @@ abstract class CareStore extends ChangeNotifier {
   Future<Uint8List?>? childPhoto(String id) => null;
   DateTime? childBirthDate(String id) => null;
   bool get busy => false;
+  bool get hasPendingWrites => false;
   String get serverAddress => '';
   Future<void> reload() async {}
   Future<List<Map>> diaperTags() async => [];

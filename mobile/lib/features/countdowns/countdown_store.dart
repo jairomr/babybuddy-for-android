@@ -211,12 +211,14 @@ class CountdownStore extends ChangeNotifier {
     await storage.write(_key, _pending);
     Map<String, dynamic> result;
     try {
-      result = await api.request(
+      result = await api.saveOperation(
         'countdowns/start/',
+        requestId,
         json: {
           'preset_id': preset.id,
           'child_id': int.parse(childId),
           'request_id': requestId,
+          if (api.offline != null) 'started_at': now.toUtc().toIso8601String(),
         },
       );
     } on ApiException catch (e) {
@@ -268,7 +270,12 @@ class CountdownStore extends ChangeNotifier {
     await _reloadAfterWrite(filter);
   });
   Future<void> cancel(CountdownActivity item) => _operation(() async {
-    final result = await api.request('countdowns/${item.id}/cancel/', json: {});
+    final result = await api.request(
+      'countdowns/${item.id}/cancel/',
+      json: {
+        if (api.offline != null) 'cancelled_at': now.toUtc().toIso8601String(),
+      },
+    );
     await onActivityChanged?.call(result, now);
     items = items.where((v) => v.id != item.id).toList();
     if (result['status'] == 'completed') completed = true;

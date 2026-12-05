@@ -1,5 +1,6 @@
 import '../feeding/feeding_options.dart';
 import 'dart:convert';
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:math';
 import '../../core/network/babybuddy_api.dart';
@@ -120,6 +121,8 @@ class ApiCareStore extends CareStore {
   @override
   bool get busy => _busy;
   @override
+  bool get hasPendingWrites => api.offline?.pending.isNotEmpty == true;
+  @override
   String get serverAddress => api.base.toString();
   @override
   Map<String, String> get childNames => _children;
@@ -144,6 +147,7 @@ class ApiCareStore extends CareStore {
   }
 
   Future<void> initialize() async {
+    api.offline?.addListener(_offlineChanged);
     final saved = await storage.read(_draftKey);
     final dashboard = await api.request('dashboard/');
     await _readChildren(dashboard);
@@ -162,6 +166,7 @@ class ApiCareStore extends CareStore {
           final data = (saved['drafts'] as Map?)?['$child-${slot.key}'] as Map?;
           if (data == null) continue;
           final value = slot.value;
+          value.operationKey = data['operation_key'] as String?;
           value.stoppedAt = DateTime.tryParse(
             data['stoppedAt'] as String? ?? '',
           );
@@ -207,6 +212,64 @@ class ApiCareStore extends CareStore {
     await reload();
   }
 
+  void _offlineChanged() {
+    notifyListeners();
+    final local = api.offline;
+    if (local != null &&
+        local.pending.isEmpty &&
+        !local.disconnected &&
+        !local.authenticationRequired &&
+        !_busy &&
+        _refresh == null) {
+      unawaited(reload().catchError((Object _) {}));
+    }
+  }
+
+  @override
+  void dispose() {
+    api.offline?.removeListener(_offlineChanged);
+    super.dispose();
+  }
+
+  Future<void> prepareOffline() async {
+    final local = api.offline;
+    if (local == null || local.disconnected) return;
+    final now = DateTime.now();
+    final paths = <String>['workspace/', 'custom-activities/'];
+    for (final child in _children.keys) {
+      paths.addAll([
+        'workspace/history/?child_id=$child&page=1',
+        'calendar/?year=${now.year}&month=${now.month}&child_id=$child',
+        'countdowns/?child_id=$child&status=running&page=1',
+        'children/$child/diaper-inventory/',
+        'upcoming/?child_id=$child&dose_days=3',
+        'upcoming/?child_id=$child&dose_days=1',
+        'workspace/resources/timers/?child_id=$child&page=1',
+        for (final resource in [
+          ...resourceKinds.values,
+          'baths',
+          'events',
+          'weight',
+          'height',
+          'head-circumference',
+          'bmi',
+          'temperature',
+          'incidents',
+          'medication',
+        ])
+          'workspace/forms/$resource/?child_id=$child',
+      ]);
+    }
+    for (final path in paths) {
+      if (local.disconnected) break;
+      try {
+        await api.request(path);
+      } on ApiException {
+        /* A permission can exclude a resource. */
+      }
+    }
+  }
+
   @override
   Future<void> persistDrafts() async {
     final selected = childId;
@@ -220,6 +283,7 @@ class ApiCareStore extends CareStore {
       ]) {
         final value = slot.value;
         values['$child-${slot.key}'] = {
+          'operation_key': value.operationKey,
           'stoppedAt': value.stoppedAt?.toIso8601String(),
           'stoppedTimerStart': value.stoppedTimerStart?.toIso8601String(),
           'notes': value.notes,
@@ -351,38 +415,54 @@ class ApiCareStore extends CareStore {
             takenAt: d['taken_at'] == null
                 ? null
                 : DateTime.parse(d['taken_at'] as String).toLocal(),
+            pending: d['_pending'] == true,
           ),
         ),
       );
     await reminders.syncQuietly();
   }
 
-  List<CareEntry> _parseRecords(Map<String, dynamic> data) =>
-      (data['records'] as List).map((row) {
-        final kind = resourceKinds.entries
-            .where((e) => e.value == row['kind'])
-            .firstOrNull
-            ?.key;
-        final at = DateTime.parse(row['at'] as String).toLocal();
-        return CareEntry(
-          childId: '${row['child_id']}',
-          kind: kind ?? CareKind.note,
-          resource: row['kind'] as String,
-          time: at,
-          serverLabel: row['label'] as String,
-          durationSeconds: row['duration_seconds'] as int? ?? 0,
-          editPath: row['edit_path'] as String?,
-          webRecordId: row['edit_path'] == null ? null : row['id'] as String,
-          notes: row['notes'] as String,
-          tags: (row['tags'] as List? ?? []).cast<String>(),
-          noteId: row['kind'] == 'notes'
-              ? '${row['id']}'.split(':').last
-              : null,
-          details: (row['details'] as List)
-              .map((d) => '${d['label']}: ${d['value']}')
-              .toList(),
-        );
-      }).toList();
+  List<CareEntry> _parseRecords(
+    Map<String, dynamic> data,
+  ) => (data['records'] as List).map((row) {
+    final localValues = row['_values'] as Map?;
+    final kind = resourceKinds.entries
+        .where((e) => e.value == row['kind'])
+        .firstOrNull
+        ?.key;
+    final at = DateTime.parse(row['at'] as String).toLocal();
+    return CareEntry(
+      childId: '${row['child_id']}',
+      kind: kind ?? CareKind.note,
+      resource: row['kind'] as String,
+      time: at,
+      serverLabel: row['label'] == row['kind'] ? null : row['label'] as String,
+      wet: localValues?['wet'] == true,
+      solid: localValues?['solid'] == true,
+      color: localValues?['color'] as String? ?? '',
+      amount: localValues?['amount'] == null
+          ? null
+          : double.tryParse('${localValues!['amount']}'),
+      food: foodValues.entries
+          .where((e) => e.value == localValues?['type'])
+          .firstOrNull
+          ?.key,
+      method: methodValues.entries
+          .where((e) => e.value == localValues?['method'])
+          .firstOrNull
+          ?.key,
+      durationSeconds: row['duration_seconds'] as int? ?? 0,
+      editPath: row['edit_path'] as String?,
+      webRecordId: row['edit_path'] == null ? null : row['id'] as String,
+      notes: row['notes'] as String,
+      tags: (row['tags'] as List? ?? []).cast<String>(),
+      noteId: row['kind'] == 'notes' ? '${row['id']}'.split(':').last : null,
+      details: (row['details'] as List)
+          .map((d) => '${d['label']}: ${d['value']}')
+          .toList(),
+      pending: row['_pending'] == true,
+    );
+  }).toList();
 
   Future<void> loadMore() => _operation(() async {
     final next = _page + 1;
@@ -456,6 +536,7 @@ class ApiCareStore extends CareStore {
     bool quickFood = false,
   }) => _operation(() async {
     final value = quickFood ? foodDraft() : draft(kind);
+    if (api.offline != null) value.operationKey ??= _uuid();
     if (quickFood &&
         (value.food != Food.solidFood ||
             ![
@@ -612,8 +693,9 @@ class ApiCareStore extends CareStore {
         'color': value.color,
       });
     }
-    await api.request(
+    await api.saveOperation(
       'workspace/resources/$resource/',
+      value.operationKey,
       form: {
         'values': jsonEncode(values),
         if (timer != null) 'timer_id': '${timer.id}',
@@ -673,8 +755,12 @@ class ApiCareStore extends CareStore {
           'scheduled_at': dose.scheduledAt.toUtc().toIso8601String(),
         'expected_signature': dose.signature,
         'request_key': _uuid(),
-        'time_mode': actualTime == null ? 'now' : 'explicit',
-        'taken_at': actualTime?.toUtc().toIso8601String(),
+        'time_mode': actualTime == null && api.offline == null
+            ? 'now'
+            : 'explicit',
+        'taken_at': (actualTime ?? (api.offline != null ? serverNow : null))
+            ?.toUtc()
+            .toIso8601String(),
         if (!dose.unscheduled) 'confirm_early': allowEarly,
       },
     );
@@ -683,8 +769,9 @@ class ApiCareStore extends CareStore {
     await persistDrafts();
     Map<String, dynamic> result;
     try {
-      result = await api.request(
+      result = await api.saveOperation(
         'treatments/${dose.treatmentId}/${dose.unscheduled ? 'record' : 'confirm'}/',
+        payload['request_key'] as String,
         json: payload,
       );
     } on ApiException catch (error) {
@@ -694,9 +781,13 @@ class ApiCareStore extends CareStore {
       }
       rethrow;
     }
-    dose.takenAt = DateTime.parse(result['taken_at'] as String).toLocal();
+    dose.pending = result['_pending'] == true;
+    if (!dose.pending) {
+      dose.takenAt = DateTime.parse(result['taken_at'] as String).toLocal();
+    }
     _confirmations.remove(dose.id);
     await persistDrafts();
+    await reminders.removeDose(dose.id);
     try {
       await _load();
     } on ApiException {
@@ -723,8 +814,9 @@ class ApiCareStore extends CareStore {
     await persistDrafts();
     Map<String, dynamic> result;
     try {
-      result = await api.request(
+      result = await api.saveOperation(
         'treatments/${dose.treatmentId}/skip/',
+        payload['request_key'] as String,
         json: payload,
       );
     } on ApiException catch (error) {
@@ -734,7 +826,12 @@ class ApiCareStore extends CareStore {
       }
       rethrow;
     }
-    dose.skippedAt = DateTime.parse(result['recorded_at'] as String).toLocal();
+    dose.pending = result['_pending'] == true;
+    if (!dose.pending) {
+      dose.skippedAt = DateTime.parse(
+        result['recorded_at'] as String,
+      ).toLocal();
+    }
     _skips.remove(dose.id);
     await reminders.removeDose(dose.id);
     await persistDrafts();

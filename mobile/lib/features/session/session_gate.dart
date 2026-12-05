@@ -128,10 +128,30 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
         if (mounted) {
           api!.language = platformLanguageTag(Localizations.localeOf(context));
         }
-        if (await api!.session()) {
-          await connect();
-        } else {
-          await ReminderService.clear();
+        try {
+          if (await api!.session()) {
+            await connect();
+          } else {
+            await widget.storage.delete('session');
+            await ReminderService.clear();
+          }
+        } on ApiException catch (failure) {
+          if ((failure.status == 0 || failure.status >= 500) &&
+              api!.userId != null &&
+              api!.offlineSyncVersion >= 1) {
+            await api!.enableOffline(disconnected: true);
+            await connect();
+          } else {
+            if ([401, 403].contains(failure.status) && api!.userId != null) {
+              await api!.enableOffline();
+              final local = api!.offline;
+              if (local != null) {
+                local.authenticationRequired = true;
+                await local.rememberAuthentication();
+              }
+            }
+            rethrow;
+          }
         }
       } else {
         await ReminderService.clear();
@@ -144,6 +164,7 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
   }
 
   Future<void> connect() async {
+    await api!.enableOffline();
     await syncLanguage(connecting: true);
     final next = ApiCareStore(api!, storage: widget.storage);
     try {
@@ -160,6 +181,7 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
     }
     store?.dispose();
     setState(() => store = next);
+    unawaited(next.prepareOffline());
   }
 
   Future<void> login() async {
@@ -184,6 +206,28 @@ class _SessionGateState extends State<SessionGate> with WidgetsBindingObserver {
   }
 
   Future<void> logout() async {
+    final local = api?.offline;
+    if (local != null && local.pending.isNotEmpty) {
+      final l = AppLocalizations.of(context)!;
+      final keep = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(l.offlinePending),
+          content: Text(l.offlineLogoutHint),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l.signOut),
+            ),
+          ],
+        ),
+      );
+      if (keep != true) return;
+    }
     languageRevision++;
     confirmedLanguage = null;
     await store?.persistDrafts();

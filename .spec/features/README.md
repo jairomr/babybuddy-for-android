@@ -17,3 +17,7 @@
 - [053 — Revisão de espaçamento](053-layout-spacing-review/spec.md)
 
 - [054 — Simultaneous Pumping](054-simultaneous-pumping/spec.md): extração opcional no outro peito durante a mamada; integração com backend feature056; APK3.4.0+43 e verificações automatizadas concluídos, implantação da API e validação física pendentes.
+
+- [057 — Offline Care](057-offline-care/spec.md): consulta local, fila de cuidados
+  e sincronização idempotente com API; homologação automatizada concluída,
+  publicação autorizada em 05/12/2026.
