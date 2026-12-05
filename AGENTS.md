@@ -923,3 +923,12 @@ Python 3.11–3.14 aprovados; Flutter: 303 testes e três contratos HTTP aprovad
 O término do estoque não tem corte futuro e sua regra foi preservada. Cólica foi
 cadastrada no catálogo da instalação a pedido do usuário (tipo 6), sem criar
 ocorrência para uma criança. Validação física da nova versão segue pendente.
+
+Em 05/12/2026, a pedido do usuário, o peso estimado passou para a área de Peso,
+separado da última medição real e sem criar pesagem nem ponto na série medida.
+Removido esse valor do card de fraldas; fórmula e data da troca preservadas.
+API 3.5.3 implantada com catálogos pt/pt_BR compilados; APK 3.6.2+50 publicado
+como release 11. Valor localizado, previsão de fraldas, download/hash, assinatura
+e oferta de atualização conferidos. Docker Jatobá: 305 testes Flutter, três
+contratos HTTP e 29 unitários backend aprovados. CI backend: 1.204 testes e
+matriz Python 3.11–3.14 aprovados. Validação física da tela conectada pendente.

@@ -207,3 +207,30 @@ API 3.5.2: commit d05fb04cafd7a5175509ea0e66878136037e4eee e tag v3.5.2.
 Pipelines 47582108882 (CI) e 47582112804 (Container Release) em acompanhamento.
 App 3.6.2+50; build/publicação registrados abaixo após confirmação.
 Validação física da tela conectada continua pendente.
+
+APK 3.6.2+50 ARM64 compilado no Docker Jatobá em 153,5 s; pacote, versão e
+assinatura conferidos. Fontes Android: 0f19695a554993af7c600093c01274b45005cec7.
+SHA256 `56828fe7a2ba6af65765da515df556d4c95cb1162f9ac0d213b534c42d036659`.
+Certificado SHA256 `6c51ef95bfb598e28ceec1eab2f1b7ee1e4541dd406ceaa7721a67130166a172`.
+GitHub Flutter validate aprovado no run 47582189308. O build Android adicional
+falhou por ausência de ANDROID_KEYSTORE_BASE64; a entrega usa o APK compilado e
+assinado com a chave persistente do Jatobá. Sem mudanças nativas nesta revisão.
+
+A leitura ativa da API 3.5.2 revelou o rótulo em inglês, apesar do valor correto.
+Corrigidos os catálogos compilados pt/pt_BR na API 3.5.3, commit
+74dc2ffee9bc4eb788f8d6aff88268eb718a8139. Regressão de tradução adicionada;
+29 unitários backend, formatação e dependências frozen aprovados no Docker.
+
+API 3.5.3 implantada pelo Container Release 47582643651, image/deploy aprovados,
+imagem `sha256:cd877227a559a6eb2f9ee438e1fe1ead32a58c04cdf48c70651ab58e763834c3`.
+Resposta ativa confirmou Peso estimado 3,53 kg em 05/12/2026; previsão de fraldas
+preservada em 84 dias, 27/02/2027, sem corte de horizonte.
+
+APK 3.6.2+50 publicado como release 11 em 05/12/2026. Download autenticado
+`/api/v2/app-releases/11/download/` com checksum idêntico ao artefato validado;
+app-updates oferece release 11 ao app versão 49 com o certificado existente.
+Evidências em artifacts/weight-estimate-view/: api-live-verification.json,
+platform-published.json e platform-update-check.json. Validação física pendente.
+
+CI backend 47582640002: quatro jobs Python 3.11/3.12/3.13/3.14 aprovados na
+API 3.5.3; 1.204 testes e o teste isolado, incluindo a regressão da tradução.

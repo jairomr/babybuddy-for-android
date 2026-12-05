@@ -6,8 +6,8 @@ assadura opcional leve, moderada ou intensa em cada troca.
 
 Estado: implementação autorizada em 05/12/2026, incluindo a API no projeto irmão
 (feature058 do backend). Referência definida pelo usuário: média dos mínimos e média
-dos máximos das tabelas consultadas, por tamanho. Implementado e validado automaticamente; APK 3.6.1+49.
-API 3.5.1 implantada e APK 3.6.1+49 publicado no atualizador em 05/12/2026;
+dos máximos das tabelas consultadas, por tamanho. Implementado e validado automaticamente; APK 3.6.2+50.
+API 3.5.3 implantada e APK 3.6.2+50 publicado no atualizador em 05/12/2026;
 contrato ativo, leitura do banco, download e oferta de atualização conferidos.
 Validação física permanece pendente.
 
@@ -114,4 +114,5 @@ card de fraldas; preservar a previsão de troca, sem mudar sua fórmula.
 O relatório de Peso deve mostrar a estimativa na data consultada ao lado da
 última medição real, na unidade do perfil, sem gravá-la como pesagem ou ponto
 medido no gráfico. Usar os insights já recebidos pela tela de Peso, sem depender
-de estoque configurado ou permissão de fraldas. App 3.6.2+50/API 3.5.2 em validação.
+de estoque configurado ou permissão de fraldas. App 3.6.2+50/API 3.5.3 publicados;
+contrato ativo, download e oferta de atualização conferidos. Validação física pendente.
