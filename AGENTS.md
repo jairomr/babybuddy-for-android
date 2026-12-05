@@ -883,5 +883,6 @@ a nova API e o app em 05/12/2026.
 Persistir registros no aparelho e sincronizar com identificação durável para
 impedir duplicação; preservar horários, contas, crianças e mecânica dos cuidados.
 Estado local pendente não equivale à confirmação do servidor. Plano e evidências
-em .spec/features/057-offline-care/. Implementação app/API e homologação
-automatizada registradas; implantação da API e validação física permanecem pendentes.
+em .spec/features/057-offline-care/. API 3.4.0 implantada e app 3.5.0+45
+publicado no atualizador; download, assinatura e oferta de atualização verificados.
+Homologação automatizada concluída; validação física permanece pendente.

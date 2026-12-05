@@ -100,3 +100,37 @@ validação Android física como concluída nem anunciar ativação no servidor 
 Usuário solicitou “Bora subir a nova api e app”. Publicação da API e do APK
 no atualizador em andamento; evidências finais serão registradas abaixo.
 A validação física continua pendente.
+
+Fontes do app publicados na main e feature/multiplatform-releases, commit
+ a98e8295e00c4b4e795bafed7d9c0fa1afaf6488. APK mantido exatamente como validado,
+SHA256 9fc83a229961cd68ba326fea0e45f11f3f5f6ccdf470994582b79389acf1c682.
+API publicada em master/tag v3.4.0 (9b99e6333e884acf4fc41226e5bc536ec61e5b58),
+com lint e regressão completos no Docker Jatobá aprovados: 1187 testes, cinco
+skips, mais um teste isolado. Deploy e upload em acompanhamento.
+
+O workflow legado CI checks 47545828838 falhou na preparação do SDK:
+`Failed to find package 'tools'`. Ele não compilou o Flutter; a validação
+Android desta entrega foi executada no Docker do Jatobá, conforme as regras.
+
+Flutter Releases 47545828707: etapa validate aprovada. O build Android do GitHub
+parou porque ANDROID_KEYSTORE_BASE64 não está configurado; foi usado o APK
+ARM64 previamente assinado e validado no Docker Jatobá. Nenhuma chave alternativa
+foi criada. Não foi criada tag de release multiplataforma nesta publicação.
+
+## Publicação concluída — 05/12/2026
+
+- API 3.4.0: CI 47546022519 aprovado nas quatro versões Python; Container Release
+  47546219094 com imagem e deploy aprovados. Servidor público com health ok,
+  offline_sync_version=1, identidade autenticada e consulta de recibos funcional.
+  Nenhum cuidado de teste foi gravado na instalação da família.
+- APK 3.5.0+45 publicado como AppRelease 6 na plataforma
+  https://babybuddy.gcl.app.br/. O primeiro upload retornou 502 e a listagem
+  confirmou ausência da nova versão; a segunda tentativa concluiu normalmente.
+- Download autenticado integral conferido com SHA256
+  9fc83a229961cd68ba326fea0e45f11f3f5f6ccdf470994582b79389acf1c682.
+- Certificado preservado e oferta no endpoint app-updates verificada para
+  clientes na versão 44. Download: /api/v2/app-releases/6/download/.
+- Evidências locais em artifacts/offline-care/: api-live-verification.json,
+  platform-published.json, platform-update-check.json e release-notes.txt.
+- Código publicado; instalação, uso offline/reconexão e notificações no aparelho
+  físico continuam pendentes. A primeira sincronização exige conexão.
