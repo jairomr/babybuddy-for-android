@@ -886,3 +886,11 @@ Estado local pendente não equivale à confirmação do servidor. Plano e evidê
 em .spec/features/057-offline-care/. API 3.4.0 implantada e app 3.5.0+45
 publicado no atualizador; download, assinatura e oferta de atualização verificados.
 Homologação automatizada concluída; validação física permanece pendente.
+
+## Ícone de sincronização pendente — feature058
+
+Por solicitação de 05/12/2026, mostrar somente a nuvem junto dos controles do
+topo enquanto houver operações pendentes. Remover a faixa permanente de dados
+locais; consultas em cache não mantêm o indicador visível. Ao sincronizar todas
+as operações, a nuvem desaparece. Preservar painel de pendências e correções.
+Plano e evidências em .spec/features/058-pending-sync-icon/.

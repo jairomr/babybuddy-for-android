@@ -23,24 +23,18 @@ class OfflineStatus extends StatelessWidget {
     return ListenableBuilder(
       listenable: client,
       builder: (context, _) {
+        if (client.pending.isEmpty) return const SizedBox.shrink();
         final label = client.authenticationRequired
             ? l.sessionExpired
             : client.disconnected
             ? l.offlineMode
-            : client.pending.isEmpty
-            ? l.offlineData
             : l.offlinePending;
-        return TextButton.icon(
+        return IconButton(
+          tooltip: '$label · ${client.pending.length}',
           icon: Icon(
             client.disconnected
                 ? Icons.cloud_off_outlined
                 : Icons.cloud_upload_outlined,
-            size: 18,
-          ),
-          label: Text(
-            '$label · ${client.pending.length}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
           onPressed: () => showModalBottomSheet<void>(
             context: context,

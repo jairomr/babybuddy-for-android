@@ -1,0 +1,27 @@
+# Tarefas e evidências
+
+- [x] Inspecionar captura e implementação atual.
+- [x] Remover faixa e condicionar ícone à fila de operações.
+- [x] Preservar painel, acessibilidade e controles existentes.
+- [x] Validar formatação, análise e regressões no Docker do Jatobá.
+- [ ] Compilar APK.
+- [ ] Publicar e verificar assinatura, checksum e oferta no atualizador.
+- [ ] Conferir visualmente no fluxo normal em Android conectado.
+
+Alteração documental preexistente na feature054 preservada fora desta entrega.
+
+## Validação automatizada
+
+Diretório remoto exclusivo:
+`/home/jairomr/builds/babybuddy-for-android/pending-sync-icon.f3TiAK`.
+Imagem `babybuddy-offline-flutter:3.38.3`, digest
+`sha256:96b8eb4510d7d84fdb0c59eb2e989158ae1bae489c458ee5d53c1f60ca1c7587`.
+Container limitado a 4 CPU/8 GiB; caches e chave persistente existentes.
+
+- Flutter pub get --enforce-lockfile e gen-l10n aprovados.
+- Formatação dos dois arquivos alterados e análise sem problemas.
+- 35 testes existentes aprovados: offline_care, widget, tablet_layout e
+  layout_spacing. Sem testes novos para esta alteração visual pequena.
+- Log: artifacts/pending-sync-icon/check.log.
+- Nenhuma jornada visual em Android conectado foi executada nesta validação;
+  testes de widgets não substituem essa conferência.

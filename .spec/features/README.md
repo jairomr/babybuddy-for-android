@@ -21,3 +21,6 @@
 - [057 — Offline Care](057-offline-care/spec.md): consulta local, fila de cuidados
   e sincronização idempotente com API; API 3.4.0 implantada e app 3.5.0+45
   publicado no atualizador em 05/12/2026. Validação física pendente.
+
+- [058 — Pending Sync Icon](058-pending-sync-icon/spec.md): nuvem no topo apenas
+  enquanto houver registros pendentes; sem faixa permanente de dados locais.
