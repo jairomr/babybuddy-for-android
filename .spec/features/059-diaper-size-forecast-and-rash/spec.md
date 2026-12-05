@@ -6,8 +6,8 @@ assadura opcional leve, moderada ou intensa em cada troca.
 
 Estado: implementação autorizada em 05/12/2026, incluindo a API no projeto irmão
 (feature058 do backend). Referência definida pelo usuário: média dos mínimos e média
-dos máximos das tabelas consultadas, por tamanho. Implementado e validado automaticamente; APK de homologação 3.6.0+48.
-API 3.5.0 implantada e APK 3.6.0+48 publicado no atualizador em 05/12/2026;
+dos máximos das tabelas consultadas, por tamanho. Implementado e validado automaticamente; APK 3.6.1+49.
+API 3.5.1 implantada e APK 3.6.1+49 publicado no atualizador em 05/12/2026;
 contrato ativo, leitura do banco, download e oferta de atualização conferidos.
 Validação física permanece pendente.
 
@@ -105,4 +105,4 @@ inclusive quando distante. O modelo linear existente continua usando as duas
 Exemplo de regressão: 3,2 kg em 27/11 e 3,45 kg em 03/12, consultados em 05/12,
 produzem P → M em 84 dias, 27/02/2027, no limite médio de 7 kg.
 O consumo do estoque segue sem limite futuro: saldo / média diária de até sete
-dias de histórico. App 3.6.1+49 e API 3.5.1 em validação.
+dias de histórico. App 3.6.1+49 publicado e API 3.5.1 implantada; data de troca conferida no servidor.

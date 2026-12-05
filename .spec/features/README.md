@@ -27,5 +27,5 @@
 
 - [059 — Diaper Size Forecast and Rash](059-diaper-size-forecast-and-rash/spec.md):
   previsão de mudança de tamanho pelas médias dos mínimos/máximos e assadura
-  opcional; API 3.5.0 implantada e APK 3.6.0+48 publicado no atualizador;
+  opcional; API 3.5.1 implantada e APK 3.6.1+49 publicado no atualizador;
   validação física pendente.

@@ -154,3 +154,29 @@ Imagens/digests iguais aos da primeira publicação, backend 4 CPU/6 GiB e Flutt
 
 Build/publicação da correção registrados abaixo após confirmação. A ausência de
 dispositivo Android/KVM permanece; testes de widget não comprovam fluxo físico.
+
+Validação final da correção: três contratos HTTP reais aprovados contra backend
+sintético (previsão de 84 dias, assadura e replay offline). A linha alterada do
+schema horizon_days também foi executada pelos unitários; log changed-lines-coverage.log.
+CI backend 47580533961 aprovado integralmente em Python 3.11/3.12/3.13/3.14.
+GitHub Flutter validate aprovado no run 47580572580; build Android adicional
+continua sem a chave configurada. O APK de entrega foi compilado no Jatobá.
+
+APK 3.6.1+49 ARM64 compilado em 151,5 s, package preservado, minSdk29/target36.
+SHA256 `b9ecbb0da79105cee0c1f94d12dfe8955c5baccf0f025c94979560a3128ee2a7`.
+Certificado SHA256 `6c51ef95bfb598e28ceec1eab2f1b7ee1e4541dd406ceaa7721a67130166a172`.
+Manifesto, assinatura e checksum após transferência conferidos; logs/artefato em
+artifacts/diaper-forecast-fix/. Fontes Android em main: c0dd31327513c025933f3837d10a77fc3fdad5f9.
+
+Correção publicada em 05/12/2026: API 3.5.1, imagem
+`sha256:0ba74da5527c570b6185831b12ee70fb3c3100f035179f4c930f4065d88d0002`.
+Pipeline image/deploy aprovado. Após a troca da versão (502 transitório), leitura
+autenticada retornou status estimated, change_on 2027-02-27, days_until_change 84
+e horizon_days nulo. Cólica permaneceu disponível no formulário (tipo 6).
+
+APK 3.6.1+49 publicado como release 10 no atualizador. Download autenticado
+`/api/v2/app-releases/10/download/` com SHA256 idêntico ao artefato homologado;
+app-updates oferece release 10 ao app versão 48 com o certificado existente.
+Evidências: api-live-verification.json, platform-published.json e
+platform-update-check.json em artifacts/diaper-forecast-fix/.
+Validação física no Android permanece pendente.

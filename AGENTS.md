@@ -913,3 +913,13 @@ e APK 3.6.0+48 publicado no atualizador em 05/12/2026 (release 9). Contrato ativ
 leitura do banco, download com hash idêntico e oferta de atualização conferidos.
 Validação física conectada permanece pendente.
 Evidências na feature059 do app e feature058 do backend.
+
+Correção em 05/12/2026: o usuário rejeitou o corte de 30 dias. API 3.5.1 agora
+retorna data/prazo da mudança sem esse corte ou expiração de pesagens. App 3.6.1+49
+mostra tamanho atual → próximo, prazo e data em destaque, sem as datas intermediárias.
+Publicado como release 10; resposta ativa P → M em 84 dias, 27/02/2027, download,
+assinatura e oferta de atualização verificados. Backend: 1.200 testes e matriz
+Python 3.11–3.14 aprovados; Flutter: 303 testes e três contratos HTTP aprovados.
+O término do estoque não tem corte futuro e sua regra foi preservada. Cólica foi
+cadastrada no catálogo da instalação a pedido do usuário (tipo 6), sem criar
+ocorrência para uma criança. Validação física da nova versão segue pendente.
