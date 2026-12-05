@@ -63,3 +63,15 @@ artifacts/left-sync-icon/. API não alterada.
 Formatação aprovada, flutter analyze sem problemas e 16 testes existentes de
 widget/tablet_layout/layout_spacing aprovados após recompor os assets.
 A condição de visibilidade da fila não foi alterada nesta correção.
+
+APK 3.5.2+47 ARM64 compilado em 152,6s, com applicationId e certificado
+preservados. SHA256 do arquivo, igual no Jatobá e após transferência:
+09f2a82c270c1d0bc078ec8edc1354a2aaf422571ab1db8aba09400a65a7e205.
+Fontes da correção enviados à main no commit 01fae9c.
+Validação visual física permanece pendente.
+
+Publicado como AppRelease 8 em https://babybuddy.gcl.app.br/.
+Download autenticado integral e checksum verificados; app-updates oferece
+3.5.2+47 para a versão anterior 46. Evidências em
+artifacts/left-sync-icon/platform-published.json e platform-update-check.json.
+Endpoint de download: /api/v2/app-releases/8/download/.
