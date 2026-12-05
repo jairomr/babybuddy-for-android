@@ -608,12 +608,13 @@
   "diaperLatestWeight": "최근 측정된 체중",
   "diaperEstimatedWeight": "예상 무게",
   "diaperNextSize": "다음 사이즈",
-  "diaperSizeChangeEstimate": "크기 제한에 도달할 것으로 예상되는 날짜",
+  "diaperSizeChangeEstimate": "예상 변화",
   "diaperSizeLimitReached": "예상 무게가 이 사이즈의 평균 한도에 도달했습니다. 핏을 확인하세요.",
   "diaperWeightStale": "추정치를 업데이트하려면 최근 체중을 기록하세요.",
   "diaperWeightNotIncreasing": "최근의 체중 추세는 크기 증가를 예측하지 않습니다.",
   "diaperSizeBeyondHorizon": "크기 제한이 현재 예측 기간을 초과합니다.",
   "diaperWeightPermission": "이 추정을 위해서는 체중 보기 권한이 필요합니다.",
   "diaperSizeInsufficient": "크기 변화를 추정하기에는 데이터가 충분하지 않습니다.",
-  "diaperSizeEstimateNote": "기록된 중량을 기반으로 한 계획 참조이며 최근 측정 후 30일로 제한됩니다. 패키지와 적합성을 확인하십시오. 활성 크기는 변경되지 않습니다."
+  "diaperSizeEstimateNote": "기록된 체중 추세를 기반으로 추정합니다. 새로운 측정값으로 다시 계산됩니다. 기저귀 패키지를 확인하고 맞는지 확인하세요.",
+  "diaperSizeChangePrediction": "{current} →{next} in 약{days} —{date}"
 }

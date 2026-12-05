@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Legutóbbi mért súly",
   "diaperEstimatedWeight": "Becsült súly",
   "diaperNextSize": "Következő méret",
-  "diaperSizeChangeEstimate": "A méretkorlát elérésének becsült dátuma",
+  "diaperSizeChangeEstimate": "Becsült változás",
   "diaperSizeLimitReached": "A becsült súly elérte ennek a méretnek az átlagos határát. Ellenőrizze az illeszkedést.",
   "diaperWeightStale": "Jegyezze fel a legutóbbi súlyt a becslés frissítéséhez.",
   "diaperWeightNotIncreasing": "A közelmúlt súlytrendje nem jósol méretnövekedést.",
   "diaperSizeBeyondHorizon": "A méretkorlát meghaladja az aktuális előrejelzési ablakot.",
   "diaperWeightPermission": "Ehhez a becsléshez súlymegtekintési engedély szükséges.",
   "diaperSizeInsufficient": "Nincs elég adat a méretváltozás becsléséhez.",
-  "diaperSizeEstimateNote": "Tervezési referencia a rögzített súlyok alapján, legfeljebb 30 nappal a legutóbbi mérés után. Ellenőrizze a csomagot és illeszkedjen; az aktív méret változatlan marad."
+  "diaperSizeEstimateNote": "Becslés a rögzített súlytrend alapján; új mérésekkel újraszámolva. Ellenőrizze a pelenka csomagolását és illeszkedjen.",
+  "diaperSizeChangePrediction": "{current} →{next} körülbelül{days} —{date}"
 }

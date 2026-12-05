@@ -82,13 +82,16 @@ void main() {
         {'name': 'Huggies Brasil'},
       ],
     },
-    'latest_weight_kg': 6.5,
-    'latest_on': '2026-12-01',
-    'estimated_weight_kg': 6.7,
+    'latest_weight_kg': 3.45,
+    'latest_on': '2026-12-03',
+    'estimated_weight_kg': 3.533333333333333,
     'estimated_on': '2026-12-05',
-    'change_on': '2026-12-11',
+    'change_on': '2027-02-27',
+    'days_until_change': 84,
+    'horizon_days': null,
   };
   const sizes = [
+    {'id': 'size_03', 'label': 'P'},
     {'id': 'size_04', 'label': 'M'},
   ];
   testWidgets(
@@ -101,15 +104,24 @@ void main() {
       for (final theme in ThemeMode.values) {
         await tester.pumpWidget(
           app(
-            DiaperSizeForecast(data: data, sizes: sizes),
+            DiaperSizeForecast(
+              data: data,
+              sizes: sizes,
+              currentSize: 'size_03',
+            ),
             scale: 1.5,
             theme: theme,
           ),
         );
         await tester.pumpAndSettle();
         expect(find.textContaining('4,25–7 kg'), findsOneWidget);
-        expect(find.textContaining('11/12/2026'), findsOneWidget);
-        expect(find.textContaining('Próximo tamanho: M'), findsOneWidget);
+        expect(
+          find.text('P → M em aproximadamente 84 dias — 27/02/2027'),
+          findsOneWidget,
+        );
+        expect(find.textContaining('limitada a 30 dias'), findsNothing);
+        expect(find.textContaining('03/12/2026'), findsNothing);
+        expect(find.textContaining('05/12/2026'), findsNothing);
         expect(tester.takeException(), isNull);
       }
     },
@@ -150,7 +162,7 @@ void main() {
         await tester.pumpWidget(
           app(DiaperSizeForecast(data: {'status': status}, sizes: const [])),
         );
-        expect(find.textContaining('Data estimada para atingir'), findsNothing);
+        expect(find.textContaining('Troca estimada:'), findsNothing);
         expect(find.textContaining('Peso estimado:'), findsNothing);
         expect(tester.takeException(), isNull);
       }

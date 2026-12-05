@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Senest målte vægt",
   "diaperEstimatedWeight": "Anslået vægt",
   "diaperNextSize": "Næste størrelse",
-  "diaperSizeChangeEstimate": "Forventet dato for at nå størrelsesgrænsen",
+  "diaperSizeChangeEstimate": "Estimeret ændring",
   "diaperSizeLimitReached": "Estimeret vægt har nået denne størrelses gennemsnitlige grænse. Tjek pasformen.",
   "diaperWeightStale": "Registrer en nylig vægt for at opdatere estimatet.",
   "diaperWeightNotIncreasing": "Den seneste vægttendens forudsiger ikke en størrelsesforøgelse.",
   "diaperSizeBeyondHorizon": "Størrelsesgrænsen er ud over det aktuelle prognosevindue.",
   "diaperWeightPermission": "Vægtvisningstilladelse er nødvendig for dette skøn.",
   "diaperSizeInsufficient": "Ikke nok data til at estimere en størrelsesændring.",
-  "diaperSizeEstimateNote": "Planlægningsreference baseret på registrerede vægte, begrænset til 30 dage efter seneste måling. Tjek pakken og pasformen; den aktive størrelse forbliver uændret."
+  "diaperSizeEstimateNote": "Estimat baseret på den registrerede vægttendens; genberegnet med nye mål. Tjek blepakken og pasformen.",
+  "diaperSizeChangePrediction": "{current} →{next} i omkring{days} —{date}"
 }

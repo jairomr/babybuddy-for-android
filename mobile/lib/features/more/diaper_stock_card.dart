@@ -150,6 +150,7 @@ class _DiaperStockCardState extends State<DiaperStockCard> {
                   DiaperSizeForecast(
                     data: d['size_forecast'] as Map,
                     sizes: d['sizes'] as List? ?? [],
+                    currentSize: d['current_size'] as String?,
                   ),
               ] else
                 Text(l.inventorySettings),

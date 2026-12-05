@@ -608,12 +608,13 @@
   "diaperLatestWeight": "משקל נמדד אחרון",
   "diaperEstimatedWeight": "משקל משוער",
   "diaperNextSize": "המידה הבאה",
-  "diaperSizeChangeEstimate": "תאריך משוער להגיע למגבלת הגודל",
+  "diaperSizeChangeEstimate": "שינוי משוער",
   "diaperSizeLimitReached": "המשקל המשוער הגיע למגבלה הממוצעת של גודל זה. בדוק את ההתאמה.",
   "diaperWeightStale": "רשום משקל עדכני כדי לעדכן את האומדן.",
   "diaperWeightNotIncreasing": "מגמת המשקל האחרונה אינה חוזה עלייה בגודל.",
   "diaperSizeBeyondHorizon": "מגבלת הגודל היא מעבר לחלון התחזית הנוכחי.",
   "diaperWeightPermission": "יש צורך בהרשאת צפייה במשקל לאומדן זה.",
   "diaperSizeInsufficient": "אין מספיק נתונים כדי להעריך שינוי בגודל.",
-  "diaperSizeEstimateNote": "התייחסות תכנונית מבוססת על משקלים רשומים, מוגבלת ל-30 יום לאחר המדידה האחרונה. בדוק את החבילה והתאמה; הגודל הפעיל נשאר ללא שינוי."
+  "diaperSizeEstimateNote": "אומדן מבוסס על מגמת המשקל שנרשמה; מחושב מחדש עם מדידות חדשות. בדוק את חבילת החיתולים והתאמה.",
+  "diaperSizeChangePrediction": "{current} →{next} בערך{days} —{date}"
 }

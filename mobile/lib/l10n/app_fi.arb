@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Viimeisin mitattu paino",
   "diaperEstimatedWeight": "Arvioitu paino",
   "diaperNextSize": "Seuraava koko",
-  "diaperSizeChangeEstimate": "Arvioitu kokorajoituksen saavuttamispäivä",
+  "diaperSizeChangeEstimate": "Arvioitu muutos",
   "diaperSizeLimitReached": "Arvioitu paino on saavuttanut tämän koon keskimääräisen rajan. Tarkista sopivuus.",
   "diaperWeightStale": "Tallenna äskettäinen paino päivittääksesi arvion.",
   "diaperWeightNotIncreasing": "Viimeaikainen painotrendi ei ennusta koon kasvua.",
   "diaperSizeBeyondHorizon": "Kokorajoitus ylittää nykyisen ennusteikkunan.",
   "diaperWeightPermission": "Tätä arviota varten tarvitaan painon katselulupa.",
   "diaperSizeInsufficient": "Ei tarpeeksi dataa koon muutoksen arvioimiseen.",
-  "diaperSizeEstimateNote": "Suunnitteluviite perustuu kirjattuihin painoihin, rajoitettu 30 päivään viimeisimmän mittauksen jälkeen. Tarkista pakkaus ja sovi; aktiivinen koko pysyy ennallaan."
+  "diaperSizeEstimateNote": "Arvio, joka perustuu tallennettuun painotrendiin; laskettu uudelleen uusilla mittauksilla. Tarkista vaipan pakkaus ja istuvuus.",
+  "diaperSizeChangePrediction": "{current} →{next} noin{days} —{date}"
 }

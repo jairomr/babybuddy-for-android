@@ -123,3 +123,34 @@ Publicação concluída; validação física no fluxo Android conectado segue pe
 Matriz corrigida [47574890082](https://github.com/jairomr/babybuddy/actions/runs/47574890082):
 testes, lint e envio de cobertura aprovados em Python 3.11, 3.12, 3.13 e 3.14,
 no commit `852d6bf0242733a7a7fa6de6e87f5648a272119e`.
+
+## Correção da previsão solicitada — 05/12/2026
+
+Removidos o corte de 30 dias e a expiração por idade da última pesagem. O usuário
+pediu uma previsão direta da troca, sem várias datas: tamanho atual → próximo,
+prazo aproximado e data em destaque. Datas intermediárias removidas do card;
+o peso estimado, a faixa e a nota de recálculo continuam disponíveis.
+O término do estoque foi conferido no código: não tem corte futuro; segue saldo
+dividido pela média diária dos últimos sete dias (ou histórico disponível).
+
+Execução isolada no Docker Jatobá:
+`/home/jairomr/builds/babybuddy-for-android/diaper-forecast-fix.zllAaR`.
+Imagens/digests iguais aos da primeira publicação, backend 4 CPU/6 GiB e Flutter
+4 CPU/8 GiB. Fixtures e banco sintéticos; nenhum cuidado de teste na família.
+
+- Backend: dependências frozen, lint e suíte completa aprovados (1.200 testes,
+  cinco condicionais ignorados, mais um teste isolado). Onze unitários aprovados;
+  100% das 43 linhas executáveis de core.diaper_size_forecast cobertas.
+- Android: analyze sem problemas, formatação aprovada, 303 testes Flutter
+  aprovados e 63 condicionais ignorados. Widget cobre o texto P → M em 84 dias,
+  data 27/02/2027, fonte ampliada e temas, sem datas intermediárias.
+- Textos atualizados nos 31 catálogos; 479 mensagens por catálogo validadas.
+  Português/inglês revisados; demais traduções automáticas iniciais.
+- API 3.5.1: commit a33e6a90301aa0b5a3ad5fcf54ff217ef5588dc5 e tag v3.5.1.
+  Pipeline Container Release 47580537153; CI 47580533961 em acompanhamento.
+- A pedido adicional do usuário, Cólica foi cadastrada no catálogo real de
+  intercorrências (tipo 6); releitura do formulário confirmou a opção.
+  Evidência local: artifacts/diaper-forecast-fix/colic-catalog.json.
+
+Build/publicação da correção registrados abaixo após confirmação. A ausência de
+dispositivo Android/KVM permanece; testes de widget não comprovam fluxo físico.

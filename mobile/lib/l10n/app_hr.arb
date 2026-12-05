@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Zadnja izmjerena težina",
   "diaperEstimatedWeight": "Procijenjena težina",
   "diaperNextSize": "Sljedeća veličina",
-  "diaperSizeChangeEstimate": "Procijenjeni datum za postizanje ograničenja veličine",
+  "diaperSizeChangeEstimate": "Procijenjena promjena",
   "diaperSizeLimitReached": "Procijenjena težina dosegla je prosječno ograničenje ove veličine. Provjerite odgovara li.",
   "diaperWeightStale": "Zabilježite nedavnu težinu za ažuriranje procjene.",
   "diaperWeightNotIncreasing": "Nedavni trend težine ne predviđa povećanje veličine.",
   "diaperSizeBeyondHorizon": "Ograničenje veličine je izvan trenutnog vremenskog okvira predviđanja.",
   "diaperWeightPermission": "Za ovu procjenu potrebna je dozvola za pregled težine.",
   "diaperSizeInsufficient": "Nema dovoljno podataka za procjenu promjene veličine.",
-  "diaperSizeEstimateNote": "Referenca za planiranje na temelju zabilježenih težina, ograničena na 30 dana nakon posljednjeg mjerenja. Provjerite paket i odgovara; aktivna veličina ostaje nepromijenjena."
+  "diaperSizeEstimateNote": "Procjena na temelju zabilježenog trenda težine; preračunati novim mjerenjima. Provjerite paket pelena i odgovara li.",
+  "diaperSizeChangePrediction": "{current} →{next} u oko{days} —{date}"
 }

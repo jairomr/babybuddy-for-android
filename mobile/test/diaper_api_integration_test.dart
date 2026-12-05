@@ -24,7 +24,15 @@ void main() {
       final forecast = inventory['size_forecast'] as Map;
       expect(forecast['reference']['min_kg'], 4.25);
       expect(forecast['reference']['max_kg'], 7);
-      expect(forecast['days_until_change'], 10);
+      expect(forecast['status'], 'estimated');
+      expect(forecast['days_until_change'], 84);
+      expect(forecast['horizon_days'], isNull);
+      expect(
+        DateTime.parse(
+          forecast['change_on'] as String,
+        ).difference(DateTime.parse(forecast['estimated_on'] as String)).inDays,
+        84,
+      );
       expect(forecast['next_size'], 'size_04');
       store.setDiaper(wet: true, rashSeverity: 'severe');
       store.draft(CareKind.diaper).notes = 'rash size contract';

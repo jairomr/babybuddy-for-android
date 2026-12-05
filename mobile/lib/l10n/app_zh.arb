@@ -608,12 +608,13 @@
   "diaperLatestWeight": "最新测量的体重",
   "diaperEstimatedWeight": "预计重量",
   "diaperNextSize": "下一个尺寸",
-  "diaperSizeChangeEstimate": "预计达到大小限制的日期",
+  "diaperSizeChangeEstimate": "预计变化",
   "diaperSizeLimitReached": "估计重量已达到该尺寸的平均限制。检查是否合适。",
   "diaperWeightStale": "记录最近的体重以更新估计值。",
   "diaperWeightNotIncreasing": "最近的体重趋势并不预示着尺寸会增加。",
   "diaperSizeBeyondHorizon": "大小限制超出了当前的预测窗口。",
   "diaperWeightPermission": "此估算需要体重查看许可。",
   "diaperSizeInsufficient": "没有足够的数据来估计尺寸变化。",
-  "diaperSizeEstimateNote": "根据记录的重量进行规划参考，仅限于最近一次测量后的 30 天内。检查包装并适合；活动大小保持不变。"
+  "diaperSizeEstimateNote": "根据记录的体重趋势进行估算；用新的测量值重新计算。检查尿布包装并合身。",
+  "diaperSizeChangePrediction": "{current} →{next} 约{days} —{date}"
 }

@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Poslední naměřená hmotnost",
   "diaperEstimatedWeight": "Odhadovaná hmotnost",
   "diaperNextSize": "Další velikost",
-  "diaperSizeChangeEstimate": "Odhadované datum dosažení limitu velikosti",
+  "diaperSizeChangeEstimate": "Odhadovaná změna",
   "diaperSizeLimitReached": "Odhadovaná hmotnost dosáhla průměrného limitu této velikosti. Zkontrolujte usazení.",
   "diaperWeightStale": "Chcete-li odhad aktualizovat, zaznamenejte si nedávnou váhu.",
   "diaperWeightNotIncreasing": "Nedávný trend hmotnosti nepředpovídá nárůst velikosti.",
   "diaperSizeBeyondHorizon": "Limit velikosti je mimo aktuální okno prognózy.",
   "diaperWeightPermission": "Pro tento odhad je potřeba povolení ke sledování hmotnosti.",
   "diaperSizeInsufficient": "K odhadu změny velikosti není dostatek údajů.",
-  "diaperSizeEstimateNote": "Plánovací reference na základě zaznamenaných hmotností, omezená na 30 dní po posledním měření. Zkontrolujte obal a nasaďte jej; aktivní velikost zůstane nezměněna."
+  "diaperSizeEstimateNote": "Odhad na základě zaznamenaného trendu hmotnosti; přepočteno novými měřeními. Zkontrolujte balení plen a nasaďte je.",
+  "diaperSizeChangePrediction": "{current} →{next} přibližně{days} —{date}"
 }

@@ -19,3 +19,12 @@ Método, tabela consolidada e fontes em
 Publicação e implantação foram autorizadas posteriormente em 05/12/2026:
 implantar API 3.5.0 e conferir o contrato antes de publicar APK 3.6.0+48
 no atualizador da plataforma. Verificar assinatura, download e oferta da atualização.
+
+Correção de 05/12/2026: remover o corte de 30 dias no serviço de previsão,
+preservando a reta calculada a partir dos dois últimos pesos em datas distintas.
+Responder data e dias até atingir o máximo médio, sem ocultar datas distantes.
+O card mostra tamanho atual → próximo tamanho, prazo e data em destaque;
+retirar as datas intermediárias de pesagem. Recalcular com novos pesos.
+Manter o consumo do estoque como saldo dividido pela média diária existente.
+Regressão unitária, HTTP e widget para P → M em 84 dias; publicar a correção
+como API 3.5.1 e app 3.6.1+49 após os checks no Docker Jatobá.

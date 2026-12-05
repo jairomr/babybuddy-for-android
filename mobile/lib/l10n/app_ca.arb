@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Últim pes mesurat",
   "diaperEstimatedWeight": "Pes estimat",
   "diaperNextSize": "Següent mida",
-  "diaperSizeChangeEstimate": "Data estimada per assolir el límit de mida",
+  "diaperSizeChangeEstimate": "Canvi estimat",
   "diaperSizeLimitReached": "El pes estimat ha arribat al límit mitjà d'aquesta mida. Comproveu l'ajust.",
   "diaperWeightStale": "Enregistreu un pes recent per actualitzar l'estimació.",
   "diaperWeightNotIncreasing": "La tendència recent del pes no preveu un augment de mida.",
   "diaperSizeBeyondHorizon": "El límit de mida supera la finestra de previsió actual.",
   "diaperWeightPermission": "Es necessita permís de visualització de pes per a aquesta estimació.",
   "diaperSizeInsufficient": "No hi ha prou dades per estimar un canvi de mida.",
-  "diaperSizeEstimateNote": "Referència de planificació basada en pesos registrats, limitada a 30 dies després de l'última mesura. Comproveu el paquet i s'ajusti; la mida activa es manté sense canvis."
+  "diaperSizeEstimateNote": "Estimació basada en la tendència de pes registrada; recalculat amb noves mesures. Comproveu el paquet de bolquers i s'ajusti.",
+  "diaperSizeChangePrediction": "{current} →{next} en uns{days} —{date}"
 }

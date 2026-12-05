@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Ultimo peso misurato",
   "diaperEstimatedWeight": "Peso stimato",
   "diaperNextSize": "Prossima dimensione",
-  "diaperSizeChangeEstimate": "Data stimata per il raggiungimento del limite di dimensioni",
+  "diaperSizeChangeEstimate": "Variazione stimata",
   "diaperSizeLimitReached": "Il peso stimato ha raggiunto il limite medio di questa taglia. Controlla la vestibilità.",
   "diaperWeightStale": "Registra un peso recente per aggiornare la stima.",
   "diaperWeightNotIncreasing": "Il recente andamento del peso non prevede un aumento delle dimensioni.",
   "diaperSizeBeyondHorizon": "Il limite di dimensione è oltre la finestra di previsione corrente.",
   "diaperWeightPermission": "Per questa stima è necessaria l'autorizzazione alla visualizzazione del peso.",
   "diaperSizeInsufficient": "Dati insufficienti per stimare un cambiamento di dimensione.",
-  "diaperSizeEstimateNote": "Riferimento di pianificazione basato sui pesi registrati, limitato a 30 giorni dopo l'ultima misurazione. Controllare la confezione e adattarla; la dimensione attiva rimane invariata."
+  "diaperSizeEstimateNote": "Stima basata sull'andamento del peso registrato; ricalcolato con nuove misurazioni. Controlla la confezione del pannolino e adattala.",
+  "diaperSizeChangePrediction": "{current} →{next} circa{days} —{date}"
 }

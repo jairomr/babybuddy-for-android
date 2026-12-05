@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Dernier poids mesuré",
   "diaperEstimatedWeight": "Poids estimé",
   "diaperNextSize": "Taille suivante",
-  "diaperSizeChangeEstimate": "Date estimée pour atteindre la limite de taille",
+  "diaperSizeChangeEstimate": "Changement estimé",
   "diaperSizeLimitReached": "Le poids estimé a atteint la limite moyenne de cette taille. Vérifiez l'ajustement.",
   "diaperWeightStale": "Enregistrez un poids récent pour mettre à jour l’estimation.",
   "diaperWeightNotIncreasing": "La tendance récente en matière de poids ne prédit pas une augmentation de la taille.",
   "diaperSizeBeyondHorizon": "La limite de taille dépasse la fenêtre de prévision actuelle.",
   "diaperWeightPermission": "Une autorisation de visualisation du poids est nécessaire pour cette estimation.",
   "diaperSizeInsufficient": "Pas assez de données pour estimer un changement de taille.",
-  "diaperSizeEstimateNote": "Référence de planification basée sur les poids enregistrés, limitée à 30 jours après la dernière mesure. Vérifiez l'emballage et l'ajustement ; la taille active reste inchangée."
+  "diaperSizeEstimateNote": "Estimation basée sur la tendance du poids enregistrée ; recalculé avec de nouvelles mesures. Vérifiez l'emballage des couches et leur ajustement.",
+  "diaperSizeChangePrediction": "{current} →{next} dans environ{days} —{date}"
 }

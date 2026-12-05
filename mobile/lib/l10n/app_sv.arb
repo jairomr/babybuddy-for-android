@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Senast uppmätta vikt",
   "diaperEstimatedWeight": "Beräknad vikt",
   "diaperNextSize": "Nästa storlek",
-  "diaperSizeChangeEstimate": "Beräknat datum för att nå storleksgränsen",
+  "diaperSizeChangeEstimate": "Beräknad förändring",
   "diaperSizeLimitReached": "Uppskattad vikt har nått den här storlekens genomsnittliga gräns. Kontrollera passformen.",
   "diaperWeightStale": "Spela in en ny vikt för att uppdatera uppskattningen.",
   "diaperWeightNotIncreasing": "Den senaste vikttrenden förutspår ingen storleksökning.",
   "diaperSizeBeyondHorizon": "Storleksgränsen är bortom det aktuella prognosfönstret.",
   "diaperWeightPermission": "Viktvisningstillstånd krävs för denna uppskattning.",
   "diaperSizeInsufficient": "Inte tillräckligt med data för att uppskatta en storleksändring.",
-  "diaperSizeEstimateNote": "Planeringsreferens baserad på registrerade vikter, begränsad till 30 dagar efter senaste mätning. Kontrollera förpackningen och passformen; den aktiva storleken förblir oförändrad."
+  "diaperSizeEstimateNote": "Uppskattning baserad på den registrerade vikttrenden; räknas om med nya mått. Kontrollera blöjpaketet och passformen.",
+  "diaperSizeChangePrediction": "{current} →{next} i ungefär{days} —{date}"
 }

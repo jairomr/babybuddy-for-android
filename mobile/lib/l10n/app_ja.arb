@@ -608,12 +608,13 @@
   "diaperLatestWeight": "最近測定した体重",
   "diaperEstimatedWeight": "推定重量",
   "diaperNextSize": "次のサイズ",
-  "diaperSizeChangeEstimate": "サイズ制限に達する予定日",
+  "diaperSizeChangeEstimate": "推定変化",
   "diaperSizeLimitReached": "推定重量がこのサイズの平均制限に達しました。フィット感を確認してください。",
   "diaperWeightStale": "最近の体重を記録して推定値を更新します。",
   "diaperWeightNotIncreasing": "最近の体重傾向からはサイズの増加は予測できません。",
   "diaperSizeBeyondHorizon": "サイズ制限が現在の予測ウィンドウを超えています。",
   "diaperWeightPermission": "この推定には重量閲覧権限が必要です。",
   "diaperSizeInsufficient": "サイズの変化を推定するには十分なデータがありません。",
-  "diaperSizeEstimateNote": "記録された体重に基づく計画の参考。最新の測定から 30 日以内に限定されます。パッケージと適合性を確認してください。アクティブなサイズは変わりません。"
+  "diaperSizeEstimateNote": "記録された体重傾向に基づいて推定します。新しい測定値で再計算されました。おむつのパッケージとフィット感を確認してください。",
+  "diaperSizeChangePrediction": "{current} →{next} 約{days} —{date}"
 }

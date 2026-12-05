@@ -29,10 +29,10 @@ Validação física permanece pendente.
 - Calcular no servidor, mantendo uma única regra para os clientes. Consultar
   pesos reais da criança e reaproveitar a tendência já usada nos relatórios,
   com unidades normalizadas em kg. Peso estimado não vira uma pesagem salva.
-- Limite de projeção: aproveitar o horizonte de 30 dias desde a última medida
-  usado pela projeção existente. Mostrar previsão indisponível quando faltarem
-  duas datas válidas, houver dados antigos ou o limite ficar fora desse horizonte.
-  Ganho nulo/negativo não produz data futura de aumento de tamanho.
+- Prever a data de mudança sem corte de 30 dias e sem expirar pesagens por idade.
+  Mostrar tamanho atual → próximo tamanho, dias estimados e data da troca em
+  destaque. Não mostrar várias datas de pesagem no resumo. Recalcular quando
+  chegarem novos pesos. Ganho nulo/negativo não produz data futura de aumento.
 - Se o peso já atingir o limite, mostrar essa condição sem inventar data passada.
   Diferenciar última pesagem real de peso projetado para hoje.
 - A previsão é uma referência de planejamento; não altera o tamanho ativo,
@@ -96,3 +96,13 @@ ausência de dispositivo ou servidor; testes isolados não comprovam esse fluxo.
 
 As sequências acima são critérios e cobertura automatizada; comparação no fluxo
 Android conectado permanece pendente por falta de dispositivo disponível.
+
+## Correção solicitada em 05/12/2026
+
+O usuário rejeitou o limite de 30 dias: a finalidade é prever quando trocar,
+inclusive quando distante. O modelo linear existente continua usando as duas
+últimas datas medidas; muda a disponibilidade da previsão e a apresentação.
+Exemplo de regressão: 3,2 kg em 27/11 e 3,45 kg em 03/12, consultados em 05/12,
+produzem P → M em 84 dias, 27/02/2027, no limite médio de 7 kg.
+O consumo do estoque segue sem limite futuro: saldo / média diária de até sete
+dias de histórico. App 3.6.1+49 e API 3.5.1 em validação.

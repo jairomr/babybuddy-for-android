@@ -608,12 +608,13 @@
   "diaperLatestWeight": "Latest measured weight",
   "diaperEstimatedWeight": "Estimated weight",
   "diaperNextSize": "Next size",
-  "diaperSizeChangeEstimate": "Estimated date to reach the size limit",
+  "diaperSizeChangeEstimate": "Estimated change",
   "diaperSizeLimitReached": "Estimated weight has reached this size’s average limit. Check the fit.",
   "diaperWeightStale": "Record a recent weight to update the estimate.",
   "diaperWeightNotIncreasing": "The recent weight trend does not predict a size increase.",
   "diaperSizeBeyondHorizon": "The size limit is beyond the current forecast window.",
   "diaperWeightPermission": "Weight viewing permission is needed for this estimate.",
   "diaperSizeInsufficient": "Not enough data to estimate a size change.",
-  "diaperSizeEstimateNote": "Planning reference based on recorded weights, limited to 30 days after the latest measurement. Check the package and fit; the active size stays unchanged."
+  "diaperSizeEstimateNote": "Estimate based on the recorded weight trend; recalculated with new measurements. Check the diaper package and fit.",
+  "diaperSizeChangePrediction": "{current} → {next} in about {days} — {date}"
 }

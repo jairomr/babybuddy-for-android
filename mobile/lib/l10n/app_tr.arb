@@ -608,12 +608,13 @@
   "diaperLatestWeight": "En son ölçülen ağırlık",
   "diaperEstimatedWeight": "Tahmini ağırlık",
   "diaperNextSize": "Sonraki boyut",
-  "diaperSizeChangeEstimate": "Boyut sınırına ulaşmak için tahmini tarih",
+  "diaperSizeChangeEstimate": "Tahmini değişiklik",
   "diaperSizeLimitReached": "Tahmini ağırlık bu boyutun ortalama sınırına ulaştı. Uygunluğu kontrol edin.",
   "diaperWeightStale": "Tahmini güncellemek için güncel ağırlığı kaydedin.",
   "diaperWeightNotIncreasing": "Son zamanlardaki ağırlık eğilimi bir boyut artışı öngörmüyor.",
   "diaperSizeBeyondHorizon": "Boyut sınırı mevcut tahmin penceresinin ötesinde.",
   "diaperWeightPermission": "Bu tahmin için ağırlık görüntüleme izni gereklidir.",
   "diaperSizeInsufficient": "Boyut değişikliğini tahmin etmek için yeterli veri yok.",
-  "diaperSizeEstimateNote": "Kaydedilen ağırlıklara dayalı planlama referansı, en son ölçümden sonraki 30 günle sınırlıdır. Paketi kontrol edin ve uygunluğunu kontrol edin; etkin boyut değişmeden kalır."
+  "diaperSizeEstimateNote": "Kaydedilen ağırlık eğilimine dayalı tahmin; yeni ölçümlerle yeniden hesaplanır. Bebek bezi paketini kontrol edin ve uygunluğunu kontrol edin.",
+  "diaperSizeChangePrediction": "{current} →{next}, yaklaşık{days} —{date}'te"
 }
