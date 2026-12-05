@@ -26,8 +26,10 @@ class FeedingOptions {
     this.defaultUnit = '',
     this.foods = const [],
     this.quickFoods = const [],
+    this.simultaneousPumping = false,
   });
   final bool supported;
+  final bool simultaneousPumping;
   final Map<String, String> units;
   final String defaultUnit;
   final List<String> foods, quickFoods;
@@ -36,6 +38,9 @@ class FeedingOptions {
     final food = fields.where((f) => f['name'] == 'food_entries').firstOrNull;
     final unit = fields.where((f) => f['name'] == 'amount_unit').firstOrNull;
     return FeedingOptions(
+      simultaneousPumping: fields.any(
+        (f) => f['name'] == 'simultaneous_pumping' && f['disabled'] != true,
+      ),
       supported: food != null,
       units: {
         for (final o in (unit?['options'] as List? ?? []))

@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Estrazione dall'altro seno",
+  "pumpingSeparateAmount": "Separata dal latte ingerito. Registrata al termine, senza durata di estrazione.",
+  "pumpingUnavailable": "Richiede il supporto del server e il permesso di registrare estrazioni.",
+  "expressionBreast": "Seno per l'estrazione",
+  "chooseExpressionBreast": "Scegli l'altro seno (o un lato se allatti da entrambi).",
+  "expressionMethod": "Metodo di estrazione",
+  "chooseExpressionMethod": "Scegli estrazione attiva o passiva.",
+  "activeExpression": "Attiva",
+  "passiveExpression": "Passiva",
+  "expressedMilkMl": "Latte estratto (mL)",
+  "invalidExpressionAmount": "Inserisci una quantità positiva in mL."
 }

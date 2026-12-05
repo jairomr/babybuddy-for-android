@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Maidon lypsäminen toisesta rinnasta",
+  "pumpingSeparateAmount": "Erillään juodusta maidosta. Kirjataan lopuksi ilman lypsyn kestoa.",
+  "pumpingUnavailable": "Edellyttää palvelimen tukea ja oikeutta kirjata lypsyjä.",
+  "expressionBreast": "Lypsettävä rinta",
+  "chooseExpressionBreast": "Valitse toinen rinta (tai puoli, jos imetät molemmista).",
+  "expressionMethod": "Lypsymenetelmä",
+  "chooseExpressionMethod": "Valitse aktiivinen tai passiivinen lypsy.",
+  "activeExpression": "Aktiivinen",
+  "passiveExpression": "Passiivinen",
+  "expressedMilkMl": "Lypsetty maito (mL)",
+  "invalidExpressionAmount": "Anna positiivinen määrä millilitroina."
 }

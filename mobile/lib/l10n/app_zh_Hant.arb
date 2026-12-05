@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "另一側乳房集乳",
+  "pumpingSeparateAmount": "與寶寶攝取的奶量分開。結束時記錄，不設定集乳時長。",
+  "pumpingUnavailable": "需要伺服器支援和集乳紀錄權限。",
+  "expressionBreast": "集乳側",
+  "chooseExpressionBreast": "選擇另一側乳房；雙側哺乳時請選擇一側。",
+  "expressionMethod": "集乳方式",
+  "chooseExpressionMethod": "選擇主動或被動集乳。",
+  "activeExpression": "主動",
+  "passiveExpression": "被動",
+  "expressedMilkMl": "集乳量（mL）",
+  "invalidExpressionAmount": "請輸入大於零的奶量（mL）。"
 }

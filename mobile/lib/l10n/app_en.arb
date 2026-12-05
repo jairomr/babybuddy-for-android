@@ -608,5 +608,16 @@
         "type": "int"
       }
     }
-  }
+  },
+  "simultaneousPumping": "Milk expression on the other breast",
+  "pumpingSeparateAmount": "Separate from milk intake. Recorded at completion, without a pumping duration.",
+  "pumpingUnavailable": "Requires server support and permission to record milk expression.",
+  "expressionBreast": "Expression breast",
+  "chooseExpressionBreast": "Choose the other breast (or either side when nursing on both).",
+  "expressionMethod": "Expression method",
+  "chooseExpressionMethod": "Choose active or passive expression.",
+  "activeExpression": "Active",
+  "passiveExpression": "Passive",
+  "expressedMilkMl": "Expressed milk (mL)",
+  "invalidExpressionAmount": "Enter a positive amount in mL."
 }

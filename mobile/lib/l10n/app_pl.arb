@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Odciąganie z drugiej piersi",
+  "pumpingSeparateAmount": "Oddzielnie od wypitego mleka. Zapisywane po zakończeniu, bez czasu odciągania.",
+  "pumpingUnavailable": "Wymaga obsługi serwera i uprawnień do zapisywania odciągania.",
+  "expressionBreast": "Pierś do odciągania",
+  "chooseExpressionBreast": "Wybierz drugą pierś (lub stronę podczas karmienia z obu).",
+  "expressionMethod": "Metoda odciągania",
+  "chooseExpressionMethod": "Wybierz odciąganie aktywne lub pasywne.",
+  "activeExpression": "Aktywne",
+  "passiveExpression": "Pasywne",
+  "expressedMilkMl": "Odciągnięte mleko (mL)",
+  "invalidExpressionAmount": "Wpisz dodatnią ilość w mL."
 }

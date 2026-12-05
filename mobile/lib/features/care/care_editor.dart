@@ -1,4 +1,5 @@
 import '../feeding/feeding_options.dart';
+import '../feeding/simultaneous_pumping_fields.dart';
 import '../feeding/food_portions_editor.dart';
 import 'package:flutter/material.dart';
 import '../../core/care_icon.dart';
@@ -246,6 +247,14 @@ class _CareEditorState extends State<CareEditor> {
                       ],
                       if (kind == CareKind.feeding && loadingOptions)
                         const LinearProgressIndicator(),
+                      if (kind == CareKind.feeding &&
+                          draft.breastfeeding &&
+                          options != null)
+                        SimultaneousPumpingFields(
+                          draft: draft,
+                          available: options!.simultaneousPumping,
+                          onChanged: () => setState(changed),
+                        ),
                       if (kind == CareKind.feeding &&
                           options == null &&
                           !loadingOptions)

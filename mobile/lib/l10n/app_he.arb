@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "שאיבת חלב מהשד השני",
+  "pumpingSeparateAmount": "בנפרד מהחלב שנשתה. נרשם בסיום ללא משך שאיבה.",
+  "pumpingUnavailable": "נדרשות תמיכה בשרת והרשאה לרישום שאיבה.",
+  "expressionBreast": "השד שממנו נשאב החלב",
+  "chooseExpressionBreast": "יש לבחור בשד השני (או בצד אחד בהנקה משני הצדדים).",
+  "expressionMethod": "שיטת השאיבה",
+  "chooseExpressionMethod": "יש לבחור שאיבה פעילה או פסיבית.",
+  "activeExpression": "פעילה",
+  "passiveExpression": "פסיבית",
+  "expressedMilkMl": "חלב שנשאב (מ״ל)",
+  "invalidExpressionAmount": "יש להזין כמות חיובית במ״ל."
 }

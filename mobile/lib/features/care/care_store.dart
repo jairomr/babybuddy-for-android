@@ -19,6 +19,17 @@ class CareDraft {
   Food? food;
   FeedingMethod? method;
   String? lastBreast;
+  bool simultaneousPumping = false;
+  String? pumpingSide;
+  String? pumpingMethod;
+  String pumpingAmountMl = '';
+  bool get breastfeeding =>
+      food == Food.breastMilk &&
+      [
+        FeedingMethod.left,
+        FeedingMethod.right,
+        FeedingMethod.both,
+      ].contains(method);
   String color = '';
   bool wet = false;
   bool solid = false;

@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Izdajanje iz druge dojke",
+  "pumpingSeparateAmount": "Odvojeno od popijenog mlijeka. Bilježi se pri završetku, bez trajanja izdajanja.",
+  "pumpingUnavailable": "Zahtijeva podršku poslužitelja i dopuštenje za bilježenje izdajanja.",
+  "expressionBreast": "Dojka za izdajanje",
+  "chooseExpressionBreast": "Odaberite drugu dojku (ili stranu pri dojenju iz obje).",
+  "expressionMethod": "Način izdajanja",
+  "chooseExpressionMethod": "Odaberite aktivno ili pasivno izdajanje.",
+  "activeExpression": "Aktivno",
+  "passiveExpression": "Pasivno",
+  "expressedMilkMl": "Izdojeno mlijeko (mL)",
+  "invalidExpressionAmount": "Unesite pozitivnu količinu u mL."
 }

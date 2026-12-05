@@ -524,5 +524,16 @@
   "pdfGenerating": "Gerando",
   "pdfQueued": "Na fila",
   "openPdf": "Abrir PDF",
-  "reportDays": "{count} dias"
+  "reportDays": "{count} dias",
+  "simultaneousPumping": "Extração no outro peito",
+  "pumpingSeparateAmount": "Separada do leite ingerido. Registrada ao concluir, sem duração de extração.",
+  "pumpingUnavailable": "Requer suporte do servidor e permissão para registrar extração.",
+  "expressionBreast": "Peito da extração",
+  "chooseExpressionBreast": "Escolha o outro peito (ou um dos lados ao amamentar em ambos).",
+  "expressionMethod": "Método da extração",
+  "chooseExpressionMethod": "Escolha extração ativa ou passiva.",
+  "activeExpression": "Ativa",
+  "passiveExpression": "Passiva",
+  "expressedMilkMl": "Leite extraído (mL)",
+  "invalidExpressionAmount": "Informe uma quantidade positiva em mL."
 }

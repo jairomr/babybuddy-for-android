@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Milchgewinnung an der anderen Brust",
+  "pumpingSeparateAmount": "Getrennt von der getrunkenen Milch. Wird beim Abschluss ohne Abpumpdauer erfasst.",
+  "pumpingUnavailable": "Erfordert Serverunterstützung und die Berechtigung, Milchgewinnung zu erfassen.",
+  "expressionBreast": "Brust zur Milchgewinnung",
+  "chooseExpressionBreast": "Wähle die andere Brust (oder eine Seite beim beidseitigen Stillen).",
+  "expressionMethod": "Methode der Milchgewinnung",
+  "chooseExpressionMethod": "Wähle aktive oder passive Milchgewinnung.",
+  "activeExpression": "Aktiv",
+  "passiveExpression": "Passiv",
+  "expressedMilkMl": "Gewonnene Milch (mL)",
+  "invalidExpressionAmount": "Gib eine positive Menge in mL ein."
 }

@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Melk afkolven aan de andere borst",
+  "pumpingSeparateAmount": "Los van de gedronken melk. Vastgelegd bij afronding, zonder kolfduur.",
+  "pumpingUnavailable": "Vereist serverondersteuning en toestemming om afkolven vast te leggen.",
+  "expressionBreast": "Borst voor afkolven",
+  "chooseExpressionBreast": "Kies de andere borst (of een kant bij voeden aan beide borsten).",
+  "expressionMethod": "Kolfmethode",
+  "chooseExpressionMethod": "Kies actief of passief afkolven.",
+  "activeExpression": "Actief",
+  "passiveExpression": "Passief",
+  "expressedMilkMl": "Afgekolfde melk (mL)",
+  "invalidExpressionAmount": "Voer een positieve hoeveelheid in mL in."
 }

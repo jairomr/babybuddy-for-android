@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Udmalkning fra det andet bryst",
+  "pumpingSeparateAmount": "Adskilt fra den indtagne mælk. Registreres ved afslutning uden udmalkningsvarighed.",
+  "pumpingUnavailable": "Kræver serverunderstøttelse og tilladelse til at registrere udmalkning.",
+  "expressionBreast": "Bryst til udmalkning",
+  "chooseExpressionBreast": "Vælg det andet bryst (eller en side ved amning fra begge).",
+  "expressionMethod": "Udmalkningsmetode",
+  "chooseExpressionMethod": "Vælg aktiv eller passiv udmalkning.",
+  "activeExpression": "Aktiv",
+  "passiveExpression": "Passiv",
+  "expressedMilkMl": "Udmalket mælk (mL)",
+  "invalidExpressionAmount": "Indtast en positiv mængde i mL."
 }

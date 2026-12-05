@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Expression sur l'autre sein",
+  "pumpingSeparateAmount": "Séparée du lait ingéré. Enregistrée à la fin, sans durée d'expression.",
+  "pumpingUnavailable": "Nécessite un serveur compatible et l'autorisation d'enregistrer une expression.",
+  "expressionBreast": "Sein utilisé pour l'expression",
+  "chooseExpressionBreast": "Choisissez l'autre sein (ou un côté si vous allaitez des deux seins).",
+  "expressionMethod": "Méthode d'expression",
+  "chooseExpressionMethod": "Choisissez une expression active ou passive.",
+  "activeExpression": "Active",
+  "passiveExpression": "Passive",
+  "expressedMilkMl": "Lait exprimé (mL)",
+  "invalidExpressionAmount": "Saisissez une quantité positive en mL."
 }

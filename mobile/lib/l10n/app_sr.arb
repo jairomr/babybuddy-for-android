@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Измлазавање из друге дојке",
+  "pumpingSeparateAmount": "Одвојено од попијеног млека. Бележи се по завршетку, без трајања измлазавања.",
+  "pumpingUnavailable": "Захтева подршку сервера и дозволу за бележење измлазавања.",
+  "expressionBreast": "Дојка за измлазавање",
+  "chooseExpressionBreast": "Изаберите другу дојку (или страну при дојењу из обе).",
+  "expressionMethod": "Начин измлазавања",
+  "chooseExpressionMethod": "Изаберите активно или пасивно измлазавање.",
+  "activeExpression": "Активно",
+  "passiveExpression": "Пасивно",
+  "expressedMilkMl": "Измлазано млеко (mL)",
+  "invalidExpressionAmount": "Унесите позитивну количину у mL."
 }

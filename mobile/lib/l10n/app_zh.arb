@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "另一侧乳房吸奶",
+  "pumpingSeparateAmount": "与宝宝摄入的奶量分开。结束时记录，不设置吸奶时长。",
+  "pumpingUnavailable": "需要服务器支持和吸奶记录权限。",
+  "expressionBreast": "吸奶侧",
+  "chooseExpressionBreast": "选择另一侧乳房；双侧哺乳时请选择一侧。",
+  "expressionMethod": "吸奶方式",
+  "chooseExpressionMethod": "选择主动或被动吸奶。",
+  "activeExpression": "主动",
+  "passiveExpression": "被动",
+  "expressedMilkMl": "吸出的奶量（mL）",
+  "invalidExpressionAmount": "请输入大于零的奶量（mL）。"
 }

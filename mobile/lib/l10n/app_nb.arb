@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Utpumping fra det andre brystet",
+  "pumpingSeparateAmount": "Atskilt fra melken barnet drikker. Registreres ved avslutning uten pumpevarighet.",
+  "pumpingUnavailable": "Krever serverstøtte og tillatelse til å registrere utpumping.",
+  "expressionBreast": "Bryst for utpumping",
+  "chooseExpressionBreast": "Velg det andre brystet (eller en side ved amming fra begge).",
+  "expressionMethod": "Utpumpingsmetode",
+  "chooseExpressionMethod": "Velg aktiv eller passiv utpumping.",
+  "activeExpression": "Aktiv",
+  "passiveExpression": "Passiv",
+  "expressedMilkMl": "Utpumpet melk (mL)",
+  "invalidExpressionAmount": "Skriv inn en positiv mengde i mL."
 }

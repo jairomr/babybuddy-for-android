@@ -845,3 +845,15 @@ Feature053 entregue no APK3.3.2+42: análise sem problemas,267 testes aprovados 
 59 condicionais ignorados no Docker Jatobá. Assinatura preservada; publicação
 AppRelease3 e download autenticado verificados. Commit inclui também feature052.
 Inspeção visual do app Android conectado permanece pendente.
+
+## Extração durante a amamentação — feature054
+
+Usuário autorizou em05/12/2026 implementar no app e no projeto irmão (backend
+feature056). Opção Extração no outro peito: lado, ativa/passiva e quantidade mL,
+sem somar à ingestão. API salva mamada/extração/tags/consumo de timer atomicamente.
+Sem timer específico de extração, registrar quantidade no fim da mamada, sem
+inferir duração. Rascunho opcional preservado por conta/criança; sem reenvio
+automático. Cliente antigo/sem permissão não pode descartar uma escolha explícita.
+Em Ambos, o lado extraído é escolhido; na mamada unilateral, deve ser o oposto.
+Plano/evidências na feature054. Implantação da API e teste no aparelho são estados
+separados da implementação, testes HTTP e compilação do APK.

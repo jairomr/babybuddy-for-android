@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "反対側の乳房から搾乳",
+  "pumpingSeparateAmount": "飲んだ母乳とは別に記録します。終了時に記録し、搾乳時間は設定しません。",
+  "pumpingUnavailable": "サーバーの対応と搾乳を記録する権限が必要です。",
+  "expressionBreast": "搾乳する乳房",
+  "chooseExpressionBreast": "反対側を選んでください（両側で授乳する場合はいずれかを選択）。",
+  "expressionMethod": "搾乳方法",
+  "chooseExpressionMethod": "能動的または受動的な搾乳を選んでください。",
+  "activeExpression": "能動的",
+  "passiveExpression": "受動的",
+  "expressedMilkMl": "搾乳量（mL）",
+  "invalidExpressionAmount": "0より大きい量をmLで入力してください。"
 }

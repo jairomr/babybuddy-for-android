@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Odsávání z druhého prsu",
+  "pumpingSeparateAmount": "Odděleně od vypitého mléka. Zaznamenáno při dokončení bez délky odsávání.",
+  "pumpingUnavailable": "Vyžaduje podporu serveru a oprávnění zaznamenávat odsávání.",
+  "expressionBreast": "Prs pro odsávání",
+  "chooseExpressionBreast": "Vyberte druhý prs (nebo stranu při kojení z obou).",
+  "expressionMethod": "Způsob odsávání",
+  "chooseExpressionMethod": "Vyberte aktivní nebo pasivní odsávání.",
+  "activeExpression": "Aktivní",
+  "passiveExpression": "Pasivní",
+  "expressedMilkMl": "Odsáté mléko (mL)",
+  "invalidExpressionAmount": "Zadejte kladné množství v mL."
 }

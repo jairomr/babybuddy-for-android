@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Urmjölkning från det andra bröstet",
+  "pumpingSeparateAmount": "Separat från intagen mjölk. Registreras vid avslut utan angiven urmjölkningstid.",
+  "pumpingUnavailable": "Kräver serverstöd och behörighet att registrera urmjölkning.",
+  "expressionBreast": "Bröst för urmjölkning",
+  "chooseExpressionBreast": "Välj det andra bröstet (eller en sida vid amning från båda).",
+  "expressionMethod": "Urmjölkningsmetod",
+  "chooseExpressionMethod": "Välj aktiv eller passiv urmjölkning.",
+  "activeExpression": "Aktiv",
+  "passiveExpression": "Passiv",
+  "expressedMilkMl": "Urmjölkad mjölk (mL)",
+  "invalidExpressionAmount": "Ange en positiv mängd i mL."
 }

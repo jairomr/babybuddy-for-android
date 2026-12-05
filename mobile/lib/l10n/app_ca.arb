@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Extracció a l'altre pit",
+  "pumpingSeparateAmount": "Separada de la llet ingerida. Es registra en acabar, sense durada d'extracció.",
+  "pumpingUnavailable": "Requereix compatibilitat del servidor i permís per registrar extraccions.",
+  "expressionBreast": "Pit de l'extracció",
+  "chooseExpressionBreast": "Tria l'altre pit (o un costat si alletes amb tots dos).",
+  "expressionMethod": "Mètode d'extracció",
+  "chooseExpressionMethod": "Tria extracció activa o passiva.",
+  "activeExpression": "Activa",
+  "passiveExpression": "Passiva",
+  "expressedMilkMl": "Llet extreta (mL)",
+  "invalidExpressionAmount": "Introdueix una quantitat positiva en mL."
 }

@@ -15,3 +15,5 @@
   Resumo com saldo e previsão da API; validação remota, dispositivo pendente.
 
 - [053 — Revisão de espaçamento](053-layout-spacing-review/spec.md)
+
+- [054 — Simultaneous Pumping](054-simultaneous-pumping/spec.md): extração opcional no outro peito durante a mamada; integração com backend feature056; APK3.4.0+43 e verificações automatizadas concluídos, implantação da API e validação física pendentes.

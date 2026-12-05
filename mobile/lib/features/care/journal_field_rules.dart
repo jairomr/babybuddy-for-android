@@ -8,6 +8,13 @@ const _methods = {
 bool journalFieldVisible(String name, Map<String, dynamic> values) {
   final type = values['type'], method = values['method'];
   final nursing = _methods['breast milk']!.contains(method);
+  if (name == 'simultaneous_pumping') return type == 'breast milk' && nursing;
+  if (['pumping_side', 'pumping_method', 'pumping_amount_ml'].contains(name)) {
+    return type == 'breast milk' &&
+        nursing &&
+        (values['simultaneous_pumping'] == true ||
+            values['simultaneous_pumping'] == 'true');
+  }
   if (name == 'food_entries') return type == 'solid food';
   if (name == 'last_breast') return method == 'both breasts';
   if (name == 'left_amount' || name == 'right_amount') {
@@ -61,6 +68,12 @@ void reconcileJournalType(Map<String, dynamic> values, List<Map> units) {
 }
 
 void normalizeJournalValues(Map<String, dynamic> values) {
+  if (values['simultaneous_pumping'] == false ||
+      values['simultaneous_pumping'] == 'false') {
+    for (final key in ['pumping_side', 'pumping_method', 'pumping_amount_ml']) {
+      if (values.containsKey(key)) values[key] = '';
+    }
+  }
   if (_methods['breast milk']!.contains(values['method'])) {
     for (final key in ['amount', 'amount_kind', 'amount_unit']) {
       if (values.containsKey(key)) values[key] = '';

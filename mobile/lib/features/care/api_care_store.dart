@@ -166,6 +166,10 @@ class ApiCareStore extends CareStore {
           value.amount = data['amount'] as String? ?? '';
           value.amountUnit = data['amount_unit'] as String?;
           value.lastBreast = data['last_breast'] as String?;
+          value.simultaneousPumping = data['simultaneous_pumping'] == true;
+          value.pumpingSide = data['pumping_side'] as String?;
+          value.pumpingMethod = data['pumping_method'] as String?;
+          value.pumpingAmountMl = data['pumping_amount_ml'] as String? ?? '';
           value.portions.addAll(
             (data['food_entries'] as List? ?? []).map(
               (p) => FoodPortion.fromJson(p as Map),
@@ -223,6 +227,10 @@ class ApiCareStore extends CareStore {
           'food': value.food?.name,
           'method': value.method?.name,
           'last_breast': value.lastBreast,
+          'simultaneous_pumping': value.simultaneousPumping,
+          'pumping_side': value.pumpingSide,
+          'pumping_method': value.pumpingMethod,
+          'pumping_amount_ml': value.pumpingAmountMl,
         };
       }
     }
@@ -506,6 +514,30 @@ class ApiCareStore extends CareStore {
         throw const ApiException(501);
       }
       final options = feedingSettings!;
+      final expression = value.breastfeeding && value.simultaneousPumping;
+      if (expression && !options.simultaneousPumping) {
+        throw const ApiException(501);
+      }
+      if (options.simultaneousPumping) {
+        final amount = expression
+            ? CareStore.parseAmount(value.pumpingAmountMl)
+            : null;
+        if (expression &&
+            (!['left', 'right'].contains(value.pumpingSide) ||
+                !['active', 'passive'].contains(value.pumpingMethod) ||
+                amount == null ||
+                amount <= 0 ||
+                (value.method == FeedingMethod.left &&
+                    value.pumpingSide == 'left') ||
+                (value.method == FeedingMethod.right &&
+                    value.pumpingSide == 'right'))) {
+          throw const ApiException(422);
+        }
+        values['simultaneous_pumping'] = expression;
+        values['pumping_side'] = expression ? value.pumpingSide : '';
+        values['pumping_method'] = expression ? value.pumpingMethod : '';
+        values['pumping_amount_ml'] = expression ? amount : '';
+      }
       if (value.portions.isNotEmpty && !options.supported) {
         throw const ApiException(501);
       }

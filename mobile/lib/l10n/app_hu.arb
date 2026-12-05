@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Fejés a másik mellből",
+  "pumpingSeparateAmount": "Az elfogyasztott tejtől elkülönítve. Befejezéskor rögzítve, fejési időtartam nélkül.",
+  "pumpingUnavailable": "Szervertámogatás és a fejés rögzítésére jogosultság szükséges.",
+  "expressionBreast": "Fejt mell",
+  "chooseExpressionBreast": "Válaszd a másik mellet (vagy az egyik oldalt, ha mindkettőből szoptatsz).",
+  "expressionMethod": "Fejési módszer",
+  "chooseExpressionMethod": "Válassz aktív vagy passzív fejést.",
+  "activeExpression": "Aktív",
+  "passiveExpression": "Passzív",
+  "expressedMilkMl": "Lefejt tej (mL)",
+  "invalidExpressionAmount": "Adj meg pozitív mennyiséget mL-ben."
 }

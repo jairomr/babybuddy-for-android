@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Зціджування з інших грудей",
+  "pumpingSeparateAmount": "Окремо від випитого молока. Записується після завершення без тривалості зціджування.",
+  "pumpingUnavailable": "Потрібна підтримка сервера й дозвіл на запис зціджування.",
+  "expressionBreast": "Груди для зціджування",
+  "chooseExpressionBreast": "Виберіть інші груди (або бік під час годування з обох).",
+  "expressionMethod": "Спосіб зціджування",
+  "chooseExpressionMethod": "Виберіть активне або пасивне зціджування.",
+  "activeExpression": "Активне",
+  "passiveExpression": "Пасивне",
+  "expressedMilkMl": "Зціджене молоко (мл)",
+  "invalidExpressionAmount": "Введіть додатний об’єм у мл."
 }

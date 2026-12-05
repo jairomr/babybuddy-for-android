@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Diğer memeden süt sağma",
+  "pumpingSeparateAmount": "İçilen sütten ayrı tutulur. Tamamlandığında sağma süresi olmadan kaydedilir.",
+  "pumpingUnavailable": "Sunucu desteği ve süt sağmayı kaydetme izni gerektirir.",
+  "expressionBreast": "Süt sağılan meme",
+  "chooseExpressionBreast": "Diğer memeyi seçin (iki memeden emziriyorsanız bir taraf seçin).",
+  "expressionMethod": "Sağma yöntemi",
+  "chooseExpressionMethod": "Aktif veya pasif sağmayı seçin.",
+  "activeExpression": "Aktif",
+  "passiveExpression": "Pasif",
+  "expressedMilkMl": "Sağılan süt (mL)",
+  "invalidExpressionAmount": "mL cinsinden pozitif bir miktar girin."
 }

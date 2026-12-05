@@ -573,5 +573,16 @@
   "pdfGenerating": "Generating",
   "pdfQueued": "Queued",
   "openPdf": "Open PDF",
-  "reportDays": "{count} days"
+  "reportDays": "{count} days",
+  "simultaneousPumping": "Сцеживание из другой груди",
+  "pumpingSeparateAmount": "Отдельно от выпитого молока. Записывается при завершении без длительности сцеживания.",
+  "pumpingUnavailable": "Требуется поддержка сервера и разрешение на запись сцеживания.",
+  "expressionBreast": "Грудь для сцеживания",
+  "chooseExpressionBreast": "Выберите другую грудь (или сторону при кормлении из обеих).",
+  "expressionMethod": "Способ сцеживания",
+  "chooseExpressionMethod": "Выберите активное или пассивное сцеживание.",
+  "activeExpression": "Активное",
+  "passiveExpression": "Пассивное",
+  "expressedMilkMl": "Сцеженное молоко (мл)",
+  "invalidExpressionAmount": "Введите положительный объём в мл."
 }
