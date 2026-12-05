@@ -895,3 +895,19 @@ locais; consultas em cache não mantêm o indicador visível. Ao sincronizar tod
 as operações, a nuvem desaparece. Preservar painel de pendências e correções.
 O usuário esclareceu: nuvem ao lado do botão “+”, à esquerda, preservando o
 nome no centro. Plano e evidências em .spec/features/058-pending-sync-icon/.
+
+## Previsão de tamanho e assadura — feature059
+
+Pedido de 05/12/2026: estimar a mudança de tamanho da fralda a partir do peso
+e de faixas de referência; registrar assadura opcional leve, moderada ou intensa.
+Proposta em `.spec/features/059-diaper-size-forecast-and-rash/`. A API atual tem
+uso de pomada, mas não intensidade de assadura nem previsão de tamanho. Usuário autorizou em 05/12/2026
+a implementação no app e na API do projeto irmão. Referência definida pelo
+usuário: média dos pesos mínimos e média dos pesos máximos das tabelas consultadas,
+por tamanho. Não alterar automaticamente tamanho ativo ou estoque.
+Implementado no app e na API (backend feature058, migração core.0062).
+APK 3.6.0+48 ARM64 compilado com assinatura preservada no Docker Jatobá:
+303 testes Flutter, 32 nativos e 3 contratos HTTP aprovados; backend validado em
+SQLite/PostgreSQL, cobertura unitária 100% no escopo alterado. Sem publicação
+ou implantação nesta entrega. Validação física conectada permanece pendente.
+Evidências na feature059 do app e feature058 do backend.

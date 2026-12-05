@@ -35,6 +35,7 @@ class CareDraft {
   bool wet = false;
   bool solid = false;
   bool rashCream = false;
+  String rashSeverity = '';
 }
 
 class CareEntry {
@@ -169,11 +170,17 @@ abstract class CareStore extends ChangeNotifier {
   void clearFoodDraft() => _drafts.remove('$childId-quick-food');
   DateTime? startedAt(CareKind kind);
   FutureOr<void> start(CareKind kind);
-  void setDiaper({bool? wet, bool? solid, bool? rashCream}) {
+  void setDiaper({
+    bool? wet,
+    bool? solid,
+    bool? rashCream,
+    String? rashSeverity,
+  }) {
     final value = draft(CareKind.diaper);
     if (wet != null) value.wet = wet;
     if (solid != null) value.solid = solid;
     if (rashCream != null) value.rashCream = rashCream;
+    if (rashSeverity != null) value.rashSeverity = rashSeverity;
     notifyListeners();
   }
 

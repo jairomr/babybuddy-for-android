@@ -64,6 +64,7 @@ void main() {
         ..wet = true
         ..solid = true
         ..color = 'green'
+        ..rashSeverity = 'moderate'
         ..notes = 'offline contract diaper';
       await store.save(CareKind.diaper);
       expect(
@@ -88,6 +89,7 @@ void main() {
                     as String,
               )
               as Map;
+      expect(original['rash_severity'], 'moderate');
       store.dispose();
       await api.offline!.shutdown();
       api.offline = null;
@@ -131,6 +133,7 @@ void main() {
         DateTime.parse(original['time'] as String).toUtc(),
       );
       expect(values['color'], 'green');
+      expect(values['rash_severity'], 'moderate');
       final feedings = await api.requestDirect(
         'workspace/resources/feedings/?child_id=$child',
       );

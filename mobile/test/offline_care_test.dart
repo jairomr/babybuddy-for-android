@@ -68,6 +68,40 @@ void main() {
     await directory.delete(recursive: true);
   });
 
+  test('pending diaper history uses cached localized rash choices', () async {
+    await database.cache('workspace/history/?child_id=7&page=1', {
+      'records': [],
+      'count': 0,
+      'page_size': 20,
+    }, now);
+    await database.cache('workspace/forms/changes/?child_id=7', {
+      'fields': [
+        {
+          'name': 'rash_severity',
+          'label': 'Assadura',
+          'options': [
+            {'value': 'moderate', 'label': 'Moderada'},
+          ],
+        },
+      ],
+    }, now);
+    await local.write(
+      'workspace/resources/changes/',
+      form: {
+        'values': jsonEncode({
+          'child': 7,
+          'time': now.toIso8601String(),
+          'wet': true,
+          'rash_severity': 'moderate',
+        }),
+      },
+    );
+    final history = await local.read('workspace/history/?child_id=7&page=1');
+    expect(history['records'][0]['details'], [
+      {'label': 'Assadura', 'value': 'Moderada'},
+    ]);
+    expect(history['records'][0]['_pending'], true);
+  });
   test(
     'offline record survives reopen and delivery retains the original time',
     () async {

@@ -368,7 +368,14 @@ Future<Map<String, dynamic>?> projectOffline(
         'time': at,
         'notes': value['notes'] ?? value['note'] ?? '',
         'tags': [],
-        'details': [],
+        'details': [
+          if (resource == 'changes' && (value['rash_severity'] ?? '') != '')
+            for (final field in template?['fields'] as List? ?? [])
+              if (field['name'] == 'rash_severity')
+                for (final option in field['options'] as List? ?? [])
+                  if (option['value'] == value['rash_severity'])
+                    {'label': field['label'], 'value': option['label']},
+        ],
         'duration_seconds': start != null && end != null
             ? end.difference(start).inSeconds
             : 0,

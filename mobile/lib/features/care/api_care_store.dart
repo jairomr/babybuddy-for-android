@@ -191,6 +191,7 @@ class ApiCareStore extends CareStore {
           value.wet = data['wet'] == true;
           value.solid = data['solid'] == true;
           value.rashCream = data['rash_cream'] == true;
+          value.rashSeverity = data['rash_severity'] as String? ?? '';
           value.food = Food.values
               .where((v) => v.name == data['food'])
               .firstOrNull;
@@ -295,6 +296,7 @@ class ApiCareStore extends CareStore {
           'wet': value.wet,
           'solid': value.solid,
           'rash_cream': value.rashCream,
+          'rash_severity': value.rashSeverity,
           'food': value.food?.name,
           'method': value.method?.name,
           'last_breast': value.lastBreast,
@@ -680,6 +682,11 @@ class ApiCareStore extends CareStore {
       if (values.containsKey('tags')) {
         values['tags'] = value.tags;
       } else if (value.tags.isNotEmpty) {
+        throw const ApiException(501);
+      }
+      if (values.containsKey('rash_severity')) {
+        values['rash_severity'] = value.rashSeverity;
+      } else if (value.rashSeverity.isNotEmpty) {
         throw const ApiException(501);
       }
       if (values.containsKey('rash_cream')) {

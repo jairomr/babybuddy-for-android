@@ -7,6 +7,7 @@ import '../../core/network/babybuddy_api.dart';
 import '../../l10n/app_localizations.dart';
 import 'diaper_inventory_screen.dart';
 import 'more_store.dart';
+import 'diaper_size_forecast.dart';
 
 /// Stock and forecast are authoritative server values, never local estimates.
 class DiaperStockCard extends StatefulWidget {
@@ -145,6 +146,11 @@ class _DiaperStockCardState extends State<DiaperStockCard> {
                 ] else
                   Text(l.stockInsufficientData),
                 if ((d['alert_message'] ?? '') != '') Text(d['alert_message']),
+                if (d['size_forecast'] is Map)
+                  DiaperSizeForecast(
+                    data: d['size_forecast'] as Map,
+                    sizes: d['sizes'] as List? ?? [],
+                  ),
               ] else
                 Text(l.inventorySettings),
             ],

@@ -13,6 +13,7 @@ import 'support/reminder_channel.dart';
 
 class DiaperApi extends BathFakeApi {
   bool creamSupported = true;
+  bool rashSupported = true;
   @override
   Future<Map<String, dynamic>> request(
     String path, {
@@ -41,6 +42,7 @@ class DiaperApi extends BathFakeApi {
             'solid',
             'color',
             if (creamSupported) 'rash_cream',
+            if (rashSupported) 'rash_severity',
           ])
             {'name': name, 'value': '', 'type': 'text'},
         ],
@@ -155,6 +157,42 @@ void main() {
       expect(store.draft(CareKind.diaper).rashCream, isTrue);
     },
   );
+  test('rash draft, optional clear and old server compatibility', () async {
+    final api = DiaperApi();
+    final storage = BathMemoryStorage();
+    final store = ApiCareStore(api, storage: storage);
+    addTearDown(api.close);
+    addTearDown(store.dispose);
+    await store.initialize();
+    expect(store.draft(CareKind.diaper).rashSeverity, '');
+    for (final level in ['mild', 'moderate', 'severe']) {
+      store.setDiaper(wet: true, rashSeverity: level);
+      await store.persistDrafts();
+      final restored = ApiCareStore(api, storage: storage);
+      await restored.initialize();
+      expect(restored.draft(CareKind.diaper).rashSeverity, level);
+      restored.dispose();
+      await store.save(CareKind.diaper);
+      expect(api.writes.last['rash_severity'], level);
+      expect(store.draft(CareKind.diaper).rashSeverity, '');
+    }
+    store.setDiaper(wet: true, rashSeverity: 'mild');
+    store.setDiaper(rashSeverity: '');
+    await store.save(CareKind.diaper);
+    expect(api.writes.last['rash_severity'], '');
+    api.rashSupported = false;
+    store.setDiaper(wet: true, rashSeverity: 'moderate');
+    final count = api.writes.length;
+    await expectLater(
+      store.save(CareKind.diaper),
+      throwsA(isA<ApiException>().having((e) => e.status, 'status', 501)),
+    );
+    expect(api.writes.length, count);
+    expect(store.draft(CareKind.diaper).rashSeverity, 'moderate');
+    store.setDiaper(rashSeverity: '');
+    await store.save(CareKind.diaper);
+    expect(api.writes.last.containsKey('rash_severity'), false);
+  });
   testWidgets(
     'section links are allowlisted and unsupported field is explained',
     (tester) async {

@@ -24,3 +24,8 @@
 
 - [058 — Pending Sync Icon](058-pending-sync-icon/spec.md): nuvem no topo apenas
   enquanto houver registros pendentes; sem faixa permanente de dados locais.
+
+- [059 — Diaper Size Forecast and Rash](059-diaper-size-forecast-and-rash/spec.md):
+  previsão de mudança de tamanho pelas médias dos mínimos/máximos e assadura
+  opcional; app/API validados automaticamente, APK 3.6.0+48. Sem publicação;
+  validação física pendente.

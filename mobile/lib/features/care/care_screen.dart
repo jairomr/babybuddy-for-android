@@ -42,6 +42,7 @@ import '../medications/treatment_screen.dart';
 import '../medications/treatment_store.dart';
 import 'care_editor.dart';
 import 'care_store.dart';
+import 'diaper_rash_choices.dart';
 import 'quick_care_card.dart';
 import 'latest_shortcut_time.dart';
 import 'journal_countdowns.dart';
@@ -910,6 +911,13 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
               onChanged: store.busy
                   ? null
                   : (color) => setState(() => draft.color = color),
+            ),
+            const SizedBox(height: 12),
+            DiaperRashChoices(
+              value: draft.rashSeverity,
+              onChanged: store.busy
+                  ? null
+                  : (value) => store.setDiaper(rashSeverity: value),
             ),
             const SizedBox(height: 12),
             Text(l.rashCream, style: Theme.of(context).textTheme.labelLarge),

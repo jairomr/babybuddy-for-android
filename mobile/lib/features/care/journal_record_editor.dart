@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'journal_field_rules.dart';
 import 'journal_tags.dart';
 import 'diaper_choices.dart';
+import 'diaper_rash_choices.dart';
 
 import 'package:flutter/material.dart';
 import '../../core/network/care_records.dart';
@@ -247,6 +248,9 @@ class _JournalRecordEditorState extends State<JournalRecordEditor> {
             ? null
             : (v) => setState(() => changes['solid'] = v),
       );
+    }
+    if (widget.resource == 'changes' && name == 'rash_severity') {
+      return DiaperRashChoices(value: '$value', onChanged: update);
     }
     if (widget.resource == 'changes' && name == 'color') {
       return DiaperColorChoices(value: '$value', onChanged: update);
