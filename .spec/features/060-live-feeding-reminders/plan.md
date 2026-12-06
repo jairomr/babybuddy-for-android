@@ -8,3 +8,8 @@
   erro de serviço não relacionado, término em vez de início e cancelamento nativo.
 - Docker Jatobá: testes Dart, Robolectric, análise e APK; nenhum cuidado de teste
   na instalação da família.
+
+Fraldas: validar o mecanismo compartilhado já publicado, incluindo intervalo de
+90 minutos e meta de oito trocas/dia (180 minutos). Testes Dart do caminho real
+ApiCareStore → ReminderService e Robolectric do cancelamento nativo; sem rebuild
+de APK quando os fontes de produção permanecem idênticos à versão publicada.

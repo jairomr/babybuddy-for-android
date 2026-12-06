@@ -946,3 +946,9 @@ fechado. Feature060 validada no Docker Jatobá: 309 testes Flutter, 33 nativos e
 análise aprovados. APK 3.6.3+51 publicado como release 12 em 06/12/2026;
 download/hash/assinatura e oferta de atualização conferidos. API/web sem mudanças.
 Validação física pendente.
+
+Fraldas também usam a reconciliação compartilhada da feature060, já publicada
+na 3.6.3+51. Confirmado em 06/12/2026 com regressões específicas para duas contas,
+duas crianças, intervalo/meta diária e cancelamento do aviso visível, preservando
+alimentação/remédios. Docker Jatobá: 21 testes Dart e sete nativos selecionados
+aprovados; sem mudanças de produção ou novo APK. Evidências na feature060.

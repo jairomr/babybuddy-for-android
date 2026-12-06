@@ -18,3 +18,14 @@ com app fechado: o usuário esclareceu que vê a mudança na própria tela do ap
 API/web sem alterações. Builds e testes exclusivamente em Docker no Jatobá;
 validação física separada. App 3.6.3+51 publicado em 06/12/2026 como release 12;
 download/hash/assinatura e oferta de atualização conferidos. Teste físico pendente.
+
+## Troca de fralda — 06/12/2026
+
+Pedido adicional: aplicar o mesmo comportamento à fralda. A implementação já
+publicada em 3.6.3 compartilha refreshRecords, _refreshGaps e replaceCareGaps para
+alimentação e fraldas. A âncora da fralda é o horário da troca, somado ao intervalo
+do perfil; meta diária usa 1440/meta em minutos. Confirmar com regressões próprias:
+duas contas, todas as crianças, aviso já visível, leitura antiga em andamento e
+preservação de alimentação/remédios. Cenários aprovados no Docker Jatobá:
+21 testes Dart e sete nativos selecionados. Os fontes de produção são idênticos
+aos da 3.6.3 publicada; não foi necessário gerar ou publicar outro APK.

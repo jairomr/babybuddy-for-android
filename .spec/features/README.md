@@ -31,5 +31,6 @@
   validação física pendente.
 
 - [060 — Live Feeding Reminders](060-live-feeding-reminders/spec.md): atualizar
-  alarmes junto da alimentação recebida na tela; 309 testes Flutter e 33 nativos
+  alarmes junto da alimentação ou troca de fralda recebida na tela; 309 testes Flutter e 33 nativos
   aprovados. APK 3.6.3+51 publicado no atualizador; validação física pendente.
+  Fraldas confirmadas adicionalmente com 21 testes Dart e sete nativos selecionados.

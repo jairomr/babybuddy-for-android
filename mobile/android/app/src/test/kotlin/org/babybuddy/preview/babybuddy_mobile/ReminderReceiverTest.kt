@@ -105,6 +105,22 @@ class ReminderReceiverTest {
         Reminders.show(app, "dose")
         assertNotNull(notifications.getNotification("dose", 0))
     }
+    @Test fun newDiaperChangeCancelsVisibleOldAlertAndKeepsFeedingAndMedication() {
+        Reminders.replace(app, mapOf("items" to listOf(row("doses", "dose")), "until" to 0L, "syncedAt" to 0L))
+        Reminders.replaceCareGaps(app, mapOf("items" to listOf(row("feeding_gap", "feeding"), row("diaper_gap", "diaper-old"))))
+        Reminders.show(app, "diaper-old")
+        val notifications = shadowOf(app.getSystemService(NotificationManager::class.java))
+        assertNotNull(notifications.getNotification("diaper-old", 0))
+        Reminders.replaceCareGaps(app, mapOf("items" to listOf(row("feeding_gap", "feeding"), row("diaper_gap", "diaper-new"))))
+        assertNull(notifications.getNotification("diaper-old", 0))
+        ReminderReceiver().onReceive(app, Intent("CARE_REMINDER").putExtra("key", "diaper-old"))
+        assertNull(notifications.getNotification("diaper-old", 0))
+        assertEquals(3, shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.size)
+        Reminders.show(app, "feeding")
+        Reminders.show(app, "dose")
+        assertNotNull(notifications.getNotification("feeding", 0))
+        assertNotNull(notifications.getNotification("dose", 0))
+    }
     @Test fun revokedPermissionAndLogoutPreventDelivery() {
         Reminders.updateCountdown(app, row())
         shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
