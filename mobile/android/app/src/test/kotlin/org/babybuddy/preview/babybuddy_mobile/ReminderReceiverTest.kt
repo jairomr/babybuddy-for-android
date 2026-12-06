@@ -91,6 +91,20 @@ class ReminderReceiverTest {
         Reminders.show(app, skipped)
         assertNull(notifications.getNotification(skipped, 0))
     }
+    @Test fun newFeedingRemovesAlreadyVisibleOldReminderAndKeepsMedication() {
+        Reminders.replace(app, mapOf("items" to listOf(row("doses", "dose")), "until" to 0L, "syncedAt" to 0L))
+        Reminders.replaceCareGaps(app, mapOf("items" to listOf(row("feeding_gap", "old"))))
+        Reminders.show(app, "old")
+        val notifications = shadowOf(app.getSystemService(NotificationManager::class.java))
+        assertNotNull(notifications.getNotification("old", 0))
+        Reminders.replaceCareGaps(app, mapOf("items" to listOf(row("feeding_gap", "new"))))
+        assertNull(notifications.getNotification("old", 0))
+        ReminderReceiver().onReceive(app, Intent("CARE_REMINDER").putExtra("key", "old"))
+        assertNull(notifications.getNotification("old", 0))
+        assertEquals(2, shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.size)
+        Reminders.show(app, "dose")
+        assertNotNull(notifications.getNotification("dose", 0))
+    }
     @Test fun revokedPermissionAndLogoutPreventDelivery() {
         Reminders.updateCountdown(app, row())
         shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)

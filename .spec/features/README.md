@@ -29,3 +29,7 @@
   previsão de mudança de tamanho pelas médias dos mínimos/máximos e assadura
   opcional; peso estimado na área de Peso. API 3.5.3 implantada e APK 3.6.2+50 publicado no atualizador;
   validação física pendente.
+
+- [060 — Live Feeding Reminders](060-live-feeding-reminders/spec.md): atualizar
+  alarmes junto da alimentação recebida na tela; testes Flutter aprovados,
+  validação nativa/build em andamento. Ainda não publicado.

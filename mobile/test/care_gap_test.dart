@@ -226,7 +226,7 @@ void main() {
     'confirmed care resets only its own anchor and invalidates a stale refresh',
     () async {
       final api = CountdownReminderApi()
-        ..delayedAgenda = Completer<Map<String, dynamic>>();
+        ..delayedProfiles = Completer<Map<String, dynamic>>();
       addTearDown(api.close);
       final service = ReminderService(api, storage: CountdownMemoryStorage());
       final now = DateTime.now().toUtc();
@@ -260,11 +260,7 @@ void main() {
       final refresh = service.sync();
       await Future<void>.delayed(Duration.zero);
       await service.recordCare('7', 'feedings', now, serverNow: now);
-      api.delayedAgenda!.complete({
-        'server_now': now.toIso8601String(),
-        'events': [],
-        'doses': [],
-      });
+      api.delayedProfiles!.complete({'children': []});
       await refresh;
       expect(calls.where((c) => c.method == 'replace'), isEmpty);
       final items =

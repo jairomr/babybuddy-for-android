@@ -8,12 +8,20 @@ import 'support/countdown_fakes.dart';
 class CountdownReminderApi extends EventsFakeApi {
   final pages = <String>[];
   Completer<Map<String, dynamic>>? delayedAgenda;
+  Completer<Map<String, dynamic>>? delayedProfiles;
   @override
   Future<Map<String, dynamic>> request(
     String path, {
     Map<String, dynamic>? json,
     Map<String, String>? form,
   }) async {
+    if (path == 'dashboard/' && delayedProfiles != null) {
+      return delayedProfiles!.future;
+    }
+    if (path.startsWith('activity-charts/')) return {'activities': []};
+    if (path.startsWith('workspace/history/')) {
+      return {'records': [], 'count': 0, 'page_size': 20};
+    }
     if (path == 'dashboard/' && delayedAgenda != null) {
       return {
         'children': [

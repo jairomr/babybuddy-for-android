@@ -81,6 +81,7 @@ class ReminderService {
   Object? error;
   Duration _serverOffset = Duration.zero;
   Future<void>? _flight;
+  int? _flightGeneration;
 
   static bool get supported => defaultTargetPlatform == TargetPlatform.android;
 
@@ -116,7 +117,16 @@ class ReminderService {
     }
   }
 
-  Future<void> sync() => _flight ??= _sync().whenComplete(() => _flight = null);
+  Future<void> sync() {
+    final running = _flight;
+    if (running != null && _flightGeneration != _generation) {
+      // A live change invalidated the running read. Its caller needs a new
+      // reconciliation, not the completion of the discarded response.
+      return running.catchError((Object _) {}).then((_) => sync());
+    }
+    _flightGeneration = _generation;
+    return _flight ??= _sync().whenComplete(() => _flight = null);
+  }
 
   Future<void> _sync() async {
     final generation = _generation;
@@ -125,6 +135,10 @@ class ReminderService {
       // Profile thresholds also drive colors when Android notifications are off.
       final dashboard = await api.request('dashboard/');
       if (generation != _generation) return;
+      final gapNow =
+          DateTime.tryParse(dashboard['server_now'] as String? ?? '') ??
+          DateTime.now().add(_serverOffset);
+      _serverOffset = gapNow.difference(DateTime.now());
       await _cacheProfiles(
         dashboard['children'] as List,
         valid: () => generation == _generation,
@@ -134,7 +148,12 @@ class ReminderService {
         error = null;
         return;
       }
+      // Reconcile interval alarms before unrelated calendars/countdowns/stock.
+      // Never re-arm an old cached anchor while reading its replacement.
+      await _refreshGaps(gapNow, generation);
+      if (generation != _generation) return;
       await _replaceGaps(DateTime.now().add(_serverOffset));
+      if (generation != _generation) return;
       // All accessible children, independent of the selected child in the UI.
       final data = await api.request('upcoming/?dose_days=3');
       final receivedAt = DateTime.now();
@@ -173,8 +192,6 @@ class ReminderService {
           deviceNow: now,
         ),
       );
-      await _refreshGaps(serverNow, generation);
-      if (generation != _generation) return;
       items.addAll(
         careGapPlan(
           await gaps.read(),
@@ -234,13 +251,29 @@ class ReminderService {
     final generation = _generation;
     final dashboard = await api.request('dashboard/');
     if (generation != _generation) return;
-    await updateProfiles(dashboard['children'] as List);
+    await updateProfiles(
+      dashboard['children'] as List,
+      serverNow: DateTime.tryParse(dashboard['server_now'] as String? ?? ''),
+      refreshRecords: true,
+    );
   }
 
-  Future<void> updateProfiles(List children) async {
-    _generation++;
-    await _cacheProfiles(children);
+  Future<void> updateProfiles(
+    List children, {
+    DateTime? serverNow,
+    bool refreshRecords = false,
+  }) async {
+    final generation = ++_generation;
+    if (serverNow != null) {
+      _serverOffset = serverNow.difference(DateTime.now());
+    }
+    await _cacheProfiles(children, valid: () => generation == _generation);
+    if (generation != _generation) return;
     try {
+      if (refreshRecords) {
+        await _refreshGaps(DateTime.now().add(_serverOffset), generation);
+      }
+      if (generation != _generation) return;
       await _replaceGaps(DateTime.now().add(_serverOffset));
     } catch (e) {
       error = e;

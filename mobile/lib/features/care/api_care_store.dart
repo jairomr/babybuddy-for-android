@@ -81,8 +81,15 @@ class ApiCareStore extends CareStore {
   Future<void> _readChildren(
     Map<String, dynamic> dashboard, {
     bool Function()? current,
+    DateTime? serverNow,
   }) async {
-    await reminders.updateProfiles(dashboard['children'] as List);
+    await reminders.updateProfiles(
+      dashboard['children'] as List,
+      serverNow:
+          serverNow ??
+          DateTime.tryParse(dashboard['server_now'] as String? ?? ''),
+      refreshRecords: true,
+    );
     if (current != null && !current()) return;
     _children.clear();
     _pictures.clear();
@@ -329,6 +336,10 @@ class ApiCareStore extends CareStore {
     final generation = _generation;
     bool current() => generation == _generation;
     final dashboard = await api.request('dashboard/');
+    final dashboardReceivedAt = DateTime.now();
+    final dashboardNow = DateTime.tryParse(
+      dashboard['server_now'] as String? ?? '',
+    );
     if (!current()) return;
     final ids = (dashboard['children'] as List).map((row) => '${row['id']}');
     final selected = ids.contains(childId) ? childId : (ids.firstOrNull ?? '');
@@ -379,7 +390,13 @@ class ApiCareStore extends CareStore {
       page++;
     }
     if (!current()) return;
-    await _readChildren(dashboard, current: current);
+    await _readChildren(
+      dashboard,
+      current: current,
+      serverNow: dashboardNow?.add(
+        DateTime.now().difference(dashboardReceivedAt),
+      ),
+    );
     if (!current()) return;
     childId = selected;
     _todayDoseIds

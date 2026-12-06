@@ -932,3 +932,15 @@ como release 11. Valor localizado, previsão de fraldas, download/hash, assinatu
 e oferta de atualização conferidos. Docker Jatobá: 305 testes Flutter, três
 contratos HTTP e 29 unitários backend aprovados. CI backend: 1.204 testes e
 matriz Python 3.11–3.14 aprovados. Validação física da tela conectada pendente.
+
+## Atualizar aviso junto da alimentação — feature060
+
+O usuário esclareceu que vê a alimentação nova na própria tela do app, mas
+recebe aviso baseado no horário antigo. Reconciliar os intervalos ao aceitar
+a recarga, antes de exibir a revisão, para todas as crianças acessíveis à conta.
+Usar o fim da alimentação salva; timer ativo não reinicia prazo. Não reaplicar
+âncora antiga enquanto busca a nova; agenda/contagens/estoque não devem bloquear
+a atualização desse aviso. Uma leitura invalidada não satisfaz a nova solicitação
+de sincronização. Sem mudança na política offline ou promessa de push com app
+fechado. Feature060 validada no Docker Jatobá: 309 testes Flutter, 33 nativos e
+análise aprovados; build/publicação em acompanhamento. Validação física pendente.
