@@ -943,4 +943,6 @@ Usar o fim da alimentação salva; timer ativo não reinicia prazo. Não reaplic
 a atualização desse aviso. Uma leitura invalidada não satisfaz a nova solicitação
 de sincronização. Sem mudança na política offline ou promessa de push com app
 fechado. Feature060 validada no Docker Jatobá: 309 testes Flutter, 33 nativos e
-análise aprovados; build/publicação em acompanhamento. Validação física pendente.
+análise aprovados. APK 3.6.3+51 publicado como release 12 em 06/12/2026;
+download/hash/assinatura e oferta de atualização conferidos. API/web sem mudanças.
+Validação física pendente.

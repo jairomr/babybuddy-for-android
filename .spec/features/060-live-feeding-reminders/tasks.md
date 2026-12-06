@@ -8,10 +8,12 @@
       condicionais ignorados (incluem contratos HTTP sem backend de teste).
 - [x] 33 testes nativos aprovados, incluindo cancelamento do aviso visível;
       Gradle aprovado em 1m6s.
-- [ ] Build e evidências.
+- [x] Build e evidências: APK 3.6.3+51 ARM64 compilado em 141,6s, assinatura e
+      manifesto conferidos. Pacote preservado, minSdk29/target36.
 - [ ] Validação física com duas contas no backend de teste.
 
-Nenhuma alteração publicada nesta feature até o momento.
+Fontes integrados em main: `3d16c1faadb0fa8b49eec4236c5384e86f82ca57`.
+API/web não foram alterados.
 
 Execução em Docker no Jatobá: diretório exclusivo
 `/home/jairomr/builds/babybuddy-for-android/live-feeding-reminders.WU3RNa/android`.
@@ -29,3 +31,17 @@ solicitação nova. Logs em artifacts/live-feeding-reminders/check.log.
 Robolectric confirma cancelamento do aviso já visível e do PendingIntent antigo,
 mantendo o remédio agendado. Não há dispositivo/ADB/KVM disponível nesta execução;
 testes automatizados não comprovam recebimento no aparelho físico.
+
+APK SHA256 `e8d3fcde600f38d83b013201403110e1ab1461ef664975ac2e5575d226db9529`.
+Certificado SHA256 `6c51ef95bfb598e28ceec1eab2f1b7ee1e4541dd406ceaa7721a67130166a172`.
+Arquivo: artifacts/live-feeding-reminders/babybuddy-3.6.3.apk; checksum após
+transferência igual ao produzido no Docker. Manifesto em apk-manifest.txt,
+resultados Robolectric em native-results/. GitHub Flutter Releases 47614486339
+em acompanhamento; a validação de entrega acima foi executada no Docker Jatobá.
+
+APK 3.6.3+51 publicado em 06/12/2026 como release 12. Download autenticado
+`/api/v2/app-releases/12/download/` com checksum idêntico ao APK validado;
+app-updates oferece release 12 ao código 50 com o certificado existente.
+Evidências: platform-published.json e platform-update-check.json em
+artifacts/live-feeding-reminders/. Nenhuma alimentação/cuidado foi criada na
+instalação da família para testar a correção.

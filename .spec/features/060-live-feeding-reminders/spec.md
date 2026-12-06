@@ -16,4 +16,5 @@ solicitada após essa alteração. Não modificar a política offline nem promet
 com app fechado: o usuário esclareceu que vê a mudança na própria tela do app.
 
 API/web sem alterações. Builds e testes exclusivamente em Docker no Jatobá;
-validação física separada. Implementação em andamento; nenhuma publicação nova.
+validação física separada. App 3.6.3+51 publicado em 06/12/2026 como release 12;
+download/hash/assinatura e oferta de atualização conferidos. Teste físico pendente.
