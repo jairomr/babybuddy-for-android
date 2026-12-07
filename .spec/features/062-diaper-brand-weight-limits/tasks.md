@@ -42,3 +42,27 @@ Testes de widget/API e build não comprovam aparência ou funcionamento em apare
 Usuário autorizou publicar. Preparada versão 3.7.0+52 em worktree isolada,
 preservando as alterações de Notas no Diário e permissões/OAuth fora desta entrega.
 A assinatura será a mesma da versão 3.6.3+51 já publicada.
+
+### Publication evidence
+
+- Commit `b3bb0b56555fdfa8fa067ee1cab10ee7fb7a0da9` enviado a `origin/main`.
+- Docker no Jatobá: `uv run --no-project flutter pub get --enforce-lockfile`,
+  geração l10n, `dart format --output=none --set-exit-if-changed lib test` e
+  `flutter analyze --no-pub`, todos via `uv run --no-project`, aprovados.
+- Suíte completa `uv run --no-project flutter test --no-pub --coverage
+  --reporter expanded`: 316 passaram, 64 ignorados. A cobertura específica da
+  feature, medida separadamente e registrada acima, continua sendo a evidência
+  do limite de 95%; o total da suíte não substitui essa medição.
+- `uv run --no-project flutter build apk --release --target-platform android-arm64
+  --no-pub`: aprovado, APK 42,3 MB, versão 3.7.0+52; pacote
+  `org.babybuddy.preview.babybuddy_mobile` confirmado por aapt2.
+- `apksigner verify --print-certs` aprovado; certificado SHA-256
+  `6c51ef95bfb598e28ceec1eab2f1b7ee1e4541dd406ceaa7721a67130166a172`,
+  igual à versão 3.6.3+51 publicada.
+- APK SHA-256 `37ed4447efa24a8399163ea05c4ffe0935ab4660fa62bc2fc54ad3c4c85e9f84`;
+  cópia local conferida em `/tmp/babybuddy-3.7.0-52-arm64.apk`.
+- Upload na plataforma confirmado como **rascunho**, release ID 13, com hash,
+  versão e certificado conferidos. **Não publicado no atualizador:** aguarda a
+  implantação da API 3.6.0, bloqueada pela suspensão de Actions do fork backend.
+- Logs no Jatobá: `/home/jairomr/builds/babybuddy-diaper-brand.qrvJMO/`,
+  arquivos `release-native-{analyze,tests,build}.log`.
