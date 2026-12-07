@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../care/record_date_field.dart';
 import '../notes/note_files.dart';
 import 'more_store.dart';
+import 'diaper_brand_fields.dart';
 
 class ChildProfileScreen extends StatefulWidget {
   const ChildProfileScreen({
@@ -175,7 +176,9 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
         helperText: f['help'] == '' ? null : f['help'],
         helperMaxLines: 4,
       ),
-      keyboardType: f['type'] == 'number' ? TextInputType.number : null,
+      keyboardType: f['type'] == 'number'
+          ? const TextInputType.numberWithOptions(decimal: true)
+          : null,
       validator: (v) => f['required'] == true && (v ?? '').trim().isEmpty
           ? AppLocalizations.of(context)!.requiredField
           : null,
@@ -219,12 +222,19 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
                 child: Column(
                   children: [
                     for (final f in store.data!['fields'] as List)
-                      if (f['disabled'] != true && f['type'] != 'hidden')
+                      if (f['disabled'] != true &&
+                          f['type'] != 'hidden' &&
+                          !isDiaperBrandField('${f['name']}'))
                         Padding(
                           key: ValueKey('${f['name']}:${f['value']}'),
                           padding: const EdgeInsets.only(bottom: 16),
                           child: field(f),
                         ),
+                    DiaperBrandFields(
+                      fields: store.data!['fields'] as List,
+                      changes: changes,
+                      render: field,
+                    ),
                   ],
                 ),
               ),

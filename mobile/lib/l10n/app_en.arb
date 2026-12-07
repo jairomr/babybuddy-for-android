@@ -667,5 +667,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "diaperSizeCustomRange": "Configured weight range",
+  "diaperSizeNoUpperBound": "No upper weight limit is configured for this size."
 }

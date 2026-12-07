@@ -616,5 +616,7 @@
   "diaperWeightPermission": "יש צורך בהרשאת צפייה במשקל לאומדן זה.",
   "diaperSizeInsufficient": "אין מספיק נתונים כדי להעריך שינוי בגודל.",
   "diaperSizeEstimateNote": "אומדן מבוסס על מגמת המשקל שנרשמה; מחושב מחדש עם מדידות חדשות. בדוק את חבילת החיתולים והתאמה.",
-  "diaperSizeChangePrediction": "{current} →{next} בערך{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} בערך{days} —{date}",
+  "diaperSizeCustomRange": "טווח המשקל שהוגדר",
+  "diaperSizeNoUpperBound": "לא הוגדר גבול משקל עליון למידה זו."
 }

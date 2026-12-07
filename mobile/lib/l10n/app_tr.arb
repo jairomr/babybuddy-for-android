@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Bu tahmin için ağırlık görüntüleme izni gereklidir.",
   "diaperSizeInsufficient": "Boyut değişikliğini tahmin etmek için yeterli veri yok.",
   "diaperSizeEstimateNote": "Kaydedilen ağırlık eğilimine dayalı tahmin; yeni ölçümlerle yeniden hesaplanır. Bebek bezi paketini kontrol edin ve uygunluğunu kontrol edin.",
-  "diaperSizeChangePrediction": "{current} →{next}, yaklaşık{days} —{date}'te"
+  "diaperSizeChangePrediction": "{current} →{next}, yaklaşık{days} —{date}'te",
+  "diaperSizeCustomRange": "Yapılandırılan ağırlık aralığı",
+  "diaperSizeNoUpperBound": "Bu beden için üst ağırlık sınırı ayarlanmamış."
 }

@@ -616,5 +616,7 @@
   "diaperWeightPermission": "この推定には重量閲覧権限が必要です。",
   "diaperSizeInsufficient": "サイズの変化を推定するには十分なデータがありません。",
   "diaperSizeEstimateNote": "記録された体重傾向に基づいて推定します。新しい測定値で再計算されました。おむつのパッケージとフィット感を確認してください。",
-  "diaperSizeChangePrediction": "{current} →{next} 約{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} 約{days} —{date}",
+  "diaperSizeCustomRange": "設定された体重範囲",
+  "diaperSizeNoUpperBound": "このサイズの体重上限は設定されていません。"
 }

@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Per questa stima è necessaria l'autorizzazione alla visualizzazione del peso.",
   "diaperSizeInsufficient": "Dati insufficienti per stimare un cambiamento di dimensione.",
   "diaperSizeEstimateNote": "Stima basata sull'andamento del peso registrato; ricalcolato con nuove misurazioni. Controlla la confezione del pannolino e adattala.",
-  "diaperSizeChangePrediction": "{current} →{next} circa{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} circa{days} —{date}",
+  "diaperSizeCustomRange": "Intervallo di peso configurato",
+  "diaperSizeNoUpperBound": "Non è configurato un limite massimo di peso per questa taglia."
 }

@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Für diese Schätzung ist eine Genehmigung zur Gewichtsanzeige erforderlich.",
   "diaperSizeInsufficient": "Nicht genügend Daten, um eine Größenänderung abzuschätzen.",
   "diaperSizeEstimateNote": "Schätzung basierend auf der aufgezeichneten Gewichtsentwicklung; mit neuen Messungen neu berechnet. Überprüfen Sie die Windelverpackung und passen Sie sie an.",
-  "diaperSizeChangePrediction": "{current} →{next} in etwa{days} –{date}"
+  "diaperSizeChangePrediction": "{current} →{next} in etwa{days} –{date}",
+  "diaperSizeCustomRange": "Konfigurierter Gewichtsbereich",
+  "diaperSizeNoUpperBound": "Für diese Größe ist keine obere Gewichtsgrenze eingestellt."
 }

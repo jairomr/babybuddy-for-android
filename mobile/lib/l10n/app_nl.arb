@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Voor deze schatting is toestemming voor het bekijken van het gewicht nodig.",
   "diaperSizeInsufficient": "Onvoldoende gegevens om een ​​maatverandering te schatten.",
   "diaperSizeEstimateNote": "Schatting op basis van de geregistreerde gewichtstrend; opnieuw berekend met nieuwe metingen. Controleer het luierpakket en pas het aan.",
-  "diaperSizeChangePrediction": "{current} →{next} ongeveer{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} ongeveer{days} —{date}",
+  "diaperSizeCustomRange": "Ingesteld gewichtsbereik",
+  "diaperSizeNoUpperBound": "Er is geen bovengrens voor het gewicht ingesteld voor deze maat."
 }

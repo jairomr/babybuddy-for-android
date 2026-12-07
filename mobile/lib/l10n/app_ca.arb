@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Es necessita permís de visualització de pes per a aquesta estimació.",
   "diaperSizeInsufficient": "No hi ha prou dades per estimar un canvi de mida.",
   "diaperSizeEstimateNote": "Estimació basada en la tendència de pes registrada; recalculat amb noves mesures. Comproveu el paquet de bolquers i s'ajusti.",
-  "diaperSizeChangePrediction": "{current} →{next} en uns{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} en uns{days} —{date}",
+  "diaperSizeCustomRange": "Interval de pes configurat",
+  "diaperSizeNoUpperBound": "No hi ha cap límit superior de pes configurat per a aquesta talla."
 }

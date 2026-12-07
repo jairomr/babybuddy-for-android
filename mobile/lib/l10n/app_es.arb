@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Se necesita permiso para ver el peso para esta estimación.",
   "diaperSizeInsufficient": "No hay datos suficientes para estimar un cambio de tamaño.",
   "diaperSizeEstimateNote": "Estimación basada en la tendencia de peso registrada; recalculado con nuevas mediciones. Compruebe el paquete del pañal y ajuste.",
-  "diaperSizeChangePrediction": "{current} →{next} en aproximadamente{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} en aproximadamente{days} —{date}",
+  "diaperSizeCustomRange": "Rango de peso configurado",
+  "diaperSizeNoUpperBound": "No hay un límite superior de peso configurado para esta talla."
 }

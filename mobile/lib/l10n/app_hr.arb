@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Za ovu procjenu potrebna je dozvola za pregled težine.",
   "diaperSizeInsufficient": "Nema dovoljno podataka za procjenu promjene veličine.",
   "diaperSizeEstimateNote": "Procjena na temelju zabilježenog trenda težine; preračunati novim mjerenjima. Provjerite paket pelena i odgovara li.",
-  "diaperSizeChangePrediction": "{current} →{next} u oko{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} u oko{days} —{date}",
+  "diaperSizeCustomRange": "Postavljeni raspon težine",
+  "diaperSizeNoUpperBound": "Za ovu veličinu nije postavljena gornja granica težine."
 }

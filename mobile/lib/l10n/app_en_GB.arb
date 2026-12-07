@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Weight viewing permission is needed for this estimate.",
   "diaperSizeInsufficient": "Not enough data to estimate a size change.",
   "diaperSizeEstimateNote": "Estimate based on the recorded weight trend; recalculated with new measurements. Check the diaper package and fit.",
-  "diaperSizeChangePrediction": "{current} → {next} in about {days} — {date}"
+  "diaperSizeChangePrediction": "{current} → {next} in about {days} — {date}",
+  "diaperSizeCustomRange": "Configured weight range",
+  "diaperSizeNoUpperBound": "No upper weight limit is configured for this size."
 }

@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Tätä arviota varten tarvitaan painon katselulupa.",
   "diaperSizeInsufficient": "Ei tarpeeksi dataa koon muutoksen arvioimiseen.",
   "diaperSizeEstimateNote": "Arvio, joka perustuu tallennettuun painotrendiin; laskettu uudelleen uusilla mittauksilla. Tarkista vaipan pakkaus ja istuvuus.",
-  "diaperSizeChangePrediction": "{current} →{next} noin{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} noin{days} —{date}",
+  "diaperSizeCustomRange": "Määritetty painoalue",
+  "diaperSizeNoUpperBound": "Tälle koolle ei ole määritetty painon ylärajaa."
 }

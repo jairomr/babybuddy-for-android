@@ -77,3 +77,5 @@ feature; a ordem de execução segue as dependências e o plano geral.
 - [044 — Growth and Feeding Analysis](features/044-growth-and-feeding-analysis/spec.md): shared growth and breastfeeding narratives; validation in progress.
 
 - [044 — Diaper Stock Alerts](features/044-diaper-stock-alerts/spec.md): implemented locally; connected/device validation pending.
+
+- [062 — Diaper Brand Weight Limits](features/062-diaper-brand-weight-limits/spec.md): limites por marca no perfil da criança e previsão com referência personalizada; implementação local, validação Android conectada pendente.

@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Для этой оценки необходимо разрешение на просмотр веса.",
   "diaperSizeInsufficient": "Недостаточно данных, чтобы оценить изменение размера.",
   "diaperSizeEstimateNote": "Оценка на основе зарегистрированной тенденции веса; пересчитано с новыми измерениями. Проверьте упаковку подгузников и убедитесь, что они подходят.",
-  "diaperSizeChangePrediction": "{current} →{next} примерно через{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} примерно через{days} —{date}",
+  "diaperSizeCustomRange": "Настроенный диапазон веса",
+  "diaperSizeNoUpperBound": "Для этого размера не задана верхняя граница веса."
 }

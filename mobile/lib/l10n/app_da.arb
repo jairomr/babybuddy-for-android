@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Vægtvisningstilladelse er nødvendig for dette skøn.",
   "diaperSizeInsufficient": "Ikke nok data til at estimere en størrelsesændring.",
   "diaperSizeEstimateNote": "Estimat baseret på den registrerede vægttendens; genberegnet med nye mål. Tjek blepakken og pasformen.",
-  "diaperSizeChangePrediction": "{current} →{next} i omkring{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} i omkring{days} —{date}",
+  "diaperSizeCustomRange": "Indstillet vægtinterval",
+  "diaperSizeNoUpperBound": "Der er ikke indstillet en øvre vægtgrænse for denne størrelse."
 }

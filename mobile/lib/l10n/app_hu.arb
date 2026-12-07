@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Ehhez a becsléshez súlymegtekintési engedély szükséges.",
   "diaperSizeInsufficient": "Nincs elég adat a méretváltozás becsléséhez.",
   "diaperSizeEstimateNote": "Becslés a rögzített súlytrend alapján; új mérésekkel újraszámolva. Ellenőrizze a pelenka csomagolását és illeszkedjen.",
-  "diaperSizeChangePrediction": "{current} →{next} körülbelül{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} körülbelül{days} —{date}",
+  "diaperSizeCustomRange": "Beállított súlytartomány",
+  "diaperSizeNoUpperBound": "Ehhez a mérethez nincs beállítva felső súlyhatár."
 }

@@ -567,5 +567,7 @@
   "diaperWeightPermission": "É necessária permissão para consultar peso nesta estimativa.",
   "diaperSizeInsufficient": "Dados insuficientes para estimar a mudança de tamanho.",
   "diaperSizeEstimateNote": "Estimativa baseada na tendência dos pesos registrados; recalculada com novas pesagens. Confira a embalagem e o ajuste da fralda.",
-  "diaperSizeChangePrediction": "{current} → {next} em aproximadamente {days} — {date}"
+  "diaperSizeChangePrediction": "{current} → {next} em aproximadamente {days} — {date}",
+  "diaperSizeCustomRange": "Faixa de peso configurada",
+  "diaperSizeNoUpperBound": "Não há limite máximo de peso configurado para este tamanho."
 }

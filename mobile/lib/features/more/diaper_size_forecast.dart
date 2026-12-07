@@ -27,7 +27,9 @@ class DiaperSizeForecast extends StatelessWidget {
     }
 
     final reference = data['reference'] as Map?;
-    final range = reference?['min_kg'] == null
+    final range = reference?['min_kg'] == null && reference?['max_kg'] == null
+        ? '—'
+        : reference?['min_kg'] == null
         ? '≤ ${n(reference?['max_kg'])}'
         : reference?['max_kg'] == null
         ? '≥ ${n(reference?['min_kg'])}'
@@ -43,6 +45,7 @@ class DiaperSizeForecast extends StatelessWidget {
       'not_increasing' => l.diaperWeightNotIncreasing,
       'beyond_horizon' => l.diaperSizeBeyondHorizon,
       'permission_denied' => l.diaperWeightPermission,
+      'no_upper_bound' => l.diaperSizeNoUpperBound,
       _ => l.diaperSizeInsufficient,
     };
     return Column(
@@ -72,11 +75,17 @@ class DiaperSizeForecast extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         if (reference != null) ...[
-          Text('${l.diaperSizeAverageRange}: $range kg'),
           Text(
-            '${l.diaperSizeSources}: ${(reference['sources'] as List? ?? []).map((s) => s['name']).join(' · ')}',
-            style: Theme.of(context).textTheme.bodySmall,
+            '${reference['kind'] == 'custom' ? l.diaperSizeCustomRange : l.diaperSizeAverageRange}: $range kg',
           ),
+          if (reference['kind'] == 'custom' &&
+              (reference['brand'] as String? ?? '').isNotEmpty)
+            Text('${reference['brand']}'),
+          if (reference['kind'] != 'custom')
+            Text(
+              '${l.diaperSizeSources}: ${(reference['sources'] as List? ?? []).map((s) => s['name']).join(' · ')}',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
         ],
         const SizedBox(height: 4),
         Text(

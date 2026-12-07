@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Viktvisningstillstånd krävs för denna uppskattning.",
   "diaperSizeInsufficient": "Inte tillräckligt med data för att uppskatta en storleksändring.",
   "diaperSizeEstimateNote": "Uppskattning baserad på den registrerade vikttrenden; räknas om med nya mått. Kontrollera blöjpaketet och passformen.",
-  "diaperSizeChangePrediction": "{current} →{next} i ungefär{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} i ungefär{days} —{date}",
+  "diaperSizeCustomRange": "Inställt viktintervall",
+  "diaperSizeNoUpperBound": "Ingen övre viktgräns är inställd för denna storlek."
 }

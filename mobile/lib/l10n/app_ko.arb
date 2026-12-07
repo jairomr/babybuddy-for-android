@@ -616,5 +616,7 @@
   "diaperWeightPermission": "이 추정을 위해서는 체중 보기 권한이 필요합니다.",
   "diaperSizeInsufficient": "크기 변화를 추정하기에는 데이터가 충분하지 않습니다.",
   "diaperSizeEstimateNote": "기록된 체중 추세를 기반으로 추정합니다. 새로운 측정값으로 다시 계산됩니다. 기저귀 패키지를 확인하고 맞는지 확인하세요.",
-  "diaperSizeChangePrediction": "{current} →{next} in 약{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} in 약{days} —{date}",
+  "diaperSizeCustomRange": "설정된 체중 범위",
+  "diaperSizeNoUpperBound": "이 사이즈에 설정된 체중 상한이 없습니다."
 }

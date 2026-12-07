@@ -616,5 +616,7 @@
   "diaperWeightPermission": "此估算需要體重查看許可。",
   "diaperSizeInsufficient": "沒有足夠的數據來估計尺寸變化。",
   "diaperSizeEstimateNote": "根據記錄的體重趨勢進行估算；以新的測量值重新計算。檢查尿布包裝並合身。",
-  "diaperSizeChangePrediction": "{current} →{next} 約{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} 約{days} —{date}",
+  "diaperSizeCustomRange": "已設定的體重範圍",
+  "diaperSizeNoUpperBound": "尚未為此尺寸設定體重上限。"
 }

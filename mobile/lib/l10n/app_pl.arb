@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Do tego oszacowania potrzebne jest pozwolenie na obejrzenie wagi.",
   "diaperSizeInsufficient": "Za mało danych, aby oszacować zmianę rozmiaru.",
   "diaperSizeEstimateNote": "Oszacowanie na podstawie zarejestrowanego trendu wagi; przeliczone z nowymi pomiarami. Sprawdź opakowanie pieluszki i dopasuj je.",
-  "diaperSizeChangePrediction": "{current} →{next} w około{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} w około{days} —{date}",
+  "diaperSizeCustomRange": "Ustawiony zakres masy ciała",
+  "diaperSizeNoUpperBound": "Dla tego rozmiaru nie ustawiono górnej granicy masy ciała."
 }

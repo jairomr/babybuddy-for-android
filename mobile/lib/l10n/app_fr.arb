@@ -616,5 +616,7 @@
   "diaperWeightPermission": "Une autorisation de visualisation du poids est nécessaire pour cette estimation.",
   "diaperSizeInsufficient": "Pas assez de données pour estimer un changement de taille.",
   "diaperSizeEstimateNote": "Estimation basée sur la tendance du poids enregistrée ; recalculé avec de nouvelles mesures. Vérifiez l'emballage des couches et leur ajustement.",
-  "diaperSizeChangePrediction": "{current} →{next} dans environ{days} —{date}"
+  "diaperSizeChangePrediction": "{current} →{next} dans environ{days} —{date}",
+  "diaperSizeCustomRange": "Plage de poids configurée",
+  "diaperSizeNoUpperBound": "Aucune limite supérieure de poids n’est configurée pour cette taille."
 }
